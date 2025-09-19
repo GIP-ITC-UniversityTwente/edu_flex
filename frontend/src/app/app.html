@@ -42,7 +42,7 @@
                   </button>
                 </div>
               </form>
-              <div class="pt-2">
+              <div class="pt-2" id="learning-path-list">
                 <button *ngFor="let path of learningPaths; let i = index" (click)="setContent(path, i)" class="w-full py-2 px-5 me-2 text-sm text-left font-medium text-gray-900 focus:outline-none bg-white border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
                   {{path.title}}
                 </button>
@@ -87,7 +87,7 @@
                   </button>
                 </div>
               </form>
-                <div class="pt-2 overflow-y-auto max-h-[calc(60vh)]">
+                <div class="pt-2 overflow-y-auto max-h-[calc(60vh)]" id="course-list">
                   <button *ngFor="let course of courses; let i = index" (click)="setContent(course, i)" class="w-[98%] py-2 px-5 me-2 text-sm text-left font-medium text-gray-900 focus:outline-none bg-white border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
                     {{course.title }}
                   </button>
@@ -132,7 +132,7 @@
                   </button>
                 </div>
               </form>
-              <div class="pt-2">
+              <div class="pt-2" id="profile-list">
                 <button *ngFor="let profile of occupationalProfiles; let i = index" (click)="setContent(profile, i)" class="w-full py-2 px-5 me-2 text-sm text-left font-medium text-gray-900 focus:outline-none bg-white border border-gray-200 hover:bg-gray-100 hover:text-blue-700 focus:z-10 focus:ring-4 focus:ring-gray-100 dark:focus:ring-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:border-gray-600 dark:hover:text-white dark:hover:bg-gray-700">
                   {{profile.title}}
                 </button>

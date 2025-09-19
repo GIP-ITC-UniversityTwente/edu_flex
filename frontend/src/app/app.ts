@@ -69,19 +69,18 @@ export class App implements OnInit, AfterViewInit {
     this.learningPathSearchItem = target.value.toLowerCase();
     this.clearLearnigPathSearch = this.learningPathSearchItem.length > 0;
 
+    const pathListElement = document.querySelector('#learning-path-list');
+    const pathItems = pathListElement ? Array.from(pathListElement.children) : [];
+
     requestAnimationFrame(() => {
-      this.learningPaths.forEach((item, i) => {
+      pathItems.forEach((button, i) => {
         const shouldShow =
-          item.title.toLowerCase()
-            .indexOf(this.learningPathSearchItem) > -1;
-        // if (searchItem.length == 0) {
-        //   this.learning_paths[i].isvisible = this.listPopularIndices.includes(i);
-        // } else {
-        //   this.learning_paths[i].isvisible = shouldShow;
-        // }
+          button &&
+          button.textContent &&
+          button.textContent.toLowerCase().indexOf(this.learningPathSearchItem) > -1;
+        (button as HTMLElement).style.display = shouldShow ? 'block' : 'none';
       });
     });
-
   }
 
   handleCourseChange(event: Event): void {
@@ -90,16 +89,16 @@ export class App implements OnInit, AfterViewInit {
     this.courseSearchItem = target.value.toLowerCase();
     this.clearCourseSearch = this.courseSearchItem.length > 0;
 
+    const courseListElement = document.querySelector('#course-list');
+    const courseItems = courseListElement ? Array.from(courseListElement.children) : [];
+
     requestAnimationFrame(() => {
-      this.courses.forEach((item, i) => {
+      courseItems.forEach((button, i) => {
         const shouldShow =
-          item.title.toLowerCase()
-            .indexOf(this.courseSearchItem) > -1;
-        // if (searchItem.length == 0) {
-        //   this.learning_paths[i].isvisible = this.listPopularIndices.includes(i);
-        // } else {
-        //   this.learning_paths[i].isvisible = shouldShow;
-        // }
+          button &&
+          button.textContent &&
+          button.textContent.toLowerCase().indexOf(this.courseSearchItem) > -1;
+        (button as HTMLElement).style.display = shouldShow ? 'block' : 'none';
       });
     });
   }
@@ -110,16 +109,16 @@ export class App implements OnInit, AfterViewInit {
     this.occupationSearchItem = target.value.toLowerCase();
     this.clearProfileSearch = this.occupationSearchItem.length > 0;
 
+    const profileListElement = document.querySelector('#profile-list');
+    const profileItems = profileListElement ? Array.from(profileListElement.children) : [];
+
     requestAnimationFrame(() => {
-      this.occupationalProfiles.forEach((item, i) => {
+      profileItems.forEach((button, i) => {
         const shouldShow =
-          item.title.toLowerCase()
-            .indexOf(this.occupationSearchItem) > -1;
-        // if (searchItem.length == 0) {
-        //   this.learning_paths[i].isvisible = this.listPopularIndices.includes(i);
-        // } else {
-        //   this.learning_paths[i].isvisible = shouldShow;
-        // }
+          button &&
+          button.textContent &&
+          button.textContent.toLowerCase().indexOf(this.occupationSearchItem) > -1;
+        (button as HTMLElement).style.display = shouldShow ? 'block' : 'none';
       });
     });
   }
