@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>Create a New Learning Path</h2>
+<mat-dialog-content>
+  <p class="text-sm">Select a starting profile.</p>
+
+  <form class="w-full">
+    <mat-form-field class="w-full">
+      <input type="text"
+            placeholder="Select start profile"
+            aria-label="Start Profile"
+            matInput
+            [formControl]="startProfileControl"
+            [matAutocomplete]="startProfileAuto">
+      <mat-autocomplete #startProfileAuto="matAutocomplete">
+        @for (option of filteredStartProfileOptions | async; track option) {
+          <mat-option [value]="option.title">{{option.title}}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+  </form>
+
+  <p class="text-sm">Select a target profile.</p>
+
+  <form class="w-full">
+    <mat-form-field class="w-full">
+      <input type="text"
+          class="w-full"
+          placeholder="Select target profile"
+          aria-label="Target Profile"
+          matInput
+          [formControl]="targetProfileControl"
+          [matAutocomplete]="targetProfileAuto">
+      <mat-autocomplete #targetProfileAuto="matAutocomplete">
+        @for (option of filteredTargetProfileOptions | async; track option) {
+          <mat-option [value]="option.title">{{option.title}}</mat-option>
+        }
+      </mat-autocomplete>
+    </mat-form-field>
+  </form>
+</mat-dialog-content>
+<mat-dialog-actions>
+  <button matButton (click)="onSearchClicked()">Search</button>
+  <button matButton [mat-dialog-close]>Close</button>
+</mat-dialog-actions>
