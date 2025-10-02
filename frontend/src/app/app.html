@@ -1,16 +1,16 @@
-<main class="main h-full">
-  <div class="content grid grid-cols-1 md:grid-cols-3 gap-2 p-2 h-full">
-    <div class="bg-white p-4 rounded shadow h-full">
+<main class="main h-full bg-gray-100 dark:bg-gray-900">
+  <div class="content grid grid-cols-1 md:grid-cols-3 gap-2 p-2 h-full bg-gray-100 dark:bg-gray-900">
+    <div class="rounded shadow h-full bg-gray-100 dark:bg-gray-800 ">
       <!-- Column 1 content -->
       <app-header></app-header>
-      <div class="mt-4">
+      <div class="mt-4 p-4">
         <div id="accordion-nested-parent" data-accordion="collapse">
           <!-- Learning Paths -->
           <h2 id="accordion-collapse-heading-learning-paths">
             <button type="button" class="flex items-center justify-between w-full p-3 font-medium rtl:text-right text-gray-500 border border-b-0 border-gray-200 rounded-t-xl focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-800 dark:border-gray-700 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 gap-3" data-accordion-target="#accordion-collapse-body-learning-paths" aria-expanded="true" aria-controls="accordion-collapse-body-learning-paths">
-              <span class="flex items-center pe-3 text-lg font-medium text-[#6621F1]">
-                <svg class="w-4 h-4 text-[#6621F1] dark:text-gray-400 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 20">
-                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5v10M3 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 0V6a3 3 0 0 0-3-3H9m1.5-2-2 2 2 2"/>
+              <span class="flex items-center pe-3 text-lg font-medium text-[#6621F1] dark:text-gray-100">
+                <svg class="w-6 h-6 text-[#6621F1] dark:text-gray-400 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.213 9.787a3.391 3.391 0 0 0-4.795 0l-3.425 3.426a3.39 3.39 0 0 0 4.795 4.794l.321-.304m-.321-4.49a3.39 3.39 0 0 0 4.795 0l3.424-3.426a3.39 3.39 0 0 0-4.794-4.795l-1.028.961"/>
                 </svg>
                 Learning Paths
               </span>
@@ -22,11 +22,10 @@
           <div id="accordion-collapse-body-learning-paths" class="hidden" aria-labelledby="accordion-collapse-heading-learning-paths">
             <div class="p-2 border border-b-0 border-gray-200 dark:border-gray-700 dark:bg-gray-900">
               <form class="flex items-center">
-                <label for="simple-search" class="sr-only">Search</label>
                 <div class="relative w-full">
                   <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
-                      <svg class="w-4 h-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 20">
-                          <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5v10M3 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm0 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm0 0V6a3 3 0 0 0-3-3H9m1.5-2-2 2 2 2"/>
+                      <svg class="w-6 h-6 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.213 9.787a3.391 3.391 0 0 0-4.795 0l-3.425 3.426a3.39 3.39 0 0 0 4.795 4.794l.321-.304m-.321-4.49a3.39 3.39 0 0 0 4.795 0l3.424-3.426a3.39 3.39 0 0 0-4.794-4.795l-1.028.961"/>
                       </svg>
                   </div>
                   <input type="text" [value]="learningPathSearchItem" (input)="handleLearningPathChange($event)" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search learning path..." required />
@@ -53,7 +52,7 @@
           <!-- Courses -->
           <h2 id="accordion-collapse-heading-courses">
             <button type="button" class="flex items-center justify-between w-full p-3 font-medium rtl:text-right text-gray-500 border border-gray-200 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-800 dark:border-gray-700 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 gap-3" data-accordion-target="#accordion-collapse-body-courses" aria-expanded="false" aria-controls="accordion-collapse-body-courses">
-              <span class="flex items-center pe-3 text-lg font-medium text-[#6621F1]">
+              <span class="flex items-center pe-3 text-lg font-medium text-[#6621F1] dark:text-gray-100">
                 <svg class="w-6 h-6 text-[#6621F1] dark:text-gray-400 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M12.1429 11v9m0-9c-2.50543-.7107-3.19099-1.39543-6.13657-1.34968-.48057.00746-.86348.38718-.86348.84968v7.2884c0 .4824.41455.8682.91584.8617 2.77491-.0362 3.45995.6561 6.08421 1.3499m0-9c2.5053-.7107 3.1067-1.39542 6.0523-1.34968.4806.00746.9477.38718.9477.84968v7.2884c0 .4824-.4988.8682-1 .8617-2.775-.0362-3.3758.6561-6 1.3499m2-14c0 1.10457-.8955 2-2 2-1.1046 0-2-.89543-2-2s.8954-2 2-2c1.1045 0 2 .89543 2 2Z"/>
                 </svg>
@@ -98,7 +97,7 @@
           <!-- Occupational profiles -->
            <h2 id="accordion-collapse-heading-profiles">
             <button type="button" class="flex items-center justify-between w-full p-3 font-medium rtl:text-right text-gray-500 border border-gray-200 focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-800 dark:border-gray-700 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 gap-3" data-accordion-target="#accordion-collapse-body-profiles" aria-expanded="false" aria-controls="accordion-collapse-body-profiles">
-              <span class="flex items-center pe-3 text-lg font-medium text-[#6621F1]">
+              <span class="flex items-center pe-3 text-lg font-medium text-[#6621F1] dark:text-gray-100">
                 <svg class="w-6 h-6 text-[#6621F1] dark:text-gray-400 me-2" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                   <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 9h3m-3 3h3m-3 3h3m-6 1c-.306-.613-.933-1-1.618-1H7.618c-.685 0-1.312.387-1.618 1M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>
                 </svg>
@@ -116,7 +115,7 @@
                 <div class="relative w-full">
                   <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
                       <svg class="w-6 h-6 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linejoin="round" stroke-width="2" d="M12.1429 11v9m0-9c-2.50543-.7107-3.19099-1.39543-6.13657-1.34968-.48057.00746-.86348.38718-.86348.84968v7.2884c0 .4824.41455.8682.91584.8617 2.77491-.0362 3.45995.6561 6.08421 1.3499m0-9c2.5053-.7107 3.1067-1.39542 6.0523-1.34968.4806.00746.9477.38718.9477.84968v7.2884c0 .4824-.4988.8682-1 .8617-2.775-.0362-3.3758.6561-6 1.3499m2-14c0 1.10457-.8955 2-2 2-1.1046 0-2-.89543-2-2s.8954-2 2-2c1.1045 0 2 .89543 2 2Z"/>
+                  <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 9h3m-3 3h3m-3 3h3m-6 1c-.306-.613-.933-1-1.618-1H7.618c-.685 0-1.312.387-1.618 1M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm7 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z"/>
                       </svg>
                   </div>
                   <input type="text" [value]="occupationSearchItem" (input)="handleOccupationalProfileChange($event)" class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full ps-10 p-2.5  dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500" placeholder="Search occupational profile..." required />
@@ -142,21 +141,27 @@
         </div>
       </div>
     </div>
-    <div class="md:col-span-2 md:col-start-2 bg-white py-2 h-full">
+    <div class="md:col-span-2 md:col-start-2 text-gray-900 dark:text-gray-300 bg-gray-100 dark:bg-gray-800 h-full">
       <!-- Column 2 content -->
-      <div class="h-10 px-2  rounded shadow">
-        <h1 class="text-xl font-bold mb-2">{{content.title}}</h1>
+      <div class="h-12 p-2 shadow dark:border-b dark:border-b-gray-500 dark:bg-gray-700">
+        <h1 class="text-xl font-bold mb-2 text-gray-800 dark:text-gray-100">{{content().title}}</h1>
       </div>
-      <div class="mt-2 p-4 rounded shadow">
-        <p>{{content.abstract}}</p>
-      </div>
-      <div class="mt-2 p-4 rounded shadow min-h-[400px]">
-        {{content.graph}}
-      </div>
+      <div class="mt-1 p-1 rounded shadow">
+        <div class="p-3 rounded bg-gray-100 dark:bg-gray-900">
+          <p>{{content().abstract}}</p>
+        </div>
 
-      <div class="mt-2 p-4 rounded shadow">
-        <p>This is the selected element area.</p>
-        {{content.selectedElement}}
+      </div>
+      <div class="p-1 rounded shadow">
+        <div class="p-3 rounded bg-gray-100 dark:bg-gray-900 min-h-[400px]">
+          {{content().graph}}
+        </div>
+      </div>
+      <div class="p-1 rounded shadow">
+        <div class="p-3 rounded bg-gray-100 dark:bg-gray-900">
+          <p>This is the selected element area.</p>
+        {{content().selectedElement}}
+        </div>
       </div>
     </div>
   </div>

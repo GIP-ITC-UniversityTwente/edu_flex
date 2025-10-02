@@ -2,8 +2,7 @@
   display: flex;
   align-items: center;
   padding: 1rem 2rem;
-  background: #fff;
-  border-bottom: 1px solid #eee;
+  /* border-bottom: 1px solid #eee; */
   gap: 1rem;
 }
 .header-logo {
@@ -14,6 +13,5 @@
 .header-title {
   font-size: 1.5rem;
   font-weight: 600;
-  color: #222;
   letter-spacing: 0.05em;
 }
