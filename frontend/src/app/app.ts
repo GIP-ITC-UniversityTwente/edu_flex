@@ -1,14 +1,19 @@
-import { Component, signal, OnInit, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, signal, OnInit, AfterViewInit, ChangeDetectionStrategy, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
 import { initFlowbite } from 'flowbite';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
 import { HttpClientModule } from '@angular/common/http';
+
+import { MatDialog, MAT_DIALOG_DATA } from '@angular/material/dialog';
+
 import { HeaderComponent } from './header-component/header-component';
 import { FlowbiteService } from './services/flowbite.service';
-import { CommonModule } from '@angular/common';
+
 import { Course, LearningPath, OccupationalProfile, Content } from './utils/interfaces';
 import { ApiService } from './services/api.service';
+import { LearningPathDialog } from './dialogs/learning-path-dialog';
 
 
 @Component({
@@ -42,12 +47,17 @@ export class App implements OnInit, AfterViewInit {
   clearCourseSearch = false;
   clearProfileSearch = false;
 
-  content: Content = {
+  content = signal<Content>({
     type: 'Learning Path',
     title: 'Title',
     abstract: 'This is the description area.',
     graph: null
-  }
+  });
+
+  startProfille = signal('');
+  targetProfile = signal('');
+
+  dialog = inject(MatDialog);
 
   constructor(private flowbiteService: FlowbiteService, private apiService: ApiService,) { }
 
@@ -154,10 +164,33 @@ export class App implements OnInit, AfterViewInit {
     });
   }
 
+  async openLearningPathDialog() {
+    const dialogRef = this.dialog.open(LearningPathDialog, {
+      width: '600px',
+      data: { occupationalProfiles: this.occupationalProfiles, startProfile: this.startProfille(), targetProfile: this.targetProfile() }
+    });
+    dialogRef.afterClosed().subscribe(result => {
+      if (result !== undefined) {
+        this.content.set({
+          title: `Learning Path from ${result.start} to ${result.target}`,
+          type: 'Learning Path',
+          abstract: `This learning path is designed to guide learners from the skills and knowledge associated with the occupational profile of ${result.start} to those required for ${result.target}. It includes a curated selection of courses and resources that will help bridge the gap between these two profiles.`,
+          graph: null
+        });
+
+        this.startProfille.set(result.start);
+        this.targetProfile.set(result.target);
+      }
+    }
+    );
+  }
+
   async setContent(item: LearningPath | Course | OccupationalProfile, i: number) {
-    this.content.type = item.type;
-    this.content.title = item.title;
-    this.content.abstract = item.abstract;
+    this.content.set({
+      type: item.type,
+      title: item.title,
+      abstract: item.abstract
+    });
     if (item.type === 'Learning Path') {
       // handle LearningPath
     } else if (item.type === 'Course') {
