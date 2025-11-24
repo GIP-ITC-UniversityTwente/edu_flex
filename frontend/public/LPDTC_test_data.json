@@ -27,7 +27,7 @@
               "bloom_level_label": "create",
               "concepts": [
                 {
-                  "uri": "",
+                  "uri": "https://eduflex.nl/data/concept/{GUID}",
                   "label": "",
                   "description": ""
                 }
@@ -46,9 +46,8 @@
                 }
               ]
             }
-          ],
-        },
-
+          ]
+        }
       ]
     }
   ]
