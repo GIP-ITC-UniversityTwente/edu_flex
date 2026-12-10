@@ -38,6 +38,10 @@ def create_app(config_class=Config):
     from src.api.v1.routes import routes_bp
     app.register_blueprint(routes_bp, url_prefix='/api')
 
+    # Load the embedding model now, once per process, not on the first request (F4, F12)
+    from src.agent.embeddings import warm_up
+    warm_up()
+
     # Register error handlers
     from src.api.errors import register_error_handlers
     register_error_handlers(app)

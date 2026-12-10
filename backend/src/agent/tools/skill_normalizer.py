@@ -1,11 +1,13 @@
-from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
+
+from src.agent.embeddings import get_embedding_model
 
 
 class SkillNormalizer:
 
-    def __init__(self, threshold=0.75):
-        self.model = SentenceTransformer("all-MiniLM-L6-v2")
+    def __init__(self, threshold=0.75, model=None):
+        # Shared model, loaded once per process (F4: it used to be loaded per instance, i.e. per request).
+        self.model = model or get_embedding_model()
         self.threshold = threshold
 
         self.known_skills = []

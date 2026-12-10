@@ -37,8 +37,8 @@ from sklearn.metrics.pairwise import cosine_similarity  # noqa: E402
 from src.agent.llm_client import HostedLLMClient, OllamaLLMClient  # noqa: E402
 from src.agent.tools.profile_pipeline import ProfilePipeline  # noqa: E402
 from src.agent.tools.skill_normalizer import SkillNormalizer  # noqa: E402
-from src.agent.tools.trajectory_builder import (  # noqa: E402
-    build_trajectory, embedding_model)
+from src.agent.embeddings import get_embedding_model  # noqa: E402
+from src.agent.tools.trajectory_builder import build_trajectory  # noqa: E402
 from src.config import Config  # noqa: E402
 
 from eval.stats import METRICS  # noqa: E402
@@ -108,7 +108,8 @@ def skill_scores(predicted, expected):
         return 0.0, 1.0
     if not predicted:
         return 1.0, 0.0
-    sim = cosine_similarity(embedding_model.encode(predicted), embedding_model.encode(expected))
+    model = get_embedding_model()
+    sim = cosine_similarity(model.encode(predicted), model.encode(expected))
     precision = float((sim.max(axis=1) >= SKILL_MATCH_THRESHOLD).mean())
     recall = float((sim.max(axis=0) >= SKILL_MATCH_THRESHOLD).mean())
     return precision, recall

@@ -2,12 +2,9 @@ import re
 import numpy as np
 from datetime import datetime
 
-from sentence_transformers import SentenceTransformer
+from src.agent.embeddings import encode
 from sklearn.metrics.pairwise import cosine_similarity
 from src.agent.tools.post_processor import is_course_code
-
-# initialize embedding model once
-embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
 
 
 def clean_for_embedding(skill: str) -> str:
@@ -41,7 +38,7 @@ def prereq_satisfied_check(prereq_group, user_skills, user_emb, threshold, cours
             continue
 
         # Generic skills use semantic similarity
-        prereq_emb = embedding_model.encode(
+        prereq_emb = encode(
             [prereq_skill]) if prereq_skill else None
         sim = cosine_similarity(prereq_emb, user_emb)[0]
 
@@ -77,16 +74,16 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
 
     # Precompute embeddings for courses
     for course in courses:
-        course["gained_emb"] = embedding_model.encode(course.get(
+        course["gained_emb"] = encode(course.get(
             "skills_gained", [])) if course.get("skills_gained", []) else None
 
     # Clean target skills to improve embedding quality
     target_skills_clean = [clean_for_embedding(
         s) for s in target_skills if target_skills]
 
-    target_emb = embedding_model.encode(
-        target_skills_clean) if target_skills_clean else None
-    user_emb = embedding_model.encode(user_skills) if user_skills else None
+    target_emb = encode(
+        target_skills_clean, cache=False) if target_skills_clean else None
+    user_emb = encode(user_skills, cache=False) if user_skills else None
 
     # Identify which target skills are not yet covered by user skills
     has_skills = len(user_skills) > 0 and len(target_skills_clean) > 0
@@ -98,8 +95,8 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
         missing_skills = target_skills_clean.copy()
 
     # Only compute embedding if there are missing skills
-    missing_emb = embedding_model.encode(
-        missing_skills) if missing_skills else None
+    missing_emb = encode(
+        missing_skills, cache=False) if missing_skills else None
 
     # Main loop: keep adding courses as long as there are missing skills
     skills_covered = []
@@ -165,10 +162,10 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
                         user_skills.append(skill)
 
                 # Recompute embeddings after skill update
-                user_emb = embedding_model.encode(
-                    user_skills) if user_skills else None
-                target_emb = embedding_model.encode(
-                    target_skills_clean) if target_skills_clean else None
+                user_emb = encode(
+                    user_skills, cache=False) if user_skills else None
+                target_emb = encode(
+                    target_skills_clean, cache=False) if target_skills_clean else None
 
                 # Recalculate missing skills
                 has_skills = len(user_skills) > 0 and len(
@@ -180,19 +177,19 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
                 else:
                     missing_skills = target_skills_clean.copy()
 
-                missing_emb = embedding_model.encode(
-                    missing_skills) if missing_skills else None
+                missing_emb = encode(
+                    missing_skills, cache=False) if missing_skills else None
 
                 progress = True
                 break  # take one course per iteration
 
     # Build insight
-    target_emb = embedding_model.encode(
-        target_skills_clean) if target_skills_clean else None
+    target_emb = encode(
+        target_skills_clean, cache=False) if target_skills_clean else None
     has_skills = len(user_skills) > 0 and len(target_skills_clean) > 0
     if has_skills:
-        user_emb_final = embedding_model.encode(
-            user_skills) if user_skills else None
+        user_emb_final = encode(
+            user_skills, cache=False) if user_skills else None
         sim_matrix = cosine_similarity(target_emb, user_emb_final)
         skills_missing = [target_skills_clean[i] for i in range(
             len(target_skills_clean)) if max(sim_matrix[i]) < coverage_threshold]
