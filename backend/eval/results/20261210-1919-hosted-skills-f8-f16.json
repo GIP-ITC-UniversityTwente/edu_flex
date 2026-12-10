@@ -1,0 +1,2458 @@
+{
+ "meta": {
+  "run_id": "20261210-1919-hosted-skills-f8-f16",
+  "suite": "skills",
+  "provider": "hosted",
+  "model": "UTM",
+  "repeats": 5,
+  "cases": 20,
+  "cases_sha": "54e27edd01f8",
+  "git": "d66dded+dirty",
+  "skill_match_threshold": 0.7,
+  "metrics": [
+   [
+    "valid",
+    "valid reply rate (dict with a list of string skills)",
+    true
+   ],
+   [
+    "off_schema",
+    "off-schema rate (keys beyond the expected shape)",
+    false
+   ],
+   [
+    "skills_precision",
+    "skills precision",
+    true
+   ],
+   [
+    "skills_recall",
+    "skills recall",
+    true
+   ],
+   [
+    "prereq_precision",
+    "prerequisite precision (courses)",
+    true
+   ],
+   [
+    "prereq_recall",
+    "prerequisite recall (courses)",
+    true
+   ],
+   [
+    "n_skills",
+    "skills per reply",
+    null
+   ],
+   [
+    "retries",
+    "retries per request",
+    false
+   ],
+   [
+    "llm_latency_s",
+    "LLM latency per request (s)",
+    false
+   ],
+   [
+    "prompt_tokens",
+    "prompt tokens per request",
+    false
+   ],
+   [
+    "completion_tokens",
+    "completion tokens per request",
+    false
+   ]
+  ]
+ },
+ "summary": {
+  "valid": {
+   "mean": 1.0,
+   "stdev": 0.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "off_schema": {
+   "mean": 0.0,
+   "stdev": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "skills_precision": {
+   "mean": 0.7286666666666667,
+   "stdev": 0.014416907512439061,
+   "min": 0.7066666666666667,
+   "max": 0.7424999999999999
+  },
+  "skills_recall": {
+   "mean": 0.8324999999999999,
+   "stdev": 0.014361406616345105,
+   "min": 0.82,
+   "max": 0.8491666666666667
+  },
+  "prereq_precision": {
+   "mean": 0.53,
+   "stdev": 0.018257418583505533,
+   "min": 0.5166666666666667,
+   "max": 0.55
+  },
+  "prereq_recall": {
+   "mean": 0.7733333333333334,
+   "stdev": 0.014907119849998594,
+   "min": 0.7666666666666667,
+   "max": 0.8
+  },
+  "n_skills": {
+   "mean": 4.99,
+   "stdev": 0.05477225575051642,
+   "min": 4.95,
+   "max": 5.05
+  },
+  "retries": {
+   "mean": 0.0,
+   "stdev": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "llm_latency_s": {
+   "mean": 0.5180550150002818,
+   "stdev": 0.02339731209745229,
+   "min": 0.4961466999986442,
+   "max": 0.5564729950012406
+  },
+  "prompt_tokens": {
+   "mean": 458.15,
+   "stdev": 0.0,
+   "min": 458.15,
+   "max": 458.15
+  },
+  "completion_tokens": {
+   "mean": 35.190000000000005,
+   "stdev": 0.4588027898781787,
+   "min": 34.6,
+   "max": 35.7
+  }
+ },
+ "runs": {
+  "skill-c01": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.6,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Python basics",
+      "NumPy arrays",
+      "Matplotlib plotting",
+      "CSV file reading",
+      "Geoscience data analysis"
+     ],
+     "prerequisite_skills": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5896769000100903,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 37.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.6,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Python basics",
+      "NumPy arrays",
+      "Matplotlib plotting",
+      "CSV file handling",
+      "Geoscience data analysis"
+     ],
+     "prerequisite_skills": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5719925000012154,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 37.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.6,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Python basics",
+      "NumPy arrays",
+      "Matplotlib plotting",
+      "CSV file handling",
+      "Geoscience data analysis"
+     ],
+     "prerequisite_skills": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5299419999937527,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 37.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.6,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Python basics",
+      "NumPy arrays",
+      "Matplotlib plotting",
+      "CSV file handling",
+      "Geoscience data analysis"
+     ],
+     "prerequisite_skills": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5122334000043338,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 37.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.6,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Python basics",
+      "NumPy arrays",
+      "Matplotlib plotting",
+      "CSV file reading",
+      "Earth science data analysis"
+     ],
+     "prerequisite_skills": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5239385999884689,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 36.0
+   }
+  ],
+  "skill-c02": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 0.6666666666666666,
+    "output": {
+     "skills": [
+      "Moran's I",
+      "Kriging",
+      "Geographically weighted regression",
+      "Spatial autocorrelation",
+      "R programming"
+     ],
+     "prerequisite_skills": [
+      "Basic statistics",
+      "R basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.653871500006062,
+    "prompt_tokens": 553.0,
+    "completion_tokens": 44.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 1.0,
+    "n_skills": 6.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 0.6666666666666666,
+    "output": {
+     "skills": [
+      "Spatial autocorrelation",
+      "Moran's I",
+      "Kriging",
+      "Geographically weighted regression",
+      "Spatial interpolation",
+      "R programming"
+     ],
+     "prerequisite_skills": [
+      "Basic statistics",
+      "R basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6833831000112696,
+    "prompt_tokens": 553.0,
+    "completion_tokens": 48.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 0.6666666666666666,
+    "output": {
+     "skills": [
+      "Spatial autocorrelation",
+      "Moran's I",
+      "Kriging interpolation",
+      "Geographically weighted regression",
+      "Spatial modeling in R"
+     ],
+     "prerequisite_skills": [
+      "R programming",
+      "Basic statistics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6001019000104861,
+    "prompt_tokens": 553.0,
+    "completion_tokens": 47.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 0.6666666666666666,
+    "output": {
+     "skills": [
+      "Moran's I",
+      "Kriging",
+      "Geographically weighted regression",
+      "Spatial autocorrelation",
+      "R programming"
+     ],
+     "prerequisite_skills": [
+      "Basic statistics",
+      "R basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6013347999978578,
+    "prompt_tokens": 553.0,
+    "completion_tokens": 44.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 1.0,
+    "n_skills": 6.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 0.6666666666666666,
+    "output": {
+     "skills": [
+      "Spatial autocorrelation",
+      "Moran's I",
+      "Kriging",
+      "Geographically weighted regression",
+      "Spatial interpolation",
+      "R programming"
+     ],
+     "prerequisite_skills": [
+      "Basic statistics",
+      "R basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.603482399994391,
+    "prompt_tokens": 553.0,
+    "completion_tokens": 48.0
+   }
+  ],
+  "skill-c03": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 0.8,
+    "n_skills": 6.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "CNN training",
+      "Land cover classification",
+      "Semantic segmentation",
+      "Transfer learning",
+      "PyTorch",
+      "Satellite image processing"
+     ],
+     "prerequisite_skills": [
+      "Python",
+      "Deep learning basics",
+      "Computer vision fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6496475000021746,
+    "prompt_tokens": 555.0,
+    "completion_tokens": 50.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8333333333333334,
+    "skills_recall": 1.0,
+    "n_skills": 6.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "Convolutional neural networks",
+      "Land cover classification",
+      "Semantic segmentation",
+      "PyTorch",
+      "Transfer learning",
+      "Satellite image analysis"
+     ],
+     "prerequisite_skills": [
+      "Python",
+      "Deep learning basics",
+      "Computer vision fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.7468166999897221,
+    "prompt_tokens": 555.0,
+    "completion_tokens": 53.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 0.8,
+    "n_skills": 6.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "CNN architecture",
+      "Land cover classification",
+      "Semantic segmentation",
+      "Transfer learning",
+      "PyTorch",
+      "Satellite image processing"
+     ],
+     "prerequisite_skills": [
+      "Deep learning basics",
+      "Python",
+      "Computer vision fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6533148000016809,
+    "prompt_tokens": 555.0,
+    "completion_tokens": 50.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 0.8,
+    "n_skills": 6.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "CNN architecture",
+      "Land cover classification",
+      "Semantic segmentation",
+      "Transfer learning",
+      "PyTorch",
+      "Satellite image processing"
+     ],
+     "prerequisite_skills": [
+      "Python",
+      "Deep learning basics",
+      "Computer vision fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6442434999917168,
+    "prompt_tokens": 555.0,
+    "completion_tokens": 50.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 0.8,
+    "n_skills": 6.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "CNN architecture",
+      "Land cover classification",
+      "Semantic segmentation",
+      "PyTorch",
+      "Transfer learning",
+      "Satellite image processing"
+     ],
+     "prerequisite_skills": [
+      "Python",
+      "Deep learning basics",
+      "Computer vision fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6406080000015208,
+    "prompt_tokens": 555.0,
+    "completion_tokens": 50.0
+   }
+  ],
+  "skill-c04": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Rainfall-runoff modelling",
+      "Catchment delineation",
+      "Model calibration",
+      "Digital elevation models",
+      "Hydrological simulation"
+     ],
+     "prerequisite_skills": [
+      "Hydrology basics",
+      "GIS fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6080464999977266,
+    "prompt_tokens": 553.0,
+    "completion_tokens": 47.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.6666666666666666,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Rainfall-runoff modelling",
+      "Catchment delineation",
+      "Model calibration",
+      "Digital elevation models",
+      "Hydrological simulation"
+     ],
+     "prerequisite_skills": [
+      "Hydrology basics",
+      "GIS fundamentals",
+      "Python or R"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.7366140000085579,
+    "prompt_tokens": 553.0,
+    "completion_tokens": 52.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.6666666666666666,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Rainfall-runoff modelling",
+      "Catchment delineation",
+      "Model calibration",
+      "Digital elevation models",
+      "Discharge analysis"
+     ],
+     "prerequisite_skills": [
+      "Hydrology basics",
+      "GIS fundamentals",
+      "Python scripting"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6400644999957876,
+    "prompt_tokens": 553.0,
+    "completion_tokens": 50.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.6666666666666666,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Rainfall-runoff modelling",
+      "Catchment delineation",
+      "Model calibration",
+      "Digital elevation models",
+      "Hydrological simulation"
+     ],
+     "prerequisite_skills": [
+      "Hydrology basics",
+      "GIS fundamentals",
+      "Python scripting"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6463199999998324,
+    "prompt_tokens": 553.0,
+    "completion_tokens": 51.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.6666666666666666,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Rainfall-runoff modelling",
+      "Catchment delineation",
+      "Model calibration",
+      "Digital elevation models",
+      "Discharge analysis"
+     ],
+     "prerequisite_skills": [
+      "Hydrology basics",
+      "GIS fundamentals",
+      "Python or R"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6412972999969497,
+    "prompt_tokens": 553.0,
+    "completion_tokens": 51.0
+   }
+  ],
+  "skill-c05": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.5,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Leaflet API",
+      "Tile layers",
+      "GeoJSON loading",
+      "Feature styling",
+      "Interactive popups"
+     ],
+     "prerequisite_skills": [
+      "JavaScript basics",
+      "HTML basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5482044000091264,
+    "prompt_tokens": 554.0,
+    "completion_tokens": 40.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.5,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Leaflet",
+      "Tile layers",
+      "GeoJSON",
+      "Feature styling",
+      "Map popups"
+     ],
+     "prerequisite_skills": [
+      "JavaScript basics",
+      "HTML basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5859415000013541,
+    "prompt_tokens": 554.0,
+    "completion_tokens": 38.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.5,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Leaflet API",
+      "Tile layers",
+      "GeoJSON loading",
+      "Feature styling",
+      "Interactive popups"
+     ],
+     "prerequisite_skills": [
+      "JavaScript basics",
+      "HTML basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5523356999910902,
+    "prompt_tokens": 554.0,
+    "completion_tokens": 40.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.5,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Leaflet API",
+      "Tile layers",
+      "GeoJSON loading",
+      "Feature styling",
+      "Interactive popups"
+     ],
+     "prerequisite_skills": [
+      "JavaScript basics",
+      "HTML basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5464523999980884,
+    "prompt_tokens": 554.0,
+    "completion_tokens": 40.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.5,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Leaflet",
+      "Tile layers",
+      "GeoJSON loading",
+      "Feature styling",
+      "Map popups"
+     ],
+     "prerequisite_skills": [
+      "JavaScript basics",
+      "HTML basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5272177000006195,
+    "prompt_tokens": 554.0,
+    "completion_tokens": 39.0
+   }
+  ],
+  "skill-c06": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Project scheduling",
+      "Gantt charts",
+      "Risk management",
+      "Stakeholder communication",
+      "Engineering project planning"
+     ],
+     "prerequisite_skills": [
+      "Engineering fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5577784000051906,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 37.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Project scheduling",
+      "Gantt charts",
+      "Risk management",
+      "Stakeholder communication",
+      "Engineering project planning"
+     ],
+     "prerequisite_skills": [
+      "Engineering fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5706457000051159,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 37.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Project scheduling",
+      "Gantt charts",
+      "Risk management",
+      "Stakeholder communication",
+      "Engineering project planning"
+     ],
+     "prerequisite_skills": [
+      "Engineering fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.7163235000043642,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 37.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Project scheduling",
+      "Gantt charts",
+      "Risk management",
+      "Stakeholder communication",
+      "Engineering project planning"
+     ],
+     "prerequisite_skills": [
+      "Engineering fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5143854999914765,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 37.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Project scheduling",
+      "Gantt charts",
+      "Risk management",
+      "Stakeholder communication",
+      "Engineering project planning"
+     ],
+     "prerequisite_skills": [
+      "Engineering fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5375789000099758,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 37.0
+   }
+  ],
+  "skill-c07": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "Persistent scatterer InSAR",
+      "Phase unwrapping",
+      "Atmospheric phase correction",
+      "Deformation time series analysis",
+      "SAR interferometry"
+     ],
+     "prerequisite_skills": [
+      "SAR basics",
+      "Signal processing",
+      "Linear algebra"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.713063899995177,
+    "prompt_tokens": 551.0,
+    "completion_tokens": 56.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "Persistent scatterer InSAR",
+      "Phase unwrapping",
+      "Atmospheric phase correction",
+      "Deformation time series analysis",
+      "SAR data processing"
+     ],
+     "prerequisite_skills": [
+      "SAR basics",
+      "InSAR fundamentals",
+      "Signal processing"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.8089471999992384,
+    "prompt_tokens": 551.0,
+    "completion_tokens": 58.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "Persistent scatterer InSAR",
+      "Phase unwrapping",
+      "Atmospheric correction",
+      "Deformation time series",
+      "SAR interferometry"
+     ],
+     "prerequisite_skills": [
+      "SAR basics",
+      "Signal processing",
+      "Linear algebra"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.7640784000104759,
+    "prompt_tokens": 551.0,
+    "completion_tokens": 54.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "Persistent scatterer InSAR",
+      "Phase unwrapping",
+      "Atmospheric phase correction",
+      "Deformation time series analysis",
+      "SAR interferometry"
+     ],
+     "prerequisite_skills": [
+      "SAR basics",
+      "Signal processing",
+      "Linear algebra"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.7331628999963868,
+    "prompt_tokens": 551.0,
+    "completion_tokens": 56.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "Persistent scatterer InSAR",
+      "Phase unwrapping",
+      "Atmospheric phase correction",
+      "Deformation time series analysis",
+      "SAR interferometry"
+     ],
+     "prerequisite_skills": [
+      "SAR basics",
+      "Signal processing",
+      "Linear algebra"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.7218025000038324,
+    "prompt_tokens": 551.0,
+    "completion_tokens": 56.0
+   }
+  ],
+  "skill-c08": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Land tenure",
+      "Property rights",
+      "Land registration",
+      "Cadastre management",
+      "Land policy"
+     ],
+     "prerequisite_skills": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.48500549999880604,
+    "prompt_tokens": 532.0,
+    "completion_tokens": 32.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Land tenure systems",
+      "Land registration",
+      "Property rights",
+      "Cadastre management",
+      "Land policy"
+     ],
+     "prerequisite_skills": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5127115000068443,
+    "prompt_tokens": 532.0,
+    "completion_tokens": 33.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.4,
+    "skills_recall": 0.6666666666666666,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Land tenure",
+      "Property rights",
+      "Land registration",
+      "Cadastral mapping",
+      "Land policy"
+     ],
+     "prerequisite_skills": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4725837000005413,
+    "prompt_tokens": 532.0,
+    "completion_tokens": 33.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.4,
+    "skills_recall": 0.6666666666666666,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Land tenure",
+      "Property rights",
+      "Land registration",
+      "Cadastral mapping",
+      "Land policy"
+     ],
+     "prerequisite_skills": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.45072419999632984,
+    "prompt_tokens": 532.0,
+    "completion_tokens": 33.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "prereq_precision": 1.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Land tenure systems",
+      "Property rights",
+      "Land registration",
+      "Cadastre management",
+      "Land policy"
+     ],
+     "prerequisite_skills": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4484882000106154,
+    "prompt_tokens": 532.0,
+    "completion_tokens": 33.0
+   }
+  ],
+  "skill-c09": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Tableau",
+      "Data connection",
+      "Chart creation",
+      "Dashboard design",
+      "Data storytelling"
+     ],
+     "prerequisite_skills": [
+      "Data literacy"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5308972999919206,
+    "prompt_tokens": 550.0,
+    "completion_tokens": 33.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Tableau",
+      "Data connection",
+      "Chart creation",
+      "Interactive dashboards",
+      "Data storytelling"
+     ],
+     "prerequisite_skills": [
+      "Basic data concepts"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5444755000062287,
+    "prompt_tokens": 550.0,
+    "completion_tokens": 35.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Tableau",
+      "Chart creation",
+      "Dashboard design",
+      "Data storytelling",
+      "Data source connection"
+     ],
+     "prerequisite_skills": [
+      "Data literacy"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4970242999988841,
+    "prompt_tokens": 550.0,
+    "completion_tokens": 34.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Tableau",
+      "Chart creation",
+      "Interactive dashboards",
+      "Data storytelling",
+      "Data source connection"
+     ],
+     "prerequisite_skills": [
+      "Basic data literacy"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5013911999994889,
+    "prompt_tokens": 550.0,
+    "completion_tokens": 36.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.0,
+    "prereq_recall": 1.0,
+    "output": {
+     "skills": [
+      "Tableau",
+      "Dashboard design",
+      "Chart creation",
+      "Data storytelling",
+      "Data source connection"
+     ],
+     "prerequisite_skills": [
+      "Basic data literacy"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.48922759998822585,
+    "prompt_tokens": 550.0,
+    "completion_tokens": 35.0
+   }
+  ],
+  "skill-c10": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "Urban heat island analysis",
+      "ENVI-met simulation",
+      "Microclimate modelling",
+      "Land surface temperature derivation",
+      "Remote sensing analysis"
+     ],
+     "prerequisite_skills": [
+      "GIS fundamentals",
+      "Climate science basics",
+      "Python scripting"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.7861924000026193,
+    "prompt_tokens": 554.0,
+    "completion_tokens": 51.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "Urban heat island analysis",
+      "ENVI-met simulation",
+      "Microclimate modelling",
+      "Land surface temperature derivation",
+      "Remote sensing analysis"
+     ],
+     "prerequisite_skills": [
+      "GIS basics",
+      "Python scripting",
+      "Climate science fundamentals"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6568021999992197,
+    "prompt_tokens": 554.0,
+    "completion_tokens": 51.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.5,
+    "skills_recall": 0.75,
+    "n_skills": 6.0,
+    "prereq_precision": 0.6666666666666666,
+    "prereq_recall": 0.6666666666666666,
+    "output": {
+     "skills": [
+      "Urban heat island analysis",
+      "Microclimate simulation",
+      "ENVI-met modelling",
+      "Land surface temperature derivation",
+      "Remote sensing analysis",
+      "Thermal mapping"
+     ],
+     "prerequisite_skills": [
+      "Remote sensing basics",
+      "GIS fundamentals",
+      "Climate science basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.7043806000001496,
+    "prompt_tokens": 554.0,
+    "completion_tokens": 57.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "Urban heat island analysis",
+      "ENVI-met simulation",
+      "Microclimate modelling",
+      "Land surface temperature derivation",
+      "Remote sensing analysis"
+     ],
+     "prerequisite_skills": [
+      "Climate science basics",
+      "GIS fundamentals",
+      "Python scripting"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.645040199990035,
+    "prompt_tokens": 554.0,
+    "completion_tokens": 51.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "prereq_precision": 0.3333333333333333,
+    "prereq_recall": 0.3333333333333333,
+    "output": {
+     "skills": [
+      "Urban heat island analysis",
+      "ENVI-met simulation",
+      "Microclimate modelling",
+      "Land surface temperature derivation",
+      "Remote sensing analysis"
+     ],
+     "prerequisite_skills": [
+      "GIS fundamentals",
+      "Python scripting",
+      "Climate dynamics basics"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.65828980000515,
+    "prompt_tokens": 554.0,
+    "completion_tokens": 51.0
+   }
+  ],
+  "skill-p01": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 0.8333333333333334,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "ArcGIS",
+      "QGIS",
+      "Spatial Analysis",
+      "Cartography",
+      "Geodatabase Management"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.43219500000122935,
+    "prompt_tokens": 365.0,
+    "completion_tokens": 26.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 0.8333333333333334,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "ArcGIS",
+      "QGIS",
+      "Spatial Analysis",
+      "Cartography",
+      "Geodatabase Management"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4299987999984296,
+    "prompt_tokens": 365.0,
+    "completion_tokens": 26.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 0.8333333333333334,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "ArcGIS",
+      "QGIS",
+      "Spatial Analysis",
+      "Cartography",
+      "Geodatabase Management"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.3874941999965813,
+    "prompt_tokens": 365.0,
+    "completion_tokens": 26.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 0.8333333333333334,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Spatial Analysis",
+      "Cartography",
+      "Geodatabase Management",
+      "ArcGIS",
+      "QGIS"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.40084860000933986,
+    "prompt_tokens": 365.0,
+    "completion_tokens": 26.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 0.8333333333333334,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "ArcGIS",
+      "QGIS",
+      "Spatial Analysis",
+      "Cartography",
+      "Geodatabase Management"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5914163999987068,
+    "prompt_tokens": 365.0,
+    "completion_tokens": 26.0
+   }
+  ],
+  "skill-p02": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 0.8,
+    "n_skills": 6.0,
+    "output": {
+     "skills": [
+      "Remote Sensing",
+      "Land Cover Classification",
+      "Change Detection",
+      "Python",
+      "Google Earth Engine",
+      "Satellite Imagery"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.48508130000845995,
+    "prompt_tokens": 369.0,
+    "completion_tokens": 32.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 0.8,
+    "n_skills": 6.0,
+    "output": {
+     "skills": [
+      "Remote Sensing",
+      "Land Cover Classification",
+      "Change Detection",
+      "Python",
+      "Google Earth Engine",
+      "Satellite Imagery"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4467249000008451,
+    "prompt_tokens": 369.0,
+    "completion_tokens": 32.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 0.8,
+    "n_skills": 6.0,
+    "output": {
+     "skills": [
+      "Remote Sensing",
+      "Land Cover Classification",
+      "Change Detection",
+      "Python",
+      "Google Earth Engine",
+      "Satellite Imagery"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.45953749999171123,
+    "prompt_tokens": 369.0,
+    "completion_tokens": 32.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 0.8,
+    "n_skills": 6.0,
+    "output": {
+     "skills": [
+      "Remote Sensing",
+      "Land Cover Classification",
+      "Change Detection",
+      "Python",
+      "Google Earth Engine",
+      "Satellite Imagery"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.47261530000832863,
+    "prompt_tokens": 369.0,
+    "completion_tokens": 32.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6666666666666666,
+    "skills_recall": 0.8,
+    "n_skills": 6.0,
+    "output": {
+     "skills": [
+      "Remote Sensing",
+      "Land Cover Classification",
+      "Change Detection",
+      "Python",
+      "Google Earth Engine",
+      "Satellite Imagery"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5121667000057641,
+    "prompt_tokens": 369.0,
+    "completion_tokens": 32.0
+   }
+  ],
+  "skill-p03": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.75,
+    "skills_recall": 0.6,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "ETL Pipelines",
+      "SQL",
+      "Apache Spark",
+      "Cloud Platforms"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.35063859999354463,
+    "prompt_tokens": 363.0,
+    "completion_tokens": 21.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.75,
+    "skills_recall": 0.6,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "ETL Pipelines",
+      "SQL",
+      "Apache Spark",
+      "Cloud Platforms"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.40950370000791736,
+    "prompt_tokens": 363.0,
+    "completion_tokens": 21.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.75,
+    "skills_recall": 0.6,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "ETL Pipelines",
+      "SQL",
+      "Apache Spark",
+      "Cloud Platforms"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.3726550999999745,
+    "prompt_tokens": 363.0,
+    "completion_tokens": 21.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.75,
+    "skills_recall": 0.6,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "ETL Pipelines",
+      "SQL",
+      "Apache Spark",
+      "Cloud Platforms"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.356052399991313,
+    "prompt_tokens": 363.0,
+    "completion_tokens": 21.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.75,
+    "skills_recall": 0.6,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "ETL Pipelines",
+      "SQL",
+      "Apache Spark",
+      "Cloud Platforms"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.3502103999926476,
+    "prompt_tokens": 363.0,
+    "completion_tokens": 21.0
+   }
+  ],
+  "skill-p04": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Land Use Planning",
+      "Zoning Regulations",
+      "GIS Analysis",
+      "Stakeholder Engagement",
+      "Urban Design"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4397300999989966,
+    "prompt_tokens": 366.0,
+    "completion_tokens": 28.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Land Use Planning",
+      "Zoning Regulations",
+      "GIS Analysis",
+      "Stakeholder Engagement",
+      "Urban Design"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.468276200001128,
+    "prompt_tokens": 366.0,
+    "completion_tokens": 28.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Land Use Planning",
+      "Zoning Regulations",
+      "GIS Analysis",
+      "Stakeholder Engagement",
+      "Urban Design"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4210600000078557,
+    "prompt_tokens": 366.0,
+    "completion_tokens": 28.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Land Use Planning",
+      "Zoning Regulations",
+      "GIS Analysis",
+      "Stakeholder Engagement",
+      "Urban Design"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.44044019999273587,
+    "prompt_tokens": 366.0,
+    "completion_tokens": 28.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Land Use Planning",
+      "Zoning Regulations",
+      "GIS Analysis",
+      "Stakeholder Engagement",
+      "Urban Design"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4334799999924144,
+    "prompt_tokens": 366.0,
+    "completion_tokens": 28.0
+   }
+  ],
+  "skill-p05": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.6,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Water Resources Management",
+      "HEC-RAS",
+      "Flood Modeling",
+      "River Discharge Measurement",
+      "Field Data Collection"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4776599999895552,
+    "prompt_tokens": 370.0,
+    "completion_tokens": 31.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 0.8,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Hydrology",
+      "HEC-RAS",
+      "Flood Modeling",
+      "Water Resource Management",
+      "River Discharge Measurement"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.5145393999991938,
+    "prompt_tokens": 370.0,
+    "completion_tokens": 31.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 0.8,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Hydrology",
+      "HEC-RAS",
+      "Flood Modeling",
+      "River Discharge Measurement",
+      "Water Resource Management"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4521783999953186,
+    "prompt_tokens": 370.0,
+    "completion_tokens": 31.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 0.8,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Hydrology",
+      "HEC-RAS",
+      "Flood Modeling",
+      "Water Resource Management",
+      "River Discharge Measurement"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.44773200000054203,
+    "prompt_tokens": 370.0,
+    "completion_tokens": 31.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 0.8,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Hydrology",
+      "HEC-RAS",
+      "Flood Modeling",
+      "Water Resource Management",
+      "River Discharge Measurement"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.45380909999948926,
+    "prompt_tokens": 370.0,
+    "completion_tokens": 31.0
+   }
+  ],
+  "skill-p06": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 0.8,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Deep Learning",
+      "PyTorch",
+      "MLOps",
+      "Model Deployment",
+      "Model Training"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.41778280001017265,
+    "prompt_tokens": 370.0,
+    "completion_tokens": 26.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 0.8,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "PyTorch",
+      "Deep Learning",
+      "MLOps",
+      "Model Deployment",
+      "Model Training"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4459288999933051,
+    "prompt_tokens": 370.0,
+    "completion_tokens": 26.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 0.8,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "PyTorch",
+      "Deep Learning",
+      "MLOps",
+      "Model Deployment",
+      "Model Training"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.39841970000998117,
+    "prompt_tokens": 370.0,
+    "completion_tokens": 26.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 0.8,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "PyTorch",
+      "Deep Learning",
+      "MLOps",
+      "Model Deployment",
+      "Model Training"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.45413540001027286,
+    "prompt_tokens": 370.0,
+    "completion_tokens": 26.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 0.8,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "PyTorch",
+      "Deep Learning",
+      "MLOps",
+      "Model Deployment",
+      "Model Training"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.42723460000706837,
+    "prompt_tokens": 370.0,
+    "completion_tokens": 26.0
+   }
+  ],
+  "skill-p07": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Cadastral Surveying",
+      "GNSS",
+      "Total Station",
+      "CAD Drafting",
+      "Land Measurement"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4331685999932233,
+    "prompt_tokens": 367.0,
+    "completion_tokens": 28.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Cadastral Surveying",
+      "GNSS",
+      "Total Station",
+      "CAD Drafting",
+      "Land Measurement"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4617240999941714,
+    "prompt_tokens": 367.0,
+    "completion_tokens": 28.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Cadastral Surveying",
+      "GNSS",
+      "Total Station",
+      "CAD Drafting",
+      "Land Measurement"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4430278000072576,
+    "prompt_tokens": 367.0,
+    "completion_tokens": 28.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Cadastral Surveying",
+      "GNSS",
+      "Total Station",
+      "CAD Drafting",
+      "Land Measurement"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.41913239999848884,
+    "prompt_tokens": 367.0,
+    "completion_tokens": 28.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 1.0,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "Cadastral Surveying",
+      "GNSS",
+      "Total Stations",
+      "CAD Drafting"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.38278090000676457,
+    "prompt_tokens": 367.0,
+    "completion_tokens": 24.0
+   }
+  ],
+  "skill-p08": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Hazard Assessment",
+      "Vulnerability Analysis",
+      "Risk Mapping",
+      "Early Warning Systems",
+      "GIS Analysis"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.40742439999303315,
+    "prompt_tokens": 364.0,
+    "completion_tokens": 28.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 1.0,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Risk Assessment",
+      "Vulnerability Analysis",
+      "Risk Mapping",
+      "Early Warning Systems",
+      "Hazard Identification"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.6529917000007117,
+    "prompt_tokens": 364.0,
+    "completion_tokens": 28.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Hazard Assessment",
+      "Vulnerability Analysis",
+      "Risk Mapping",
+      "Early Warning Systems",
+      "Geospatial Analysis"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.43487859999004286,
+    "prompt_tokens": 364.0,
+    "completion_tokens": 30.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Hazard Assessment",
+      "Vulnerability Analysis",
+      "Risk Mapping",
+      "Early Warning Systems",
+      "Geospatial Analysis"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.42014889999700245,
+    "prompt_tokens": 364.0,
+    "completion_tokens": 30.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.8,
+    "skills_recall": 1.0,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Hazard Assessment",
+      "Vulnerability Analysis",
+      "Risk Mapping",
+      "Early Warning Systems",
+      "Geospatial Analysis"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4057238999957917,
+    "prompt_tokens": 364.0,
+    "completion_tokens": 30.0
+   }
+  ],
+  "skill-p09": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.75,
+    "skills_recall": 0.75,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "Aerial Photography",
+      "Image Processing",
+      "3D Modeling",
+      "Photogrammetry"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4405356999923242,
+    "prompt_tokens": 354.0,
+    "completion_tokens": 23.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Aerial Imagery",
+      "Photogrammetry",
+      "Image Processing",
+      "3D Modeling",
+      "Georeferencing"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4947078999975929,
+    "prompt_tokens": 354.0,
+    "completion_tokens": 30.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.6,
+    "skills_recall": 0.75,
+    "n_skills": 5.0,
+    "output": {
+     "skills": [
+      "Aerial Photography",
+      "Image Processing",
+      "3D Modeling",
+      "Georeferencing",
+      "Photogrammetry"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.4312821000057738,
+    "prompt_tokens": 354.0,
+    "completion_tokens": 29.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.75,
+    "skills_recall": 0.75,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "Aerial Photography",
+      "Image Processing",
+      "3D Modeling",
+      "Photogrammetry"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.37025079999875743,
+    "prompt_tokens": 354.0,
+    "completion_tokens": 23.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.75,
+    "skills_recall": 0.75,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "Aerial Photography",
+      "Image Processing",
+      "3D Modeling",
+      "Photogrammetry"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.3580456000054255,
+    "prompt_tokens": 354.0,
+    "completion_tokens": 23.0
+   }
+  ],
+  "skill-p10": [
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.5,
+    "skills_recall": 0.5,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "Environmental Impact Assessment",
+      "Regulatory Compliance",
+      "Field Sampling",
+      "Technical Reporting"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.38810640000156127,
+    "prompt_tokens": 365.0,
+    "completion_tokens": 22.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.5,
+    "skills_recall": 0.5,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "Environmental Impact Assessment",
+      "Regulatory Compliance",
+      "Field Sampling",
+      "Technical Reporting"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.3867344000027515,
+    "prompt_tokens": 365.0,
+    "completion_tokens": 22.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.75,
+    "skills_recall": 0.75,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "Environmental Impact Assessment",
+      "Regulatory Compliance",
+      "Field Sampling",
+      "Report Writing"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.3630247000110103,
+    "prompt_tokens": 365.0,
+    "completion_tokens": 22.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.5,
+    "skills_recall": 0.5,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "Environmental Impact Assessment",
+      "Regulatory Compliance",
+      "Field Sampling",
+      "Technical Reporting"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.34628990000055637,
+    "prompt_tokens": 365.0,
+    "completion_tokens": 22.0
+   },
+   {
+    "valid": 1.0,
+    "off_schema": 0.0,
+    "skills_precision": 0.75,
+    "skills_recall": 0.75,
+    "n_skills": 4.0,
+    "output": {
+     "skills": [
+      "Environmental Impact Assessment",
+      "Regulatory Compliance",
+      "Field Sampling",
+      "Report Writing"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 0.35789430000295397,
+    "prompt_tokens": 365.0,
+    "completion_tokens": 22.0
+   }
+  ]
+ }
+}

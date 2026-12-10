@@ -1,7 +1,7 @@
 import json
 import logging
 
-from src.agent.prompts import COURSE_PROMPT_PREREQUISITE_SKILLS
+from src.agent.prompts import COURSE_PROMPT_PREREQUISITE_SKILLS, PROFILE_PROMPT_SKILLS
 
 
 logging.basicConfig(
@@ -48,8 +48,10 @@ class SkillPipeline:
         return None
 
     def run(self, title, description, difficulty):
+        # F8: fill in the real difficulty (it used to be the literal word "difficulty").
         prompt = COURSE_PROMPT_PREREQUISITE_SKILLS.replace(
-            "{title}", title).replace("{description}", description).replace("{difficulty}", "difficulty")
+            "{title}", title).replace("{description}", description).replace(
+            "{difficulty}", difficulty or "not specified")
         response = self.generate_with_retry(prompt)
         return response
 
@@ -92,7 +94,8 @@ class ProfileSkillPipeline:
         return None
 
     def run(self, title, description):
-        prompt = COURSE_PROMPT_PREREQUISITE_SKILLS.replace(
+        # F16: profiles use the profile prompt (it used to be the course prompt).
+        prompt = PROFILE_PROMPT_SKILLS.replace(
             "{title}", title).replace("{description}", description)
         response = self.generate_with_retry(prompt)
         return response
