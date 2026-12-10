@@ -24,7 +24,8 @@ from pathlib import Path
 from eval.compare import CHECK_KEYS
 from eval.stats import case_values, paired_bootstrap, verdict
 
-BASELINE = Path(__file__).parent / "results" / "20261210-1400-hosted-baseline-v3.json"
+# baseline-v5 (2026-12-10): F6 top-level temperature 0.2, on the v4 course snapshot (cleaned Geoversity skills, F17).
+BASELINE = Path(__file__).parent / "results" / "20261210-1807-hosted-f6-temperature-v4.json"
 
 # (metric key, label, higher_is_better, absolute tolerance or None for bootstrap only)
 GATES = [

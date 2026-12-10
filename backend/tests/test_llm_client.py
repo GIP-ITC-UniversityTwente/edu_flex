@@ -34,7 +34,7 @@ class HostedClientTest(unittest.TestCase):
     def setUp(self):
         self.client = HostedLLMClient(url="https://llm.example/v1/chat", token="t0k")
 
-    def test_payload_matches_pre_refactor_request(self):
+    def test_payload_sends_top_level_temperature(self):
         with mock.patch.object(llm_client.requests, "post",
                                return_value=fake_response(HOSTED_REPLY)) as post:
             self.client.generate("hello")
@@ -44,7 +44,7 @@ class HostedClientTest(unittest.TestCase):
             "messages": [{"role": "user", "content": "hello"}],
             "model": "UTM",
             "reasoning_effort": "none",
-            "options": {"temperature": 0.2},
+            "temperature": 0.2,
         })
         self.assertEqual(kwargs["headers"], {
             "Content-Type": "application/json",

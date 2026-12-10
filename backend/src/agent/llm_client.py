@@ -91,14 +91,13 @@ class HostedLLMClient(LLMClient):
         self.token = token
 
     def build_payload(self, prompt, temperature):
-        # NOTE (F6): the server ignores `options.temperature`; a top-level
-        # `temperature` is what it reads. Kept as-is on purpose until the eval
-        # baseline is recorded, so this refactor does not change model output.
+        # F6: OpenAI-compatible servers read a top-level `temperature`
+        # (verified: the UTM server ignored the old Ollama-style `options`).
         return {
             "messages": [{"role": "user", "content": prompt}],
             "model": self.model,
             "reasoning_effort": "none",
-            "options": {"temperature": temperature},
+            "temperature": temperature,
         }
 
     def _generate(self, prompt, temperature):
