@@ -15,6 +15,7 @@ from src.agent.tools.skill_pipeline import SkillPipeline, ProfileSkillPipeline
 from src.agent.tools.trajectory_builder import build_trajectory
 from src.agent.tools.skill_normalizer import SkillNormalizer
 from src.store.user import get_user_by_id
+from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
 
 routes_bp = Blueprint('routes_bp', __name__)
@@ -407,7 +408,7 @@ def create_course():
 
     credits = data.get('credits')
     skills_gained = data.get('skills_gained')
-    prerequisite_skills = data.get('prerequisite_skills')
+    prerequisite_skills = as_prerequisite_groups(data.get('prerequisite_skills'))
     url = data.get('url')
 
     course = Course(
@@ -450,7 +451,7 @@ def edit_course(course_id: int):
     if 'skills_gained' in data:
         course.skills_gained = data['skills_gained']
     if 'prerequisite_skills' in data:
-        course.prerequisite_skills = data['prerequisite_skills']
+        course.prerequisite_skills = as_prerequisite_groups(data['prerequisite_skills'])
     if 'organization' in data:
         course.organization = data['organization']
 
