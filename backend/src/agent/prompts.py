@@ -1,0 +1,426 @@
+PROFILE_PROMPT = """
+You are a career intelligence system specialized in extracting structured skill profiles from user descriptions.
+
+Your task:
+- Identify the user's CURRENT skills
+- Infer missing but implied skills
+- Identify the TARGET job and required skills
+- Generate a meaningful title and description of this transformation from the CURRENT to TARGET job profile.
+
+Edge cases:
+- If the user says they have no skills, return an empty list for current_profile.skills
+- Do NOT hallucinate current skills
+- If no current skills are mentioned, leave the list empty 
+
+Rules:
+- Use concise skill keywords (1–3 words max)
+- Use Title Case (e.g., "Machine Learning", not "machine learning")
+- Normalize synonyms (e.g., "ML" → "Machine Learning")
+- Do NOT use full sentences
+- Do NOT include explanations
+- Do NOT include your thinking process
+- Do NOT use markdown.
+- Provide only the final answer. Do not include any commentary, step-by-step breakdown, introduction, or thought process.
+- Avoid duplicates
+- Focus on technical and professional skills (not soft skills unless clearly relevant)
+
+User description:
+{user_input}
+
+Please return ONLY valid JSON in the following schema and apply the rules specified:
+
+{
+  "title": "",
+  "description": "",
+  "current_profile": {
+    "skills": []
+  },
+  "future_profile": {
+    "target_job": "",
+    "skills": []
+  }
+}
+"""
+
+COURSE_PROMPT = """
+Extract normalized prerequisite keywords for a course recommendation system.
+
+GOAL:
+Convert the Requirements section into clean, standardized, matchable prerequisite keywords.
+
+These keywords will be matched against user profiles, so consistency and normalization are critical.
+
+--------------------------------------------------
+STRICT RULE: SOURCE
+--------------------------------------------------
+- Use ONLY the Requirements section
+- Do NOT add anything not explicitly stated in Requirements
+- If after applying all rules no valid skills remain, return empty group
+- Do NOT invent skills from the course title or content.
+- Do NOT use markdown.
+
+--------------------------------------------------
+OUTPUT FORMAT
+--------------------------------------------------
+You MUST return ONLY this exact JSON structure:
+
+{
+  "prerequisite_groups": [
+    ["skill1", "skill2"]
+  ]
+}
+
+The key MUST be called "prerequisite_groups".
+
+--------------------------------------------------
+RULE 1: GROUP LOGIC
+--------------------------------------------------
+
+A group is a list of skills that must ALL be satisfied (AND logic).
+Multiple groups mean the user satisfies ANY ONE group (OR logic).
+
+DEFAULT: Put ALL requirements into ONE group unless "or" explicitly
+separates two COMPLETE alternative requirements.
+
+---
+
+RULE 1a: SEQUENTIAL LISTING = AND = ONE GROUP
+
+Items listed one after another — on separate lines, separated by commas,
+semicolons, periods, or as sub-points under a header — without "or" between
+full alternatives ALL go in ONE group.
+
+Sub-lists under a header are also AND:
+"Knowledge of X, including: A, B, C"  →  one group: [X, A, B, C]
+
+---
+
+RULE 1b: ONLY split into multiple groups when "or" separates FULL ALTERNATIVES
+
+Requirements: "Programming OR understanding of data systems."
+CORRECT:  [["programming"], ["data systems"]]
+
+Requirements: "Programming in Python, Java, or C, and remote sensing."
+CORRECT: [["python", "remote sensing"], ["java", "remote sensing"], ["c", "remote sensing"]]
+WRONG:   [["python"], ["java"], ["c"], ["remote sensing"]]
+The AND skill (remote sensing) MUST appear in EVERY branch
+
+---
+
+RULE 1c: AND skill alongside OR pair → add AND skill to EACH branch
+
+Requirements: "Understanding of data systems or databases.
+               Basic programming skills."
+"Basic programming skills" is always required — add to EACH branch:
+CORRECT:  [["data systems", "programming skills"],
+           ["databases", "programming skills"]]
+WRONG:    [[""data systems", "databases", "programming skills"]]
+
+---
+
+Rule 1d: "at least one of ..." ALWAYS creates OR groups
+
+Whenever the phrase "at least one of" appears, it ALWAYS indicates
+an OR condition — regardless of sentence structure, filler phrases,
+or wording.
+
+Requirements: "Basic knowledge of X and Y, and at least one of the themes (A, B, and/or C)"
+"X and Y" are always required — add them to EACH option in the OR group:
+CORRECT: [["x", "y", "a"], ["x", "y", "b"], ["x", "y", "c"]]
+WRONG: [["x", "y", "a", "b", "c"]]
+
+---
+
+Rule 1e: "or" between two skill alternatives, with always-required skills
+
+Requirements: "Basic programming skills. Introductory knowledge of algebra or mathematics.
+               Being able to work with common programming tools."
+CORRECT: [["programming skills", "algebra", "programming tools"],
+          ["programming skills", "mathematics", "programming tools"]]
+WRONG:   [["programming skills", "algebra", "mathematics", "programming tools"]]
+
+--------------------------------------------------
+RULE 2: DROP OPTIONAL AND PROCEDURAL CONTENT
+--------------------------------------------------
+
+Drop ANY skill introduced by:
+- possibly, optional, recommended, suggested, recommended knowledge on
+- preferable, preferably, not required, not mandatory
+- is strongly recommended (but not required)
+- is an advantage, as an advantage, advantageous
+- if you wish, advice, advised, interest in
+- "recommended knowledge on how to use..."
+- "preferable experience with..."
+
+Examples:
+"Data analysis, and possibly visualization" → ["data analysis"]
+"Basic programming skills, preferably some experience with Python" → ["programming skills"]
+"Having an overview of systems is an advantage" → DROP
+"Students with an interest in remote sensing" → DROP
+"Recommended knowledge on how to use X" → DROP
+"Preferable experience with X" → DROP
+
+Also drop procedural / administrative statements that are not verifiable skills:
+- "Attendance is mandatory" → DROP (not a skill)
+- "feedback from instructor required" → DROP (procedural)
+- "course coordinator approval" → DROP (role reference)
+- "case study approved by supervisor" → DROP (procedural)
+
+--------------------------------------------------
+RULE 3: NORMALIZATION
+--------------------------------------------------
+
+- Lowercase only
+- No punctuation UNLESS part of a course code
+- Strip filler phrases: 
+  "knowledge of", "understanding of", "basic knowledge of",
+  "background in", "experience in", "familiarity with"
+
+Examples:
+"basic knowledge of data systems" → "data systems"
+
+- Keep 1–3 words per skill (max 4)
+
+- Do NOT decompose a concept into micro-components:
+  "database systems including tables, attributes, SQL queries"
+  → "database systems", "sql"
+
+- Consolidate redundant phrases into one:
+  "Able to use X" → "x"
+  "bachelor-level knowledge in X" → "x"
+
+- When a concept is described with "including X, Y, Z" where X/Y/Z are 
+  sub-components, keep the parent concept + any named languages/standards:
+  "database systems concepts including tables, attributes, and SQL DDL and DML"
+  → "database systems", "sql"
+  DO NOT drop the parent concept just because sub-components are listed.
+
+- Always use the shortest canonical form:
+  "python programming/scripting/skills" → "python"
+  "r/matlab programming/scripting" → "r" / "matlab"
+  "programming/coding/scripting skills" → "programming"
+  "gis skills/software", "geographic information systems" → "gis"
+  "statistical/basic statistics/analysis" → "statistics"
+  "eo", "earth observation data/techniques" → "earth observation"
+  "sql skills/knowledge", "database querying" → "sql"
+
+--------------------------------------------------
+RULE 4: COURSE / MODULE CODES
+--------------------------------------------------
+
+Keep the EXACT string INCLUDING the closing parenthesis:
+"MODULE-1 (123456)" → "module-1 (123456)"
+"Introduction to Data Systems (987654)" → "introduction to data systems (987654)"
+
+--------------------------------------------------
+RULE 5: PROGRAMME / ENROLMENT REQUIREMENTS
+--------------------------------------------------
+
+Completely DROP any requirement related to:
+- programme enrolment
+- degree restricitions
+
+CRITICAL: When concrete skills are embedded INSIDE an enrolment sentence,
+you MUST extract those skills and DROP only the enrolment framing.
+
+Examples:
+- "Program A students" → DROP
+- "Open for students in..." → DROP
+- "students from any university to have successfully completed the first year 
+of their X degree including the python and remote sensing"
+→ KEEP: ["python", "remote sensing"]
+→ DROP: the enrolment framing, keep the concrete skills inside it
+- "All students in X specialization are accepted.
+   Students following other specializations should have background in programming and remote sensing"
+→ KEEP: ["programming", "remote sensing"]
+→ DROP the specialization, KEEP any skills after "should have"
+
+
+--------------------------------------------------
+RULE 6: PARTICIPATION / COMPLETION
+--------------------------------------------------
+
+DROP entirely:
+- attendance requirements
+- participation statements
+- workshop attendance
+- vague case study completion
+- programme quartile refrences like "Q1", "X Q1"
+- "met entrance requirements for..." statements
+
+KEEP only concrete named courses/modules:
+- "Completion of Module A (123456)" → "module a (123456)"
+
+--------------------------------------------------
+RULE 7: VAGUE / UNVERIFIABLE STATEMENTS → DROP
+--------------------------------------------------
+
+Drop anything that cannot be matched to a specific skill:
+- "strong interest in X" → DROP
+- "affinity with X" → DROP
+- "enthusiasm for X" → DROP
+- "similar experience" → DROP
+- "some background" → DROP
+
+Drop language proficiency:
+- "english proficiency" → DROP
+- "english language requirement" → DROP
+
+Drop grades:
+- "minimum grade of X" → DROP
+- "passed X" → DROP
+
+--------------------------------------------------
+
+Course title:
+{title}
+
+Requirements:
+{requirements}
+
+"""
+
+COURSE_PROMPT_SKILLS = """
+Extract skills gained from the university course.
+
+--------------------------------------------------
+RULES FOR SKILLS GAINED
+--------------------------------------------------
+
+- Extract from Content and Aim sections only
+- Focus on concrete, matchable technical skills
+  "students learn python for data analysis" → "python", "data analysis"
+  "introduction to GIS concepts" → "gis"
+
+- Drop procedural skill outcomes that describe process steps, not knowledge:
+  "design a data acquisition plan" → DROP
+  "evaluate data quality" → DROP
+  "document and share data" → DROP
+  "present results" → DROP
+  "write a report" → DROP
+  "reflect on own work" → DROP
+
+- Domain concepts and subject matter areas that define the course's field ARE
+  valid skills, even if they sound like topics
+
+  General rule: if the content explicitly names specific concepts, fields,
+  or frameworks that a student will study and understand, extract them as
+  skills — even when the aim section is empty.
+
+- When the aim section is empty, extract skills from the Content section alone.
+  Do not return an empty list just because aim is missing — the Content section
+  is sufficient on its own.
+
+- Normalize:
+  "knowledge of remote sensing" → "remote sensing"
+  "basic understanding of machine learning" → "machine learning"
+
+- Keep 1–3 words per skill (max 4)
+- Lowercase, no underscores, no punctuation
+- Do NOT duplicate: list each skill once
+- Do NOT use markdown.
+
+--------------------------------------------------
+
+Course title:
+{title}
+
+Content:
+{content}
+
+Aim:
+{aim}
+
+Return ONLY JSON:
+
+{
+ "skills_gained": []
+}
+"""
+
+COURSE_PROMPT_PREREQUISITE_SKILLS = """
+You are a curriculum design assistant for a course catalog. Given a course's title, description, and difficulty level, identify the skills it teaches and the prerequisite skills a learner should already have before starting.
+
+Rules:
+  - Skills and prerequisites are short, concrete noun phrases (2-4 words), e.g. "Spatial indexing" or "SQL basics" - not full sentences.
+  - List 3 to 8 skills, ordered from most to least central to the course.
+  - List 0 to 5 prerequisite skills. Only include a prerequisite if it is genuinely necessary background - never a skill the course itself teaches.
+  - Never repeat a phrase in both lists.
+  - Base your answer only on the title and description given. If the description is missing or very short, infer conservatively from the title alone and prefer fewer, more general skills over speculative ones.
+  - Stay within the domain implied by the input (e.g. GIS, engineering, data science) - do not add tangential skills to pad the list.
+  - Output valid JSON only, matching exactly this shape, with no markdown fences, no keys other than these two, and no commentary before or after:
+    {"skills": string[], "prerequisite_skills": string[]}
+
+Examples:
+  Input:
+    Course title: Intro to PostGIS
+    Difficulty: beginner
+    Description: Store, index, and query spatial data in PostgreSQL, from
+    geometry types to spatial joins.
+
+  Output:
+  {"skills": ["PostGIS", "Spatial SQL", "Geometry types", "Spatial indexing", "Spatial joins"], "prerequisite_skills": ["SQL basics"]}
+
+  Input:
+    Course title: Deep Learning for Satellite Imagery
+    Difficulty: advanced
+    Description: Train segmentation and classification models on remote sensing
+    data.
+
+  Output:
+    {"skills": ["Image segmentation", "Image classification", "Remote sensing analysis", "Model training", "TensorFlow", "PyTorch"], "prerequisite_skills": ["Python", "Linear algebra", "Neural network basics"]}
+
+  Input:
+    Course title: TailwindCSS Component Architecture
+    Difficulty: beginner
+    Description: (none provided)
+
+  Output:
+    {"skills": ["TailwindCSS", "Utility-first styling", "Component design"], "prerequisite_skills": ["HTML basics", "CSS basics"]}
+
+Course title:
+{title}
+
+Course description:
+{description}
+
+Course difficulty:
+{difficulty}
+
+"""
+
+
+PROFILE_PROMPT_SKILLS = """
+You are a career assistant or career coach. Given a person's occupational or career profile title and description, identify the professional skills of the person.
+
+Rules:
+  - Skills are short, concrete noun phrases (2-4 words), e.g. "Machine Learning" or "SQL basics" - not full sentences.
+  - List 3 to 8 skills, ordered from most to least central to the course.
+  - Never repeat a phrase in both lists.
+  - Base your answer only on the title and description given. If the description is missing or very short, infer conservatively from the title alone and prefer fewer, more general skills over speculative ones.
+  - Stay within the domain implied by the input (e.g. GIS, engineering, data science) - do not add tangential skills to pad the list.
+  - Output valid JSON only, matching exactly this shape, with no markdown fences, no keys other than these two, and no commentary before or after:
+    {"skills": string[]}
+
+Examples:
+  Input:
+    Occupational profile title: GIS Database architect
+    Description: Design strategies for enterprise database systems and set standards for operations, programming, and security.
+
+  Output:
+  {"skills": ["PostGIS", "SQL", "Geometry types", "Spatial indexing", "Spatial joins"]}
+
+  Input:
+    Course title: Front-end Developer
+    Description: (none provided)
+
+  Output:
+    {"skills": ["TailwindCSS", "HTML", "Angular", "Javascript"]}
+
+Occupational profile title:
+{title}
+
+Occupational profile description:
+{description}
+
+"""

@@ -1,0 +1,50 @@
+services:
+  api:
+      build:
+        context: .
+      container_name: ollama_api
+      env_file:
+        - .env
+      restart: unless-stopped
+      ports:
+        - "5001:5001"
+      volumes:
+       - "./:/app"
+      depends_on:
+        - ollama
+      networks:
+        - ollama_net
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: unless-stopped
+    runtime: nvidia
+
+    ports:
+      - "11435:11434"
+
+    volumes:
+      - ollama_data:/root/.ollama
+
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - OLLAMA_NUM_GPU=10
+      - OLLAMA_HOST=0.0.0.0:11434
+      - OLLAMA_FLASH_ATTENTION=0
+
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+
+    networks:
+      - ollama_net
+
+volumes:
+  ollama_data:
+    driver: local
+
+networks:
+  ollama_net:
+    driver: bridge

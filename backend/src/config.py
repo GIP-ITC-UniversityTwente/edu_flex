@@ -1,0 +1,93 @@
+import os
+
+
+class Config:
+    SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-secret-key')
+
+    # Handle SQLAlchemy PostgreSQL Dialect modification if necessary
+    db_url = os.environ.get('DATABASE_URL', 'postgresql://localhost/agent_db')
+    if db_url.startswith("postgres://"):
+        db_url = db_url.replace("postgres://", "postgresql://", 1)
+
+    SQLALCHEMY_DATABASE_URI = db_url
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    HF_TOKEN = os.environ.get('HF_TOKEN')
+    HF_URL = os.environ.get('HF_URL')
+
+    # Which LLM backend handles generation: "hosted" (UTM, default) or "ollama"
+    LLM_PROVIDER = os.environ.get('LLM_PROVIDER', 'hosted')
+
+    LLM_HOST = os.environ.get('LLM_HOST', 'http://localhost')
+    LLM_PORT = os.environ.get('LLM_PORT', 11434)
+
+    FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:4200")
+    FRONTEND_CALLBACK_PATH = os.environ.get(
+        "FRONTEND_CALLBACK_PATH", "/auth/callback")
+
+    # JWT
+    JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY")
+    JWT_ALGORITHM = "HS512"
+    JWT_ACCESS_TOKEN_EXPIRES = int(
+        os.environ.get("JWT_ACCESS_TOKEN_EXPIRES", 60 * 15))
+    JWT_REFRESH_TOKEN_EXPIRES = int(os.environ.get(
+        "JWT_REFRESH_TOKEN_EXPIRES", 60 * 60 * 24 * 30))
+
+    JWT_TOKEN_LOCATION = ["cookies"]
+    JWT_COOKIE_SECURE = os.environ.get("JWT_COOKIE_SECURE", False)
+    JWT_COOKIE_CSRF_PROTECT = os.environ.get("JWT_COOKIE_CSRF_PROTECT", True)
+    JWT_CSRF_IN_COOKIES = os.environ.get("JWT_CSRF_IN_COOKIES", True)
+    JWT_ACCESS_COOKIE_PATH = os.environ.get("JWT_ACCESS_COOKIE_PATH", "/")
+    JWT_REFRESH_COOKIE_PATH = os.environ.get(
+        "JWT_REFRESH_COOKIE_PATH", "/")
+    JWT_ACCESS_CSRF_HEADER_NAME = "X-CSRF-Token"
+    JWT_REFRESH_CSRF_HEADER_NAME = "X-CSRF-Token"
+
+    # Cookies
+    # In local dev, frontend (localhost:4200) and backend (localhost:5000)
+    # are different ports but the same registrable domain, so SameSite=Lax
+    # cookies are sent on cross-port fetches. In production, if the frontend
+    # and API live on different domains, set COOKIE_SAMESITE=None and
+    # COOKIE_SECURE=true (SameSite=None requires Secure).
+    COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "false").lower() == "true"
+    COOKIE_SAMESITE = os.environ.get("COOKIE_SAMESITE", "Lax")
+    COOKIE_DOMAIN = os.environ.get("COOKIE_DOMAIN") or None
+
+    ACCESS_TOKEN_COOKIE_NAME = os.environ.get(
+        "ACCESS_TOKEN_COOKIE_NAME", "access_token")
+    JWT_ACCESS_COOKIE_NAME = ACCESS_TOKEN_COOKIE_NAME
+
+    REFRESH_TOKEN_COOKIE_NAME = os.environ.get(
+        "REFRESH_TOKEN_COOKIE_NAME", "refresh_token")
+    JWT_REFRESH_COOKIE_NAME = REFRESH_TOKEN_COOKIE_NAME
+
+    CSRF_COOKIE_NAME = os.environ.get("CSRF_COOKIE_NAME", "csrf_access_token")
+    JWT_ACCESS_CSRF_COOKIE_NAME = CSRF_COOKIE_NAME
+
+    CSRF_REFRESH_COOKIE_NAME = os.environ.get(
+        "CSRF_REFRESH_COOKIE_NAME", "csrf_refresh_token")
+    JWT_REFRESH_CSRF_COOKIE_NAME = CSRF_REFRESH_COOKIE_NAME
+
+    # Rate limiting
+    RATELIMIT_STORAGE_URI = os.environ.get(
+        "RATELIMIT_STORAGE_URI", "memory://")
+    TRUST_PROXY_HEADERS = os.environ.get(
+        "TRUST_PROXY_HEADERS", "false").lower() == "true"
+
+    # One-time exchange code TTL. Short-lived on purpose: the code only
+    # needs to survive the redirect round trip.
+    EXCHANGE_CODE_TTL_SECONDS = int(
+        os.environ.get("EXCHANGE_CODE_TTL_SECONDS", 60))
+
+    GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID")
+    GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET")
+
+    GITHUB_CLIENT_ID = os.environ.get("GITHUB_CLIENT_ID")
+    GITHUB_CLIENT_SECRET = os.environ.get("GITHUB_CLIENT_SECRET")
+
+    LINKEDIN_CLIENT_ID = os.environ.get("LINKEDIN_CLIENT_ID")
+    LINKEDIN_CLIENT_SECRET = os.environ.get("LINKEDIN_CLIENT_SECRET")
+
+    # Must exactly match what's registered in each provider's OAuth app config.
+    BACKEND_BASE_URL = os.environ.get(
+        "BACKEND_BASE_URL", "http://localhost:5001")
