@@ -24,8 +24,9 @@ from pathlib import Path
 from eval.compare import CHECK_KEYS
 from eval.stats import case_values, paired_bootstrap, verdict
 
-# baseline-v6 (2026-12-10): v5 plus the 9 flat prerequisite lists wrapped as groups (F13).
-BASELINE = Path(__file__).parent / "results" / "20261210-1951-hosted-f13-prereq-groups.json"
+# baseline-v7 (2026-12-10): courses offered nearest-to-target first (Phase 2,
+# --order vector; snapshot with `aim`). Before: baseline-v6, 20261210-1951-hosted-f13-prereq-groups.
+BASELINE = Path(__file__).parent / "results" / "20261210-2254-hosted-phase2-vector-order.json"
 
 # (metric key, label, higher_is_better, absolute tolerance or None for bootstrap only)
 GATES = [

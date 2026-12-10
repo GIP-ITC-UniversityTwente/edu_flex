@@ -142,6 +142,8 @@ class GenerateRouteSpanTests(unittest.TestCase):
         path = ([{"title": "Intro to GIS"}], {"skills_covered": ["GIS"], "skills_missing": ["Python"]})
         with patch("src.api.v1.routes.db") as db, \
                 patch("src.api.v1.routes.Course") as course_model, \
+                patch("src.api.v1.routes.ordered_courses_sql",
+                      return_value=[{"title": "Intro to GIS"}] * 2), \
                 patch("src.api.v1.routes.get_llm_client", return_value=llm), \
                 patch("src.api.v1.routes.SkillNormalizer", return_value=normalizer), \
                 patch("src.api.v1.routes.build_trajectory", return_value=path):

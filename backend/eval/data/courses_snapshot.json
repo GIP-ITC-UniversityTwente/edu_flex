@@ -35,7 +35,8 @@
       [
         "earth materials"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Explain the theory of TIR, emissivity and the concepts of radiant vs. kinetic temperature. 1 B Summarize the usage of TIR data and its limitations in various application fields. 2;12 C Independently operate state-of-the-art instruments under laboratory and field conditions, and to collect good quality data. 4;13 D Retrieve and interpret qualitative and quantitative information from broadband or (hyper-) spectral TIR instrumentation. 4 E Define experiments and methods with TIR instrumentation / data to answer relevant research questions. 5;6;7;8;12;13"
   },
   {
     "id": 41,
@@ -61,7 +62,8 @@
         "gis",
         "remote sensing"
       ]
-    ]
+    ],
+    "aim": "The aim of this course is to provide students with the knowledge and skills to retrieve quantitative information about vegetation canopies using remote sensing data. The course focuses specifically on vegetation physiological parameters, such as leaf area index and phenology, and explores how these can be measured and accurately estimated from remote sensing observations."
   },
   {
     "id": 52,
@@ -96,7 +98,8 @@
         "database querying",
         "sql"
       ]
-    ]
+    ],
+    "aim": "Explain the foundational concepts of geospatial databases, including their role as a data store, as data management tool,&nbsp;and as responsive system for geospatial queries and operations Interpret a geospatial database's API description and prototype/implement it as a set of database functions, ensuring alignment with requirements and standards Apply the concepts of geospatial data standards (ISO19107 &amp; 19125, OpenAPI), database initiation, data ingestion and data curation in large geospatial (vector) databases Demonstrate skills in set-based (SQL) programming concepts such as spatio-computational thinking, mathematical logic and comprehensions Implement geospatial database functions using set-based programming and geospatial SQL operations like geospatial joins, predicates, overlays and other vector-based functions Evaluate and ensure data and functional correctness, completeness and robustness in geospatial database through good practices and quality assurance techniques"
   },
   {
     "id": 106,
@@ -112,7 +115,8 @@
       "wicked problem framework",
       "intercultural competence"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Identify and describe gaps in own knowledge in a Personal Development Plan and resulting&nbsp;learning objectives for the module 1 B Apply the ‘wicked’ problem framework to the analysis of a problem presented by a host organisation, formulate research questions and find and evaluate scientific knowledge on the project presented by the host organisation, identifying data-, information- and knowledge gaps 2 C Define clear operationalized fact-finding questions on stakes and interests for the host organisation and interact effectively and respectfully with host organisations to obtain information for analyses 3;6 D Present the results, underlying knowledge, choices and considerations, learnt during the excursion and video conferences and adhere to giving proper credit and referencing 4;5 E Reflect on own professional behaviour in the interaction with the host organisation 6 F Participate effectively and share knowledge within the project team, describe role as a team member, reflect on own strengths and weaknesses in working in a team 6;7 G Reflect on the differences experienced during the excursion, comparing organisations and projects presented during the excursion and video conferences 7 H Describe own professional skills and awareness of ethical values needed for working in&nbsp;international and multicultural teams and environments, and as an empathetic engineer who aspires to&nbsp;social justice 7"
   },
   {
     "id": 42,
@@ -129,7 +133,8 @@
       "oral presentation",
       "peer review"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "After the course has been completed the student is able to: Review scientific literature&nbsp;&nbsp; Plan &amp; design scientific research &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Systematically process the results of scientific research&nbsp;&nbsp;&nbsp;&nbsp; Write scientific documents (Literature Review/Research Proposal/Paper manuscript)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Orally present and discuss scientific research&nbsp;&nbsp;&nbsp;&nbsp; Reflect upon the scientific research of peers&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
   },
   {
     "id": 43,
@@ -150,7 +155,8 @@
       "public administration",
       "european studies"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "The course aims to provide key concepts for understanding academic research and for doing academic research in the field of Public Administration and European Studies. When students have completed the course, they are able to: &nbsp; Describe, compare and critically assess different research approaches, scientific paradigms and research traditions; Understand how particular theories and research methods are bound to particular research approaches, scientific paradigms and research traditions; Position research, including their own Master thesis, within a particular research approach, scientific paradigm and research tradition; Formulate and theorize research questions; Design a logical coherence between knowledge gap, research question, research approach, theory, data, and method of analysis."
   },
   {
     "id": 44,
@@ -162,7 +168,8 @@
     "skills_gained": [
       "at participation in large multidisciplinary project"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 45,
@@ -187,7 +194,8 @@
       "resilience",
       "data analysis"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A find and use scientific literature to review and summarize the processes (ecological, social, economic) that influence food and water security in the case study area, adhering to proper referencing&nbsp; 1 B translate an identified problem under LO1 into a plan for an interdisciplinary research project, containing research questions that lead to an improved understanding of the problem and that can help to define promising interventions 2 C make an inventory of available spatial and non-spatial data sources (either provided or open access), reflect on their suitability for analyzing the problem and defining interventions 2 D design in a systematic manner an intervention that improves the food and/or water security for specific stakeholders, and assess the social/economic/technical feasibility of the intervention 3 E find, evaluate, and apply relevant methods for data analysis to effectively respond to the research questions 4 F use appropriate methods for identifying stakeholders; analyze their perspectives on the problem and involving these in the intervention design 4 G effectively communicate and discuss the results of the analysis and intervention 5 H define a Personal Development Plan and translate this into a Portfolio with the aim of 1) building up knowledge and skills throughout the case study project, and 2) reflect and improve own role as a team member and professional 6 I reflect on how the stakeholders’ cultural background may affect the acceptance of the proposed intervention 7"
   },
   {
     "id": 46,
@@ -202,7 +210,8 @@
       "3d printing",
       "additive manufacturing design rules"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "After passing the course, the student can: Know, Explain and compare individual AM processes from the range of additive manufacturing processes available Understanding the basic working principles, benefits and drawbacks, that apply for individual groups of AM processes Understand and explain what processing alternatives there are for certain material groups Understand, explain and use design rules for additive manufacturing Understand the economical aspects related to Additive manufacturing Explore the current state of the art related to Additive manufacturing &nbsp;"
   },
   {
     "id": 48,
@@ -218,7 +227,8 @@
       "social science",
       "sociotechnical"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "At the end of the semester you are expected to: 1.a. Have knowledge of how theories and models in mathematics, natural science, and social science emerge and evolve and how they can be used to research phenomena in relevant fields. (Disciplinary lenses for understanding) 1.b. Demonstrate academic competencies in fields or domains that constitute your developing profile as a new engineer at an advanced level. (Disciplinary lenses for understanding) 2.a. Be able to create solutions for socio-technical challenges based on systematic approaches involving research. (Processes of creation) 2.b. Be able to apply, justify, and integrate theories and models from the natural sciences, social sciences, and/or mathematics and use them adequately in creating solutions for sociotechnical challenges. (Processes of creation) 3.a. Be able to appropriately communicate about empirical research in various ways to different types of audience. (Communication &amp; Collaboration) 3.b. Be able to engage in academic discussions about your research with various individuals. (Communication &amp; Collaboration) 3.c. Be able to professionally, responsibly, and respectfully collaborate with peers and other professionals in a research-setting to attain specific goals and objectives (Communication &amp; Collaboration) 4.a. Show self-awareness to make well-informed decisions concerning your academic profile by identifying chances to continuously develop your competences and skills. (Academic Approach &amp; Attitude) 4.b. Act in an ethically responsible manner in a research setting. (Academic Approach &amp; Attitude) 4.c. Be inquisitive and ask relevant and critical questions and find answers to those questions in an academically sound manner. (Academic Approach &amp; Attitude) &nbsp;"
   },
   {
     "id": 49,
@@ -240,7 +250,8 @@
       "data retrieval",
       "data integration"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Data handling skills are indispensable for quantitative geospatial analyses in a data-rich environment, where heterogeneous datasets require integration. This course builds algorithmic thinking and programming skills before going a step further by presenting participants with a typical challenge encountered by scientists and analysts: To check or expand on a given, prior study without having access to full documentation, data sources, or code. Learning outcomes LO1: Explain fundamental Python concepts such as variables, data types, and basic operators LO2: Use Python libraries for exploring, visualizing and perform basic operations on geospatial vector, raster, and tabular data LO3: Explain fundamental characteristics of reproducible research LO4: Develop a conceptual analysis workflow and data management and sharing plan LO5: Share a reproducible package of the implemented workflow, containing all required data and code and sufficient documentation LO6: Reflect on your approach and implementation, and evaluate the degree of success of your reproduction or replication &nbsp;"
   },
   {
     "id": 50,
@@ -285,7 +296,8 @@
         "r",
         "image analysis"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Explain the differences between microwave and optical remote sensing techniques. 1;2;4;6;10 B Explain main principles of SAR and InSAR techniques: speckle, radar cross section, coherence, phase unwrapping, interferogram and factors affecting the precision of its results,&nbsp;the principle of polarimetric filtering, decomposition, and polarimetric interferometry 1;2;4;6;10 C Evaluate and justify the selection of radar sensors, image acquisition mode and image processing level for a specific study. 1;2;4;6;8;10 D Apply InSAR to generate elevation and ground deformation. 1;2;4;6;8;10;12 E Apply polarimetric SAR for target identification and land cover classification.&nbsp; 1;2;4;6;8;10;12"
   },
   {
     "id": 51,
@@ -320,7 +332,8 @@
         "data science",
         "statistics"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Understand the links between drinking water, sanitation, hygiene and human health 2;6 B Discuss implications of WASH, health and sustainable development 2;5;6;8;12;13 C Define WASH elements and relate them to disease exposure 13 D Identify, access and compare WASH data at different levels 2;6;8 E Analyze and visualize WASH inequalities 2;4;6;8;10 F Use WASH data collection and evaluation tools 4;10;13 G Design WASH intervention to improve human health 4;7;8;12 H Report and reflect WASH solutions to experts 8;12"
   },
   {
     "id": 53,
@@ -337,7 +350,8 @@
       "circuit design",
       "circuit diagrams"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "The student is able to use basic electronic measuring equipment recognizes the basic working and use of passive electronic components recognizes and can restate the accompanying concepts in a circuit design is able to interpret, discuss and reproduce simple circuit diagrams composed of passive electronic components is able to design simple electronic circuits composed of passive electronic components is able to test and critically evaluate these circuits."
   },
   {
     "id": 102,
@@ -382,7 +396,8 @@
       "uncertainty analysis",
       "model selection"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 54,
@@ -396,7 +411,8 @@
       "literature review",
       "peer review"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "After the course has been completed the student is able to: Review scientific literature &nbsp; Plan &amp; design scientific research&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; Systematically process the results of scientific research&nbsp;&nbsp; &nbsp; Write scientific documents (Literature Review/Research Proposal/Paper manuscript)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; Orally present and discuss scientific research&nbsp;&nbsp; &nbsp; Reflect upon the scientific research of peers &nbsp;"
   },
   {
     "id": 55,
@@ -412,7 +428,8 @@
       "complex spatiotemporal systems",
       "normative practices"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "The project provides you opportunities to acquire evidence for the semester goals regarding expertise and integration. It invites you to develop and employ specialized knowledge and skills within a collaborative and multi-disciplinary setting. In addition to contributing to the overall semester goals, in the project you can learn to: 1. Understand the nature of complex spatio-temporal systems incorporate location and time parameters in your modelling explain how location and time are critical in understanding real-world problems explain the role of normative practices 2.Decompose a complex spatio-temporal system and formulate critical issues break down real-world problems into related subsystems or components reason and converge towards the critical issues"
   },
   {
     "id": 56,
@@ -438,7 +455,8 @@
       "water flow modeling",
       "data acquisition"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Describe the standard processes of generating height data, to produce DEMs 4 B Apply photogrammetric image orientation and point cloud derivation to generate a DEM 1 C Apply Aerial Laser Scanning (ALS) and point cloud processing procedures and generate a DEM 1 D Utilize acquired knowledge to make informed decisions on the best way of data acquisition and processing methods for creating a DEM 4;5 E Assess and evaluate the learned data acquisition methods and processing techniques for creating DEMs, considering factors such as accuracy, efficiency, and applicability to specific project requirements 2;4"
   },
   {
     "id": 57,
@@ -456,7 +474,8 @@
       "mathematical modelling",
       "uncertainty"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "At the end of the course, the student is able to&nbsp; Describe complex systems and salient aspects of their behavior resulting from underlying mechanisms causing the complexity, such as non-linearity, number of components, uncertainty, complex interconnection structure. Show, for a complex system of their choice, how complexity emerges as a consequence of an underlying mechanism. Reflect on the implications of their findings for the understanding of the complexity of our world. Communicate about the mathematical modelling of a complex system to a scientific audience. &nbsp;"
   },
   {
     "id": 64,
@@ -516,7 +535,8 @@
         "mathematics",
         "statistics"
       ]
-    ]
+    ],
+    "aim": "At the end of this course, the students will be able to: Perform exploratory data analysis to enhance the understanding of available data Select appropriate datasets to address geospatial related applications using machine learning algorithms Perform feature engineering to choose, manipulate, and transform geospatial raster and vector data into features that can be used in a ML algorithm Adequately partition a labeled data set for training, hyper-parameter tuning, and accuracy assessment Explain ML algorithms covered in the course (e.g., clustering, classification, regression) Apply machine learning algorithms introduced in this course for different tasks in support of geospatial applications&nbsp; Interpret the prediction results and generalisation capability of the applied machine learning mode"
   },
   {
     "id": 58,
@@ -547,7 +567,8 @@
       "data analysis",
       "spatial temporal data analysis"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Explain relevant physical processes in the project area, including their spatial dimensions and the associated socio-technical challenges of finding solutions to climate problems 1 B Collect, process, and analyze multiple-source spatial-temporal data and information required for designing the intervention 2;4 C Reflect on and justify the choice of methods and data, taking into account reproducibility, uncertainty, error propagation, sensitivity, and model robustness 2;4;5 D Reflect on the potential of the proposed intervention to contribute as a climate change solution, involving multiple governance perspectives, and evaluating its impact on achieving long-term goals 3 E Effectively convey information and project results to peers, professionals and a broader public using written, visual, and oral tools, in particular considering the spatial context of the project 6 F Evaluate your role as a team member and the team's performance in terms of planning the project, formulating SMART objectives, and demonstrating project and time management skills 6 G Evaluate your experiences and knowledge gained in Q3 and use this to update your Personal Development Portfolio 5 H Evaluate and account for your own cultural sensitivity and cultural values in project process and outcomes 7"
   },
   {
     "id": 59,
@@ -589,7 +610,8 @@
       "capacity",
       "impact chains"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Develop a deeper understanding of the urban risks and dynamic disaster risk components (hazard, exposure, vulnerability, capacity, and resilience), and the way these are combined for different types of hazards.&nbsp; Describe the roles of urban planning in addressing dynamic risk drivers and enhancing resilience&nbsp; Develop a deeper understanding of Disaster Resilience, related concepts and key scholars&nbsp;&nbsp; Utilize and evaluate appropriate methods for integrated qualitative and quantitative risk assessment and risk reduction&nbsp; Communicate effectively on risk and hazard information to a professional and non-professional audience&nbsp;"
   },
   {
     "id": 60,
@@ -635,7 +657,8 @@
       [
         "python"
       ]
-    ]
+    ],
+    "aim": "Explain main programming paradigms (Object Oriented, Functional, Logical and Procedural) and algorithmic thinking.&nbsp; Understand the impact of GenAI on programming and scientific computing, and use AI/GenAI tools effectively and ethically.&nbsp; Develop well-structured, computationally efficient code by implementing mathematical notations, algorithms, and data structures.&nbsp; Apply algorithms and literate programming to solve geo-spatial problems.&nbsp; Utilize libraries and modular scripts to transform, process, analyze, and visualize geo-spatial data from heterogeneous sources, with and without GenAI support.&nbsp; Implement the full programming cycle from coding and debugging to deployment.&nbsp; Critically assess and refine program logic, correctness, and efficiency through debugging, testing, and backtracking.&nbsp;"
   },
   {
     "id": 61,
@@ -651,7 +674,8 @@
       "scientific research",
       "research design"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 62,
@@ -685,7 +709,8 @@
       "risk reduction",
       "resilience"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 65,
@@ -712,7 +737,8 @@
         "reflectance spectroscopy",
         "surface composition mapping"
       ]
-    ]
+    ],
+    "aim": "On successful completion of the course, the student will be able to:&nbsp; CLO1: Understand basic concepts of Earth Observation (EO) and geospatial data for resource mapping, modelling, and model selection.&nbsp; CLO2: Design and develop a machine learning-based workflow to map/model surface features from geospatial and/or EO datasets.&nbsp; CLO3: Understand and implement a knowledge-based strategy to map/model surface features from geospatial and/or EO datasets.&nbsp; CLO4: Understand basic aspects of performance assessments by considering sources of error and uncertainty.&nbsp;"
   },
   {
     "id": 66,
@@ -731,7 +757,8 @@
       "biodiversity assessment",
       "biodiversity monitoring"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Upon completion of the&nbsp; challenge, you are able to: Integrate your bachelor knowledge with that of your group members to formulate an actionable challenge using the three steps of the CBL Engage phase"
   },
   {
     "id": 67,
@@ -763,7 +790,8 @@
       "biogeochemical cycles",
       "data analysis"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "On successful completion of the course the student will be able to:&nbsp;&nbsp; CLO1: Describe the links among water fluxes and storage terms in river basins&nbsp; CLO2: Quantify river basin water budgets using existing remote sensing and reanalysis data products&nbsp; CLO3: Describe the relationship between remote radiometric observations and water fluxes&nbsp; CLO4: Compare water budget estimates based on alternative measurement principles, and identify the most suited data product for a specific application and spatial scale&nbsp; CL05: Describe the cascading effects of human interventions on the water, energy and biochemical cycles&nbsp; CL06: Analyse the effect of human interventions in the water cycle&nbsp;"
   },
   {
     "id": 91,
@@ -792,7 +820,8 @@
       "disease outbreak response",
       "data structures"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 68,
@@ -824,7 +853,8 @@
       "runout empirical models",
       "susceptibility"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "The aim of the course is to develop the required knowledge for assessing susceptibility and hazard models related to geohazards.&nbsp; The course will be framed in the context of landslide science but constant links will be made to other geohazards.&nbsp; As a result, the aim is also tailored towards learning landslide susceptibility and hazard practices.&nbsp; The modeling archetype to be learnt corresponds to statistical modeling, with a course structure that will start from the basics of descriptive statistics, data structures and programming in R, to support the subsequent learning phase where Generalized Linear Models and Additive Models will serve as the basis to estimate geohazard occurrence probabilities. &nbsp;"
   },
   {
     "id": 69,
@@ -865,7 +895,8 @@
         "ict tools",
         "data formats"
       ]
-    ]
+    ],
+    "aim": "To equip students with the knowledge, technical skills, and critical understanding required to acquire, process, manage, and apply geospatial and remote sensing data for designing fit-for-purpose land and urban information systems, enabling data-driven, transparent, and sustainable decision-making in diverse land administration, planning and governance contexts"
   },
   {
     "id": 70,
@@ -919,7 +950,8 @@
       "water cycle",
       "weather"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Upon completion of the challenge you are able to: Identify and describe gaps in his/her knowledge. Plan, execute and reflect on the learning process needed to bridge the gap. Integrate knowledge formulating an actionable challenge using the CBL for M-SE approach Upon completion of the core knowledge track SIS you are able to: Conceptualize and represent the real world in digital geospatial data. Identify and apply methods for the exploration, analysis, integration, synthesis and presentation of digital spatial data and imagery in a geographic information system (GIS). Apply basic statistical methods to geographic data to gain insights. Upon completion of the core knowledge track TE you are able to: Describe cycles of nutrients, water and carbon and underlying principles such as conservation of mass and energy (Process thinking and conceptualization). Apply schematizing complex systems using existing techniques to capture them in equations (System thinking and model conceptualization). Apply probability density functions and concepts of correlations and regressions (Stochasticity) to estimations of relevant parameters of earth system processes. Apply parameter uncertainty like variability, RMSE and R2, to make interpretations of outputs of models that simulate earth system processes (Parameter uncertainty) Upon completion of the core knowledge track SPG you are able to: Describe a spatial planning system (relationships between levels of governments, governance systems, sectors and administrative levels of influence, intervening actors and types of plans). Identify for a planning situation/ problem the key stakeholders and their interests. Collect, process, analyse and visualise different sets of data to describe an urban process or challenge. Develop and present a concept plan for addressing a given spatial planning situation. Reflect on how spatial analysis can assist in anticipating future needs and emerging issues in society, while considering the trade-offs between competing interests in a given spatial planning situation."
   },
   {
     "id": 88,
@@ -959,7 +991,8 @@
         "gis",
         "spatial data"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Specify the data requirements for hazard and risk assessment, and evaluate how these might change over time 1;2 B Carry out physically-based hazard modelling, including the generation of the dataset, calibration and validation 1;2;3;7 C Analyze changes in hazard interactions using a physically-based model 2;3;4;6;8;10;11;12 D Carry out a spatial quantitative multi-hazard risk assessment 2;3;4;6;7;8;9;10;11;12;13 E Analyze how different planning alternatives alter the hazard, exposure and risk and identify which are optimal from a stakeholder perspective 2;3;4;6;7;8;9;10;11;12;13 F Analyze how hazard and risk may change over time due to climate change, land use change, population changes and other socio-economic changes 2;3;4;6;7;8;9;10;11;12;13"
   },
   {
     "id": 89,
@@ -1026,7 +1059,8 @@
         "gis",
         "remote sensing"
       ]
-    ]
+    ],
+    "aim": "CLO1: Analyse the relevance and links of natural resources' global challenges (e.g. deforestation, climate change, food security, biodiversity loss, etc.) to a given case study.&nbsp; CLO2: Connect the major global organisations, conventions and initiatives to a given natural resources challenge.&nbsp; CLO3: Define the components and dynamics of a natural system and create insightful diagrams of natural and manmade systems using the appropriate terminology.&nbsp; CLO4: Evaluate which variables and indicators best describe the system's state and dynamics for a given case study.&nbsp;"
   },
   {
     "id": 90,
@@ -1062,7 +1096,8 @@
       "spatiotemporal data",
       "geospatial data dissemination"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "This course is part of the Foundation courses of the MGEO study program. Foundation courses are compulsory for all students. They ensure that all programme participants, who come from diverse backgrounds, arrive at the start of the second quartile with a common level of knowledge and skills that is necessary to continue in the programme.&nbsp; By the end of this course, students will be able to: Explain spatial data modeling and representation concepts&nbsp; in the context of geospatial problem solving, their intrinsic properties and pitfalls. Apply basic spatial analysis methods to obtain relevant insights from a geospatial dataset Apply geospatial data dissemination and representation principles, methods and tools (including online services)&nbsp; Organise spatial information storage, retrieval, and maintenance tasks in the context of relational spatial databases and hosted spatial data services. Evaluate different spatial data representation, processing, and dissemination methods and tools for specific applications."
   },
   {
     "id": 92,
@@ -1076,7 +1111,8 @@
       "self directed learning",
       "project based learning"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "In the Personal Pursuit, students learn to: Design and carry out a project – individually or in a small group – to further develop academic competences of their choice Translate their passions and personal interests into an academic learning experience Personalize their education and develop their self-directed learning competences &nbsp;"
   },
   {
     "id": 108,
@@ -1098,7 +1134,8 @@
       "academic writing",
       "data gathering"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "This course aims at equipping students of the Master Environmental and Energy Management (MEEM) with the academic research skills they need throughout the process of conducting academic research. Over the course students develop the knowledge and skills relevant for preparing a research design, which includes identifying a researchable topic, formulating a research question, selecting appropriate quantitative or qualitative methodology, reflecting on own research and writing an academic text following scientific convention. The course is designed based on the principle of learning-by-doing with practical examples and do-it-yourself exercises via a flipped classroom concept. This means that students will have to prepare for class by studying at home based on a short and concise, tailor-made script and hands-on tutorials. In groups, students get to analyze real-world data via qualitative, quantitative and mixed research methods and to present their results. In class, we discuss the employed methods, results, and address questions."
   },
   {
     "id": 109,
@@ -1134,7 +1171,8 @@
         "relational database",
         "sql"
       ]
-    ]
+    ],
+    "aim": "Upon completion of this course the student will be able to: Understand the key notions of operational land/urban information systems in terms of their purpose, capability, and function&nbsp; Interpret a requirements document to conceptualize a system's purpose and boundary Execute system analysis and design activities within the context of a development method (SDLC/AGILE/eXtreme) Create structural and dynamic models of an information system encompassing actors, processes, data and the interactions between them Create descriptions of&nbsp; application programming interfaces representing an information system's functions in terms of function signatures, effects,&nbsp; and exceptions&nbsp; &nbsp;"
   },
   {
     "id": 94,
@@ -1159,7 +1197,8 @@
       "transportation",
       "public health"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "On successful completion of this course, the learner will be able to: - Understand the fundamental principles of spatio-temporal data and their application domains. - Create meaningful visualizations of spatio-temporal data using various techniques and tools. &nbsp; - Apply GIS, statistical and machine learning techniques to analyze spatio-temporal patterns. - Use models for spatio-temporal forecasting using various modelling techniques - Organise and conduct the modelling and analysis phases required in a simple spatio-temporal project to derive insights and support decision-making. - Explain the implications and limitations of the applied analytical model and visualisation in a presentation to peers. &nbsp;"
   },
   {
     "id": 96,
@@ -1174,7 +1213,8 @@
       "cell components",
       "cell processes"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 30,
@@ -1204,7 +1244,8 @@
         "fundamental spatial data engineering and innovations (202500040)",
         "fundamental programming for geospatial data analysis (202500041)"
       ]
-    ]
+    ],
+    "aim": "Part I – Foundations in remote sensing and systems thinking"
   },
   {
     "id": 72,
@@ -1236,7 +1277,8 @@
       "geosocial media",
       "mobile apps"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 73,
@@ -1268,7 +1310,8 @@
       "semantics",
       "image based modeling"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Distinguish the geometric, topologic and semantic 3D modelling 1;2;3;4;5;8 B Classify and explain the variety of 3D modelling techniques and methods, and how the results can be visualized and stored in a 3D Database 1;2;3;4;5;8 C Distinguish and explain the principles and differences between GIS, BIM and CityGML modelling and their applications 1;2;4;5;7;8 D Select the most suitable 3D modelling technique to develop a 3D model for a concrete scenario 1;2;3;4;6;7;12;13 E Interpret the model outcomes 1;2;3;4;6;7;8;9;12"
   },
   {
     "id": 74,
@@ -1280,7 +1323,8 @@
     "skills_gained": [
       "semester 6: graduation semester"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "At the end of Semester 6, the student is able to: demonstrate academic competencies in fields or domains that constitute your profile as a new engineer at an advanced level; display competence in the processes of creation by planning, organizing, and implementing a design or research project on a topic related to your academic profile; collaborate with academic experts and disseminate newly acquired&nbsp; knowledge in an academic setting, as well as transform research-based knowledge to publicly accessible information; reflect on the academic, ethical, and societal implications of newly acquired knowledge through research and design."
   },
   {
     "id": 75,
@@ -1300,7 +1344,8 @@
       "gis",
       "system design"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "In a team, the student can create a working prototype of a physical computing system, integrating sensors, actuators, and digital logic The student is able document the project development (including troubleshooting) in a structured way The student can explain the system design on both a high level and in detail&nbsp; The student can motivate the design choices &nbsp; &nbsp;"
   },
   {
     "id": 76,
@@ -1324,7 +1369,8 @@
       [
         "ulf"
       ]
-    ]
+    ],
+    "aim": "On successful completion of the course the student will be able to: Systemically analyse wicked societal challenges at local level. jointly develop a vision of alternative futures addressing societal challenges in different time horizons. Collaboratively design people-centered interventions addressing societal challenges. Evaluate the likely impacts of spatial interventions Reflect on impacts, interventions, and the process of the project"
   },
   {
     "id": 77,
@@ -1340,7 +1386,8 @@
       "geospatial problem solving",
       "geospatial perspective"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "The objectives of the MSc Research proposal and thesis writing are that a student must be able to:&nbsp;&nbsp; Define ways to tackle a scientific problem and structure research;&nbsp; Address a well-formulated, relevant research problem of sufficient scope and depth related to the application of geo-information and earth observation, placed in a wider scientific and societal context&nbsp;and linked to relevant literature; Structure the proposed scientific research according to the specifications of the scientific discipline; Meet&nbsp;the quality standards of the scientific discipline;&nbsp; Present scientific information in written English at a standard acceptable to the scientific community; Undertake the proposed research with a clear and transparent methodology with proper use of concepts, methods and techniques&nbsp; Work in a structured and independent way, while making adequate use of the guidance offered; Reflect and discuss in the thesis on the relevance or application of the research outcomes in different cultural and international contexts. Write a well-structured and readable thesis report with a clear layout Orally present and defend the research, using&nbsp;proper argumentation in the discussion about the research;&nbsp;&nbsp; &nbsp; &nbsp;"
   },
   {
     "id": 78,
@@ -1354,7 +1401,8 @@
       "spatial engineering",
       "project management"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A translate an open assignment into a coherent and&nbsp;feasible&nbsp;workplan using relevant management tools where needed&nbsp;to address the needs of the organisation. 2;6 B function in an already existing team of professionals in a different environment 6;7 C demonstrate professional skills: Initiative and creativity, Insight in functioning of the organization and the team, Adaptation&nbsp;capacity, Commitment and perseverance, Independence, Handling supervisor's comments and development skills.&nbsp; 1;5;6;7 D to contribute&nbsp;to the development of knowledge within the host organization&nbsp;with at least one of the core knowledge areas of Spatial Engineering&nbsp;by means of&nbsp;a&nbsp;self-explanatory report&nbsp;on the internship assignment&nbsp; 1;5 E to reflect on their professional skills, own role in the team, ethical values needed for working in international and multicultural teams and environments.&nbsp; 5;7"
   },
   {
     "id": 79,
@@ -1387,7 +1435,8 @@
         "urban planning",
         "spatial database"
       ]
-    ]
+    ],
+    "aim": "Understanding urban dynamics and urban growth through modelling."
   },
   {
     "id": 80,
@@ -1404,7 +1453,8 @@
       "augmented reality",
       "virtual reality"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "After this course you will be knowledgeable about and able to systematically apply the four-component instructional design model in developing a blueprint for complex learning, based on a thorough analysis of a complex task. Relationship with EST labour market (Intended Learning Outcomes [ILOs] as described in the EST programme specific appendix of the EER): This course contributes (strongly) to: Domain expertise, Design competence. To a limited extent, this course contributes to: Research competence, Advice competence, Academic reflection This courses assesses the following ILOs in some way (can include formal/informal, formative/summative, peer/expert): Domain expertise, Design competence, Advice competence, Academic reflection. &nbsp;"
   },
   {
     "id": 81,
@@ -1427,7 +1477,8 @@
       "spatial data infrastructure",
       "data encoding"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "- Explain the architecture of the Web in terms of components, functionality and working principles. -&nbsp;Interpret the relevant set of standards and data encodings required to use and disseminate geospatial data over The Web. -&nbsp;Use exiting OGC service specifications to access, transform and disseminate geospatial data. -&nbsp;Develop/engineer solutions to societal problems based on distributed geospatial resources (data sets, algorithms, real-time sensor data). -&nbsp;Design geospatial web applications that allow stakeholders to analyze real-world scenarios for decision making purposes -&nbsp;Design spatial data infrastructures to provide integrated access to geospatial resources and applications in line with societal needs"
   },
   {
     "id": 82,
@@ -1459,7 +1510,8 @@
         "programming",
         "python"
       ]
-    ]
+    ],
+    "aim": "Advancements in Earth observation (EO) technologies, along with digital, mobile and sensor revolutions, are generating vast amounts of data at unprecedented spatial, temporal, and thematic scales. This leads to the practical problem: transforming big spatiotemporal datasets into actionable insights that can support a variety of decision-making processes. In this context, scalable data management and analysis workflows are essential - not only for processing big geospatial data but also for sharing the resulting information and knowledge while ensuring reproducibility.&nbsp; To manage and analyse massive amounts of potentially heterogeneous spatiotemporal data, EO and GIS specialists and researchers must: 1) understand the particular characteristics of big geodata, 2) learn to work with scalable data management and processing solutions, and 3) develop robust and efficient distributed geo-computing workflows. This course aims to provide the necessary know-how by covering methods and techniques for building scalable solutions to handle and analyse big spatiotemporal data. Moreover, it fosters practical skills through hands-on exercises and code-along sessions."
   },
   {
     "id": 71,
@@ -1473,7 +1525,8 @@
       "geo information",
       "mgeo"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Develop a deliverable that integrate M-GEO knowledge with the practical applications of a host/client organization 1;2;3;4;7 B Operate practically and confidentially in entrepreneurial and professional settings 5;7;10;13 C Reflect/evaluate the content and process of the learning experience of the internship 11;12 D Communicate the internship results effectively to the client/industry and academics 8"
   },
   {
     "id": 83,
@@ -1496,7 +1549,8 @@
       "multi actor networks",
       "multi instrumental steering mechanisms"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 84,
@@ -1530,7 +1584,8 @@
       "image enhancement",
       "geo information science"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Explain the relevant concepts in geo-information science for the acquisition, management and retrieval of geospatial data using geo-databases. 1 B Define spatial reference systems, coordinate systems and projections for geospatial data and apply relevant transformations for data integration with an emphasis on images. 1 C Explain electromagnetic radiation and the main processes of its interaction with the Earth surface and atmosphere. 1 D Apply atmospheric correction and image enhancement techniques to a remote sensing dataset to prepare for information extraction. 1 E Explain visualization principles and apply them for the interpretation and communication of geospatial data products (maps, graphs and remote sensing images). 1"
   },
   {
     "id": 85,
@@ -1542,7 +1597,8 @@
     "skills_gained": [
       "internship"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "In the personal internship development plan, students formulate their own learning goals along the following lines: Develop a working knowledge in the operationalization of the profile expertise ; Learn new practical skills and gain confidence in entrepreneurial and professional settings; Practice communication and teamwork skills; Establish a network of professionals; Boost their career prospects; Become a more motivated life-long learner. The process of the search for the internship is predominantly the student’s own responsibility. The student discusses their plan with the UCT semester coordinator to check academic and professional content, level, and fit with the semester goals. When the plan is concrete, the student contacts the ITC internship coordinator for practical matters. &nbsp;"
   },
   {
     "id": 107,
@@ -1562,7 +1618,8 @@
       "exporting",
       "unity3d"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "3D Modeling &amp; Animation teaches skills and some more fundamental insight in 3D graphics modeling techniques as well as basic animation techniques for humanoid characters for movies or games."
   },
   {
     "id": 86,
@@ -1574,7 +1631,8 @@
     "skills_gained": [
       "personal pursuit 3"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "In the Personal Pursuit, students learn to Design and carry out a project – individually or in a small group – to further develop academic competences of their choice Translate their passions and personal interests into an academic learning experience Personalize their education and develop their self-directed learning competences &nbsp;"
   },
   {
     "id": 87,
@@ -1607,7 +1665,8 @@
         "remote sensing",
         "programming"
       ]
-    ]
+    ],
+    "aim": "Learning objectives. After completing this course you will be able to: Name remote sensing datasets relevant for computations of radiation, energy, water and carbon budgets Explain the connection between environmental variables and biogeochemical and energy fluxes Compute water balance of a river catchment Compute carbon balance of a terrestrial ecosystem Use CMIP6 dataset to quantify the future effect of climate change on biogeochemical cycles, radiation and energy budgets"
   },
   {
     "id": 97,
@@ -1649,7 +1708,8 @@
         "r",
         "image analysis"
       ]
-    ]
+    ],
+    "aim": "Upon completion of this course students will be able to: Explain the differences between microwave and optical remote sensing techniques Explain the main principles of SAR and InSAR techniques: speckle, radar cross section, coherence, phase unwrapping, interferogram and factors affecting the precision of its results, the principle of polarimetric filtering, decomposition, and polarimetric interferometry Evaluate and justify the selection of radar sensors, image acquisition mode and image processing level for a specific study Apply InSAR to generate Elevation and ground deformation Apply polarimetric SAR for target identification and land cover classification"
   },
   {
     "id": 98,
@@ -1674,7 +1734,8 @@
       "risk reduction",
       "trigger models"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "On successful completion of the course, the student will be able to:&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp; &nbsp; Explain the concept of early/anticipatory action, and apply it in the context of risk reduction&nbsp;&nbsp; &nbsp; Describe the technical and organisational aspects of anticipatory action, from early warning systems to trigger models &nbsp;&nbsp; &nbsp; Describe the role of post-disaster building-back-better in the context of risk reduction&nbsp;&nbsp; &nbsp; Explain how post-disaster recovery can be assessed and quantified with geodata&nbsp;&nbsp; &nbsp;"
   },
   {
     "id": 95,
@@ -1704,7 +1765,8 @@
       "statistics",
       "t-distribution"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "The faculty of Geo-information Science and Earth&nbsp;observation focuses on collecting, extracting, and analyzing geo-information data to guide informed decisions, such as nature-based solutions, towards achieving the Sustainable Development Goals. In this regard, basic statistical analysis of such data becomes an unavoidable tool to achieve our purpose. This pre-master’s course is designed for students from other disciplines who did not study statistics during their BSc program and wish to continue for a master’s in a field where statistics is supposed to be a prerequisite. &nbsp;This course is designed to provide pre-master students with the requisite skills in basic sampling from geo-information data, graphical presentation of data, basic statistical estimation of measures of central tendency and dispersion, and their confidence intervals, hypothesis testing, and correlation analysis. The implementation of these analyses will be based on the R statistical software, which will be the introductory section of this course. &nbsp; After the completion of this course, students can: Judge in broad terms the relevance and importance of statistical analysis of data. Apply the standard statistical techniques to solve standard problems. Explain and reproduce the mathematical/probabilistic details underlying the standard statistical techniques. Run basic statistical software routines in R. The learning objectives (LOs) are Identify and apply appropriate graphical methods to present and interpret specific data types Estimate and interpret measures of central tendency and dispersion Compute and interpret confidence intervals of parameter estimates Conduct tests of the hypothesis and appraise the results using p-values as a significance indicator Demonstrate the implication of linear correlation between two variables Combine descriptive and inferential methods to generate relevant information for evidence-based decision-making in a mini-project"
   },
   {
     "id": 99,
@@ -1730,7 +1792,8 @@
       "problem decomposition",
       "system decomposition"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Many of the grand challenges of this world (e.g. distribution of limited resources, building sustainable cities, dealing with consequences of (natural and/or human-made) disasters) are not only complex, they are also “wicked”. Wicked problems do not have single causes, and thus cannot be solved by a single intervention, they require multidisciplinary solutions and systems thinking. Designing interventions without a thorough and deep understanding of the full complexity of the situation has often led to the opposite of what was wished for. What is needed is a well cooperating and well communicating collective of mono and multi-disciplinary experts that work together in analysing a specific wicked challenge including its social context and design solutions for (parts of) that wicked challenges. In this project, we focus on socio-technical challenges that have a spatio-temporal nature. After having completed the challenge successfully, we aim for learners to be ready to be a valued member of the before mentioned collective of experts. They will be skilled in working with other disciplines in addressing wicked problems. Supporting this they have become more skilled and confident in the knowledge and skills of their own discipline. They have become more understanding and appreciative of the knowledge and skills of other disciplines. They can, in a collaborative effort, integrate knowledge and skills from different disciplines to analyse the nature of a complex spatio-temporal challenge and propose mitigation strategies.&nbsp; Learning Goals After successfully completing the project, learners can: 1.&nbsp; &nbsp; Understand the nature of complex spatio-temporal systems a.&nbsp; &nbsp; incorporate location and time parameters in system modelling b.&nbsp; &nbsp; explain how location and time are critical in understanding real-world problems c.&nbsp; &nbsp; explain the role of normative practices 2.&nbsp; &nbsp; Decompose a complex spatio-temporal system and formulate critical issues a.&nbsp; &nbsp; break down real-world problems into related subsystems or components b.&nbsp; &nbsp; reason and converge towards the critical issues 3.&nbsp; &nbsp; Propose mitigation strategies that integrate knowledge from related disciplines a.&nbsp; &nbsp; reason about the role of these disciplines in addressing wicked problems b.&nbsp; &nbsp; reason about the implications of the proposed mitigations"
   },
   {
     "id": 100,
@@ -1744,7 +1807,8 @@
       "academic competence",
       "self directed learning"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "In the Personal Pursuit, students learn to Design and carry out a project – individually or in a small group – to further develop academic competences of their choice Translate their passions and personal interests into an academic learning experience Personalize their education and develop their self-directed learning competence. &nbsp;"
   },
   {
     "id": 101,
@@ -1777,7 +1841,8 @@
       [
         "gis"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Distinguish and apply ecosystem service-related terminology, concepts, and classifications for diverse decision-making contexts 1 B Interpret and archive ecosystem service information for diverse decision-making objectives in urban and rural systems 2;6;7 C Select and use data, tools and concepts for mapping ecosystem services for one case study application 2;3;4;6;9;11;13 D Evaluate tools for ecosystem service mapping for selected decision-making objectives 4;6;7;9;12 E Formulate opportunities and challenges of geo-information methods to assess ecosystem services for urban and rural management and planning 10;12"
   },
   {
     "id": 103,
@@ -1793,7 +1858,8 @@
       "scientific paper review",
       "research methodology"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "The course has the following learning goals: Being able to do an in-depth literature review. Being able to critically review a scientific paper. Being able to write a scientific abstract. Being familiar with various research methodologies and being able to select an appropriate methodology for your own research. &nbsp;"
   },
   {
     "id": 104,
@@ -1817,7 +1883,8 @@
       "critical reflection",
       "societal embedding"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Aims This course consists of two parts: Preparation bachelor assignment After this course, the student is able to … Explain what research is, what types and phases can distinguished and how the quality of research can be assured; Formulate a research question based on a specific problem and relevant literature research; Write a research proposal in good Academic English based on the research question that was formulated; Societal embedding After this course, the student is able to … Identify and describe the socio-technical context of a particular innovation necessary for it to work in practice; Identify relevant stakeholders which may affect or be affected by an innovation and reflect on their role, relations, perceptions, interests ; Identify and reflect on the relevant sources and forms of knowledge production in engineering work and innovation; Explore possible application areas for a technology.; &nbsp; &nbsp;"
   },
   {
     "id": 105,
@@ -1834,7 +1901,8 @@
       "oral presentation",
       "peer review"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "After the course has been completed the student is able to: Review scientific literature&nbsp;&nbsp; Plan &amp; design scientific research &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Systematically process the results of scientific research&nbsp;&nbsp;&nbsp;&nbsp; Write scientific documents (Literature Review/Research Proposal/Paper manuscript)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Orally present and discuss scientific research&nbsp;&nbsp;&nbsp;&nbsp; Reflect upon the scientific research of peers&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
   },
   {
     "id": 1,
@@ -1861,7 +1929,8 @@
         "fundamental spatial data engineering and innovations (202500040)",
         "fundamental programming for geospatial data analysis (202500041)"
       ]
-    ]
+    ],
+    "aim": "SECUREO: Earth Observation for Resource Security prepares students to use satellite Earth Observation (EO) data and systems thinking to address environmental challenges tied to resource security. As EO archives, data access portals and processing software, and AI-powered data interpretation methods evolve, this course offers a roadmap for making informed, justified decisions about which EO data to use, where to get it from, and how to apply it effectively. This course is the second of a two-part series. In this part, students apply the concepts of hierarchy theory (Kennedy et al., 2009; Phinn et al., 2003) explored in SECUREO-1 to a particular environmental challenge linked to cross-cutting (mineral, vegetation, water) resource security. This year’s topic is artisanal small-scale mining in the Tapajós River Basin (Amazon Rainforest) of Brazil. Through systems analysis, students identify resource attributes, assess trade-offs in EO data availability and measurability, and design a full technical workflow to generate a mapping solution with EO data. By the end of SECUREO, students will have the analytical framework and technical capacity to transform complex challenges related to resource security and their sustainable use into actionable geospatial solutions. &nbsp; List of References&nbsp; Kennedy, R.E., Townsend, P.A., Gross, J.E., Cohen, W.B., Bolstad, P., Wang, Y.Q., Adams, P., 2009. Remote sensing change detection tools for natural resource managers: Understanding concepts and tradeoffs in the design of landscape monitoring projects. Remote Sensing of Environment, Monitoring Protected Areas 113, 1382–1396.&nbsp; Phinn, S.R., Stow, D.A., Franklin, J., Mertes, L.A.K., Michaelsen, J., 2003. Remotely Sensed Data for Ecosystem Analyses: Combining Hierarchy Theory and Scene Models. Environmental Management 31, 0429–0441.&nbsp;"
   },
   {
     "id": 2,
@@ -1906,7 +1975,8 @@
         "earth observation",
         "natural resources management"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Explain key concepts in environmental monitoring (landscape patterns, pattern-generating processes, and process interactions) 1;2;3;4;5;8 B Assess environmental problems through an Earth observation lens (ecological indicators, SITS acquisition and processing, TSA, accuracy assessment) 1;2;3;4;5;8 C Simulate ecosystem tipping points with time series analysis 1;2;3;4;5;7;8 D Identify and model crop rotation with SITS and TSA 1;2;3;4;5;6;7;12;13 E Detect changes with time series segmentation 1;2;3;4;5;7;8 F Design and implement an environmental monitoring solution in which SITS are acquired, processed, analyzed, and evaluated 2;3;4;5;6;7;8;9;10;12;13"
   },
   {
     "id": 3,
@@ -1924,7 +1994,8 @@
       "quality of life",
       "urban planning"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 4,
@@ -1963,7 +2034,8 @@
       "visual analytics",
       "geovisual analytics"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Apply cartographic design principles to different kinds of geodata, taking data characteristics and use issues into account 1;6 B Judge the appropriateness of the application of design principles in their different multidimensional representations and use contexts 1;4;5;6 C Understand the requirements of the 3d viewing environment and in relation to this be able to explain the application of depth cues and their different perceptions properties 1;6 D Select appropriate graphical representations to map changes based on different notions of time 1;6 E Understand what geovisualization can do in a collaborative working environment 1;6"
   },
   {
     "id": 5,
@@ -1975,7 +2047,8 @@
     "skills_gained": [
       "placement course for exchange students itc"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "During this course students from another university carry out a placement according to the requirements of their home university."
   },
   {
     "id": 6,
@@ -2011,7 +2084,8 @@
       "risk assessment",
       "multi hazard risk assessment"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 7,
@@ -2056,7 +2130,8 @@
         "gis",
         "geo-databases"
       ]
-    ]
+    ],
+    "aim": "LO1: Position their research in&nbsp;the theoretical&nbsp;context of&nbsp;PSS and&nbsp;DSS,&nbsp;technological&nbsp;environments&nbsp;for&nbsp;collaborative&nbsp;work, webbased&nbsp;geo-ICT for planning, and&nbsp;serious&nbsp;gaming, and their processes. LO2:&nbsp;Conceptualize&nbsp;and (co-)design a&nbsp;PSS for&nbsp;decision&nbsp;rooms, a web&nbsp;application or&nbsp;serious game, or a process LO3:&nbsp;Technically&nbsp;implement a&nbsp;PSS for&nbsp;decision&nbsp;rooms, a web&nbsp;application or&nbsp;serious game&nbsp;to a prototype&nbsp;(up to&nbsp;Technology&nbsp;Readiness Level 4) or develop a process for participatory planning. LO:&nbsp;Evaluate a&nbsp;PSS for&nbsp;decision rooms, a web&nbsp;application, or&nbsp;a serious&nbsp;game or a participatory process for applicability and usability."
   },
   {
     "id": 8,
@@ -2081,7 +2156,8 @@
       "governance",
       "wicked problems"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Semester goal 1: At the end of Semester 3, you have demonstrated that you can apply academic competencies in natural science, social science, and mathematics at an advanced level to tackle a contemporary wicked problem. Furthermore, you will have further developed your profile as a New Engineer. Semester goal 2: At the end of Semester 3, you will understand and be able to develop mitigation strategies for a contemporary wicked problem through research, design, and/or development. Semester goal 3: At the end of semester 3, you will be able to engage in communicative and collaborative efforts when tackling a contemporary wicked problem. Semester goal 4: By the end of semester 3, you will be able to critically reflect on the importance of behaving in an ethical and socially responsible manner in mitigating contemporary wicked problems. &nbsp; &nbsp;"
   },
   {
     "id": 9,
@@ -2105,7 +2181,8 @@
       "online mapping",
       "interactive mapping"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "The student is able to: explain how to generate information about the Earth from data stored in Geographic Information Systems (GIS); apply methods for the exploration, analysis, integration, synthesis and presentation of spatial data, at a proper scale; apply knowledge on geo-information systems in a project setting, to analyse how spatial processes influence individual human beings; explain how a GIS can be used to analyse the consequences of an event or intervention for individuals; vizualise spatial information with respect to the user group."
   },
   {
     "id": 15,
@@ -2129,7 +2206,8 @@
       "vegetation",
       "urban environments"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "- explain physical processes that underly the impact that weather conditions, especially extreme weather events, can have on hydro-meteorological hazards -&nbsp;evaluate basic analytic tools to analyze&nbsp;various weather data sources, focusing on extracting weather extreme events -&nbsp;Connect global climate change to local observed changes and future climate scenarios - Understand the concepts of changing hazards and implications for disaster preparedness under climate change"
   },
   {
     "id": 36,
@@ -2146,7 +2224,8 @@
       "cell behavior",
       "multicellular organism"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": ""
   },
   {
     "id": 63,
@@ -2164,7 +2243,8 @@
       "academic writing",
       "scientific publication"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Upon completion of the academic research skills course you are able to: review scientific literature plan and design scientific research systematically process the results of scientific research write scientific documents (literature review/research proposal paper) orally present and discuss scientific research reflect upon the scientific research of peers"
   },
   {
     "id": 10,
@@ -2225,7 +2305,8 @@
       [
         "remote sensing"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Understand and describe the main steps of UAV mapping according to the different application domains (precision agriculture or water management or AI-based scene understanding) 1 B Describe the typical UAV data acquisition procedure and data processing for geo-information purposes, understanding the technical decisions usually adopted in real practical cases 3;6 C Apply the learned mapping techniques using tools to generate useful information in one of the application domains (precision agriculture or water management or AI-based scene understanding) 2;4 D Analyse and evaluate the quality of the UAV-generated data according to the meant application (precision agriculture or water management or AI-based scene understanding) 2;6 E Analyse the outputs derived from UAV data and extract useful information for the considered application domain (precision agriculture or water management or AI-based scene understanding) 1;8 F Identify the major pros and cons of the use of UAVs upon the gained experience and relate them to the application domain (precision farming or water management or AI-based scene understanding) 2;9;11;13 G Design the UAV acquisition and effective data processing for one application domain, given different contexts 3;5;7;9;10;13 H Report and critically 'discuss' the scientific outcomes by providing relevant referencing&nbsp;in relation to an application domain (precision agriculture or water management or AI-based scene understanding) 5;6;8;12"
   },
   {
     "id": 11,
@@ -2269,7 +2350,8 @@
         "geospatial application",
         "python"
       ]
-    ]
+    ],
+    "aim": "Building expertise in advanced machine learning algorithms and their application to geospatial and Earth observation data."
   },
   {
     "id": 12,
@@ -2295,7 +2377,8 @@
       "sustainability",
       "privacy"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A distinguish different types of participatory research and data collection, and explain their (dis)advantages 4 B discuss important concepts related to building and managing communities including research ethics 2,7 C distinguish different sources for crowdsourced or volunteered data and explain their (dis)advantages 2,4 D find, choose, and customize appropriate participatory data collection tools and techniques 2,4 E examine and argue quality and representativeness of a crowdsourced or volunteered data set 5 F discuss and ensure basic reproducibility and sustainability of participatory research 2"
   },
   {
     "id": 93,
@@ -2320,7 +2403,8 @@
       "critical reflection",
       "self assessment"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Effectively communicate research process and outcomes 6 B Critically reflect on their performance in the design and execution of research tasks 5"
   },
   {
     "id": 13,
@@ -2355,7 +2439,8 @@
         "geospatial concepts",
         "computer skills"
       ]
-    ]
+    ],
+    "aim": "The aim of the course \"3D Geoinformatics for Engineering Applications\" is to equip students with practical and theoretical knowledge in 3D geospatial data acquisition, processing, and application using modern&nbsp;imaging sensors from spaceborne, airborne, and terrestrial platforms. &nbsp;"
   },
   {
     "id": 14,
@@ -2387,7 +2472,8 @@
       "biofabrication",
       "additive manufacturing"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "After the course, the students will be able to: Reflect on the different classes of bio-inks and the characteristics which a bio-ink should have Analyze the requirements for the successful extrusion of living cells Apply tissue remodelling within the concept of 4D bioprinting Explain the conceptual potentials and limitations of 3D bioprinting Define current challenges and potential solutions in 3D bioprinting Design a project plan to address a current limitation in the field Describe the hardware of a hydrogel extrusion printer and build such a printer &nbsp;"
   },
   {
     "id": 16,
@@ -2416,7 +2502,8 @@
       "hydraulic modeling",
       "flood storage capacity"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "CLO1&nbsp; Understand and describe the main steps of UAV mapping according to the different application domains (precision agriculture or water management or AI-based scene understanding).&nbsp; CLO2&nbsp; Describe the typical UAV data acquisition procedure and data processing for geo-information purposes, understanding the technical decisions usually adopted in real practical cases.&nbsp; CLO3&nbsp; Apply the learned mapping techniques using tools to generate useful information in one of the application domains (precision agriculture or water management or AI-based scene understanding).&nbsp; CLO4&nbsp; Analyse and evaluate the quality of the UAV-generated data according to the meant application (precision agriculture or water management or AI-based scene understanding).&nbsp; CLO5&nbsp; Analyse the outputs derived from UAV data and extract useful information for the considered application domain (precision agriculture or water management or AI-based scene understanding).&nbsp; CLO6&nbsp; Identify the major pros and cons of the use of UAVs upon the gained experience and relate them to the application domain (precision farming or water management or AI-based scene understanding).&nbsp; CLO7&nbsp; Design the UAV acquisition and effective data processing for one application domain, given different contexts.&nbsp; CLO8&nbsp; Report and critically 'discuss' the scientific outcomes by providing relevant referencing in relation to an application domain (precision agriculture or water management or AI-based scene understanding).&nbsp;"
   },
   {
     "id": 17,
@@ -2443,7 +2530,8 @@
       "data quality",
       "geoportal"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Classify spatial analysis functions and apply appropriate analysis operations on a geospatial dataset.&nbsp;&nbsp;&nbsp; &nbsp; 1 B Apply standard image analysis and change detection techniques to extract spatial and temporal information from a geospatial dataset. 1 C Identify the impact of geospatial data handling on data quality and implement standard quality assessment procedures. 1"
   },
   {
     "id": 18,
@@ -2471,7 +2559,8 @@
       [
         "land administration"
       ]
-    ]
+    ],
+    "aim": ""
   },
   {
     "id": 19,
@@ -2512,7 +2601,8 @@
       "metadata",
       "data integration"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "This course is part of the Foundation courses of the MGEO programme. Foundation courses are compulsory for all students. They ensure that all programme participants, who come from diverse backgrounds, arrive at the start of the second quartile with a common level of knowledge and skills that is necessary to continue in the programme.&nbsp; By the end of this course, students will be able to: - Explain basic concepts of GIS and Earth Observation - Apply appropriate methods for spatial data modelling, acquisition and visualization - Integrate GIS and Earth Observation tools and techniques to address specific geospatial problems. - Classify a satellite image using visual and digital techniques - Model and interpret spatio-temporal patterns in a geospatial dataset. - Evaluate and document the quality of a geospatial dataset according to established standards. &nbsp;"
   },
   {
     "id": 20,
@@ -2569,7 +2659,8 @@
         "linear algebra",
         "embedded systems"
       ]
-    ]
+    ],
+    "aim": "After attending this course, the students will know and will be able to (Intended Learning Outcome): Understand the current state-of-the-art robotic image-guidance applications with particular focus on their potential benefits and limitations for medical applications. Apply knowledge of robot kinematics and image-guided robotic control for medical applications, including joint space and operational space control techniques. Employ fundamental principles of medical-imaging modalities and how they can be used for image segmentation, tool tracking, registration, and calibration for robotic systems. Create demonstrations with AI-based technologies for robotic systems in the context of their clinical application. Apply the integration of different components of a robotic system, including hardware, software, sensors, and control schemes while adopting the principles of human-robot interaction, including haptic feedback and control interfaces."
   },
   {
     "id": 21,
@@ -2586,7 +2677,8 @@
       "peer review",
       "research design"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "After the course has been completed the student is able to: Review scientific literature &nbsp; Plan &amp; design scientific research&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; Systematically process the results of scientific research&nbsp;&nbsp; &nbsp; Write scientific documents (Literature Review/Research Proposal/Paper)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp; Orally present and discuss scientific research&nbsp;&nbsp; &nbsp; Reflect upon the scientific research of peers"
   },
   {
     "id": 22,
@@ -2641,7 +2733,8 @@
         "gis",
         "geology"
       ]
-    ]
+    ],
+    "aim": "iLO1: Design an integral data acquisition plan for field and lab work tailored to environmental and Earth observation objectives.&nbsp; iLO2: Apply appropriate measurement, sampling, and data acquisition techniques for studying natural, water, and earth systems.&nbsp; iLO3: Evaluate the quality and relevance of field and laboratory data in the context of remote sensing and modelling.&nbsp; iLO4: Document and share data and methods following FAIR principles through collaborative group work, including preparation of a joint dataset when feasible.&nbsp;"
   },
   {
     "id": 23,
@@ -2659,7 +2752,8 @@
       "communication systems",
       "signal theory"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "In general, the learning goals will address: Personal development as an Advanced Technology professional Development of expertise in a limited field of expertise of Advanced Technology Autonomous acquisition of knowledge &nbsp; Additional learning goals are -individually- proposed from the perspective of the chosen subject &nbsp; Educational forms &nbsp; The educational form will depend on the type of project the student will choose. Students will work individually on projects. One of the staff members (an AT examiner) will be appointed as coach. During the module, the students will meet the coach on at least three occasions: Before the start of the module to determine the goals and the deliverables. Half–way during the module students will present their project. At the end of the module, students will present their work with a written report. &nbsp; As a rule students are free to define their own challenge in consultation with a member of scientific staff. To start this module students have to follow the following guidelines: The topic/challenge must be a state of the art Advanced Technology assignment The study load of this project is at least 15 EC An examiner of the AT program must found to be willing to be the coach. A written report is handed in to the coach for grading of the module &nbsp; The student must submit a project proposal to the Board of Examiners (prior to the start of the module), that describes the project(s), including the name and signed approval of the coach. &nbsp;"
   },
   {
     "id": 24,
@@ -2671,7 +2765,8 @@
     "skills_gained": [
       "semester 5: exchange"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "On an advanced level, demonstrate academic competencies in fields or domains that constitute their profile as a new engineer. Demonstrate development of professional and academic skills that are relevant for their profile as a new engineer."
   },
   {
     "id": 25,
@@ -2761,7 +2856,8 @@
         "ut ee module 8 - signal processing and communications",
         "ee module 4 - wireless transmission"
       ]
-    ]
+    ],
+    "aim": "This course prepares students for advanced study and professional practice in wireless communications, radar sensing, and over-the-air (OTA) wireless device testing. It connects radio system design with real-world performance by jointly addressing controllable system components (transmitter, receiver, waveform, signal processing) and uncontrollable propagation effects (path loss, fading, multipath, Doppler, angular dispersion). The course emphasizes analytical modeling, performance evaluation, and experimental validation of radio systems operating in realistic environments relevant to 5G/6G communication and sensing applications. After successful completion of the course, the student is able to: Analyze Wireless and Radar Links Compute and evaluate link budgets including transmitter, propagation channel, and receiver effects. Analyze bistatic uplink/downlink communication links and monostatic/bistatic radar scenarios. Characterize Radio Propagation Channels Explain propagation mechanisms, multipath effects, and Fresnel zones. Quantify large-scale path loss, shadowing, and small-scale fading. Interpret time-frequency-spatial channel parameters (coherence time/bandwidth, delay spread, Doppler spread, angular spread). Distinguish deterministic, empirical, and statistical channel models. Evaluate Radar Channel and Sensing Performance Explain radar cross-section (RCS) and Swerling models. Interpret ambiguity functions, resolution limits, and estimation accuracy in time-frequency-angular domains. Compare pulsed radar and OFDM-based radar systems. Apply Advanced Radio Techniques Analyze temporal, frequency, and spatial diversity techniques. Understand channel estimation and equalization methods. Explain channel emulation and OTA testing methodologies. Design and Execute Channel Measurements Design radio channel measurement campaigns for specified scenarios. Conduct measurements or ray-tracing simulations. Process and interpret measurement data. Present technical findings in a structured engineering report."
   },
   {
     "id": 26,
@@ -2775,7 +2871,8 @@
       "research",
       "design"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "The central component of the last semester of the UCT-ATLAS program, the signature semester, is an individual Capstone project of between 15 and 20 EC. This project allows students to dive deep into a topic within their preferred subdiscipline and to show their competences in research or design; it allows the students to develop and show their signature. &nbsp;"
   },
   {
     "id": 27,
@@ -2802,7 +2899,8 @@
       "boundary selection",
       "cartographic representation"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Describe and identify different (spatial) knowledge types, ranging from tacit knowledge to scientific knowledge 2;4;5 B Analyse the actors and actor networks who produce, use, share or contest spatial knowledge 2;4;5 C Analyse knowledge building processes and underlying framings 2;4;5 D Analyse spatial knowledge products (e.g. zoning maps) with respect to choices made with regard to data, classifications, generalizations, boundaries, and cartographic representations 2;4;5 E Sketch the spatial knowledge landscape with respect to a case study 2;4;5;6"
   },
   {
     "id": 28,
@@ -2828,7 +2926,8 @@
         "programming",
         "python"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Differentiate between the architectures and types of statistical, machine learning, and deep learning models 4 B Understand the basics of probability distributions and identify common types such as Gaussian and binomial 4 C Select appropriate models and loss functions for classification and regression tasks 4 D Comprehend the differences between training, validation, and test datasets and correctly divide them 4 E Develop and implement basic deep learning models for mapping using TensorFlow and Python 2,4"
   },
   {
     "id": 29,
@@ -2852,7 +2951,8 @@
       "process modeling",
       "data sharing"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Describe the key principles, challenges and opportunities for responsible land administration and information management Systematically assess an organization and its environment in order to develop a change strategy. Evaluate opportunities and risks of digital data environments from institutional and technical perspectives. Ereate models to manage an organization's processes to improve spatial data sharing."
   },
   {
     "id": 31,
@@ -2881,7 +2981,8 @@
         "image processing",
         "image segmentation"
       ]
-    ]
+    ],
+    "aim": "Upon successful completion of this course, students will be able to: Explain the fundamental principles of 3D computer graphics and visualization and the role of quantitative image analysis in clinical research and practice.​ Use open-source tools for medical image processing and visualization with increasing independence.​ Identify clinical and technical medical problems that can be effectively addressed with 3D technologies and acquire, create, and manipulate 3D mesh data to support these applications.​ Formulate appropriate mathematical models for selected clinical or research problems and translate these models into algorithmic approaches for 3D analysis and visualization.​ Describe and apply the main steps in workflows for mesh generation, 3D image reconstruction, representation, and visualization of medical imaging data.​ Implement 3D image processing and visualization techniques in Python for basic clinical and research use cases.​ By the end of the course, students will possess a foundational skill set &nbsp;that prepares them for further work in 3D medical imaging, including internships, master’s projects, and research roles in 3D Labs and related environments"
   },
   {
     "id": 32,
@@ -2910,7 +3011,8 @@
         "gis",
         "remote sensing"
       ]
-    ]
+    ],
+    "aim": "CLO1: Explain the importance of monitoring environmental changes for a set of real-world applications&nbsp; CLO2: Analyze (Earth) observation data to quantify environmental impacts on the water cycle, vegetation, and resource management&nbsp; CLO3: Describe existing policy, legal, and institutional frameworks&nbsp; CLO4: Apply environmental impact assessment tools and frameworks&nbsp;&nbsp; CLO5: Select suitable indicators and appropriate (Earth) observation data for impact monitoring&nbsp; CLO6: Design and evaluate monitoring approaches for a dedicated case study&nbsp;&nbsp;"
   },
   {
     "id": 33,
@@ -2940,7 +3042,8 @@
         "programming",
         "image analysis"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Explain the impact of sample size and various sampling methods on the classification performance 1 B To analyze and quantify the effect of different hyperparameters on classification results 4 C Assess the strengths and weaknesses of the traditional machine learning and deep learning methods taught in the course 1;3 D Apply the advanced image analysis methods taught in the course to classify both single-date and multi-temporal images in support of addressing environmental and societal problems 1;2;3;9;12;13 E Critically interpret the classification results obtained using advanced image analysis methods 7;8;12;13"
   },
   {
     "id": 34,
@@ -2961,7 +3064,8 @@
       "design for values",
       "inclusivity"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Comprehend the nature and complexity of wicked problems: Students will gain a deep understanding of wicked problems, including their intricate, multifaceted nature and the challenges they present due to unclear definitions, interconnected factors, and diverse stakeholder interests. This includes studying recent literature and fundamental concepts to appreciate the unique characteristics that make these problems resistant to standard problem-solving approaches. Analyze ethical and policy issues: Students will learn to critically examine the ethical and policy-related dimensions of wicked problems, with a particular emphasis on resilience, adaptability, inclusivity, and sustainability. They will explore how these ethical considerations can be integrated into organizational and management theories to develop strategies that address the complexities of wicked problems effectively and ethically. &nbsp;"
   },
   {
     "id": 35,
@@ -2986,7 +3090,8 @@
       "regression",
       "machine learning"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "This course is part of the Foundation courses of the MGEO study program. Foundation courses are compulsory for all students. They ensure that all programme participants, who come from diverse backgrounds, arrive at the start of the second quartile with a common level of knowledge and skills that is necessary to continue in the programme.&nbsp; By the end of this course, students will be able to: Explain fundamental Python concepts such as variables, data types, and basic operators. Explain basic descriptive (geo)statistical analyses Explain exploratory spatial data analysis and key machine learning techniques such as clustering, classification and regression using Python libraries Use Python libraries for exploring, visualising and perform basic operations on geospatial vector, raster, and tabular data Perform basic descriptive (geo)statistical analyses using programming languages Perform exploratory spatial data analysis and apply key machine learning techniques such as clustering, classification and regression using Python libraries Create a Jupyter Notebook that presents a complete analytical workflow (including one of these elements: exploration, statistical analysis, and machine learning techniques), explaining it step by step and providing the corresponding Python code."
   },
   {
     "id": 47,
@@ -3011,7 +3116,8 @@
       "3d mapping",
       "cartography"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "The student is able to: explain how to generate information about the Earth from satellite images and other spatial data; apply image processing techniques to retrieve object based information; apply data processing techniques at a proper scale in time and space; apply earth observation techniques for mapping and monitoring in applications such as flooding, food security and drought; explain how individual observations can be integrated, combined and processed to understand global events; explain how to retrieve large scale geometric information from airborne/mobile sensors; understand how (3D) maps can be used to efficiently pass a specific message."
   },
   {
     "id": 37,
@@ -3040,7 +3146,8 @@
       "time series segmentation",
       "trend detection"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "On successful completion of the course the student will be able to:&nbsp; CLO1: Explain key concepts in environmental monitoring (landscape patterns, pattern-generating processes, and process interactions)&nbsp; CLO2: Assess environmental problems through an Earth observation lens (ecological indicators, EO time series data acquisition and processing, TSA, accuracy assessment)&nbsp; CLO3: Simulate ecosystem tipping points with TSA&nbsp; CLO4: Identify and model crop rotation with EO time series data and TSA&nbsp; CLO5: Detect changes with time series segmentation&nbsp; CLO6: Design and implement an environmental monitoring solution in which EO time series data are acquired, processed, analysed, and evaluated."
   },
   {
     "id": 38,
@@ -3068,7 +3175,8 @@
         "algebra",
         "statistics"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Identify different types of diagrams that are in use to provide insights into the functioning of studied systems 1;4 B Design a conceptual diagram illustrating how a (semi-)natural system works and how humans influence it 3 C Recognize and understand a simple Ordinary Differential Equation (ODE) 1 D Convert the main processes from a conceptual diagram into a set of ODE's 1;2 E Analyze a set of ODE's by means of simulation by discretizing the process 1;4"
   },
   {
     "id": 39,
@@ -3090,7 +3198,8 @@
       "creativity",
       "climate communication"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Upon completion of this course, the student is able to: LO 1&nbsp;Understand how to apply applied improvisation skills while practising in class LO 2 Design an original application dealing with the principles of applied improvisation for a real-world case LO 3 Involving stakeholders effectively in the design of the product LO 4 Reflect and evaluate the content and process of the learning experience on the climate change challenge addressed"
   },
   {
     "id": 40,
@@ -3110,7 +3219,8 @@
       "business development",
       "market analysis"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Strategize institutionalization of spatial-information and spatial information systems in a policy context or the marketplace 1;2;3;4;5;6;7 B Recognize different models of policy change in policy practice and the role of evidence develop policy arguments 2;4;5;7 C Apply the concepts of market and value chain theory in a rudimentary value chain description, addressing dilemma's 2;4;5;7"
   },
   {
     "id": 113,
@@ -3142,7 +3252,8 @@
         "Python Programming",
         "Linear Algebra"
       ]
-    ]
+    ],
+    "aim": ""
   },
   {
     "id": 114,
@@ -3174,7 +3285,8 @@
         "Python Programming",
         "Statistical Analysis"
       ]
-    ]
+    ],
+    "aim": ""
   },
   {
     "id": 115,
@@ -3205,7 +3317,8 @@
         "Basic Programming",
         "Introductory Statistics"
       ]
-    ]
+    ],
+    "aim": ""
   },
   {
     "id": 116,
@@ -3235,7 +3348,8 @@
         "Data Preprocessing",
         "API Development"
       ]
-    ]
+    ],
+    "aim": ""
   },
   {
     "id": 121,
@@ -3255,7 +3369,8 @@
       "business development",
       "market analysis"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Strategize institutionalization of spatial-information and spatial information systems in a policy context or the marketplace 1;2;3;4;5;6;7 B Recognize different models of policy change in policy practice and the role of evidence develop policy arguments 2;4;5;7 C Apply the concepts of market and value chain theory in a rudimentary value chain description, addressing dilemma's 2;4;5;7"
   },
   {
     "id": 122,
@@ -3280,7 +3395,8 @@
       "resilience",
       "data analysis"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A find and use scientific literature to review and summarize the processes (ecological, social, economic) that influence food and water security in the case study area, adhering to proper referencing&nbsp; 1 B translate an identified problem under LO1 into a plan for an interdisciplinary research project, containing research questions that lead to an improved understanding of the problem and that can help to define promising interventions 2 C make an inventory of available spatial and non-spatial data sources (either provided or open access), reflect on their suitability for analyzing the problem and defining interventions 2 D design in a systematic manner an intervention that improves the food and/or water security for specific stakeholders, and assess the social/economic/technical feasibility of the intervention 3 E find, evaluate, and apply relevant methods for data analysis to effectively respond to the research questions 4 F use appropriate methods for identifying stakeholders; analyze their perspectives on the problem and involving these in the intervention design 4 G effectively communicate and discuss the results of the analysis and intervention 5 H define a Personal Development Plan and translate this into a Portfolio with the aim of 1) building up knowledge and skills throughout the case study project, and 2) reflect and improve own role as a team member and professional 6 I reflect on how the stakeholders’ cultural background may affect the acceptance of the proposed intervention 7"
   },
   {
     "id": 123,
@@ -3294,7 +3410,8 @@
       "spatial engineering",
       "project management"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A translate an open assignment into a coherent and&nbsp;feasible&nbsp;workplan using relevant management tools where needed&nbsp;to address the needs of the organisation. 2;6 B function in an already existing team of professionals in a different environment 6;7 C demonstrate professional skills: Initiative and creativity, Insight in functioning of the organization and the team, Adaptation&nbsp;capacity, Commitment and perseverance, Independence, Handling supervisor's comments and development skills.&nbsp; 1;5;6;7 D to contribute&nbsp;to the development of knowledge within the host organization&nbsp;with at least one of the core knowledge areas of Spatial Engineering&nbsp;by means of&nbsp;a&nbsp;self-explanatory report&nbsp;on the internship assignment&nbsp; 1;5 E to reflect on their professional skills, own role in the team, ethical values needed for working in international and multicultural teams and environments.&nbsp; 5;7"
   },
   {
     "id": 124,
@@ -3319,7 +3436,8 @@
       "critical reflection",
       "self assessment"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Effectively communicate research process and outcomes 6 B Critically reflect on their performance in the design and execution of research tasks 5"
   },
   {
     "id": 125,
@@ -3335,7 +3453,8 @@
       "policy development",
       "project management"
     ],
-    "prerequisite_skills": null
+    "prerequisite_skills": null,
+    "aim": "Develop and evaluate climate transition interventions using data analysis, governance perspectives and stakeholder engagement."
   },
   {
     "id": 126,
@@ -3350,7 +3469,8 @@
       "reflection",
       "stakeholder engagement"
     ],
-    "prerequisite_skills": null
+    "prerequisite_skills": null,
+    "aim": "Broaden international and professional perspectives."
   },
   {
     "id": 117,
@@ -3389,7 +3509,8 @@
       "visual analytics",
       "geovisual analytics"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Apply cartographic design principles to different kinds of geodata, taking data characteristics and use issues into account 1;6 B Judge the appropriateness of the application of design principles in their different multidimensional representations and use contexts 1;4;5;6 C Understand the requirements of the 3d viewing environment and in relation to this be able to explain the application of depth cues and their different perceptions properties 1;6 D Select appropriate graphical representations to map changes based on different notions of time 1;6 E Understand what geovisualization can do in a collaborative working environment 1;6"
   },
   {
     "id": 118,
@@ -3415,7 +3536,8 @@
       "sustainability",
       "privacy"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A distinguish different types of participatory research and data collection, and explain their (dis)advantages 4 B discuss important concepts related to building and managing communities including research ethics 2,7 C distinguish different sources for crowdsourced or volunteered data and explain their (dis)advantages 2,4 D find, choose, and customize appropriate participatory data collection tools and techniques 2,4 E examine and argue quality and representativeness of a crowdsourced or volunteered data set 5 F discuss and ensure basic reproducibility and sustainability of participatory research 2"
   },
   {
     "id": 119,
@@ -3442,7 +3564,8 @@
       "boundary selection",
       "cartographic representation"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Describe and identify different (spatial) knowledge types, ranging from tacit knowledge to scientific knowledge 2;4;5 B Analyse the actors and actor networks who produce, use, share or contest spatial knowledge 2;4;5 C Analyse knowledge building processes and underlying framings 2;4;5 D Analyse spatial knowledge products (e.g. zoning maps) with respect to choices made with regard to data, classifications, generalizations, boundaries, and cartographic representations 2;4;5 E Sketch the spatial knowledge landscape with respect to a case study 2;4;5;6"
   },
   {
     "id": 120,
@@ -3470,7 +3593,8 @@
         "algebra",
         "statistics"
       ]
-    ]
+    ],
+    "aim": "Learning outcomes &nbsp; &nbsp; Course Learning Outcomes Related to Programme learning outcomes A Identify different types of diagrams that are in use to provide insights into the functioning of studied systems 1;4 B Design a conceptual diagram illustrating how a (semi-)natural system works and how humans influence it 3 C Recognize and understand a simple Ordinary Differential Equation (ODE) 1 D Convert the main processes from a conceptual diagram into a set of ODE's 1;2 E Analyze a set of ODE's by means of simulation by discretizing the process 1;4"
   },
   {
     "id": 127,
@@ -3488,7 +3612,8 @@
       "mineral exploration",
       "hydrothermal alterations"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Unit 1: Apply the concepts of reflectance spectroscopy to rocks and minerals.\nUnit 2–4: Interpret multi- and hyperspectral, proximal and remote sensing data to identify mineralogical information from rocks, rock faces, outcrops and land surfaces.\nUnit 1–4: Evaluate the advantages and limitations of the use of geological remote sensing for the mineral exploration and mining industries."
   },
   {
     "id": 131,
@@ -3506,7 +3631,8 @@
       "sensitivity analysis",
       "model implementation"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Recall basic NetLogo programming skills and basic ABM terms.\nCreate (the first version of) your own ABM.\nDistinguish types of sensitivity analyses and implement a simple analysis for your own model.\nPlan how to parameterize your own model.\nPlan how to validate your own model.\nTake the first step in your model analysis."
   },
   {
     "id": 132,
@@ -3530,7 +3656,8 @@
       "webserver setup",
       "map-server configuration"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Explain the development lifecycle of a web mapping application.\nExplain the basic building blocks of programming languages and their role in a web application.\nBuild and query a spatial database according to specific requirements and data.\nDevelop a basic functional web application using HTML, CSS, and JavaScript in the front-end and Python and SQL in the back-end."
   },
   {
     "id": 133,
@@ -3559,7 +3686,8 @@
       "thematic mapping",
       "topographic analysis"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Navigate and configure the ENVI interface to efficiently open, visualize, annotate, and manage geospatial imagery.\nEnhance and interpret imagery for reconnaissance purposes, using contrast stretching, multi-view analysis, annotations, and map-ready presentations.\nPrepare and analyze NITF and optical imagery through orthorectification, mosaicking, feature measurement, and facility-focused workflows.\nCreate thematic and topographic products, including shaded relief, slope categories, water depth maps, and blended EO visualizations.\nApply image processing techniques such as pan-sharpening, segmentation, and rule-based extraction to identify infrastructure and features of interest.\nPerform change detection and time-series analysis to identify new or altered features and visualize temporal patterns.\nAnalyze low-light and SAR imagery to support monitoring of activity and interpretation of radar-specific effects."
   },
   {
     "id": 134,
@@ -3588,7 +3716,8 @@
       "point clouds",
       "dsm"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Process and analyze LiDAR, optical, and SAR data in ENVI to generate elevation models, vegetation metrics, and activity-based insights.\nApply supervised, unsupervised, machine learning, and deep learning techniques for land cover classification, material identification, and aircraft detection.\nPerform advanced spectral and change detection analyses, including vegetation indices and target detection.\nCreate and automate geospatial workflows using ENVI Modeler, ENVI + IDL, and custom tools to produce repeatable, value-added products.\nGenerate 3D products and terrain models from LiDAR and stereo imagery, including point clouds, DSMs, and visibility analyses for route and observer planning.\nIntegrate ENVI outputs with ArcGIS Pro to support broader GIS workflows and decision-making environments."
   },
   {
     "id": 135,
@@ -3614,7 +3743,8 @@
       "fertilizer distribution",
       "irrigation optimization"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Evaluate for which tasks and desired output UAVs are the right tool to use in agriculture.\nDesign safe, legal and professional UAV survey missions.\nProcess UAV recorded imagery to create maps and 3D point-clouds using open-source and commercial software.\nDerive information relevant for agriculture such as: determining field metrics (field size, vegetation cover); estimating crop height, biomass and yield; monitoring crop health and creating precise maps for treatments and fertilizer application; predicting crop water requirements and assessing crop water stress to optimize irrigation."
   },
   {
     "id": 136,
@@ -3632,7 +3762,8 @@
       "uav calibration",
       "agricultural mapping"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Plan advanced UAV missions, using the DJI Mavic 3 Enterprise series.\nEvaluate mission planning strategies in a practical project to record accurate datasets for agricultural and other applications.\nEvaluate flight paths and calibration procedures to ensure high-quality data acquisition."
   },
   {
     "id": 137,
@@ -3650,7 +3781,8 @@
       "open source hardware",
       "water management"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes not yet published on the public course page."
   },
   {
     "id": 138,
@@ -3668,7 +3800,8 @@
       "humanitarian ethics",
       "stakeholder analysis"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Link relevance of ethics to drone data supported projects.\nList key ethics concerns in designing a drone data supported project.\nRecognise the multitude of stakeholders, affected populations and material objects in drone projects.\nExplain key principles of ethics by design in relation to the drone data project life cycle.\nDifferentiate how decolonial and intersectional lenses reframe ethics concerns in humanitarian work.\nCritique existing projects (including projects labelled 'ethics proof').\nOutline possible unintended consequences of the use of a particular data technology.\nReflect about project processes with ethics evaluations throughout the project life cycle."
   },
   {
     "id": 139,
@@ -3684,7 +3817,8 @@
       "decision making",
       "prioritization"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Recognize the factors that contribute to effective decision-making.\nExplore pathways and identify priorities among factors for decision making across sectors and stakeholders.\nIdentify how assistance mechanisms can contribute to decision making."
   },
   {
     "id": 140,
@@ -3703,7 +3837,8 @@
       "sampling design",
       "response design"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Define reference data in the context of land cover.\nDescribe what land cover reference data can be used for.\nRecall the default imagery sources offered in Collect Earth Online, understanding their respective characteristics and limitations.\nImport institutional imagery into Collect Earth Online.\nDefine sampling design and response design, while recalling the different components of each.\nCreate a project in Collect Earth Online.\nInterpret imagery to collect land cover reference data.\nDevelop an image interpretation project, using reference data collected in CEO to answer a scientific question about land cover trends in a certain region of interest."
   },
   {
     "id": 141,
@@ -3721,7 +3856,8 @@
       "remote sensing",
       "meteorological data"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Recall what datasets are available in ClimateSERV.\nUse the ClimateSERV Graphical User Interface (GUI) via the ClimateSERV website to visualize, download, and analyze how biophysical and meteorological data vary both spatially and temporally.\nUse the ClimateSERVpy Application Programming Interface (API) in a Python environment to request and visualize both tabular and raster data from ClimateSERV."
   },
   {
     "id": 142,
@@ -3736,7 +3872,8 @@
       "geospatial technologies",
       "planetary health"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Learning outcomes not yet published on the public course page."
   },
   {
     "id": 143,
@@ -3752,7 +3889,8 @@
       "spatial data",
       "public funds auditing"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Course currently in Preview Mode — formal learning outcomes not yet published."
   },
   {
     "id": 129,
@@ -3776,7 +3914,8 @@
       "uav",
       "3d reconstruction"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Compute a single camera pose (rotation & translation).\nRecognize epipolar geometry and its role in solving the relative orientation using the F and E matrices.\nEstimate 3D structure from images using triangulation algorithms.\nOptimize image orientation with Bundle Adjustment.\nImplement a complete SfM pipeline."
   },
   {
     "id": 128,
@@ -3797,7 +3936,8 @@
       "image visualization",
       "spectral indices"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Identify the difference between point, vector and raster data.\nExplain how an image of a surface is formed and how spectra of surfaces may differ.\nSelect suitable satellite images for your ecosystem conservation application from online repositories, based on spatial, spectral and temporal resolution and pre-processing level.\nVisualize satellite images using different band combinations.\nSelect appropriate indices for conservation state and progress."
   },
   {
     "id": 130,
@@ -3816,7 +3956,8 @@
       "emergence",
       "agent environment interaction"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": "Document an existing ABM with a standard protocol, including formulating the purpose of the model.\nRead, run, and modify NetLogo models, including automatizing simulation runs in NetLogo.\nIdentify a CAS system, describe its relevant complex properties (such as emergence and scales), describe how to incorporate spatial data, and link the complex properties with model components and dynamics.\nList and define steps in the modeling cycle for using ABM to simulate complex systems.\nIdentify and give examples of agent–agent interactions and agents–environment interactions.\nSummarize options of simulating agents' characteristics and decision-making."
   },
   {
     "id": 144,
@@ -3841,7 +3982,8 @@
       [
         "GIS basics"
       ]
-    ]
+    ],
+    "aim": null
   },
   {
     "id": 145,
@@ -3866,7 +4008,8 @@
         "CAD software proficiency",
         "Manufacturing processes basics"
       ]
-    ]
+    ],
+    "aim": null
   },
   {
     "id": 146,
@@ -3890,7 +4033,8 @@
         "Basic statistics",
         "Data analysis fundamentals"
       ]
-    ]
+    ],
+    "aim": null
   },
   {
     "id": 147,
@@ -3914,7 +4058,8 @@
         "Basic statistics",
         "Python programming"
       ]
-    ]
+    ],
+    "aim": null
   },
   {
     "id": 148,
@@ -3932,7 +4077,8 @@
       "IP risk assessment",
       "Open source licensing"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": null
   },
   {
     "id": 149,
@@ -3956,7 +4102,8 @@
         "Process design basics",
         "Quality management fundamentals"
       ]
-    ]
+    ],
+    "aim": null
   },
   {
     "id": 150,
@@ -3975,6 +4122,7 @@
       "Conflict management",
       "Communication styles"
     ],
-    "prerequisite_skills": []
+    "prerequisite_skills": [],
+    "aim": null
   }
 ]

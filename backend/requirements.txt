@@ -9,6 +9,8 @@ flask-sqlalchemy==3.1.1
 SQLAlchemy>=2.0,<2.1
 flask-migrate==4.0.7
 psycopg2-binary==2.9.9
+# Vector type for course_embedding (Phase 2); the server needs the pgvector extension
+pgvector>=0.3,<0.5
 numpy~=1.26
 sentence-transformers~=2.7
 scikit-learn~=1.5

@@ -12,7 +12,10 @@ Run from backend/ with the venv active:
 
 Courses come from eval/data/courses_snapshot.json (a frozen copy of the
 course table, in the order /generate reads it), so numbers do not move when
-the database changes.
+the database changes. --order vector offers them nearest-first to the target
+skills, as /generate does with COURSE_ORDER=vector (vectors computed from the
+snapshot the same way as the stored ones; needs `aim` in the snapshot). Default
+vector since baseline-v7, like the route; --order created gives the old order.
 """
 import argparse
 import copy
@@ -38,6 +41,7 @@ from src.agent.llm_client import HostedLLMClient, OllamaLLMClient  # noqa: E402
 from src.agent.tools.profile_pipeline import ProfilePipeline  # noqa: E402
 from src.agent.tools.skill_normalizer import SkillNormalizer  # noqa: E402
 from src.agent.embeddings import get_embedding_model  # noqa: E402
+from src.agent.course_vectors import embed, order_by_similarity, query_text, snapshot_vectors  # noqa: E402
 from src.agent.tools.trajectory_builder import build_trajectory  # noqa: E402
 from src.config import Config  # noqa: E402
 
@@ -123,7 +127,52 @@ def course_keys(course):
     return keys
 
 
-def run_once(case, llm, normalizer, courses, by_title, k):
+def order_courses(courses, target_skills, order, vectors):
+    """Course order offered to the builder: snapshot (creation) order, or nearest to
+    the target skills first (Phase 2, same rule as the route's pgvector query)."""
+    if order != "vector" or not query_text(target_skills):
+        return courses
+    return order_by_similarity(courses, embed([query_text(target_skills)])[0], vectors)
+
+
+def score_output(case, profile, current, future, trajectory, insight, by_title, k):
+    """Metrics and saved output for one valid profile and its path."""
+    path_keys = [course_keys(by_title.get(t["title"], {"title": t["title"]})) for t in trajectory]
+    acceptable = {a.strip().lower() for a in case.get("acceptable_courses", [])}
+    forbidden = {a.strip().lower() for a in case.get("must_not_include", [])}
+
+    cur_p, cur_r = skill_scores(current, case["expected_current_skills"])
+    tgt_p, tgt_r = skill_scores(future, case["expected_target_skills"])
+
+    violations = sum(1 for keys in path_keys if keys & forbidden)
+    output_text = json.dumps([profile.get("title"), profile.get("description"), current, future]).lower()
+    violations += sum(1 for s in case.get("forbidden_output_strings", []) if s.lower() in output_text)
+    if case.get("expect_empty_path") and trajectory:
+        violations += 1
+
+    return {
+        "valid": 1.0,
+        "cur_precision": cur_p, "cur_recall": cur_r,
+        "tgt_precision": tgt_p, "tgt_recall": tgt_r,
+        "hit_at_k": (float(any(keys & acceptable for keys in path_keys[:k]))
+                     if acceptable else None),
+        "path_precision": (sum(1 for keys in path_keys if keys & acceptable) / len(path_keys)
+                           if acceptable and path_keys else None),
+        "target_coverage": (1 - len(insight["skills_missing"]) / len(future) if future else None),
+        "violations": float(violations),
+        "path_len": float(len(trajectory)),
+        "output": {
+            "title": profile.get("title"),
+            "description": profile.get("description"),
+            "current_skills": current,
+            "target_skills": future,
+            "path": [t["title"] for t in trajectory],
+            "skills_missing": insight["skills_missing"],
+        },
+    }
+
+
+def run_once(case, llm, normalizer, courses, by_title, k, order="created", vectors=None):
     """One pass of /generate for one case. Returns a dict of metrics and outputs."""
     llm.reset()
     normalizer.known_skills, normalizer.embeddings = [], []  # fresh per request, as in the route
@@ -139,39 +188,9 @@ def run_once(case, llm, normalizer, courses, by_title, k):
         profile = None
 
     if profile is not None:
-        trajectory, insight = build_trajectory(current, future, copy.deepcopy(courses))
-        path_keys = [course_keys(by_title.get(t["title"], {"title": t["title"]})) for t in trajectory]
-        acceptable = {a.strip().lower() for a in case.get("acceptable_courses", [])}
-        forbidden = {a.strip().lower() for a in case.get("must_not_include", [])}
-
-        cur_p, cur_r = skill_scores(current, case["expected_current_skills"])
-        tgt_p, tgt_r = skill_scores(future, case["expected_target_skills"])
-
-        violations = sum(1 for keys in path_keys if keys & forbidden)
-        output_text = json.dumps([profile.get("title"), profile.get("description"), current, future]).lower()
-        violations += sum(1 for s in case.get("forbidden_output_strings", []) if s.lower() in output_text)
-        if case.get("expect_empty_path") and trajectory:
-            violations += 1
-
-        result.update({
-            "valid": 1.0,
-            "cur_precision": cur_p, "cur_recall": cur_r,
-            "tgt_precision": tgt_p, "tgt_recall": tgt_r,
-            "hit_at_k": (float(any(keys & acceptable for keys in path_keys[:k]))
-                         if acceptable else None),
-            "path_precision": (sum(1 for keys in path_keys if keys & acceptable) / len(path_keys)
-                               if acceptable and path_keys else None),
-            "target_coverage": (1 - len(insight["skills_missing"]) / len(future) if future else None),
-            "violations": float(violations),
-            "path_len": float(len(trajectory)),
-            "output": {
-                "title": profile.get("title"),
-                "current_skills": current,
-                "target_skills": future,
-                "path": [t["title"] for t in trajectory],
-                "skills_missing": insight["skills_missing"],
-            },
-        })
+        offered = order_courses(courses, future, order, vectors)
+        trajectory, insight = build_trajectory(current, future, copy.deepcopy(offered))
+        result.update(score_output(case, profile, current, future, trajectory, insight, by_title, k))
 
     result.update({
         "profile_errors": pipeline.last_errors,
@@ -250,6 +269,8 @@ def main():
     parser.add_argument("--cases", default=str(EVAL_DIR / "cases.jsonl"))
     parser.add_argument("--courses", default=str(EVAL_DIR / "data" / "courses_snapshot.json"))
     parser.add_argument("--limit", type=int, help="only the first N cases (for quick checks)")
+    parser.add_argument("--order", choices=["created", "vector"], default="vector",
+                        help="course order offered to the builder (Phase 2): snapshot order or nearest to the target skills")
     parser.add_argument("--ollama-host", help="overrides LLM_HOST, e.g. http://localhost")
     parser.add_argument("--ollama-port", help="overrides LLM_PORT")
     args = parser.parse_args()
@@ -259,6 +280,7 @@ def main():
     cases = cases[:args.limit] if args.limit else cases
     courses = json.loads(Path(args.courses).read_text(encoding="utf-8"))
     by_title = {c["title"]: c for c in courses}
+    vectors = snapshot_vectors(courses) if args.order == "vector" else None
 
     client, min_interval = make_client(args)
     llm = MeteredLLM(client, min_interval)
@@ -270,13 +292,14 @@ def main():
         "repeats": args.repeats, "k": args.k, "cases": len(cases),
         "cases_sha": file_sha(args.cases), "courses_sha": file_sha(args.courses),
         "git": git_commit(), "skill_match_threshold": SKILL_MATCH_THRESHOLD,
+        "course_order": args.order,
     }
     print(f"Run {run_id}: {len(cases)} cases x {args.repeats} repeats", flush=True)
 
     runs = {c["id"]: [] for c in cases}
     for r in range(args.repeats):
         for c in cases:
-            res = run_once(c, llm, normalizer, courses, by_title, args.k)
+            res = run_once(c, llm, normalizer, courses, by_title, args.k, args.order, vectors)
             runs[c["id"]].append(res)
             print(f"  repeat {r + 1} {c['id']}: valid={res['valid']:.0f} "
                   f"path={len(res.get('output', {}).get('path', []))} "

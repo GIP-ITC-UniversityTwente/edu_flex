@@ -74,6 +74,12 @@ class Config:
     TRUST_PROXY_HEADERS = os.environ.get(
         "TRUST_PROXY_HEADERS", "false").lower() == "true"
 
+    # Order in which /generate offers courses to the path builder (Phase 2, D17):
+    # "vector" (default since baseline-v7: nearest to the target skills first,
+    # pgvector; needs the course_embedding table filled) or "created" (the old
+    # creation order, as a fallback).
+    COURSE_ORDER = os.environ.get("COURSE_ORDER", "vector")
+
     # Tracing (F10, src/tracing.py): "log" (default), "otlp" or "none".
     # For otlp, the standard OTEL_EXPORTER_OTLP_ENDPOINT / _HEADERS apply.
     TRACING_EXPORTER = os.environ.get("TRACING_EXPORTER", "log")

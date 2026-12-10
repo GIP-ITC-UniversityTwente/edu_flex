@@ -1,4 +1,5 @@
 import json
+import logging
 import traceback
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import (
@@ -18,6 +19,7 @@ from src.store.user import get_user_by_id
 from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
 from src.tracing import get_tracer, set_attrs, set_content
+from src.agent.course_vectors import ordered_courses_sql, refresh_course_embedding
 from opentelemetry.trace import Status, StatusCode
 
 routes_bp = Blueprint('routes_bp', __name__)
@@ -71,9 +73,13 @@ def generate_trajectory():
                     })
 
                 with tracer.start_as_current_span("courses.load") as step:
-                    courses = Course.query.order_by(Course.created_at.asc()).all()
-                    courses = [course.to_dict() for course in courses]
-                    set_attrs(step, **{"eduflex.courses": len(courses)})
+                    if Config.COURSE_ORDER == "vector":
+                        courses = ordered_courses_sql(future)
+                    else:
+                        courses = Course.query.order_by(Course.created_at.asc()).all()
+                        courses = [course.to_dict() for course in courses]
+                    set_attrs(step, **{"eduflex.courses": len(courses),
+                                       "eduflex.course_order": Config.COURSE_ORDER})
 
                 with tracer.start_as_current_span("path.build") as step:
                     trajectory, insight = build_trajectory(current, future, courses)
@@ -458,8 +464,23 @@ def create_course():
     )
     db.session.add(course)
     db.session.commit()
+    _refresh_embedding(course)
 
     return jsonify(course.to_dict()), 201
+
+
+def _refresh_embedding(course):
+    """Keep course_embedding in step with a created or edited course (D17).
+
+    A failure here must not undo the course change: the row stays stale and
+    `python -m scripts.embed_courses --apply` repairs it.
+    """
+    try:
+        if refresh_course_embedding(course):
+            db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        logging.error("Course embedding refresh failed for course %s: %s", course.id, e)
 
 
 @routes_bp.route('/courses/<int:course_id>', methods=['PUT', 'PATCH'])
@@ -496,6 +517,7 @@ def edit_course(course_id: int):
     except Exception as e:
         db.session.rollback()
         return jsonify({"error": "Course update failed", "details": str(e)}), 500
+    _refresh_embedding(course)
 
     # 5. Return the updated resource context
     return jsonify({
