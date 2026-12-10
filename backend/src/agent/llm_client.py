@@ -33,6 +33,8 @@ class LLMClient(ABC):
 
     def __init__(self, model):
         self.model = model
+        # Metrics of the most recent call, for callers such as the eval runner
+        self.last_call = None
 
     def generate(self, prompt, temperature=DEFAULT_TEMPERATURE):
         """Send a prompt and return the model's text (or None if the reply is empty).
@@ -48,6 +50,12 @@ class LLMClient(ABC):
             return text
         finally:
             latency_ms = (time.perf_counter() - start) * 1000
+            self.last_call = {
+                "ok": ok,
+                "latency_ms": latency_ms,
+                "prompt_tokens": usage.get("prompt_tokens"),
+                "completion_tokens": usage.get("completion_tokens"),
+            }
             logger.info(
                 "LLM call provider=%s model=%s ok=%s latency_ms=%.0f "
                 "prompt_tokens=%s completion_tokens=%s",

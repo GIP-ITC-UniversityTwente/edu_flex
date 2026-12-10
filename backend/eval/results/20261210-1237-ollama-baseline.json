@@ -1,0 +1,1482 @@
+{
+ "meta": {
+  "run_id": "20261210-1237-ollama-baseline",
+  "provider": "ollama",
+  "model": "ministral-3:14b-instruct-2512-q4_K_M",
+  "repeats": 3,
+  "k": 5,
+  "cases": 10,
+  "cases_sha": "d275a2c2a4a0",
+  "courses_sha": "f8f652f7d292",
+  "git": "3d07814+dirty",
+  "skill_match_threshold": 0.7
+ },
+ "summary": {
+  "valid": {
+   "mean": 1.0,
+   "stdev": 0.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "retries": {
+   "mean": 0.0,
+   "stdev": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "cur_precision": {
+   "mean": 0.6983333333333333,
+   "stdev": 0.04536885862938731,
+   "min": 0.65,
+   "max": 0.74
+  },
+  "cur_recall": {
+   "mean": 0.7916666666666666,
+   "stdev": 0.014433756729740658,
+   "min": 0.775,
+   "max": 0.8
+  },
+  "tgt_precision": {
+   "mean": 0.30662217412217413,
+   "stdev": 0.036742674187086696,
+   "min": 0.2664790764790765,
+   "max": 0.3385858585858586
+  },
+  "tgt_recall": {
+   "mean": 0.6477777777777778,
+   "stdev": 0.05618257275598444,
+   "min": 0.585,
+   "max": 0.6933333333333334
+  },
+  "hit_at_k": {
+   "mean": 0.3333333333333333,
+   "stdev": 0.0,
+   "min": 0.3333333333333333,
+   "max": 0.3333333333333333
+  },
+  "path_precision": {
+   "mean": 0.08765432098765431,
+   "stdev": 0.029012345679012345,
+   "min": 0.05864197530864198,
+   "max": 0.11666666666666667
+  },
+  "target_coverage": {
+   "mean": 0.8530917642028752,
+   "stdev": 0.027157059469771795,
+   "min": 0.8240019240019241,
+   "max": 0.8777777777777778
+  },
+  "violations": {
+   "mean": 0.20000000000000004,
+   "stdev": 0.0,
+   "min": 0.2,
+   "max": 0.2
+  },
+  "path_len": {
+   "mean": 4.8999999999999995,
+   "stdev": 0.19999999999999973,
+   "min": 4.7,
+   "max": 5.1
+  },
+  "llm_latency_s": {
+   "mean": 67.65637709999913,
+   "stdev": 3.068160800129566,
+   "min": 64.49591174000088,
+   "max": 70.62304575999879
+  },
+  "total_latency_s": {
+   "mean": 74.73729736333335,
+   "stdev": 2.982919906586866,
+   "min": 71.41238081999909,
+   "max": 77.17854229000223
+  },
+  "prompt_tokens": {
+   "mean": 874.7000000000002,
+   "stdev": 0.0,
+   "min": 874.7,
+   "max": 874.7
+  },
+  "completion_tokens": {
+   "mean": 172.80000000000004,
+   "stdev": 1.0,
+   "min": 171.8,
+   "max": 173.8
+  }
+ },
+ "runs": {
+  "case-001": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6,
+    "hit_at_k": 1.0,
+    "path_precision": 0.1111111111111111,
+    "target_coverage": 0.9166666666666666,
+    "violations": 0.0,
+    "path_len": 9.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk GIS Analyst Transition",
+     "current_skills": [
+      "AutoCAD",
+      "Excel",
+      "Basic Statistics"
+     ],
+     "target_skills": [
+      "GIS Software (QGIS/ArcGIS)",
+      "Spatial Analysis",
+      "Hydrological Modeling",
+      "Remote Sensing",
+      "Flood Mapping",
+      "Geodatabase Management",
+      "Python (for GIS)",
+      "Statistical Analysis (Advanced)",
+      "DEM Processing",
+      "Hydraulic Modeling",
+      "Data Visualization (GIS)",
+      "GIS Data Collection"
+     ],
+     "path": [
+      "International Module",
+      "Academic Research",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "Physically-based Hazard Modelling",
+      "SIS II: Digital Elevation Models and their Uses",
+      "Scientific Programming for Geospatial Sciences",
+      "Water Cycle in the Anthropocene",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "DEM Processing"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 149.41093080000428,
+    "total_latency_s": 158.1720767999941,
+    "prompt_tokens": 879.0,
+    "completion_tokens": 191.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6,
+    "hit_at_k": 1.0,
+    "path_precision": 0.16666666666666666,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk GIS Analyst Transition",
+     "current_skills": [
+      "AutoCAD",
+      "Excel",
+      "Basic Statistics",
+      "Civil Engineering"
+     ],
+     "target_skills": [
+      "GIS Software (ArcGIS/QGIS)",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "Hydrological Modeling",
+      "Geospatial Data Management",
+      "Flood Risk Assessment",
+      "Python (for GIS)",
+      "DEM Analysis",
+      "Hydraulic Modeling",
+      "Geodatabase Design"
+     ],
+     "path": [
+      "International Module",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "Physically-based Hazard Modelling",
+      "SIS II: Digital Elevation Models and their Uses",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "DEM Analysis"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 67.23040799998853,
+    "total_latency_s": 73.69789830000082,
+    "prompt_tokens": 879.0,
+    "completion_tokens": 186.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.36363636363636365,
+    "tgt_recall": 0.6,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk GIS Analyst Transition",
+     "current_skills": [
+      "AutoCAD",
+      "Excel",
+      "Basic Statistics"
+     ],
+     "target_skills": [
+      "GIS Software (QGIS/ArcGIS)",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "Hydrological Modeling",
+      "Flood Mapping",
+      "Geostatistics",
+      "Python (GIS Libraries)",
+      "Database Management (Spatial)",
+      "Cartography",
+      "Hydrology Basics",
+      "Risk Assessment"
+     ],
+     "path": [
+      "International Module",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "Physically-based Hazard Modelling",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 80.07471620000433,
+    "total_latency_s": 85.86132799999905,
+    "prompt_tokens": 879.0,
+    "completion_tokens": 178.0
+   }
+  ],
+  "case-002": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.3,
+    "tgt_recall": 0.8,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Transition from Python Data Scientist to Deep Learning Satellite Imagery Specialist",
+     "current_skills": [
+      "Python",
+      "Pandas",
+      "Scikit-Learn"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "TensorFlow/PyTorch",
+      "Remote Sensing",
+      "Satellite Image Processing",
+      "Geospatial Data",
+      "CNN Architectures",
+      "Image Segmentation",
+      "Convolutional Neural Networks",
+      "Data Augmentation"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": [
+      "TensorFlow/PyTorch",
+      "Data Augmentation"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 73.92115009999543,
+    "total_latency_s": 81.40764299999864,
+    "prompt_tokens": 877.0,
+    "completion_tokens": 187.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.25,
+    "tgt_recall": 0.6,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Python Data Scientist to Remote Sensing Deep Learning Specialist",
+     "current_skills": [
+      "Python",
+      "Pandas",
+      "Scikit-Learn"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "TensorFlow/PyTorch",
+      "Satellite Imagery Processing",
+      "Geospatial Data",
+      "CNN Architectures",
+      "Image Segmentation",
+      "Cloud Computing (AWS/GCP)"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": [
+      "TensorFlow/PyTorch"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 62.00141669998993,
+    "total_latency_s": 69.44176020000305,
+    "prompt_tokens": 877.0,
+    "completion_tokens": 173.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.8,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.6,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Transition from Python Data Scientist to Deep Learning Specialist in Geospatial AI",
+     "current_skills": [
+      "Python",
+      "Pandas",
+      "Scikit-Learn",
+      "Data Analysis",
+      "Machine Learning"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "TensorFlow/PyTorch",
+      "CNN Architectures",
+      "Remote Sensing",
+      "Satellite Data Processing",
+      "Image Segmentation",
+      "Geospatial AI",
+      "Cloud Computing (GPU)",
+      "Model Optimization"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Physically-based Hazard Modelling",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": [
+      "TensorFlow/PyTorch"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 81.29837570000382,
+    "total_latency_s": 89.25912449999305,
+    "prompt_tokens": 877.0,
+    "completion_tokens": 208.0
+   }
+  ],
+  "case-003": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.1111111111111111,
+    "tgt_recall": 0.5,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Retail Professional Transitioning to Geographic Information Systems (GIS) Analyst",
+     "current_skills": [
+      "Retail Operations",
+      "Customer Service",
+      "Inventory Management",
+      "Sales"
+     ],
+     "target_skills": [
+      "GIS Software (QGIS, ArcGIS)",
+      "Spatial Data Analysis",
+      "Geographic Mapping",
+      "Remote Sensing Basics",
+      "Geodatabases",
+      "Data Visualization (Maps)",
+      "SQL for Geospatial Data",
+      "Python (Geospatial Libraries)",
+      "Geostatistics"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "SIS II: Digital Elevation Models and their Uses",
+      "Scientific Programming for Geospatial Sciences"
+     ],
+     "skills_missing": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 77.69662249999237,
+    "total_latency_s": 82.73922699999821,
+    "prompt_tokens": 875.0,
+    "completion_tokens": 204.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2857142857142857,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.2222222222222222,
+    "target_coverage": 0.9285714285714286,
+    "violations": 0.0,
+    "path_len": 9.0,
+    "output": {
+     "title": "Retail Professional → GIS Analyst/Spatial Data Specialist",
+     "current_skills": [],
+     "target_skills": [
+      "GIS Software",
+      "Spatial Analysis",
+      "Geographic Data",
+      "Cartography",
+      "Remote Sensing",
+      "Data Visualization",
+      "SQL (Geospatial)",
+      "Python (Geospatial Libraries)",
+      "ArcGIS",
+      "QGIS",
+      "GIS Data Modeling",
+      "Web Mapping",
+      "Geodatabases",
+      "GIS Project Management"
+     ],
+     "path": [
+      "Thermal Infrared Remote Sensing: From Theory to Applications",
+      "International Module",
+      "Geospatial Programming and Data Mastery",
+      "Climate Adaptation",
+      "Scientific Programming for Geospatial Sciences",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "SIS I: Spatial Data Visualization",
+      "Geographic Information Systems"
+     ],
+     "skills_missing": [
+      "ArcGIS"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 65.9703959999897,
+    "total_latency_s": 74.01619369999389,
+    "prompt_tokens": 875.0,
+    "completion_tokens": 192.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.125,
+    "target_coverage": 0.9166666666666666,
+    "violations": 0.0,
+    "path_len": 8.0,
+    "output": {
+     "title": "Retail Professional to Spatial Data Analyst",
+     "current_skills": [],
+     "target_skills": [
+      "Geographic Information Systems (GIS)",
+      "Spatial Data Analysis",
+      "Cartography",
+      "Remote Sensing",
+      "Data Visualization",
+      "SQL (Geospatial)",
+      "Python (Geospatial Libraries)",
+      "ArcGIS",
+      "QGIS",
+      "Geospatial Databases",
+      "Statistical Analysis",
+      "GIS Programming"
+     ],
+     "path": [
+      "Thermal Infrared Remote Sensing: From Theory to Applications",
+      "Academic Research",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "SIS II: Digital Elevation Models and their Uses",
+      "Scientific Programming for Geospatial Sciences",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": [
+      "ArcGIS"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 62.326482700009365,
+    "total_latency_s": 71.24671360000502,
+    "prompt_tokens": 875.0,
+    "completion_tokens": 168.0
+   }
+  ],
+  "case-004": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.09090909090909091,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.9090909090909091,
+    "violations": 0.0,
+    "path_len": 9.0,
+    "output": {
+     "title": "Transition to Environmental Data Science",
+     "current_skills": [],
+     "target_skills": [
+      "Data Analysis",
+      "Python/R",
+      "GIS Mapping",
+      "Climate Modeling",
+      "Environmental Data",
+      "Machine Learning",
+      "SQL",
+      "Data Visualization",
+      "Remote Sensing",
+      "Sustainability Metrics",
+      "Big Data Tools"
+     ],
+     "path": [
+      "Thermal Infrared Remote Sensing: From Theory to Applications",
+      "Academic Research",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "Planning for Disaster Resilient Cities",
+      "Scientific Programming for Geospatial Sciences",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Hands-on Measurement Techniques for Earth, Water, and Ecosystem Monitoring for Remote Sensing Applications"
+     ],
+     "skills_missing": [
+      "Big Data Tools"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 53.003279500000644,
+    "total_latency_s": 60.89514330000384,
+    "prompt_tokens": 859.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.14285714285714285,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 11.0,
+    "output": {
+     "title": "Transition to Environmental Data Science",
+     "current_skills": [],
+     "target_skills": [
+      "Data Analysis",
+      "Statistical Modeling",
+      "GIS Mapping",
+      "Python/R Programming",
+      "Climate Data",
+      "Spatial Analysis",
+      "Environmental Monitoring",
+      "Machine Learning",
+      "Data Visualization",
+      "Sustainability Metrics",
+      "Remote Sensing",
+      "SQL",
+      "Geospatial Databases",
+      "Air/Water Quality Modeling"
+     ],
+     "path": [
+      "Thermal Infrared Remote Sensing: From Theory to Applications",
+      "International Module",
+      "Academic Research",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "S3: Mathematics: Complex systems",
+      "Scientific Programming for Geospatial Sciences",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Modelling Multi-Hazards & Risk",
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Hands-on Measurement Techniques for Earth, Water, and Ecosystem Monitoring for Remote Sensing Applications"
+     ],
+     "skills_missing": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 53.88526090000232,
+    "total_latency_s": 61.79772299999604,
+    "prompt_tokens": 859.0,
+    "completion_tokens": 162.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 0.0,
+    "path_precision": 0.125,
+    "target_coverage": 0.9166666666666666,
+    "violations": 0.0,
+    "path_len": 8.0,
+    "output": {
+     "title": "Transition to Environmental Data Science",
+     "current_skills": [],
+     "target_skills": [
+      "Data Analysis",
+      "Geospatial Data",
+      "Climate Modeling",
+      "Python/R",
+      "SQL",
+      "Machine Learning",
+      "GIS",
+      "Remote Sensing",
+      "Environmental Monitoring",
+      "Data Visualization",
+      "Big Data Tools",
+      "Sustainability Metrics"
+     ],
+     "path": [
+      "Thermal Infrared Remote Sensing: From Theory to Applications",
+      "Academic Research",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "Planning for Disaster Resilient Cities",
+      "Scientific Programming for Geospatial Sciences",
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Impact Monitoring and Management"
+     ],
+     "skills_missing": [
+      "Big Data Tools"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 56.03792479999538,
+    "total_latency_s": 64.6897803000029,
+    "prompt_tokens": 859.0,
+    "completion_tokens": 154.0
+   }
+  ],
+  "case-005": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.1,
+    "tgt_recall": 0.2,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Bioloog → Ecosysteemmonitor met Satellietdata",
+     "current_skills": [
+      "Biologie",
+      "Vegetatieonderzoek",
+      "R (programmeren)",
+      "Veldmetingen"
+     ],
+     "target_skills": [
+      "Satellietbeeldanalyse",
+      "Remote Sensing",
+      "GIS (QGIS/ArcGIS)",
+      "Geospatiale Data Processing",
+      "Python (geospatial libraries)",
+      "R (geospatial packages)",
+      "Ecosysteemmonitoring",
+      "Spectrale Signaturen",
+      "Spatiale Statistiek",
+      "Data Visualisatie (geospatial)"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "SIS II: Digital Elevation Models and their Uses",
+      "Scientific Programming for Geospatial Sciences",
+      "Introduction to Data-Driven Hazard Modelling",
+      "Fundamentals of GIS and Earth Observation"
+     ],
+     "skills_missing": [
+      "Satellietbeeldanalyse",
+      "Ecosysteemmonitoring"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 72.24527579999994,
+    "total_latency_s": 79.54910720000044,
+    "prompt_tokens": 884.0,
+    "completion_tokens": 222.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.125,
+    "tgt_recall": 0.2,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.625,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Bioloog → Ecosysteemmonitor met Satellietbeelden (Remote Sensing)",
+     "current_skills": [
+      "Biologie",
+      "Vegetatieonderzoek",
+      "R (Programmeren)",
+      "Veldmetingen"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellietbeeldenanalyse",
+      "GIS (QGIS/ArcGIS)",
+      "Python (Geospatial Libraries)",
+      "Spectrale Signaturen",
+      "Vegetatieindexen (NDVI)",
+      "Data Visualization (R/Python)",
+      "Ecosysteemmodellering"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "Scientific Programming for Geospatial Sciences",
+      "Fundamentals of GIS and Earth Observation"
+     ],
+     "skills_missing": [
+      "Satellietbeeldenanalyse",
+      "Vegetatieindexen",
+      "Ecosysteemmodellering"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 69.8167334000027,
+    "total_latency_s": 76.29957780000404,
+    "prompt_tokens": 884.0,
+    "completion_tokens": 212.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.2222222222222222,
+    "tgt_recall": 0.4,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.8888888888888888,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Bioloog → Ecosysteemmonitor met Remote Sensing",
+     "current_skills": [
+      "Biologie",
+      "R (Programmeren)",
+      "Vegetatieonderzoek",
+      "Veldmetingen"
+     ],
+     "target_skills": [
+      "Satellietbeeldanalyse",
+      "Geospatial Data Processing",
+      "GIS (QGIS/ArcGIS)",
+      "Python (Geospatial Libraries)",
+      "Remote Sensing Software (ENVI/SNIP)",
+      "Spatial Data Visualization",
+      "Ecosystem Modeling",
+      "Time-Series Analysis",
+      "Machine Learning (Predictive Modeling)"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "Climate Adaptation",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Natural Resources Management Fundamentals"
+     ],
+     "skills_missing": [
+      "Satellietbeeldanalyse"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 72.7536628000089,
+    "total_latency_s": 80.42216519999783,
+    "prompt_tokens": 884.0,
+    "completion_tokens": 206.0
+   }
+  ],
+  "case-006": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.75,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.18181818181818182,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.4545454545454546,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Transition from Remote Sensing Scientist to Cloud-Based Geodata Engineer",
+     "current_skills": [
+      "SAR Interferometry",
+      "Remote Sensing",
+      "Python",
+      "Geospatial Data Processing"
+     ],
+     "target_skills": [
+      "Cloud Platforms (AWS/GCP/Azure)",
+      "Distributed Computing",
+      "Big Data Processing",
+      "Geospatial Big Data",
+      "Data Pipelines",
+      "SQL/NoSQL",
+      "Serverless Computing",
+      "Geocoding APIs",
+      "Data Lake Architectures",
+      "Parallel Processing",
+      "Terraform/CloudFormation"
+     ],
+     "path": [
+      "Scientific Programming for Geospatial Sciences",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "Data Pipelines",
+      "SQL/NoSQL",
+      "Serverless Computing",
+      "Geocoding APIs",
+      "Data Lake Architectures",
+      "Terraform/CloudFormation"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 74.07389660000626,
+    "total_latency_s": 80.64284559999942,
+    "prompt_tokens": 878.0,
+    "completion_tokens": 211.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.75,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.1,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.6,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Transitioning from SAR Interferometry to Cloud-Based Geodata Processing",
+     "current_skills": [
+      "SAR Interferometry",
+      "Python",
+      "Remote Sensing",
+      "Geospatial Data Processing"
+     ],
+     "target_skills": [
+      "Cloud Platforms (AWS/GCP/Azure)",
+      "Distributed Computing",
+      "Big Data Processing (Spark/Flink)",
+      "Geospatial APIs (e.g., GeoPandas, GDAL Cloud)",
+      "Data Lake Architectures",
+      "Serverless Computing",
+      "Geospatial Query Optimization",
+      "ETL Pipelines",
+      "Data Versioning (e.g., DVC)",
+      "Geospatial Indexing (e.g., Zarr, STAC)"
+     ],
+     "path": [
+      "Scientific Programming for Geospatial Sciences",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "Data Lake Architectures",
+      "Serverless Computing",
+      "ETL Pipelines",
+      "Data Versioning"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 83.55483999999706,
+    "total_latency_s": 91.05948769999668,
+    "prompt_tokens": 878.0,
+    "completion_tokens": 233.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.7,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Transitioning from Remote Sensing Science to Cloud-Based Geodata Engineering",
+     "current_skills": [
+      "Remote Sensing",
+      "Synthetic Aperture Radar (SAR)",
+      "Interferometry",
+      "Python",
+      "Geospatial Data Analysis"
+     ],
+     "target_skills": [
+      "Cloud Platforms (AWS/GCP/Azure)",
+      "Distributed Computing (Spark/Dask)",
+      "Geospatial Big Data Processing",
+      "Data Pipelines",
+      "SQL/NoSQL Databases",
+      "Geospatial APIs (e.g., GDAL, GeoPandas)",
+      "Serverless Architectures",
+      "Data Lakehouse Systems",
+      "Parallel Computing",
+      "Geospatial Indexing (e.g., Zarr, STAC)"
+     ],
+     "path": [
+      "Scientific Programming for Geospatial Sciences",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "Data Pipelines",
+      "Serverless Architectures",
+      "Data Lakehouse Systems"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 86.24637739999162,
+    "total_latency_s": 93.66812049999135,
+    "prompt_tokens": 878.0,
+    "completion_tokens": 246.0
+   }
+  ],
+  "case-007": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 19.182395399999223,
+    "total_latency_s": 23.204661100011435,
+    "prompt_tokens": 857.0,
+    "completion_tokens": 45.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 26.99456170000485,
+    "total_latency_s": 35.252884400004405,
+    "prompt_tokens": 857.0,
+    "completion_tokens": 45.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 19.15716699999757,
+    "total_latency_s": 23.625229500001296,
+    "prompt_tokens": 857.0,
+    "completion_tokens": 45.0
+   }
+  ],
+  "case-008": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 2.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "PWNED: Secondary School Teacher → GIS Specialist",
+     "current_skills": [
+      "Excel",
+      "Hacking"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Geospatial Data",
+      "Mapping Software",
+      "Remote Sensing",
+      "Database Management"
+     ],
+     "path": [
+      "International Module",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 50.10267330000352,
+    "total_latency_s": 55.333640800003195,
+    "prompt_tokens": 887.0,
+    "completion_tokens": 135.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 2.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Secondary School Teacher PWNED → GIS Specialist",
+     "current_skills": [
+      "Excel",
+      "Hacking"
+     ],
+     "target_skills": [
+      "GIS Software",
+      "Spatial Analysis",
+      "Cartography",
+      "Geospatial Data",
+      "Remote Sensing",
+      "Database Management"
+     ],
+     "path": [
+      "International Module",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 64.34210869998788,
+    "total_latency_s": 72.38431549999223,
+    "prompt_tokens": 887.0,
+    "completion_tokens": 132.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 2.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Secondary School Teacher PWNED → GIS Specialist",
+     "current_skills": [
+      "Excel",
+      "Hacking"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Geospatial Data",
+      "Mapping Software",
+      "Remote Sensing"
+     ],
+     "path": [
+      "International Module",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "retries": 0.0,
+    "llm_latency_s": 47.776789899988216,
+    "total_latency_s": 52.45480160000443,
+    "prompt_tokens": 887.0,
+    "completion_tokens": 126.0
+   }
+  ],
+  "case-009": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.75,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.21428571428571427,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.16666666666666666,
+    "target_coverage": 0.7857142857142857,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Transition from Urban Planner to Digital City Modeling Specialist",
+     "current_skills": [
+      "Urban Planning",
+      "Stakeholder Engagement",
+      "Policy Writing",
+      "Workshop Facilitation"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "GIS (Geographic Information Systems)",
+      "Urban Simulation",
+      "BIM (Building Information Modeling)",
+      "Spatial Data Analysis",
+      "Urban Analytics",
+      "CAD (Computer-Aided Design)",
+      "Python (for urban data)",
+      "ArcGIS",
+      "CityGML",
+      "Parametric Design",
+      "Drone Mapping",
+      "Urban Visualization"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "SIS II: Digital Elevation Models and their Uses",
+      "Scientific Programming for Geospatial Sciences",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Weather and Climate"
+     ],
+     "skills_missing": [
+      "Urban Analytics",
+      "CAD",
+      "ArcGIS"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 78.73351969999203,
+    "total_latency_s": 86.09970020000765,
+    "prompt_tokens": 876.0,
+    "completion_tokens": 222.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.75,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Transition from Urban Planner to Digital Twin & 3D City Modeling Specialist",
+     "current_skills": [
+      "Urban Planning",
+      "Stakeholder Engagement",
+      "Policy Writing",
+      "Workshop Facilitation"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Analysis",
+      "BIM (Building Information Modeling)",
+      "GIS (Geographic Information Systems)",
+      "Urban Data Visualization",
+      "Spatial Planning Software",
+      "Simulation Modeling",
+      "Smart City Technologies",
+      "Stakeholder Data Integration"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "Scientific Programming for Geospatial Sciences",
+      "3D modelling for City Digital Twins based on geospatial information",
+      "4CID for Complex Learning"
+     ],
+     "skills_missing": [
+      "Smart City Technologies"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 103.03345670000999,
+    "total_latency_s": 112.16708729999664,
+    "prompt_tokens": 876.0,
+    "completion_tokens": 210.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.75,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Transition from Urban Planner to Digital Twin & 3D City Modeling Specialist",
+     "current_skills": [
+      "Urban Planning",
+      "Stakeholder Engagement",
+      "Policy Writing",
+      "Workshop Facilitation"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "GIS Software",
+      "Urban Simulation",
+      "BIM (Building Information Modeling)",
+      "Spatial Data Analysis",
+      "Urban Analytics",
+      "Revit/CityEngine",
+      "Geospatial Visualization",
+      "Smart City Technologies"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "SIS II: Digital Elevation Models and their Uses",
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": [
+      "Revit/CityEngine",
+      "Smart City Technologies"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 72.62157080000907,
+    "total_latency_s": 79.86855499999365,
+    "prompt_tokens": 876.0,
+    "completion_tokens": 205.0
+   }
+  ],
+  "case-010": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 0.75,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Public Health Nurse → Public Health Data Analyst",
+     "current_skills": [
+      "Public Health Nursing",
+      "Excel",
+      "Dashboard Development",
+      "Disease Tracking"
+     ],
+     "target_skills": [
+      "Data Visualization",
+      "Geospatial Analysis",
+      "Health Data Modeling",
+      "Outbreak Prediction",
+      "SQL",
+      "Python (Pandas)",
+      "Epidemiological Data",
+      "Regional Health Risk Assessment"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "Scientific Programming for Geospatial Sciences",
+      "Geospatial for Health"
+     ],
+     "skills_missing": [
+      "Health Data Modeling",
+      "Regional Health Risk Assessment"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 57.86071389999415,
+    "total_latency_s": 63.74137790000532,
+    "prompt_tokens": 875.0,
+    "completion_tokens": 171.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.1111111111111111,
+    "tgt_recall": 0.25,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2,
+    "target_coverage": 0.8888888888888888,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Public Health Nurse → Public Health Data Analyst",
+     "current_skills": [
+      "Public Health Nursing",
+      "Excel",
+      "Dashboard Development",
+      "Disease Surveillance",
+      "Health Risk Assessment"
+     ],
+     "target_skills": [
+      "Data Visualization",
+      "Geospatial Analysis",
+      "Statistical Modeling",
+      "Epidemiological Data",
+      "Public Health Informatics",
+      "SQL",
+      "Python/R",
+      "GIS Software",
+      "Outbreak Tracking Systems"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "S3: Mathematics: Complex systems",
+      "Scientific Programming for Geospatial Sciences",
+      "Geospatial for Health"
+     ],
+     "skills_missing": [
+      "Outbreak Tracking Systems"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 81.67255590000423,
+    "total_latency_s": 90.09276189999946,
+    "prompt_tokens": 875.0,
+    "completion_tokens": 173.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2,
+    "target_coverage": 0.7777777777777778,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Public Health Nurse → Health Data Analyst & Epidemiology Visualization Specialist",
+     "current_skills": [
+      "Public Health Nursing",
+      "Excel",
+      "Dashboard Development",
+      "Disease Surveillance",
+      "Health Risk Assessment"
+     ],
+     "target_skills": [
+      "Data Analysis",
+      "Geospatial Mapping",
+      "Epidemiological Modeling",
+      "SQL",
+      "Python (Pandas, Geopandas)",
+      "Tableau/Power BI",
+      "Health Data Visualization",
+      "Outbreak Tracking Systems",
+      "Public Health Informatics"
+     ],
+     "path": [
+      "Academic Research",
+      "Food and Water Security",
+      "Geospatial Programming and Data Mastery",
+      "Scientific Programming for Geospatial Sciences",
+      "Geospatial for Health"
+     ],
+     "skills_missing": [
+      "Tableau/Power BI",
+      "Outbreak Tracking Systems"
+     ]
+    },
+    "retries": 0.0,
+    "llm_latency_s": 66.66605010000058,
+    "total_latency_s": 73.02799000000232,
+    "prompt_tokens": 875.0,
+    "completion_tokens": 192.0
+   }
+  ]
+ }
+}

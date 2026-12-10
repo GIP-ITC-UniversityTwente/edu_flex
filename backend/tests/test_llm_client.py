@@ -67,6 +67,9 @@ class HostedClientTest(unittest.TestCase):
                      "prompt_tokens=36", "completion_tokens=29"):
             self.assertIn(part, line)
         self.assertNotIn("hello", line)  # prompts are not logged
+        self.assertEqual(self.client.last_call["prompt_tokens"], 36)
+        self.assertEqual(self.client.last_call["completion_tokens"], 29)
+        self.assertTrue(self.client.last_call["ok"])
 
     def test_timeout_raises_llm_error_and_logs_failure(self):
         with mock.patch.object(llm_client.requests, "post",

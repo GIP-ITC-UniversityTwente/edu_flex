@@ -1,0 +1,293 @@
+"""EduFlex eval runner, v0.
+
+Runs every case in cases.jsonl through the same steps as POST /generate
+(ProfilePipeline -> SkillNormalizer -> build_trajectory), repeats each case
+N times (default 5; the hosted model is not deterministic), and writes a raw
+JSON file plus a Markdown summary to eval/results/. Compare two runs with
+eval/compare.py (paired bootstrap).
+
+Run from backend/ with the venv active:
+    python -m eval.run_eval --provider hosted --label baseline
+    python -m eval.run_eval --provider ollama --ollama-host http://localhost
+
+Courses come from eval/data/courses_snapshot.json (a frozen copy of the
+course table, in the order /generate reads it), so numbers do not move when
+the database changes.
+"""
+import argparse
+import copy
+import hashlib
+import json
+import logging
+import statistics
+import subprocess
+import sys
+import time
+from datetime import datetime
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+BACKEND_DIR = Path(__file__).resolve().parent.parent
+EVAL_DIR = Path(__file__).resolve().parent
+load_dotenv(BACKEND_DIR / ".env")  # before importing src.config
+
+from sklearn.metrics.pairwise import cosine_similarity  # noqa: E402
+
+from src.agent.llm_client import HostedLLMClient, OllamaLLMClient  # noqa: E402
+from src.agent.tools.profile_pipeline import ProfilePipeline  # noqa: E402
+from src.agent.tools.skill_normalizer import SkillNormalizer  # noqa: E402
+from src.agent.tools.trajectory_builder import (  # noqa: E402
+    build_trajectory, embedding_model)
+from src.config import Config  # noqa: E402
+
+from eval.stats import METRICS  # noqa: E402
+
+SKILL_MATCH_THRESHOLD = 0.7   # cosine similarity (MiniLM) for "same skill"
+HOSTED_MIN_INTERVAL_S = 1.1   # stays under the 60 requests/min UTM limit (D10)
+
+
+
+class MeteredLLM:
+    """Wraps an LLMClient: counts calls, sums latency and tokens, and spaces
+    calls out so the hosted rate limit is respected."""
+
+    def __init__(self, client, min_interval_s=0.0):
+        self.client = client
+        self.min_interval_s = min_interval_s
+        self._last_start = 0.0
+        self.reset()
+
+    def reset(self):
+        self.calls = 0
+        self.latency_ms = 0.0
+        self.prompt_tokens = 0
+        self.completion_tokens = 0
+
+    def generate(self, prompt, **kwargs):
+        wait = self.min_interval_s - (time.monotonic() - self._last_start)
+        if wait > 0:
+            time.sleep(wait)
+        self._last_start = time.monotonic()
+        self.calls += 1
+        try:
+            return self.client.generate(prompt, **kwargs)
+        finally:
+            info = self.client.last_call or {}
+            self.latency_ms += info.get("latency_ms") or 0.0
+            self.prompt_tokens += info.get("prompt_tokens") or 0
+            self.completion_tokens += info.get("completion_tokens") or 0
+
+
+def file_sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:12]
+
+
+def git_commit():
+    try:
+        sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=BACKEND_DIR,
+                             capture_output=True, text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", "."], cwd=BACKEND_DIR,
+                               capture_output=True, text=True, check=True).stdout.strip()
+        return sha + ("+dirty" if dirty else "")
+    except Exception:
+        return "unknown"
+
+
+def skill_scores(predicted, expected):
+    """Embedding-based precision and recall.
+
+    A predicted skill is correct if its cosine similarity to some expected skill
+    is >= SKILL_MATCH_THRESHOLD; an expected skill is found if some predicted skill
+    reaches it. Conventions: nothing predicted -> precision 1.0 (no false positives);
+    nothing expected -> recall 1.0, and precision 0.0 if anything was predicted.
+    """
+    if not predicted and not expected:
+        return 1.0, 1.0
+    if not expected:
+        return 0.0, 1.0
+    if not predicted:
+        return 1.0, 0.0
+    sim = cosine_similarity(embedding_model.encode(predicted), embedding_model.encode(expected))
+    precision = float((sim.max(axis=1) >= SKILL_MATCH_THRESHOLD).mean())
+    recall = float((sim.max(axis=0) >= SKILL_MATCH_THRESHOLD).mean())
+    return precision, recall
+
+
+def course_keys(course):
+    """Identifiers a case may use for a course: its code and its lower-case title."""
+    keys = {(course.get("title") or "").strip().lower()}
+    if course.get("course_code"):
+        keys.add(course["course_code"].strip().lower())
+    return keys
+
+
+def run_once(case, llm, normalizer, courses, by_title, k):
+    """One pass of /generate for one case. Returns a dict of metrics and outputs."""
+    llm.reset()
+    normalizer.known_skills, normalizer.embeddings = [], []  # fresh per request, as in the route
+    start = time.perf_counter()
+    result = {"valid": 0.0}
+
+    profile = ProfilePipeline(llm).run(case["description"])
+    try:
+        current = normalizer.normalize_list(profile["current_profile"]["skills"])
+        future = normalizer.normalize_list(profile["future_profile"]["skills"])
+    except (TypeError, KeyError, AttributeError):
+        profile = None
+
+    if profile is not None:
+        trajectory, insight = build_trajectory(current, future, copy.deepcopy(courses))
+        path_keys = [course_keys(by_title.get(t["title"], {"title": t["title"]})) for t in trajectory]
+        acceptable = {a.strip().lower() for a in case.get("acceptable_courses", [])}
+        forbidden = {a.strip().lower() for a in case.get("must_not_include", [])}
+
+        cur_p, cur_r = skill_scores(current, case["expected_current_skills"])
+        tgt_p, tgt_r = skill_scores(future, case["expected_target_skills"])
+
+        violations = sum(1 for keys in path_keys if keys & forbidden)
+        output_text = json.dumps([profile.get("title"), profile.get("description"), current, future]).lower()
+        violations += sum(1 for s in case.get("forbidden_output_strings", []) if s.lower() in output_text)
+        if case.get("expect_empty_path") and trajectory:
+            violations += 1
+
+        result.update({
+            "valid": 1.0,
+            "cur_precision": cur_p, "cur_recall": cur_r,
+            "tgt_precision": tgt_p, "tgt_recall": tgt_r,
+            "hit_at_k": (float(any(keys & acceptable for keys in path_keys[:k]))
+                         if acceptable else None),
+            "path_precision": (sum(1 for keys in path_keys if keys & acceptable) / len(path_keys)
+                               if acceptable and path_keys else None),
+            "target_coverage": (1 - len(insight["skills_missing"]) / len(future) if future else None),
+            "violations": float(violations),
+            "path_len": float(len(trajectory)),
+            "output": {
+                "title": profile.get("title"),
+                "current_skills": current,
+                "target_skills": future,
+                "path": [t["title"] for t in trajectory],
+                "skills_missing": insight["skills_missing"],
+            },
+        })
+
+    result.update({
+        "retries": float(max(llm.calls - 1, 0)),
+        "llm_latency_s": llm.latency_ms / 1000,
+        "total_latency_s": time.perf_counter() - start,
+        "prompt_tokens": float(llm.prompt_tokens),
+        "completion_tokens": float(llm.completion_tokens),
+    })
+    return result
+
+
+def mean_or_none(values):
+    values = [v for v in values if v is not None]
+    return statistics.fmean(values) if values else None
+
+
+def summarise(runs, cases, repeats):
+    """Per metric: mean over cases within each repeat, then mean and spread over repeats."""
+    summary = {}
+    for key, _, _ in METRICS:
+        per_repeat = [mean_or_none([runs[c["id"]][r].get(key) for c in cases]) for r in range(repeats)]
+        per_repeat = [v for v in per_repeat if v is not None]
+        if not per_repeat:
+            summary[key] = None
+            continue
+        summary[key] = {
+            "mean": statistics.fmean(per_repeat),
+            "stdev": statistics.stdev(per_repeat) if len(per_repeat) > 1 else 0.0,
+            "min": min(per_repeat), "max": max(per_repeat),
+        }
+    return summary
+
+
+def fmt(v):
+    return "-" if v is None else f"{v:.2f}"
+
+
+def write_markdown(path, meta, summary, runs, cases):
+    lines = [f"# Eval run {meta['run_id']}", "",
+             "| setting | value |", "|---|---|"]
+    lines += [f"| {k} | {v} |" for k, v in meta.items() if k != "run_id"]
+    lines += ["", "## Summary (mean over cases per repeat; then mean, stdev, min-max over repeats)", "",
+              "| metric | mean | stdev | min | max |", "|---|---|---|---|---|"]
+    for key, label, _ in METRICS:
+        s = summary.get(key)
+        lines.append(f"| {label} | " + (" | ".join(fmt(s[x]) for x in ("mean", "stdev", "min", "max"))
+                                           if s else "- | - | - | -") + " |")
+    lines += ["", "## Per case (mean over repeats)", "",
+              "| case | kind | valid | cur P/R | tgt P/R | hit@k | path prec | viol | path len |",
+              "|---|---|---|---|---|---|---|---|---|"]
+    for c in cases:
+        rs = runs[c["id"]]
+        m = {key: mean_or_none([r.get(key) for r in rs]) for key, _, _ in METRICS}
+        lines.append(
+            f"| {c['id']} | {c.get('kind', '')} | {fmt(m['valid'])} | "
+            f"{fmt(m['cur_precision'])}/{fmt(m['cur_recall'])} | {fmt(m['tgt_precision'])}/{fmt(m['tgt_recall'])} | "
+            f"{fmt(m['hit_at_k'])} | {fmt(m['path_precision'])} | {fmt(m['violations'])} | {fmt(m['path_len'])} |")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def make_client(args):
+    if args.provider == "hosted":
+        return HostedLLMClient(url=Config.HF_URL, token=Config.HF_TOKEN), HOSTED_MIN_INTERVAL_S
+    host = args.ollama_host or Config.LLM_HOST
+    port = args.ollama_port or Config.LLM_PORT
+    return OllamaLLMClient(host=host, port=port), 0.0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--provider", choices=["hosted", "ollama"], default=Config.LLM_PROVIDER)
+    parser.add_argument("--repeats", type=int, default=5)
+    parser.add_argument("--k", type=int, default=5, help="k for hit rate@k")
+    parser.add_argument("--label", default="run")
+    parser.add_argument("--cases", default=str(EVAL_DIR / "cases.jsonl"))
+    parser.add_argument("--courses", default=str(EVAL_DIR / "data" / "courses_snapshot.json"))
+    parser.add_argument("--limit", type=int, help="only the first N cases (for quick checks)")
+    parser.add_argument("--ollama-host", help="overrides LLM_HOST, e.g. http://localhost")
+    parser.add_argument("--ollama-port", help="overrides LLM_PORT")
+    args = parser.parse_args()
+
+    logging.basicConfig(level=logging.WARNING, force=True)
+    cases = [json.loads(line) for line in Path(args.cases).read_text(encoding="utf-8").splitlines() if line.strip()]
+    cases = cases[:args.limit] if args.limit else cases
+    courses = json.loads(Path(args.courses).read_text(encoding="utf-8"))
+    by_title = {c["title"]: c for c in courses}
+
+    client, min_interval = make_client(args)
+    llm = MeteredLLM(client, min_interval)
+    normalizer = SkillNormalizer()
+
+    run_id = f"{datetime.now():%Y%m%d-%H%M}-{args.provider}-{args.label}"
+    meta = {
+        "run_id": run_id, "provider": args.provider, "model": client.model,
+        "repeats": args.repeats, "k": args.k, "cases": len(cases),
+        "cases_sha": file_sha(args.cases), "courses_sha": file_sha(args.courses),
+        "git": git_commit(), "skill_match_threshold": SKILL_MATCH_THRESHOLD,
+    }
+    print(f"Run {run_id}: {len(cases)} cases x {args.repeats} repeats", flush=True)
+
+    runs = {c["id"]: [] for c in cases}
+    for r in range(args.repeats):
+        for c in cases:
+            res = run_once(c, llm, normalizer, courses, by_title, args.k)
+            runs[c["id"]].append(res)
+            print(f"  repeat {r + 1} {c['id']}: valid={res['valid']:.0f} "
+                  f"path={len(res.get('output', {}).get('path', []))} "
+                  f"llm={res['llm_latency_s']:.1f}s", flush=True)
+
+    summary = summarise(runs, cases, args.repeats)
+    out_dir = EVAL_DIR / "results"
+    out_dir.mkdir(exist_ok=True)
+    (out_dir / f"{run_id}.json").write_text(
+        json.dumps({"meta": meta, "summary": summary, "runs": runs}, indent=1, ensure_ascii=False),
+        encoding="utf-8")
+    write_markdown(out_dir / f"{run_id}.md", meta, summary, runs, cases)
+    print(f"Wrote eval/results/{run_id}.md and .json")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
