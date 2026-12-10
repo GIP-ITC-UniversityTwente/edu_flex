@@ -17,6 +17,8 @@ from src.agent.tools.skill_normalizer import SkillNormalizer
 from src.store.user import get_user_by_id
 from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
+from src.tracing import get_tracer, set_attrs, set_content
+from opentelemetry.trace import Status, StatusCode
 
 routes_bp = Blueprint('routes_bp', __name__)
 
@@ -24,64 +26,98 @@ routes_bp = Blueprint('routes_bp', __name__)
 @routes_bp.route('/generate', methods=['POST'])
 @limiter.limit("20 per minute")
 def generate_trajectory():
-    """Sends a user query to an agent under an existing tracking session ID."""
-    data = request.get_json() or {}
-    user_description = data.get('description')
+    """Sends a user query to an agent under an existing tracking session ID.
 
-    if not user_description:
-        return jsonify({"error": "Missing 'message'"}), 400
+    Traced as one `generate` span with a child per step (see src/tracing.py).
+    """
+    tracer = get_tracer()
+    with tracer.start_as_current_span("generate") as span:
+        data = request.get_json() or {}
+        user_description = data.get('description')
 
-    # 1. Store User Message in Db
-    user_chat = ChatMessage(
-        role='user', content=user_description
-    )
-    db.session.add(user_chat)
-    db.session.commit()
+        if not user_description:
+            set_attrs(span, **{"eduflex.outcome": "bad_request"})
+            return jsonify({"error": "Missing 'message'"}), 400
 
-    # 2. Run Agent Executor
-    try:
-        llm = get_llm_client()
-        pipeline = ProfilePipeline(llm)
-        normalizer = SkillNormalizer()
+        set_attrs(span, **{"eduflex.input_chars": len(user_description)})
+        set_content(span, "eduflex.input", user_description)
 
-        profile = pipeline.run(user_description)
-        if profile:
-            title = profile.get("title", "")
-            description = profile.get("description", "")
-            current = normalizer.normalize_list(
-                profile["current_profile"]["skills"])
-            future = normalizer.normalize_list(
-                profile["future_profile"]["skills"])
+        # 1. Store User Message in Db
+        with tracer.start_as_current_span("db.save_message"):
+            user_chat = ChatMessage(
+                role='user', content=user_description
+            )
+            db.session.add(user_chat)
+            db.session.commit()
 
-            courses = Course.query.order_by(Course.created_at.asc()).all()
-            courses = [course.to_dict() for course in courses]
+        # 2. Run Agent Executor
+        try:
+            llm = get_llm_client()
+            pipeline = ProfilePipeline(llm)
+            normalizer = SkillNormalizer()
 
-            trajectory, insight = build_trajectory(current, future, courses)
+            profile = pipeline.run(user_description)
+            if profile:
+                title = profile.get("title", "")
+                description = profile.get("description", "")
+                with tracer.start_as_current_span("skills.normalize") as step:
+                    current = normalizer.normalize_list(
+                        profile["current_profile"]["skills"])
+                    future = normalizer.normalize_list(
+                        profile["future_profile"]["skills"])
+                    set_attrs(step, **{
+                        "eduflex.current_skills": len(current),
+                        "eduflex.target_skills": len(future),
+                    })
 
-            agent_response = {
-                "title": title,
-                "description": description,
-                "current_skills": current,
-                "target_skills": future,
-                "trajectory": trajectory,
-                "skills_covered": insight["skills_covered"],
-                "skills_missing": insight.get("skills_missing", [])
-            }
-        else:
-            return jsonify({"msg": "Failed to generate the profile"}), 500
+                with tracer.start_as_current_span("courses.load") as step:
+                    courses = Course.query.order_by(Course.created_at.asc()).all()
+                    courses = [course.to_dict() for course in courses]
+                    set_attrs(step, **{"eduflex.courses": len(courses)})
 
-    except Exception as e:
-        traceback.print_exc()
-        print(e)
-        return jsonify({"msg": f"Agent failed to generate the profile"}), 500
+                with tracer.start_as_current_span("path.build") as step:
+                    trajectory, insight = build_trajectory(current, future, courses)
+                    set_attrs(step, **{
+                        "eduflex.path_length": len(trajectory),
+                        "eduflex.skills_covered": len(insight["skills_covered"]),
+                        "eduflex.skills_missing": len(insight.get("skills_missing", [])),
+                    })
 
-    # 3. Save Assistant Response in PostgreSQL
-    assistant_chat = ChatMessage(
-        role='assistant', content=json.dumps(agent_response))
-    db.session.add(assistant_chat)
-    db.session.commit()
+                agent_response = {
+                    "title": title,
+                    "description": description,
+                    "current_skills": current,
+                    "target_skills": future,
+                    "trajectory": trajectory,
+                    "skills_covered": insight["skills_covered"],
+                    "skills_missing": insight.get("skills_missing", [])
+                }
+            else:
+                set_attrs(span, **{"eduflex.outcome": "profile_failed"})
+                span.set_status(Status(StatusCode.ERROR, "profile extraction failed"))
+                return jsonify({"msg": "Failed to generate the profile"}), 500
 
-    return jsonify(agent_response), 200
+        except Exception as e:
+            traceback.print_exc()
+            print(e)
+            set_attrs(span, **{"eduflex.outcome": "error"})
+            span.record_exception(e)
+            span.set_status(Status(StatusCode.ERROR, type(e).__name__))
+            return jsonify({"msg": f"Agent failed to generate the profile"}), 500
+
+        # 3. Save Assistant Response in PostgreSQL
+        with tracer.start_as_current_span("db.save_message"):
+            assistant_chat = ChatMessage(
+                role='assistant', content=json.dumps(agent_response))
+            db.session.add(assistant_chat)
+            db.session.commit()
+
+        set_attrs(span, **{
+            "eduflex.outcome": "ok",
+            "eduflex.path_length": len(trajectory),
+        })
+        set_content(span, "eduflex.output", json.dumps(agent_response))
+        return jsonify(agent_response), 200
 
 
 @routes_bp.route('/generate/skills', methods=['POST'])

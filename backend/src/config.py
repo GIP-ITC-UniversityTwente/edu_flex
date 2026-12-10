@@ -74,6 +74,13 @@ class Config:
     TRUST_PROXY_HEADERS = os.environ.get(
         "TRUST_PROXY_HEADERS", "false").lower() == "true"
 
+    # Tracing (F10, src/tracing.py): "log" (default), "otlp" or "none".
+    # For otlp, the standard OTEL_EXPORTER_OTLP_ENDPOINT / _HEADERS apply.
+    TRACING_EXPORTER = os.environ.get("TRACING_EXPORTER", "log")
+    # Learner text, prompts and replies in spans: personal data, off by default
+    TRACE_CONTENT = os.environ.get("TRACE_CONTENT", "false").lower() == "true"
+    OTEL_SERVICE_NAME = os.environ.get("OTEL_SERVICE_NAME", "eduflex-backend")
+
     # One-time exchange code TTL. Short-lived on purpose: the code only
     # needs to survive the redirect round trip.
     EXCHANGE_CODE_TTL_SECONDS = int(

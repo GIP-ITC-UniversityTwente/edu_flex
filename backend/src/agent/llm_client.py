@@ -2,8 +2,8 @@
 
 Pick a backend with `get_llm_client()`, which reads `LLM_PROVIDER` from the
 config ("hosted" by default, or "ollama"). Every call logs provider, model,
-latency and token usage. Prompts and responses are not logged, because they
-can contain learner text.
+latency and token usage and is traced as an `llm.generate` span (src/tracing.py).
+Prompts and responses are not logged, because they can contain learner text.
 """
 import logging
 import re
@@ -13,6 +13,7 @@ from abc import ABC, abstractmethod
 import requests
 
 from src.config import Config
+from src.tracing import get_tracer, set_attrs, set_content
 
 logger = logging.getLogger(__name__)
 
@@ -39,29 +40,45 @@ class LLMClient(ABC):
     def generate(self, prompt, temperature=DEFAULT_TEMPERATURE):
         """Send a prompt and return the model's text (or None if the reply is empty).
 
-        Raises LLMError on timeout or HTTP/transport failure.
+        Raises LLMError on timeout or HTTP/transport failure. Each call is one
+        `llm.generate` span (gen_ai attributes; text only with TRACE_CONTENT).
         """
-        start = time.perf_counter()
-        usage = {}
-        ok = False
-        try:
-            text, usage = self._generate(prompt, temperature)
-            ok = True
-            return text
-        finally:
-            latency_ms = (time.perf_counter() - start) * 1000
-            self.last_call = {
-                "ok": ok,
-                "latency_ms": latency_ms,
-                "prompt_tokens": usage.get("prompt_tokens"),
-                "completion_tokens": usage.get("completion_tokens"),
-            }
-            logger.info(
-                "LLM call provider=%s model=%s ok=%s latency_ms=%.0f "
-                "prompt_tokens=%s completion_tokens=%s",
-                self.provider, self.model, ok, latency_ms,
-                usage.get("prompt_tokens"), usage.get("completion_tokens"),
-            )
+        with get_tracer().start_as_current_span("llm.generate") as span:
+            set_attrs(span, **{
+                "gen_ai.operation.name": "chat",
+                "gen_ai.system": self.provider,
+                "gen_ai.request.model": self.model,
+                "gen_ai.request.temperature": temperature,
+            })
+            set_content(span, "gen_ai.prompt", prompt)
+            start = time.perf_counter()
+            usage = {}
+            text = None
+            ok = False
+            try:
+                text, usage = self._generate(prompt, temperature)
+                ok = True
+                return text
+            finally:
+                latency_ms = (time.perf_counter() - start) * 1000
+                self.last_call = {
+                    "ok": ok,
+                    "latency_ms": latency_ms,
+                    "prompt_tokens": usage.get("prompt_tokens"),
+                    "completion_tokens": usage.get("completion_tokens"),
+                }
+                set_attrs(span, **{
+                    "gen_ai.usage.input_tokens": usage.get("prompt_tokens"),
+                    "gen_ai.usage.output_tokens": usage.get("completion_tokens"),
+                    "eduflex.reply_empty": ok and not text,
+                })
+                set_content(span, "gen_ai.completion", text)
+                logger.info(
+                    "LLM call provider=%s model=%s ok=%s latency_ms=%.0f "
+                    "prompt_tokens=%s completion_tokens=%s",
+                    self.provider, self.model, ok, latency_ms,
+                    usage.get("prompt_tokens"), usage.get("completion_tokens"),
+                )
 
     @abstractmethod
     def _generate(self, prompt, temperature):

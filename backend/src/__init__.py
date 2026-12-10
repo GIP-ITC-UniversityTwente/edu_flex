@@ -14,6 +14,10 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
 
+    # Spans for /generate and LLM calls (F10); before the fork under --preload
+    from src.tracing import init_tracing
+    init_tracing()
+
     JWTManager(app)
 
     CORS(app,

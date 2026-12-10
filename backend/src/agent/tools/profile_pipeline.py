@@ -1,7 +1,10 @@
 import logging
 
+from opentelemetry.trace import Status, StatusCode
+
 from src.agent.prompts import PROFILE_PROMPT
 from src.agent.schemas import parse_profile
+from src.tracing import get_tracer, set_attrs
 
 logging.basicConfig(
     level=logging.INFO,
@@ -31,7 +34,23 @@ class ProfilePipeline:
         self.last_errors = []
 
     def run(self, user_text):
-        """Return the validated profile as a dict, or None if every attempt failed."""
+        """Return the validated profile as a dict, or None if every attempt failed.
+
+        Traced as a `profile_extraction` span; each attempt is a child `llm.generate`.
+        """
+        with get_tracer().start_as_current_span("profile_extraction") as span:
+            profile = self._run(user_text)
+            set_attrs(span, **{
+                "eduflex.ok": profile is not None,
+                "eduflex.attempts": len(self.last_errors) + (profile is not None),
+                "eduflex.retries": self.last_retries,
+                "eduflex.failed_attempts": len(self.last_errors),
+            })
+            if profile is None:
+                span.set_status(Status(StatusCode.ERROR, "profile extraction failed"))
+            return profile
+
+    def _run(self, user_text):
         base_prompt = PROFILE_PROMPT.replace("{user_input}", user_text)
         prompt = base_prompt
         self.last_retries = 0
