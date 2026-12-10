@@ -43,5 +43,9 @@ USER appuser
 # Expose the production port
 EXPOSE 5001
 
-# Run the application using Gunicorn
-CMD ["gunicorn", "--bind", "0.0.0.0:5001", "--workers", "4", "--threads", "2", "app:app"]
+# Run the application using Gunicorn.
+# --preload builds the app (and loads the embedding model) once in the master
+# process; the 4 workers are forked from it and share the model weights instead
+# of loading 4 copies (F12). Nothing may run model inference or open a database
+# connection at startup, because those would then be shared across the fork.
+CMD ["gunicorn", "--bind", "0.0.0.0:5001", "--workers", "4", "--threads", "2", "--preload", "app:app"]

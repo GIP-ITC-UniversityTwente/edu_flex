@@ -5,6 +5,9 @@ services:
       container_name: ollama_api
       env_file:
         - .env
+      environment:
+        # Shared rate-limit counts for all Gunicorn workers (F12); overrides .env
+        - RATELIMIT_STORAGE_URI=redis://redis:6379/0
       restart: unless-stopped
       ports:
         - "5001:5001"
@@ -12,8 +15,17 @@ services:
        - "./:/app"
       depends_on:
         - ollama
+        - redis
       networks:
         - ollama_net
+  redis:
+    # Rate-limit counters only; not published on the host, no persistence needed
+    image: redis:7-alpine
+    container_name: eduflex_redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    networks:
+      - ollama_net
   ollama:
     image: ollama/ollama:latest
     container_name: ollama
