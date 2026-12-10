@@ -15,7 +15,7 @@ from pathlib import Path
 
 from eval.stats import METRICS, case_values, paired_bootstrap, verdict
 
-CHECK_KEYS = ("cases_sha", "courses_sha", "k", "skill_match_threshold")
+CHECK_KEYS = ("suite", "cases_sha", "courses_sha", "k", "skill_match_threshold")
 
 
 def fmt(v, signed=False):
@@ -39,7 +39,7 @@ def compare(path_a, path_b, n_boot=10000, seed=0):
 
     lines = [f"# Compare {meta_a['run_id']} (A) vs {meta_b['run_id']} (B)", "",
              "| | A | B |", "|---|---|---|"]
-    for k in ("provider", "model", "repeats", "cases", "git", "cases_sha", "courses_sha"):
+    for k in ("suite", "provider", "model", "repeats", "cases", "git", "cases_sha", "courses_sha"):
         lines.append(f"| {k} | {meta_a.get(k)} | {meta_b.get(k)} |")
     if warnings:
         lines += ["", "**Warnings:** " + "; ".join(warnings) + ". Differences may come from the "
@@ -48,7 +48,9 @@ def compare(path_a, path_b, n_boot=10000, seed=0):
               "95% interval for B - A. Each case weighs the same.", "",
               "| metric | A | B | B - A | 95% CI | verdict |", "|---|---|---|---|---|---|"]
 
-    for key, label, higher_is_better in METRICS:
+    # A result may carry its own metric list (e.g. the skill-suggestion eval); default: main eval.
+    metrics = meta_a.get("metrics") or METRICS
+    for key, label, higher_is_better in metrics:
         res = paired_bootstrap(case_values(runs_a, key), case_values(runs_b, key),
                                n_boot=n_boot, seed=seed)
         if res is None:

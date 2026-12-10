@@ -188,10 +188,10 @@ def mean_or_none(values):
     return statistics.fmean(values) if values else None
 
 
-def summarise(runs, cases, repeats):
+def summarise(runs, cases, repeats, metrics=METRICS):
     """Per metric: mean over cases within each repeat, then mean and spread over repeats."""
     summary = {}
-    for key, _, _ in METRICS:
+    for key, _, _ in metrics:
         per_repeat = [mean_or_none([runs[c["id"]][r].get(key) for c in cases]) for r in range(repeats)]
         per_repeat = [v for v in per_repeat if v is not None]
         if not per_repeat:
