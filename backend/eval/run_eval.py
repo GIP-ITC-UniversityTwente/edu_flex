@@ -129,7 +129,8 @@ def run_once(case, llm, normalizer, courses, by_title, k):
     start = time.perf_counter()
     result = {"valid": 0.0}
 
-    profile = ProfilePipeline(llm).run(case["description"])
+    pipeline = ProfilePipeline(llm)
+    profile = pipeline.run(case["description"])
     try:
         current = normalizer.normalize_list(profile["current_profile"]["skills"])
         future = normalizer.normalize_list(profile["future_profile"]["skills"])
@@ -172,6 +173,7 @@ def run_once(case, llm, normalizer, courses, by_title, k):
         })
 
     result.update({
+        "profile_errors": pipeline.last_errors,
         "retries": float(max(llm.calls - 1, 0)),
         "llm_latency_s": llm.latency_ms / 1000,
         "total_latency_s": time.perf_counter() - start,

@@ -10,6 +10,7 @@ numpy~=1.26
 sentence-transformers~=2.7
 scikit-learn~=1.5
 requests~=2.32
+pydantic>=2.7,<3
 
 python-dotenv>=1.0
 gunicorn==22.0.0

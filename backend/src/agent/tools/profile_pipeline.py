@@ -1,54 +1,60 @@
-import json
-from src.agent.prompts import PROFILE_PROMPT
 import logging
+
+from src.agent.prompts import PROFILE_PROMPT
+from src.agent.schemas import parse_profile
 
 logging.basicConfig(
     level=logging.INFO,
     format="[%(asctime)s] %(levelname)s in %(module)s: %(message)s"
 )
 
+# Appended to the original prompt when the previous reply failed validation.
+# The previous reply itself is not echoed back: it may carry injected text.
+RETRY_SUFFIX = """
+
+Your previous reply could not be used: {error}
+Reply again with ONLY valid JSON in exactly the schema above. No markdown, no commentary."""
+
 
 class ProfilePipeline:
+    """Free text -> validated profile dict (see src/agent/schemas.ProfileOutput).
 
-    def __init__(self, llm):
+    Each reply is parsed and validated. On failure the prompt is sent again with
+    the validation error appended, up to `retries` more times. After run():
+    last_retries = number of extra LLM calls, last_errors = one message per failed attempt.
+    """
+
+    def __init__(self, llm, retries=2):
         self.llm = llm
-
-    def safe_json_loads(self, text):
-        """
-        Safely parse a JSON string returned by the llm
-        """
-        if not text:
-            return
-        try:
-            return json.loads(text)
-        except json.JSONDecodeError as e:
-            logging.error("JSON ERROR: %s", e)
-            logging.error("RAW RESPONSE:\n%s", text[:500])
-            return None
-
-    def generate_with_retry(self, prompt, retries=2):
-        """
-        Send a prompt to the llm with automatic retries
-        """
-        for attempt in range(retries + 1):
-            try:
-                logging.info("Sending prompt to LLM...")
-                response = self.llm.generate(prompt)
-                logging.info("LLM responded")
-                parsed = self.safe_json_loads(response)
-                if parsed is not None and isinstance(parsed, dict):
-                    return parsed
-            except Exception as e:
-                logging.error("LLM ERROR: %s", e)
-            if attempt < retries:
-                logging.info(
-                    "Retrying (attempt %d/%d)...", attempt + 2, retries + 1)
-        return None
+        self.retries = retries
+        self.last_retries = 0
+        self.last_errors = []
 
     def run(self, user_text):
-        """
-        Method to process raw user text, construct a prompt and sent it to the LLM
-        """
-        prompt = PROFILE_PROMPT.replace("{user_input}", user_text)
-        response = self.generate_with_retry(prompt)
-        return response
+        """Return the validated profile as a dict, or None if every attempt failed."""
+        base_prompt = PROFILE_PROMPT.replace("{user_input}", user_text)
+        prompt = base_prompt
+        self.last_retries = 0
+        self.last_errors = []
+
+        for attempt in range(1, self.retries + 2):
+            if attempt > 1:
+                self.last_retries += 1
+                logging.info("Retrying profile extraction (attempt %d/%d)", attempt, self.retries + 1)
+            try:
+                text = self.llm.generate(prompt)
+            except Exception as e:  # LLMError or unexpected client failure: retry the same prompt
+                logging.error("LLM ERROR: %s", e)
+                self.last_errors.append(f"LLM error: {e}")
+                continue
+
+            profile, error = parse_profile(text)
+            if profile is not None:
+                return profile.model_dump()
+
+            logging.warning("Profile output invalid (attempt %d/%d): %s", attempt, self.retries + 1, error)
+            self.last_errors.append(error)
+            prompt = base_prompt + RETRY_SUFFIX.format(error=error)
+
+        logging.error("Profile extraction failed after %d attempts", self.retries + 1)
+        return None
