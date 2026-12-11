@@ -49,7 +49,8 @@ def prereq_satisfied_check(prereq_group, user_skills, user_emb, threshold, cours
     return True
 
 
-def build_trajectory(current_skills, target_skills, courses, threshold=0.75, coverage_threshold=0.65):
+def build_trajectory(current_skills, target_skills, courses, threshold=0.75, coverage_threshold=0.65,
+                     chain_prereqs=True, max_bridges=2, pick="first"):
     """
     Builds a recommended course trajectory from current_skills to target_skills.
     Returns:
@@ -57,6 +58,15 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
         insight: dict with:
             - "skills_covered": list of target skills achieved
             - "skills_missing": list of target skills not covered
+
+    The builder walks `courses` in the given order and takes the first course whose
+    prerequisites are met and that teaches a missing target skill. With
+    chain_prereqs, a locked course that teaches a missing skill is taken too when at
+    most max_bridges open courses teach its unmet prerequisites; those bridge
+    courses come first in the path. Chaining is on by default since baseline-v8
+    (2026-12-11); chain_prereqs=False gives the old first-fit builder.
+    pick="max-cover" takes, among all eligible courses, the one that covers the
+    most missing skills instead of the first (ties keep the given order).
     """
 
     # Academic_year for the url of the courses
@@ -98,90 +108,156 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
     missing_emb = encode(
         missing_skills, cache=False) if missing_skills else None
 
+    def unlocked(course, skills, emb):
+        """Any non-empty prerequisite group satisfied (no groups: always)."""
+        groups = course.get("prerequisite_skills", [])
+        if not groups:
+            return True
+        return any(group and prereq_satisfied_check(group, skills, emb, threshold, course_titles)
+                   for group in groups)
+
+    def find_bridges(locked):
+        """Open, unvisited courses (in offered order) that teach the unmet items of one
+        prerequisite group of `locked`, fewest first; None if no group can be bridged
+        with at most max_bridges courses."""
+        best = None
+        for group in locked.get("prerequisite_skills", []):
+            if not group:
+                continue
+            bridges = []
+            for item in group:
+                if not item:
+                    continue
+                is_course_ref = is_course_code(item) or item.lower() in course_titles
+                if is_course_ref:
+                    if item in user_skills:
+                        continue
+                    bridges = None  # a named course must be taken itself; not bridged
+                    break
+                item_emb = encode([item])
+                if user_emb is not None and cosine_similarity(item_emb, user_emb)[0].max() >= threshold:
+                    continue
+                if any(cosine_similarity(item_emb, b["gained_emb"])[0].max() >= threshold for b in bridges):
+                    continue
+                found = None
+                for cand in courses:
+                    if (cand is locked or cand["title"] in visited_courses or cand.get("gained_emb") is None
+                            or cand["gained_emb"].size == 0):
+                        continue
+                    if cosine_similarity(item_emb, cand["gained_emb"])[0].max() < threshold:
+                        continue
+                    if unlocked(cand, user_skills, user_emb):
+                        found = cand
+                        break
+                if found is None:
+                    bridges = None
+                    break
+                bridges.append(found)
+            if bridges is None or len(bridges) > max_bridges:
+                continue
+            after = list(user_skills) + [s for b in bridges for s in b.get("skills_gained", [])
+                                         if s not in user_skills]
+            if not prereq_satisfied_check(group, after, encode(after, cache=False), threshold, course_titles):
+                continue
+            if best is None or len(bridges) < len(best):
+                best = bridges
+        return best
+
+    def take(course, sim_matrix):
+        """Append course to the path, learn its skills, recompute what is missing."""
+        nonlocal user_emb, target_emb, missing_skills, missing_emb
+        covered_missing_skills = [missing_skills[j] for i in range(len(course.get(
+            "skills_gained", []))) for j in range(len(missing_skills)) if sim_matrix[i][j] >= coverage_threshold]
+        covered_missing_skills = list(set(covered_missing_skills))
+        skills_covered.extend(covered_missing_skills)
+
+        trajectory.append({
+            "title": course["title"],
+            "description": course.get("content", ""),
+            "aim": course.get("aim", ""),
+            "skills_gained": course.get("skills_gained", []),
+            "covered_skills": covered_missing_skills,
+            "credits": course.get("credits"),
+            "duration": extract_numeric(course.get('credits')) * 28,
+            "url": course.get("url", f"https://utwente.osiris-student.nl/onderwijscatalogus/extern/cursus?cursuscode={course.get('course_code')}&collegejaar={academic_year}")
+        })
+        visited_courses.add(course["title"])
+
+        # Update user skills
+        for skill in course.get("skills_gained", []):
+            if skill not in user_skills:
+                user_skills.append(skill)
+
+        # Recompute embeddings after skill update
+        user_emb = encode(
+            user_skills, cache=False) if user_skills else None
+        target_emb = encode(
+            target_skills_clean, cache=False) if target_skills_clean else None
+
+        # Recalculate missing skills
+        has_skills = len(user_skills) > 0 and len(
+            target_skills_clean) > 0
+        if has_skills:
+            sim = cosine_similarity(target_emb, user_emb)
+            missing_skills = [target_skills_clean[i] for i in range(
+                len(target_skills_clean)) if sim[i].max() < coverage_threshold]
+        else:
+            missing_skills = target_skills_clean.copy()
+
+        missing_emb = encode(
+            missing_skills, cache=False) if missing_skills else None
+
+    def missing_sim(course):
+        """Similarity of the course's skills to the missing skills, or None if it teaches none."""
+        gained_emb = course.get("gained_emb")
+        if gained_emb is None or gained_emb.size == 0 or len(missing_skills) == 0:
+            return None
+        sim_matrix = cosine_similarity(gained_emb, missing_emb)
+        return sim_matrix if np.any(sim_matrix >= coverage_threshold) else None
+
     # Main loop: keep adding courses as long as there are missing skills
     skills_covered = []
     progress = True
     while missing_skills and progress:
         progress = False
+        chosen, chosen_count = None, 0
         for course in courses:
-            course_id = course["title"]
-            if course_id in visited_courses:
+            if course["title"] in visited_courses:
                 continue
 
-            # Check if prerequisites for this course are satisfied
-            prereq_groups_raw = course.get("prerequisite_skills", [])
-            if not prereq_groups_raw:
-                prereq_satisfied = True
-            else:
-                prereq_satisfied = False
+            bridges = []
+            if not unlocked(course, user_skills, user_emb):
+                # Prerequisite chaining (default): bridge a relevant locked course
+                if not chain_prereqs or missing_sim(course) is None:
+                    continue
+                bridges = find_bridges(course)
+                if not bridges:
+                    continue
 
-                # Any group satisfied is enough
-                for group in prereq_groups_raw:
-                    if not group:
-                        continue
-                    if prereq_satisfied_check(group, user_skills, user_emb, threshold, course_titles):
-                        prereq_satisfied = True
-                        break
-
-            if not prereq_satisfied:
+            sim_matrix = missing_sim(course)
+            if sim_matrix is None:
                 continue
 
-            # Check if course teaches any missing skills
-            gained_emb = course.get("gained_emb")
-            if gained_emb is None:
-                teaches_missing = False
-            else:
-                if gained_emb.size == 0 or len(missing_skills) == 0:
-                    teaches_missing = False
-                else:
-                    sim_matrix = cosine_similarity(gained_emb, missing_emb)
-                    teaches_missing = np.any(sim_matrix >= coverage_threshold)
+            if pick == "first":
+                chosen = (course, bridges, sim_matrix)
+                break
+            # pick == "max-cover": most missing skills covered; ties keep the offered order
+            count = int(np.any(sim_matrix >= coverage_threshold, axis=0).sum())
+            if count > chosen_count:
+                chosen, chosen_count = (course, bridges, sim_matrix), count
 
-            if teaches_missing:
-                # Add course to trajectory
-                covered_missing_skills = [missing_skills[j] for i in range(len(course.get(
-                    "skills_gained", []))) for j in range(len(missing_skills)) if sim_matrix[i][j] >= coverage_threshold]
-                covered_missing_skills = list(set(covered_missing_skills))
-                skills_covered.extend(covered_missing_skills)
-
-                trajectory.append({
-                    "title": course["title"],
-                    "description": course.get("content", ""),
-                    "aim": course.get("aim", ""),
-                    "skills_gained": course.get("skills_gained", []),
-                    "covered_skills": covered_missing_skills,
-                    "credits": course.get("credits"),
-                    "duration": extract_numeric(course.get('credits')) * 28,
-                    "url": course.get("url", f"https://utwente.osiris-student.nl/onderwijscatalogus/extern/cursus?cursuscode={course.get('course_code')}&collegejaar={academic_year}")
-                })
-                visited_courses.add(course_id)
-
-                # Update user skills
-                for skill in course.get("skills_gained", []):
-                    if skill not in user_skills:
-                        user_skills.append(skill)
-
-                # Recompute embeddings after skill update
-                user_emb = encode(
-                    user_skills, cache=False) if user_skills else None
-                target_emb = encode(
-                    target_skills_clean, cache=False) if target_skills_clean else None
-
-                # Recalculate missing skills
-                has_skills = len(user_skills) > 0 and len(
-                    target_skills_clean) > 0
-                if has_skills:
-                    sim = cosine_similarity(target_emb, user_emb)
-                    missing_skills = [target_skills_clean[i] for i in range(
-                        len(target_skills_clean)) if sim[i].max() < coverage_threshold]
-                else:
-                    missing_skills = target_skills_clean.copy()
-
-                missing_emb = encode(
-                    missing_skills, cache=False) if missing_skills else None
-
-                progress = True
-                break  # take one course per iteration
+        if chosen is None:
+            break
+        course, bridges, sim_matrix = chosen
+        for bridge in bridges:
+            gained = bridge["gained_emb"]
+            take(bridge, cosine_similarity(gained, missing_emb) if missing_skills else
+                 np.zeros((gained.shape[0], 0)))
+        if bridges:
+            sim_matrix = missing_sim(course)
+        if sim_matrix is not None:
+            take(course, sim_matrix)
+        progress = True  # one course (with its bridges) per iteration
 
     # Build insight
     target_emb = encode(

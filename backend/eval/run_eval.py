@@ -41,6 +41,7 @@ from src.agent.llm_client import HostedLLMClient, OllamaLLMClient  # noqa: E402
 from src.agent.tools.profile_pipeline import ProfilePipeline  # noqa: E402
 from src.agent.tools.skill_normalizer import SkillNormalizer  # noqa: E402
 from src.agent.embeddings import get_embedding_model  # noqa: E402
+from src.agent.course_lexical import hybrid_order  # noqa: E402
 from src.agent.course_vectors import embed, order_by_similarity, query_text, snapshot_vectors  # noqa: E402
 from src.agent.tools.trajectory_builder import build_trajectory  # noqa: E402
 from src.config import Config  # noqa: E402
@@ -127,12 +128,23 @@ def course_keys(course):
     return keys
 
 
+BUILDERS = {  # --builder name -> build_trajectory options
+    "first-fit": {"chain_prereqs": False},
+    "chain": {"chain_prereqs": True},
+    "max-cover": {"chain_prereqs": False, "pick": "max-cover"},
+    "chain-max-cover": {"chain_prereqs": True, "pick": "max-cover"},
+}
+
+
 def order_courses(courses, target_skills, order, vectors):
     """Course order offered to the builder: snapshot (creation) order, or nearest to
     the target skills first (Phase 2, same rule as the route's pgvector query)."""
-    if order != "vector" or not query_text(target_skills):
+    if order == "created" or not query_text(target_skills):
         return courses
-    return order_by_similarity(courses, embed([query_text(target_skills)])[0], vectors)
+    ordered = order_by_similarity(courses, embed([query_text(target_skills)])[0], vectors)
+    if order == "hybrid":
+        return hybrid_order(ordered, target_skills)
+    return ordered
 
 
 def score_output(case, profile, current, future, trajectory, insight, by_title, k):
@@ -172,7 +184,7 @@ def score_output(case, profile, current, future, trajectory, insight, by_title, 
     }
 
 
-def run_once(case, llm, normalizer, courses, by_title, k, order="created", vectors=None):
+def run_once(case, llm, normalizer, courses, by_title, k, order="created", vectors=None, builder="chain"):
     """One pass of /generate for one case. Returns a dict of metrics and outputs."""
     llm.reset()
     normalizer.known_skills, normalizer.embeddings = [], []  # fresh per request, as in the route
@@ -189,7 +201,8 @@ def run_once(case, llm, normalizer, courses, by_title, k, order="created", vecto
 
     if profile is not None:
         offered = order_courses(courses, future, order, vectors)
-        trajectory, insight = build_trajectory(current, future, copy.deepcopy(offered))
+        trajectory, insight = build_trajectory(current, future, copy.deepcopy(offered),
+                                               **BUILDERS[builder])
         result.update(score_output(case, profile, current, future, trajectory, insight, by_title, k))
 
     result.update({
@@ -269,8 +282,10 @@ def main():
     parser.add_argument("--cases", default=str(EVAL_DIR / "cases.jsonl"))
     parser.add_argument("--courses", default=str(EVAL_DIR / "data" / "courses_snapshot.json"))
     parser.add_argument("--limit", type=int, help="only the first N cases (for quick checks)")
-    parser.add_argument("--order", choices=["created", "vector"], default="vector",
+    parser.add_argument("--order", choices=["created", "vector", "hybrid"], default="vector",
                         help="course order offered to the builder (Phase 2): snapshot order or nearest to the target skills")
+    parser.add_argument("--builder", choices=list(BUILDERS), default="chain",
+                        help="path builder: first fitting course; chain bridges locked courses via their prerequisites; max-cover takes the course covering most missing skills")
     parser.add_argument("--ollama-host", help="overrides LLM_HOST, e.g. http://localhost")
     parser.add_argument("--ollama-port", help="overrides LLM_PORT")
     args = parser.parse_args()
@@ -280,7 +295,7 @@ def main():
     cases = cases[:args.limit] if args.limit else cases
     courses = json.loads(Path(args.courses).read_text(encoding="utf-8"))
     by_title = {c["title"]: c for c in courses}
-    vectors = snapshot_vectors(courses) if args.order == "vector" else None
+    vectors = snapshot_vectors(courses) if args.order != "created" else None
 
     client, min_interval = make_client(args)
     llm = MeteredLLM(client, min_interval)
@@ -292,14 +307,14 @@ def main():
         "repeats": args.repeats, "k": args.k, "cases": len(cases),
         "cases_sha": file_sha(args.cases), "courses_sha": file_sha(args.courses),
         "git": git_commit(), "skill_match_threshold": SKILL_MATCH_THRESHOLD,
-        "course_order": args.order,
+        "course_order": args.order, "builder": args.builder,
     }
     print(f"Run {run_id}: {len(cases)} cases x {args.repeats} repeats", flush=True)
 
     runs = {c["id"]: [] for c in cases}
     for r in range(args.repeats):
         for c in cases:
-            res = run_once(c, llm, normalizer, courses, by_title, args.k, args.order, vectors)
+            res = run_once(c, llm, normalizer, courses, by_title, args.k, args.order, vectors, args.builder)
             runs[c["id"]].append(res)
             print(f"  repeat {r + 1} {c['id']}: valid={res['valid']:.0f} "
                   f"path={len(res.get('output', {}).get('path', []))} "

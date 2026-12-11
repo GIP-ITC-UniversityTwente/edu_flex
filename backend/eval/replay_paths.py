@@ -16,7 +16,7 @@ import sys
 import time
 from pathlib import Path
 
-from eval.run_eval import EVAL_DIR, file_sha, order_courses
+from eval.run_eval import BUILDERS, EVAL_DIR, file_sha, order_courses
 from src.agent.course_vectors import snapshot_vectors
 from src.agent.tools.trajectory_builder import build_trajectory
 
@@ -37,7 +37,8 @@ def main():
         return 2
     courses = json.loads(Path(args.courses).read_text(encoding="utf-8"))
     order = data["meta"].get("course_order", "created")  # runs before Phase 2 used creation order
-    vectors = snapshot_vectors(courses) if order == "vector" else None
+    vectors = snapshot_vectors(courses) if order != "created" else None
+    builder = data["meta"].get("builder", "first-fit")  # runs before the chain option used first-fit
 
     checked, mismatches, seconds = 0, [], []
     for case_id, runs in data["runs"].items():
@@ -48,14 +49,14 @@ def main():
             start = time.perf_counter()
             offered = order_courses(courses, out["target_skills"], order, vectors)
             trajectory, insight = build_trajectory(out["current_skills"], out["target_skills"],
-                                                   copy.deepcopy(offered))
+                                                   copy.deepcopy(offered), **BUILDERS[builder])
             seconds.append(time.perf_counter() - start)
             checked += 1
             path = [t["title"] for t in trajectory]
             if path != out["path"] or insight.get("skills_missing", []) != out["skills_missing"]:
                 mismatches.append((case_id, i))
 
-    print(f"course order {order}; replayed {checked} runs: {checked - len(mismatches)} identical, {len(mismatches)} differ")
+    print(f"course order {order}, builder {builder}; replayed {checked} runs: {checked - len(mismatches)} identical, {len(mismatches)} differ")
     if mismatches:
         print("differ:", mismatches[:20])
     if seconds:
