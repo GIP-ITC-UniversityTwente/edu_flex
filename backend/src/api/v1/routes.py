@@ -8,13 +8,14 @@ from flask_jwt_extended import (
 
 from src import db
 from src.config import Config
-from src.models import Course, ChatMessage, Profile, Path
+from src.models import Course, Profile, Path
 from src.agent.llm_client import OllamaLLMClient, get_llm_client
 from src.agent.tools.skill_pipeline import SkillPipeline, ProfileSkillPipeline
 from src.agent.tools.path_tools import (
     DatabaseCatalog, build_path, clarification, extract_profile, path_status, search_courses)
 from src.agent.tools.profile_pipeline import ProfilePipeline
 from src.store.user import get_user_by_id
+from src.store import chat as chat_store
 from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
 from src.tracing import get_tracer, set_attrs, set_content
@@ -64,14 +65,20 @@ def _generate_input(data):
 
 @routes_bp.route('/generate', methods=['POST'])
 @limiter.limit("20 per minute")
+@jwt_required(optional=True)
 def generate_trajectory():
-    """Sends a user query to an agent under an existing tracking session ID.
+    """A learning path from the learner's description.
 
+    Logged-in learners keep the turn in their chat history (Phase 3 step 4, D30):
+    an optional `session_id` continues one of their sessions, otherwise a new
+    session starts; the response carries `session_id`. Anonymous requests are
+    not stored (`session_id` null) and a `session_id` they send is ignored.
     Traced as one `generate` span with a child per step (see src/tracing.py).
     """
     tracer = get_tracer()
     with tracer.start_as_current_span("generate") as span:
-        user_description, problem = _generate_input(request.get_json(silent=True))
+        data = request.get_json(silent=True)
+        user_description, problem = _generate_input(data)
         if problem:
             error, status = problem
             set_attrs(span, **{"eduflex.outcome": "bad_request", "eduflex.bad_request": error})
@@ -80,13 +87,15 @@ def generate_trajectory():
         set_attrs(span, **{"eduflex.input_chars": len(user_description)})
         set_content(span, "eduflex.input", user_description)
 
-        # 1. Store User Message in Db
-        with tracer.start_as_current_span("db.save_message"):
-            user_chat = ChatMessage(
-                role='user', content=user_description
-            )
-            db.session.add(user_chat)
-            db.session.commit()
+        # 1. The learner's chat session: checked before the model is called
+        user_id = get_jwt_identity()
+        session = None
+        session_id = data.get("session_id")
+        if user_id and session_id is not None:
+            session = chat_store.find_session(user_id, session_id)
+            if session is None:
+                set_attrs(span, **{"eduflex.outcome": "session_not_found"})
+                return jsonify({"error": "Chat session not found", "reason": "session_not_found"}), 404
 
         # 2. Run Agent Executor
         try:
@@ -127,14 +136,24 @@ def generate_trajectory():
             return jsonify({"error": "Path generation failed. Please try again.",
                             "reason": "internal_error"}), 500
 
-        # 3. Save Assistant Response in PostgreSQL
-        with tracer.start_as_current_span("db.save_message"):
-            assistant_chat = ChatMessage(
-                role='assistant', content=json.dumps(agent_response))
-            db.session.add(assistant_chat)
-            db.session.commit()
+        # 3. Keep the turn in the learner's history (logged in only)
+        saved_id, history = None, "anonymous"
+        if user_id:
+            with tracer.start_as_current_span("db.save_history"):
+                try:
+                    title = chat_store.session_title(profile.title, user_description)
+                    saved_id = chat_store.save_turn(
+                        user_id, session, user_description, agent_response, title)
+                    history = "continued" if session is not None else "new"
+                except Exception as e:
+                    # The path is still returned; only the history entry is lost
+                    logging.exception("Saving chat history failed: %s", e)
+                    db.session.rollback()
+                    history = "failed"
+        agent_response["session_id"] = saved_id
 
         set_attrs(span, **{
+            "eduflex.history": history,
             "eduflex.outcome": "ok",
             "eduflex.path_length": len(trajectory),
             "eduflex.path_status": agent_response["status"],
@@ -155,14 +174,7 @@ def generate_skills():
     if not description or not title:
         return jsonify({"error": "Missing 'description' and 'title' of the course"}), 400
 
-    # 1. Store User Message in Db
-    user_chat = ChatMessage(
-        role='user', content=title
-    )
-    db.session.add(user_chat)
-    db.session.commit()
-
-    # 2. Run Agent Executor
+    # Not stored: a form helper, not a conversation (D30)
     try:
         llm = get_llm_client()
         pipeline = SkillPipeline(llm)
@@ -175,12 +187,6 @@ def generate_skills():
 
     except Exception as e:
         return jsonify({"error": f"Agent failed execution: {str(e)}"}), 500
-
-    # 3. Save Assistant Response in PostgreSQL
-    assistant_chat = ChatMessage(
-        role='assistant', content=json.dumps(agent_response))
-    db.session.add(assistant_chat)
-    db.session.commit()
 
     return jsonify(agent_response), 200
 
@@ -196,14 +202,7 @@ def profile_generate_skills():
     if not description or not title:
         return jsonify({"error": "Missing 'description' and 'title' of the profile"}), 400
 
-    # 1. Store User Message in Db
-    user_chat = ChatMessage(
-        role='user', content=title
-    )
-    db.session.add(user_chat)
-    db.session.commit()
-
-    # 2. Run Agent Executor
+    # Not stored: a form helper, not a conversation (D30)
     try:
         llm = get_llm_client()
         pipeline = ProfileSkillPipeline(llm)
@@ -217,13 +216,33 @@ def profile_generate_skills():
     except Exception as e:
         return jsonify({"error": f"Agent failed execution: {str(e)}"}), 500
 
-    # 3. Save Assistant Response in PostgreSQL
-    assistant_chat = ChatMessage(
-        role='assistant', content=json.dumps(agent_response))
-    db.session.add(assistant_chat)
-    db.session.commit()
-
     return jsonify(agent_response), 200
+
+
+@routes_bp.route('/chat/sessions', methods=['GET'])
+@jwt_required()
+def list_chat_sessions():
+    """The logged-in learner's chat sessions, most recently used first (D30)."""
+    return jsonify({"sessions": chat_store.list_sessions(get_jwt_identity())}), 200
+
+
+@routes_bp.route('/chat/sessions/<session_id>', methods=['GET'])
+@jwt_required()
+def get_chat_session(session_id: str):
+    """One of the learner's sessions with its messages; 404 for any other id."""
+    session = chat_store.get_session(get_jwt_identity(), session_id)
+    if session is None:
+        return jsonify({"error": "Chat session not found"}), 404
+    return jsonify(session), 200
+
+
+@routes_bp.route('/chat/sessions/<session_id>', methods=['DELETE'])
+@jwt_required()
+def delete_chat_session(session_id: str):
+    """Delete one of the learner's sessions and its messages; 404 for any other id."""
+    if not chat_store.delete_session(get_jwt_identity(), session_id):
+        return jsonify({"error": "Chat session not found"}), 404
+    return jsonify({"status": "deleted", "id": session_id}), 200
 
 
 @routes_bp.route('/profiles', methods=['GET'])

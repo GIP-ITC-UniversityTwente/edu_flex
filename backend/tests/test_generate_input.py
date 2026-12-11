@@ -89,11 +89,13 @@ class GenerateRouteInputTests(unittest.TestCase):
         response, _, _ = self.post(json={"description": "a" * (GENERATE_MAX_CHARS + 1)})
         self.assertEqual(response.status_code, 413)
 
-    def test_valid_input_is_trimmed_and_stored(self):
+    def test_valid_input_is_trimmed_and_sent(self):
+        # Anonymous: sent to the model trimmed, not stored (D30; logged-in storage in test_chat_history)
         response, db, llm = self.post(json={"description": "  I am a surveyor  "})
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(db.session.add.call_args_list[0].args[0].content, "I am a surveyor")
         self.assertIn("I am a surveyor", llm.generate.call_args.args[0])
+        self.assertNotIn("  I am a surveyor  ", llm.generate.call_args.args[0])
+        db.session.add.assert_not_called()
 
 
 if __name__ == "__main__":

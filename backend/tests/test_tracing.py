@@ -159,19 +159,20 @@ class GenerateRouteSpanTests(unittest.TestCase):
         body = response.get_json()
         self.assertEqual(body["target_skills"], ["GIS", "Python"])
         self.assertEqual(body["skills_missing"], ["Python"])
-        self.assertEqual(db.session.commit.call_count, 2)
+        db.session.commit.assert_not_called()  # anonymous: not stored (D30)
+        self.assertIsNone(body["session_id"])
 
         spans = spans_by_name()
         (root,) = spans["generate"]
         self.assertIsNone(root.parent)
         children = {s.name for s in EXPORTER.get_finished_spans()
                     if s.parent and s.parent.span_id == root.context.span_id}
-        self.assertEqual(children, {"db.save_message", "profile_extraction",
+        self.assertEqual(children, {"profile_extraction",
                                     "skills.normalize", "courses.load", "courses.levels", "path.build"})
-        self.assertEqual(len(spans["db.save_message"]), 2)
         self.assertEqual(spans["llm.generate"][0].parent.span_id,
                          spans["profile_extraction"][0].context.span_id)
         self.assertEqual(root.attributes["eduflex.outcome"], "ok")
+        self.assertEqual(root.attributes["eduflex.history"], "anonymous")
         self.assertEqual(root.attributes["eduflex.path_status"], "ok")
         self.assertEqual(body["status"], "ok")
         self.assertEqual(root.attributes["eduflex.input_chars"], len(LEARNER_TEXT))
