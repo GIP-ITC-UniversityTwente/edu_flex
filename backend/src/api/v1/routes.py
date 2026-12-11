@@ -12,7 +12,7 @@ from src.models import Course, ChatMessage, Profile, Path
 from src.agent.llm_client import OllamaLLMClient, get_llm_client
 from src.agent.tools.skill_pipeline import SkillPipeline, ProfileSkillPipeline
 from src.agent.tools.path_tools import (
-    DatabaseCatalog, build_path, extract_profile, path_status, search_courses)
+    DatabaseCatalog, build_path, clarification, extract_profile, path_status, search_courses)
 from src.agent.tools.profile_pipeline import ProfilePipeline
 from src.store.user import get_user_by_id
 from src.utils.prerequisites import as_prerequisite_groups
@@ -97,6 +97,7 @@ def generate_trajectory():
                 courses = search_courses(profile.target_skills, profile.level, DatabaseCatalog())
                 path = build_path(profile.current_skills, profile.target_skills, courses)
                 trajectory = path.trajectory
+                status = path_status(profile, path)
 
                 agent_response = {
                     "title": profile.title,
@@ -106,7 +107,8 @@ def generate_trajectory():
                     "trajectory": trajectory,
                     "skills_covered": path.skills_covered,
                     "skills_missing": path.skills_missing,
-                    "status": path_status(profile, path),
+                    "status": status,
+                    "clarification": clarification(status),
                 }
             else:
                 status, reason, message = PROFILE_FAILURES.get(

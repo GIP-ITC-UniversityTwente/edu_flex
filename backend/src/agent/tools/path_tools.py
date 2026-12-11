@@ -29,6 +29,11 @@ BUILDERS = {  # builder name -> build_trajectory options (`--builder` in the eva
 LEVEL_MODES = ("off", "demote", "drop")
 # Path status for the learner (Phase 3 step 3c): why a path is empty
 PATH_STATUSES = ("ok", "no_learning_goal", "no_matching_courses")
+# Question back to the learner when no learning goal was found (Phase 3 step
+# 3d, D28): the only low-confidence case with a measured, reliable signal.
+CLARIFICATION_QUESTION = (
+    "Which job or skills would you like to reach? For example: "
+    "'I am a land surveyor and want to become a GIS analyst.'")
 PREREQ_THRESHOLD = 0.75  # build_trajectory's default `threshold`
 
 
@@ -172,6 +177,11 @@ def path_status(profile: Profile, path: PathResult) -> str:
     if not path.trajectory:
         return "no_matching_courses"
     return "ok"
+
+
+def clarification(status: str) -> str | None:
+    """The question to ask the learner for a path status, or None."""
+    return CLARIFICATION_QUESTION if status == "no_learning_goal" else None
 
 
 def check_prerequisites(course: dict, known_skills: list[str], course_titles=(),

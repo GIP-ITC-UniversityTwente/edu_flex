@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, patch
 
 from src import tracing
 from src.agent.llm_client import LLMError, LLMTimeout
-from src.agent.tools.path_tools import PathResult, Profile, path_status
+from src.agent.tools.path_tools import CLARIFICATION_QUESTION, PathResult, Profile, clarification, path_status
 
 PROFILE = {
     "title": "T", "description": "D",
@@ -36,6 +36,11 @@ class PathStatusTests(unittest.TestCase):
         self.assertEqual(path_status(goal, some), "ok")
         self.assertEqual(path_status(goal, none), "no_matching_courses")
         self.assertEqual(path_status(Profile(), none), "no_learning_goal")
+
+    def test_clarification_only_without_a_learning_goal(self):
+        self.assertEqual(clarification("no_learning_goal"), CLARIFICATION_QUESTION)
+        self.assertIsNone(clarification("no_matching_courses"))
+        self.assertIsNone(clarification("ok"))
 
 
 class GenerateFailureTests(unittest.TestCase):
@@ -92,7 +97,11 @@ class GenerateFailureTests(unittest.TestCase):
             with self.subTest(status):
                 response, _ = self.post(ScriptedLLM(json.dumps(profile)), trajectory=trajectory)
                 self.assertEqual(response.status_code, 200)
-                self.assertEqual(response.get_json()["status"], status)
+                body = response.get_json()
+                self.assertEqual(body["status"], status)
+                self.assertIn("clarification", body)
+                self.assertEqual(body["clarification"],
+                                 CLARIFICATION_QUESTION if status == "no_learning_goal" else None)
 
 
 if __name__ == "__main__":
