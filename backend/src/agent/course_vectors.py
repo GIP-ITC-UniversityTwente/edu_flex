@@ -3,8 +3,15 @@
 Each course is embedded once from its title, aim and skills_gained
 (course_text) with the shared MiniLM model and stored in the course_embedding
 table (pgvector). For /generate, courses are ordered by cosine distance between
-their vector and the learner's target skills (query_text), nearest first. The
-greedy builder then walks that order instead of creation order (F3).
+their vector and the query vector (query_vector), nearest first. The greedy
+builder then walks that order instead of creation order (F3).
+
+The query (COURSE_QUERY, F23): "mean" (default since baseline-v10) is the
+normalised mean of the target-skills embedding (query_text) and the learner's
+own description; "skills" is the target skills alone (the order up to
+baseline-v9). "concat" (one embedding of both texts) is eval-only. Without
+learner text, every mode falls back to the skills alone. MiniLM reads only the
+first 256 word pieces of the description.
 
 Two implementations of the same order:
 - ordered_courses_sql(): the route, one pgvector query (`<=>`, cosine distance).
@@ -40,6 +47,26 @@ def query_text(target_skills):
     return "Skills: " + ", ".join(skills) if skills else ""
 
 
+QUERY_MODES = ("skills", "mean", "concat")
+
+
+def query_vector(target_skills, learner_text=None, mode="skills"):
+    """Unit query vector for the course order, or None without target skills."""
+    if mode not in QUERY_MODES:
+        raise ValueError(f"mode must be one of {QUERY_MODES}, not {mode!r}")
+    skills = query_text(target_skills)
+    if not skills:
+        return None
+    learner_text = (learner_text or "").strip()
+    if mode == "skills" or not learner_text:
+        return embed([skills])[0]
+    if mode == "concat":
+        return embed([skills + "\n" + learner_text])[0]
+    both = embed([skills, learner_text])
+    v = both[0] + both[1]
+    return v / (np.linalg.norm(v) or 1.0)
+
+
 def embed(texts):
     """Unit-length float32 vectors, one row per text (uncached: callers store them)."""
     return get_embedding_model().encode(list(texts), normalize_embeddings=True).astype(np.float32)
@@ -70,19 +97,18 @@ def snapshot_vectors(courses):
     return {c["id"]: v for c, v in zip(courses, vecs)}
 
 
-def ordered_courses_sql(target_skills):
-    """Course rows (dicts) for /generate, nearest to the target skills first (pgvector)."""
+def ordered_courses_sql(target_skills, learner_text=None, mode="skills"):
+    """Course rows (dicts) for /generate, nearest to the query vector first (pgvector)."""
     from sqlalchemy import and_
 
     from src import db
     from src.models import Course, CourseEmbedding
 
-    text = query_text(target_skills)
-    if not text:
+    q = query_vector(target_skills, learner_text, mode)
+    if q is None:
         rows = Course.query.order_by(Course.created_at.asc(), Course.id.asc()).all()
         return [c.to_dict() for c in rows]
 
-    q = embed([text])[0]
     distance = CourseEmbedding.embedding.cosine_distance(q)
     rows = (db.session.query(Course)
             .outerjoin(CourseEmbedding, and_(CourseEmbedding.course_id == Course.id,

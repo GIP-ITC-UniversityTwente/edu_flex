@@ -27,7 +27,7 @@ RANKS = {"1": 2, "2": 0}
 class FakeCatalog(pt.CourseCatalog):
     order = "fake"
 
-    def ordered(self, target_skills):
+    def ordered(self, target_skills, learner_text=None):
         return [dict(c) for c in COURSES]
 
     def course_ranks(self):
@@ -118,6 +118,12 @@ class McpServerTests(unittest.IsolatedAsyncioTestCase):
                                           "covered_skills": ["GIS"], "credits": "5", "url": "u2"}])
         self.assertEqual(data["skills_missing"], ["Python"])
         self.assertEqual(build.call_args.args[:2], (["Surveying"], ["GIS", "Python"]))
+
+    async def test_description_joins_the_course_query(self):
+        with patch.object(pt, "search_courses", wraps=pt.search_courses) as search:
+            await self.call("search_courses", {"target_skills": ["GIS"], "description": "I love maps."})
+            await self.call("build_path", {"current_skills": [], "target_skills": ["GIS"]})
+        self.assertEqual([c.kwargs["learner_text"] for c in search.call_args_list], ["I love maps.", None])
 
 
 if __name__ == "__main__":

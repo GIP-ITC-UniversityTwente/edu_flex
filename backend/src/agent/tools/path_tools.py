@@ -25,6 +25,10 @@ BUILDERS = {  # builder name -> build_trajectory options (`--builder` in the eva
     "chain": {"chain_prereqs": True},
     "max-cover": {"chain_prereqs": False, "pick": "max-cover"},
     "chain-max-cover": {"chain_prereqs": True, "pick": "max-cover"},
+    # F23 experiments (eval only): a stricter skill-coverage threshold (default 0.65)
+    "chain-cov70": {"chain_prereqs": True, "coverage_threshold": 0.70},
+    "chain-cov75": {"chain_prereqs": True, "coverage_threshold": 0.75},
+    "chain-cov80": {"chain_prereqs": True, "coverage_threshold": 0.80},
 }
 LEVEL_MODES = ("off", "demote", "drop")
 # Path status for the learner (Phase 3 step 3c): why a path is empty
@@ -69,8 +73,9 @@ class CourseCatalog:
     """Where courses come from. `order` names the course order for traces."""
     order = "created"
 
-    def ordered(self, target_skills: list[str]) -> list[dict]:
-        """All courses as dicts, nearest to the target skills first."""
+    def ordered(self, target_skills: list[str], learner_text: str | None = None) -> list[dict]:
+        """All courses as dicts, nearest to the query (target skills, and the
+        learner's own text when the catalog's query uses it) first."""
         raise NotImplementedError
 
     def course_ranks(self) -> dict[str, int]:
@@ -79,15 +84,16 @@ class CourseCatalog:
 
 
 class DatabaseCatalog(CourseCatalog):
-    """The app's courses: pgvector order (COURSE_ORDER) and the course_level table."""
+    """The app's courses: pgvector order (COURSE_ORDER, COURSE_QUERY) and the course_level table."""
 
-    def __init__(self, order=None):
+    def __init__(self, order=None, query=None):
         self.order = order or Config.COURSE_ORDER
+        self.query = query or Config.COURSE_QUERY
 
-    def ordered(self, target_skills):
+    def ordered(self, target_skills, learner_text=None):
         if self.order == "vector":
             from src.agent.course_vectors import ordered_courses_sql
-            return ordered_courses_sql(target_skills)
+            return ordered_courses_sql(target_skills, learner_text, self.query)
         from src.models import Course
         return [c.to_dict() for c in Course.query.order_by(Course.created_at.asc()).all()]
 
@@ -121,10 +127,13 @@ def extract_profile(description: str, llm, normalizer=None, pipeline=None) -> Pr
 
 
 def search_courses(target_skills: list[str], learner_level: str | None, catalog: CourseCatalog,
-                   levels: str | None = None, rerank: bool = False) -> list[dict]:
+                   levels: str | None = None, rerank: bool = False,
+                   learner_text: str | None = None) -> list[dict]:
     """Courses in the order the builder should try them.
 
-    Nearest to the target skills first (catalog order); with rerank, the top is
+    Nearest to the target skills first (catalog order; with learner_text, the
+    learner's own description joins the query when the catalog's query is
+    "mean", F23); with rerank, the top is
     reordered by the cross-encoder (eval only, D23); with levels "demote"
     (default COURSE_LEVELS) or "drop", courses two levels from the learner are
     moved to the end or removed (D22).
@@ -134,8 +143,10 @@ def search_courses(target_skills: list[str], learner_level: str | None, catalog:
         raise ValueError(f"levels must be one of {LEVEL_MODES}, not {levels!r}")
     tracer = get_tracer()
     with tracer.start_as_current_span("courses.load") as step:
-        courses = catalog.ordered(target_skills)
-        set_attrs(step, **{"eduflex.courses": len(courses), "eduflex.course_order": catalog.order})
+        courses = catalog.ordered(target_skills, learner_text)
+        set_attrs(step, **{"eduflex.courses": len(courses), "eduflex.course_order": catalog.order,
+                           "eduflex.course_query": getattr(catalog, "query", "skills"),
+                           "eduflex.learner_text": bool(learner_text)})
     if rerank:
         from src.agent.course_rerank import rerank as cross_encoder_rerank
         courses = cross_encoder_rerank(courses, target_skills)

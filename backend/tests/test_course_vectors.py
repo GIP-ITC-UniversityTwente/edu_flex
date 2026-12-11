@@ -57,6 +57,46 @@ class OrderTests(unittest.TestCase):
         self.assertTrue(np.allclose(np.linalg.norm(vecs, axis=1), 1.0, atol=1e-5))
 
 
+def fake_embed(texts):
+    """Distinct unit vectors per text, so the modes can be told apart without the model."""
+    table = {"Skills: GIS": unit(1, 0, 0), "I love maps.": unit(0, 1, 0),
+             "Skills: GIS\nI love maps.": unit(0, 0, 1)}
+    return np.stack([table[t] for t in texts])
+
+
+@patch.object(cv, "embed", side_effect=fake_embed)
+class QueryVectorTests(unittest.TestCase):
+    def test_skills_mode_ignores_learner_text(self, _):
+        np.testing.assert_allclose(cv.query_vector(["GIS"], "I love maps.", "skills"), unit(1, 0, 0))
+
+    def test_mean_is_normalised_sum(self, _):
+        np.testing.assert_allclose(cv.query_vector(["GIS"], "I love maps.", "mean"), unit(1, 1, 0), atol=1e-6)
+
+    def test_concat_embeds_one_text(self, _):
+        np.testing.assert_allclose(cv.query_vector(["GIS"], " I love maps. ", "concat"), unit(0, 0, 1))
+
+    def test_without_learner_text_falls_back_to_skills(self, _):
+        for text in (None, "", "   "):
+            np.testing.assert_allclose(cv.query_vector(["GIS"], text, "mean"), unit(1, 0, 0))
+
+    def test_no_target_skills_gives_none(self, embed):
+        self.assertIsNone(cv.query_vector([], "I love maps.", "mean"))
+        embed.assert_not_called()
+
+    def test_unknown_mode_rejected(self, _):
+        with self.assertRaises(ValueError):
+            cv.query_vector(["GIS"], "x", "max")
+
+    def test_eval_order_uses_the_query(self, _):
+        from eval.run_eval import order_courses
+        courses = [{"id": 1}, {"id": 2}]
+        vectors = {1: unit(1, 0, 0), 2: unit(0.6, 1, 0)}
+        self.assertEqual([c["id"] for c in order_courses(courses, ["GIS"], "vector", vectors,
+                                                         "I love maps.", "skills")], [1, 2])
+        self.assertEqual([c["id"] for c in order_courses(courses, ["GIS"], "vector", vectors,
+                                                         "I love maps.", "mean")], [2, 1])
+
+
 class RefreshTests(unittest.TestCase):
     """refresh_course_embedding with the session and model replaced."""
 

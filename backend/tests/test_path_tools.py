@@ -18,7 +18,8 @@ class FakeCatalog(pt.CourseCatalog):
         self.courses, self.ranks = courses, ranks or {}
         self.rank_calls = 0
 
-    def ordered(self, target_skills):
+    def ordered(self, target_skills, learner_text=None):
+        self.learner_text = learner_text
         return list(self.courses)
 
     def course_ranks(self):
@@ -89,6 +90,13 @@ class SearchCoursesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             pt.search_courses(["GIS"], "beginner", FakeCatalog(self.courses), "sideways")
 
+    def test_learner_text_reaches_the_catalog(self):
+        catalog = FakeCatalog(self.courses, self.ranks)
+        pt.search_courses(["GIS"], None, catalog, "off", learner_text="I love maps.")
+        self.assertEqual(catalog.learner_text, "I love maps.")
+        pt.search_courses(["GIS"], None, catalog, "off")
+        self.assertIsNone(catalog.learner_text)
+
 
 class BuildPathTests(unittest.TestCase):
     def test_copies_courses_and_passes_builder_options(self):
@@ -153,7 +161,14 @@ class DatabaseCatalogTests(unittest.TestCase):
     def test_vector_order_uses_pgvector_query(self):
         with patch("src.agent.course_vectors.ordered_courses_sql", return_value=[{"id": 1}]) as sql:
             self.assertEqual(pt.DatabaseCatalog("vector").ordered(["GIS"]), [{"id": 1}])
-        sql.assert_called_once_with(["GIS"])
+        sql.assert_called_once_with(["GIS"], None, Config.COURSE_QUERY)
+
+    def test_query_defaults_to_config_and_passes_learner_text(self):
+        with patch.object(Config, "COURSE_QUERY", "skills"):
+            self.assertEqual(pt.DatabaseCatalog().query, "skills")
+        with patch("src.agent.course_vectors.ordered_courses_sql", return_value=[]) as sql:
+            pt.DatabaseCatalog("vector", "mean").ordered(["GIS"], "I love maps.")
+        sql.assert_called_once_with(["GIS"], "I love maps.", "mean")
 
 
 if __name__ == "__main__":

@@ -33,6 +33,7 @@ MAX_RESULTS = 50
 Skill = Annotated[str, Field(min_length=1, max_length=MAX_SKILL_CHARS)]
 Skills = Annotated[list[Skill], Field(max_length=MAX_SKILLS)]
 Level = Literal["beginner", "intermediate", "advanced"]
+Description = Annotated[str, Field(min_length=1, max_length=MAX_DESCRIPTION_CHARS)]
 LEVEL_NAMES = {rank: name for name, rank in RANK.items()}
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True,
@@ -126,13 +127,15 @@ def extract_profile(description: Annotated[str, Field(min_length=1, max_length=M
 
 @server.tool(annotations=READ_ONLY)
 def search_courses(target_skills: Annotated[Skills, Field(min_length=1)], learner_level: Level | None = None,
-                   limit: Annotated[int, Field(ge=1, le=MAX_RESULTS)] = 10) -> CourseSearch:
+                   limit: Annotated[int, Field(ge=1, le=MAX_RESULTS)] = 10,
+                   description: Description | None = None) -> CourseSearch:
     """Courses nearest to the target skills first, as /generate offers them to the path builder.
-    With learner_level, courses two levels away (advanced for a beginner, beginner for an advanced
+    With description (the learner's own words), it joins the query as in /generate. With
+    learner_level, courses two levels away (advanced for a beginner, beginner for an advanced
     learner) move to the end."""
     with app_context():
         cat = catalog()
-        courses = pt.search_courses(target_skills, learner_level, cat)
+        courses = pt.search_courses(target_skills, learner_level, cat, learner_text=description)
         ranks = cat.course_ranks()
     return CourseSearch(courses=[summary(c, ranks) for c in courses[:limit]], total=len(courses))
 
@@ -153,11 +156,12 @@ def check_prerequisites(course_id: int, known_skills: Skills) -> CoursePrerequis
 
 @server.tool(annotations=READ_ONLY)
 def build_path(current_skills: Skills, target_skills: Annotated[Skills, Field(min_length=1)],
-               learner_level: Level | None = None) -> LearningPath:
-    """A learning path from the current to the target skills, built exactly as /generate builds it
-    (vector order, difficulty demote, prerequisite chaining). Lists the target skills no course covers."""
+               learner_level: Level | None = None, description: Description | None = None) -> LearningPath:
+    """A learning path from the current to the target skills, built as /generate builds it (vector
+    order, difficulty demote, prerequisite chaining). Pass the learner's description to order courses
+    exactly as /generate does. Lists the target skills no course covers."""
     with app_context():
-        courses = pt.search_courses(target_skills, learner_level, catalog())
+        courses = pt.search_courses(target_skills, learner_level, catalog(), learner_text=description)
         path = pt.build_path(current_skills, target_skills, courses)
     steps = [PathStep(title=t["title"], aim=t.get("aim"), skills_gained=t.get("skills_gained") or [],
                       covered_skills=t.get("covered_skills") or [], credits=t.get("credits"), url=t.get("url"))

@@ -17,6 +17,8 @@ the database changes. --order vector offers them nearest-first to the target
 skills, as /generate does with COURSE_ORDER=vector (vectors computed from the
 snapshot the same way as the stored ones; needs `aim` in the snapshot). Default
 vector since baseline-v7, like the route; --order created gives the old order.
+--query (default COURSE_QUERY, "mean" since baseline-v10) adds the case's
+description to the vector query, as the route adds the learner's text (F23).
 """
 import argparse
 import hashlib
@@ -43,7 +45,8 @@ from src.agent.tools.skill_normalizer import SkillNormalizer  # noqa: E402
 from src.agent.embeddings import get_embedding_model  # noqa: E402
 from src.agent.course_lexical import hybrid_order  # noqa: E402
 from src.agent.course_levels import RANK  # noqa: E402
-from src.agent.course_vectors import embed, order_by_similarity, query_text, snapshot_vectors  # noqa: E402
+from src.agent.course_vectors import (QUERY_MODES, order_by_similarity, query_text,  # noqa: E402
+                                     query_vector, snapshot_vectors)
 from src.agent.tools.path_tools import (  # noqa: E402
     BUILDERS, CourseCatalog, build_path, extract_profile, search_courses)
 from src.config import Config  # noqa: E402
@@ -136,12 +139,12 @@ def course_ranks_from_labels(path):
     return {k: RANK[v["level"]] for k, v in labels.items()}
 
 
-def order_courses(courses, target_skills, order, vectors):
+def order_courses(courses, target_skills, order, vectors, learner_text=None, query="skills"):
     """Course order offered to the builder: snapshot (creation) order, or nearest to
-    the target skills first (Phase 2, same rule as the route's pgvector query)."""
+    the query vector first (Phase 2 and F23, same rule as the route's pgvector query)."""
     if order == "created" or not query_text(target_skills):
         return courses
-    ordered = order_by_similarity(courses, embed([query_text(target_skills)])[0], vectors)
+    ordered = order_by_similarity(courses, query_vector(target_skills, learner_text, query), vectors)
     if order == "hybrid":
         return hybrid_order(ordered, target_skills)
     return ordered
@@ -149,18 +152,21 @@ def order_courses(courses, target_skills, order, vectors):
 
 class SnapshotCatalog(CourseCatalog):
     """The eval's courses for the path tools: the snapshot file in `order`
-    (created, vector or hybrid; vectors computed from the snapshot) and level
-    ranks from the reviewed labels (equal to the course_level table)."""
+    (created, vector or hybrid; vectors computed from the snapshot), the vector
+    query (skills, mean or concat, F23) and level ranks from the reviewed labels
+    (equal to the course_level table)."""
 
-    def __init__(self, courses, order="vector", course_rank=None, vectors=None):
-        self.courses, self.order = courses, order
+    def __init__(self, courses, order="vector", course_rank=None, vectors=None, query="skills"):
+        if query not in QUERY_MODES:
+            raise ValueError(f"query must be one of {QUERY_MODES}, not {query!r}")
+        self.courses, self.order, self.query = courses, order, query
         if vectors is None and order != "created":
             vectors = snapshot_vectors(courses)
         self.vectors = vectors
         self._ranks = course_rank or {}
 
-    def ordered(self, target_skills):
-        return order_courses(self.courses, target_skills, self.order, self.vectors)
+    def ordered(self, target_skills, learner_text=None):
+        return order_courses(self.courses, target_skills, self.order, self.vectors, learner_text, self.query)
 
     def course_ranks(self):
         return self._ranks
@@ -225,7 +231,8 @@ def run_once(case, llm, normalizer, catalog, by_title, k, builder="chain", level
         profile = None
 
     if profile is not None:
-        offered = search_courses(profile.target_skills, profile.level, catalog, levels, use_rerank)
+        offered = search_courses(profile.target_skills, profile.level, catalog, levels, use_rerank,
+                                 learner_text=case["description"])
         path = build_path(profile.current_skills, profile.target_skills, offered, builder)
         result.update(path_score(case, profile, path, by_title, k))
 
@@ -309,6 +316,9 @@ def main():
     parser.add_argument("--limit", type=int, help="only the first N cases (for quick checks)")
     parser.add_argument("--order", choices=["created", "vector", "hybrid"], default="vector",
                         help="course order offered to the builder (Phase 2): snapshot order or nearest to the target skills")
+    parser.add_argument("--query", choices=QUERY_MODES, default=Config.COURSE_QUERY,
+                        help="vector query (F23): target skills only, or with the case description "
+                             "(mean of the two embeddings, as COURSE_QUERY=mean; concat: one embedding)")
     parser.add_argument("--builder", choices=list(BUILDERS), default="chain",
                         help="path builder: first fitting course; chain bridges locked courses via their prerequisites; max-cover takes the course covering most missing skills")
     parser.add_argument("--levels", choices=["off", "demote"], default="demote",
@@ -327,7 +337,7 @@ def main():
     by_title = {c["title"]: c for c in courses}
     course_rank = (course_ranks_from_labels(EVAL_DIR / "data" / "course_levels.json")
                    if args.levels == "demote" else None)
-    catalog = SnapshotCatalog(courses, args.order, course_rank)
+    catalog = SnapshotCatalog(courses, args.order, course_rank, query=args.query)
 
     client, min_interval = make_client(args)
     llm = MeteredLLM(client, min_interval)
@@ -340,7 +350,7 @@ def main():
         "cases_sha": file_sha(args.cases), "courses_sha": file_sha(args.courses),
         "git": git_commit(), "skill_match_threshold": SKILL_MATCH_THRESHOLD,
         "course_order": args.order, "builder": args.builder, "course_levels": args.levels,
-        "rerank": args.rerank,
+        "rerank": args.rerank, "course_query": args.query,
     }
     print(f"Run {run_id}: {len(cases)} cases x {args.repeats} repeats", flush=True)
 

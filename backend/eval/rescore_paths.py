@@ -25,6 +25,7 @@ from pathlib import Path
 from eval.run_eval import (BUILDERS, EVAL_DIR, SnapshotCatalog, file_sha, git_commit, path_score, summarise,
                            write_markdown)
 from eval.score_levels import RANK, load_ranks
+from src.agent.course_vectors import QUERY_MODES
 from src.agent.tools.path_tools import Profile, build_path, search_courses
 
 LEVEL_NAMES = {rank: name for name, rank in RANK.items()}
@@ -44,6 +45,9 @@ def main():
                         help="learner level for --level-filter: the reviewed label, or the level the run's profile predicted")
     parser.add_argument("--rerank", action="store_true",
                         help="reorder the top of the course order with the cross-encoder (before --level-filter)")
+    parser.add_argument("--query-text", choices=QUERY_MODES, default="skills",
+                        help="vector query (F23): target skills only (default, the saved runs up to v9), "
+                             "or with the case's description: mean of the two embeddings, or concat into one")
     parser.add_argument("--label", required=True)
     parser.add_argument("--cases", default=str(EVAL_DIR / "cases.jsonl"))
     parser.add_argument("--courses", default=str(EVAL_DIR / "data" / "courses_snapshot.json"))
@@ -66,7 +70,7 @@ def main():
     if args.level_filter:
         course_rank, learner_rank = load_ranks(EVAL_DIR / "data" / "course_levels.json",
                                                EVAL_DIR / "data" / "case_levels.json")
-    catalog = SnapshotCatalog(courses, args.order, course_rank)
+    catalog = SnapshotCatalog(courses, args.order, course_rank, query=args.query_text)
 
     runs, same_path, rebuilt, seconds = {}, 0, 0, []
     for case_id, reps in data["runs"].items():
@@ -83,7 +87,8 @@ def main():
                        else out.get("level"))
             start = time.perf_counter()
             offered = search_courses(profile.target_skills, learner, catalog,
-                                     args.level_filter or "off", args.rerank)
+                                     args.level_filter or "off", args.rerank,
+                                     learner_text=by_id[case_id]["description"])
             path = build_path(profile.current_skills, profile.target_skills, offered, args.builder)
             seconds.append(time.perf_counter() - start)
             new = path_score(by_id[case_id], profile, path, by_title, k)
@@ -99,7 +104,7 @@ def main():
 
     run_id = f"{datetime.now():%Y%m%d-%H%M}-{src_meta['provider']}-{args.label}"
     meta = dict(src_meta, run_id=run_id, rescored_from=src_meta["run_id"], course_order=args.order,
-                builder=args.builder, rerank=args.rerank, level_filter=args.level_filter,
+                builder=args.builder, rerank=args.rerank, query_text=args.query_text, level_filter=args.level_filter,
                 learner_level=args.learner_level if args.level_filter else None,
                 courses_sha=file_sha(args.courses), git=git_commit())
     summary = summarise(runs, cases, meta["repeats"])

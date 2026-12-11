@@ -189,7 +189,7 @@ class GenerateRouteSpanTests(unittest.TestCase):
         normalizer.normalize_list.side_effect = lambda skills: list(skills)
         with patch.object(Config, "COURSE_LEVELS", "demote"), \
                 patch("src.api.v1.routes.db"), \
-                patch("src.agent.course_vectors.ordered_courses_sql", return_value=list(offered)), \
+                patch("src.agent.course_vectors.ordered_courses_sql", return_value=list(offered)) as sql, \
                 patch("src.agent.course_levels.stored_course_ranks", return_value={"1": 2, "2": 0}), \
                 patch("src.api.v1.routes.get_llm_client", return_value=ScriptedLLM(reply)), \
                 patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
@@ -197,11 +197,19 @@ class GenerateRouteSpanTests(unittest.TestCase):
             response = self.app.test_client().post("/api/generate", json={"description": LEARNER_TEXT})
         self.assertEqual(response.status_code, 200)
         self.assertEqual([c["id"] for c in build.call_args.args[2]], [2, 1])
+        # The learner's own text joins the course query (F23, COURSE_QUERY)
+        sql.assert_called_once_with(["GIS", "Python"], LEARNER_TEXT, Config.COURSE_QUERY)
+        (load,) = spans_by_name()["courses.load"]
+        self.assertEqual(load.attributes["eduflex.course_query"], Config.COURSE_QUERY)
+        self.assertIs(load.attributes["eduflex.learner_text"], True)
         (span,) = spans_by_name()["courses.levels"]
         self.assertEqual(span.attributes["eduflex.learner_level"], "beginner")
 
     def test_course_levels_demote_by_default(self):
         self.assertEqual(Config.COURSE_LEVELS, "demote")
+
+    def test_course_query_mean_by_default(self):
+        self.assertEqual(Config.COURSE_QUERY, "mean")
 
     def test_course_levels_off_skips_the_span(self):
         with patch.object(Config, "COURSE_LEVELS", "off"):

@@ -83,6 +83,12 @@ class Config:
     # creation order, as a fallback).
     COURSE_ORDER = os.environ.get("COURSE_ORDER", "vector")
 
+    # Query for the vector order (F23, src/agent/course_vectors.query_vector):
+    # "mean" (default since baseline-v10: target skills and the learner's own
+    # description, embedded apart and averaged) or "skills" (target skills
+    # only, the order up to baseline-v9).
+    COURSE_QUERY = os.environ.get("COURSE_QUERY", "mean")
+
     # Difficulty-aware selection (D21): "demote" moves courses two levels away
     # from the learner's predicted level (profile `level`) after all others,
     # using the course_level table (default since baseline-v9, 2026-12-11);
