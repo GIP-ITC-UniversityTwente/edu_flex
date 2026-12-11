@@ -1,0 +1,3 @@
+# Local MCP server only (D26, src/mcp_server.py); not in the Docker image.
+-r requirements.txt
+mcp==2.3.0
