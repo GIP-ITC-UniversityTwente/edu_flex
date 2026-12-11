@@ -9,18 +9,14 @@ for runs before Phase 2). Exit 0 when every run matches, 1 otherwise. Also print
 request, so speed-ups can be measured without the LLM's noise.
 """
 import argparse
-import copy
 import json
 import statistics
 import sys
 import time
 from pathlib import Path
 
-from eval.run_eval import BUILDERS, EVAL_DIR, course_ranks_from_labels, file_sha, order_courses
-from src.agent.course_levels import RANK, level_filter
-from src.agent.course_rerank import rerank
-from src.agent.course_vectors import snapshot_vectors
-from src.agent.tools.trajectory_builder import build_trajectory
+from eval.run_eval import EVAL_DIR, SnapshotCatalog, course_ranks_from_labels, file_sha
+from src.agent.tools.path_tools import build_path, search_courses
 
 
 def main():
@@ -39,10 +35,11 @@ def main():
         return 2
     courses = json.loads(Path(args.courses).read_text(encoding="utf-8"))
     order = data["meta"].get("course_order", "created")  # runs before Phase 2 used creation order
-    vectors = snapshot_vectors(courses) if order != "created" else None
     builder = data["meta"].get("builder", "first-fit")  # runs before the chain option used first-fit
     course_rank = (course_ranks_from_labels(EVAL_DIR / "data" / "course_levels.json")
                    if data["meta"].get("course_levels") == "demote" else None)
+    catalog = SnapshotCatalog(courses, order, course_rank)
+    levels = "demote" if course_rank is not None else "off"
 
     checked, mismatches, seconds = 0, [], []
     for case_id, runs in data["runs"].items():
@@ -51,17 +48,13 @@ def main():
             if not out:
                 continue
             start = time.perf_counter()
-            offered = order_courses(courses, out["target_skills"], order, vectors)
-            if data["meta"].get("rerank"):
-                offered = rerank(offered, out["target_skills"])
-            if course_rank is not None:
-                offered = level_filter(offered, RANK.get(out.get("level")), course_rank, "demote")
-            trajectory, insight = build_trajectory(out["current_skills"], out["target_skills"],
-                                                   copy.deepcopy(offered), **BUILDERS[builder])
+            offered = search_courses(out["target_skills"], out.get("level"), catalog, levels,
+                                     bool(data["meta"].get("rerank")))
+            result = build_path(out["current_skills"], out["target_skills"], offered, builder)
             seconds.append(time.perf_counter() - start)
             checked += 1
-            path = [t["title"] for t in trajectory]
-            if path != out["path"] or insight.get("skills_missing", []) != out["skills_missing"]:
+            path = [t["title"] for t in result.trajectory]
+            if path != out["path"] or result.skills_missing != out["skills_missing"]:
                 mismatches.append((case_id, i))
 
     print(f"course order {order}, builder {builder}, levels {data['meta'].get('course_levels', 'off')}; replayed {checked} runs: {checked - len(mismatches)} identical, {len(mismatches)} differ")

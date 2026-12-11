@@ -11,17 +11,15 @@ from src import db
 from src.config import Config
 from src.models import Course, ChatMessage, Profile, Path
 from src.agent.llm_client import OllamaLLMClient, get_llm_client
-from src.agent.tools.profile_pipeline import ProfilePipeline
 from src.agent.tools.skill_pipeline import SkillPipeline, ProfileSkillPipeline
-from src.agent.tools.trajectory_builder import build_trajectory
-from src.agent.tools.skill_normalizer import SkillNormalizer
+from src.agent.tools.path_tools import (
+    DatabaseCatalog, build_path, extract_profile, search_courses)
 from src.store.user import get_user_by_id
 from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
 from src.tracing import get_tracer, set_attrs, set_content
-from src.agent.course_vectors import ordered_courses_sql, refresh_course_embedding
-from src.agent.course_levels import (
-    RANK, level_filter, stored_course_ranks, set_author_level, course_difficulties)
+from src.agent.course_vectors import refresh_course_embedding
+from src.agent.course_levels import set_author_level, course_difficulties
 from opentelemetry.trace import Status, StatusCode
 
 routes_bp = Blueprint('routes_bp', __name__)
@@ -56,55 +54,21 @@ def generate_trajectory():
 
         # 2. Run Agent Executor
         try:
-            llm = get_llm_client()
-            pipeline = ProfilePipeline(llm)
-            normalizer = SkillNormalizer()
-
-            profile = pipeline.run(user_description)
+            # Fixed workflow over the path tools (D25, src/agent/tools/path_tools.py)
+            profile = extract_profile(user_description, get_llm_client())
             if profile:
-                title = profile.get("title", "")
-                description = profile.get("description", "")
-                with tracer.start_as_current_span("skills.normalize") as step:
-                    current = normalizer.normalize_list(
-                        profile["current_profile"]["skills"])
-                    future = normalizer.normalize_list(
-                        profile["future_profile"]["skills"])
-                    set_attrs(step, **{
-                        "eduflex.current_skills": len(current),
-                        "eduflex.target_skills": len(future),
-                    })
-
-                with tracer.start_as_current_span("courses.load") as step:
-                    if Config.COURSE_ORDER == "vector":
-                        courses = ordered_courses_sql(future)
-                    else:
-                        courses = Course.query.order_by(Course.created_at.asc()).all()
-                        courses = [course.to_dict() for course in courses]
-                    set_attrs(step, **{"eduflex.courses": len(courses),
-                                       "eduflex.course_order": Config.COURSE_ORDER})
-
-                if Config.COURSE_LEVELS == "demote":
-                    with tracer.start_as_current_span("courses.levels") as step:
-                        learner = RANK.get(profile.get("level"))
-                        courses = level_filter(courses, learner, stored_course_ranks(), "demote")
-                        set_attrs(step, **{"eduflex.learner_level": profile.get("level") or "unknown"})
-
-                with tracer.start_as_current_span("path.build") as step:
-                    trajectory, insight = build_trajectory(current, future, courses)
-                    set_attrs(step, **{
-                        "eduflex.path_length": len(trajectory),
-                        "eduflex.skills_covered": len(insight["skills_covered"]),
-                        "eduflex.skills_missing": len(insight.get("skills_missing", [])),
-                    })
+                courses = search_courses(profile.target_skills, profile.level, DatabaseCatalog())
+                path = build_path(profile.current_skills, profile.target_skills, courses)
+                trajectory = path.trajectory
 
                 agent_response = {
-                    "title": title,
-                    "description": description,
-                    "current_skills": current,
-                    "target_skills": future,
+                    "title": profile.title,
+                    "description": profile.description,
+                    "current_skills": profile.current_skills,
+                    "target_skills": profile.target_skills,
                     "trajectory": trajectory,
-                    "skills_covered": insight["skills_covered"],
-                    "skills_missing": insight.get("skills_missing", [])
+                    "skills_covered": path.skills_covered,
+                    "skills_missing": path.skills_missing,
                 }
             else:
                 set_attrs(span, **{"eduflex.outcome": "profile_failed"})

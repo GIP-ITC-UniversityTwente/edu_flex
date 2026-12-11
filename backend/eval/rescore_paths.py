@@ -15,7 +15,6 @@ Check first with --order created: on the run's own course data that must give
 back every saved path (the script reports how many paths are identical).
 """
 import argparse
-import copy
 import json
 import statistics
 import sys
@@ -23,12 +22,12 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from eval.run_eval import (BUILDERS, EVAL_DIR, file_sha, git_commit, order_courses, score_output, summarise,
+from eval.run_eval import (BUILDERS, EVAL_DIR, SnapshotCatalog, file_sha, git_commit, path_score, summarise,
                            write_markdown)
-from eval.score_levels import RANK, level_filter, load_ranks
-from src.agent.course_rerank import rerank
-from src.agent.course_vectors import snapshot_vectors
-from src.agent.tools.trajectory_builder import build_trajectory
+from eval.score_levels import RANK, load_ranks
+from src.agent.tools.path_tools import Profile, build_path, search_courses
+
+LEVEL_NAMES = {rank: name for name, rank in RANK.items()}
 
 KEPT = ("profile_errors", "retries", "llm_latency_s", "prompt_tokens", "completion_tokens")
 
@@ -62,11 +61,12 @@ def main():
     by_id = {c["id"]: c for c in cases}
     courses = json.loads(Path(args.courses).read_text(encoding="utf-8"))
     by_title = {c["title"]: c for c in courses}
-    vectors = snapshot_vectors(courses) if args.order != "created" else None
     k = src_meta["k"]
+    course_rank, learner_rank = None, {}
     if args.level_filter:
         course_rank, learner_rank = load_ranks(EVAL_DIR / "data" / "course_levels.json",
                                                EVAL_DIR / "data" / "case_levels.json")
+    catalog = SnapshotCatalog(courses, args.order, course_rank)
 
     runs, same_path, rebuilt, seconds = {}, 0, 0, []
     for case_id, reps in data["runs"].items():
@@ -76,20 +76,17 @@ def main():
             if not old.get("valid") or not out:
                 runs[case_id].append(dict(old, total_latency_s=None))
                 continue
-            profile = {"title": out.get("title"), "description": out.get("description"), "level": out.get("level")}
-            current, future = out["current_skills"], out["target_skills"]
+            profile = Profile(title=out.get("title") or "", description=out.get("description") or "",
+                              level=out.get("level"), current_skills=out["current_skills"],
+                              target_skills=out["target_skills"])
+            learner = (LEVEL_NAMES.get(learner_rank.get(case_id)) if args.learner_level == "label"
+                       else out.get("level"))
             start = time.perf_counter()
-            offered = order_courses(courses, future, args.order, vectors)
-            if args.rerank:
-                offered = rerank(offered, future)
-            if args.level_filter:
-                learner = (learner_rank.get(case_id) if args.learner_level == "label"
-                           else RANK.get(out.get("level")))
-                offered = level_filter(offered, learner, course_rank, args.level_filter)
-            trajectory, insight = build_trajectory(current, future, copy.deepcopy(offered),
-                                                   **BUILDERS[args.builder])
+            offered = search_courses(profile.target_skills, learner, catalog,
+                                     args.level_filter or "off", args.rerank)
+            path = build_path(profile.current_skills, profile.target_skills, offered, args.builder)
             seconds.append(time.perf_counter() - start)
-            new = score_output(by_id[case_id], profile, current, future, trajectory, insight, by_title, k)
+            new = path_score(by_id[case_id], profile, path, by_title, k)
             if "description" not in out:
                 new["output"].pop("description")  # older runs did not save it
             if "level" not in out:

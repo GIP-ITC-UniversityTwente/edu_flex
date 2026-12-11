@@ -1,7 +1,8 @@
 """EduFlex eval runner, v0.
 
 Runs every case in cases.jsonl through the same steps as POST /generate
-(ProfilePipeline -> SkillNormalizer -> build_trajectory), repeats each case
+(the path tools extract_profile -> search_courses -> build_path, D25, over the
+snapshot catalog below), repeats each case
 N times (default 5; the hosted model is not deterministic), and writes a raw
 JSON file plus a Markdown summary to eval/results/. Compare two runs with
 eval/compare.py (paired bootstrap).
@@ -18,7 +19,6 @@ snapshot the same way as the stored ones; needs `aim` in the snapshot). Default
 vector since baseline-v7, like the route; --order created gives the old order.
 """
 import argparse
-import copy
 import hashlib
 import json
 import logging
@@ -42,10 +42,10 @@ from src.agent.tools.profile_pipeline import ProfilePipeline  # noqa: E402
 from src.agent.tools.skill_normalizer import SkillNormalizer  # noqa: E402
 from src.agent.embeddings import get_embedding_model  # noqa: E402
 from src.agent.course_lexical import hybrid_order  # noqa: E402
-from src.agent.course_levels import RANK, level_filter  # noqa: E402
-from src.agent.course_rerank import rerank  # noqa: E402
+from src.agent.course_levels import RANK  # noqa: E402
 from src.agent.course_vectors import embed, order_by_similarity, query_text, snapshot_vectors  # noqa: E402
-from src.agent.tools.trajectory_builder import build_trajectory  # noqa: E402
+from src.agent.tools.path_tools import (  # noqa: E402
+    BUILDERS, CourseCatalog, build_path, extract_profile, search_courses)
 from src.config import Config  # noqa: E402
 
 from eval.stats import METRICS  # noqa: E402
@@ -130,14 +130,6 @@ def course_keys(course):
     return keys
 
 
-BUILDERS = {  # --builder name -> build_trajectory options
-    "first-fit": {"chain_prereqs": False},
-    "chain": {"chain_prereqs": True},
-    "max-cover": {"chain_prereqs": False, "pick": "max-cover"},
-    "chain-max-cover": {"chain_prereqs": True, "pick": "max-cover"},
-}
-
-
 def course_ranks_from_labels(path):
     """course id (str) -> level rank from the reviewed label file."""
     labels = json.loads(Path(path).read_text(encoding="utf-8"))["labels"]
@@ -153,6 +145,32 @@ def order_courses(courses, target_skills, order, vectors):
     if order == "hybrid":
         return hybrid_order(ordered, target_skills)
     return ordered
+
+
+class SnapshotCatalog(CourseCatalog):
+    """The eval's courses for the path tools: the snapshot file in `order`
+    (created, vector or hybrid; vectors computed from the snapshot) and level
+    ranks from the reviewed labels (equal to the course_level table)."""
+
+    def __init__(self, courses, order="vector", course_rank=None, vectors=None):
+        self.courses, self.order = courses, order
+        if vectors is None and order != "created":
+            vectors = snapshot_vectors(courses)
+        self.vectors = vectors
+        self._ranks = course_rank or {}
+
+    def ordered(self, target_skills):
+        return order_courses(self.courses, target_skills, self.order, self.vectors)
+
+    def course_ranks(self):
+        return self._ranks
+
+
+def path_score(case, profile, path, by_title, k):
+    """score_output for a path_tools Profile and PathResult."""
+    return score_output(case, profile.model_dump(include={"title", "description", "level"}),
+                        profile.current_skills, profile.target_skills, path.trajectory,
+                        {"skills_missing": path.skills_missing}, by_title, k)
 
 
 def score_output(case, profile, current, future, trajectory, insight, by_title, k):
@@ -193,31 +211,23 @@ def score_output(case, profile, current, future, trajectory, insight, by_title, 
     }
 
 
-def run_once(case, llm, normalizer, courses, by_title, k, order="created", vectors=None, builder="chain",
-             course_rank=None, use_rerank=False):
-    """One pass of /generate for one case. Returns a dict of metrics and outputs."""
+def run_once(case, llm, normalizer, catalog, by_title, k, builder="chain", levels="demote",
+             use_rerank=False):
+    """One pass of /generate for one case, through the path tools. Returns a dict of metrics and outputs."""
     llm.reset()
-    normalizer.known_skills, normalizer.embeddings = [], []  # fresh per request, as in the route
     start = time.perf_counter()
     result = {"valid": 0.0}
 
     pipeline = ProfilePipeline(llm)
-    profile = pipeline.run(case["description"])
     try:
-        current = normalizer.normalize_list(profile["current_profile"]["skills"])
-        future = normalizer.normalize_list(profile["future_profile"]["skills"])
+        profile = extract_profile(case["description"], llm, normalizer, pipeline)
     except (TypeError, KeyError, AttributeError):
         profile = None
 
     if profile is not None:
-        offered = order_courses(courses, future, order, vectors)
-        if use_rerank:  # --rerank, as the route with COURSE_RERANK=on
-            offered = rerank(offered, future)
-        if course_rank is not None:  # --levels demote, as the route with COURSE_LEVELS=demote
-            offered = level_filter(offered, RANK.get(profile.get("level")), course_rank, "demote")
-        trajectory, insight = build_trajectory(current, future, copy.deepcopy(offered),
-                                               **BUILDERS[builder])
-        result.update(score_output(case, profile, current, future, trajectory, insight, by_title, k))
+        offered = search_courses(profile.target_skills, profile.level, catalog, levels, use_rerank)
+        path = build_path(profile.current_skills, profile.target_skills, offered, builder)
+        result.update(path_score(case, profile, path, by_title, k))
 
     result.update({
         "profile_errors": pipeline.last_errors,
@@ -314,9 +324,9 @@ def main():
     cases = cases[:args.limit] if args.limit else cases
     courses = json.loads(Path(args.courses).read_text(encoding="utf-8"))
     by_title = {c["title"]: c for c in courses}
-    vectors = snapshot_vectors(courses) if args.order != "created" else None
     course_rank = (course_ranks_from_labels(EVAL_DIR / "data" / "course_levels.json")
                    if args.levels == "demote" else None)
+    catalog = SnapshotCatalog(courses, args.order, course_rank)
 
     client, min_interval = make_client(args)
     llm = MeteredLLM(client, min_interval)
@@ -336,8 +346,8 @@ def main():
     runs = {c["id"]: [] for c in cases}
     for r in range(args.repeats):
         for c in cases:
-            res = run_once(c, llm, normalizer, courses, by_title, args.k, args.order, vectors, args.builder,
-                           course_rank, args.rerank)
+            res = run_once(c, llm, normalizer, catalog, by_title, args.k, args.builder, args.levels,
+                           args.rerank)
             runs[c["id"]].append(res)
             print(f"  repeat {r + 1} {c['id']}: valid={res['valid']:.0f} "
                   f"path={len(res.get('output', {}).get('path', []))} "

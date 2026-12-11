@@ -142,12 +142,12 @@ class GenerateRouteSpanTests(unittest.TestCase):
         path = ([{"title": "Intro to GIS"}], {"skills_covered": ["GIS"], "skills_missing": ["Python"]})
         with patch("src.api.v1.routes.db") as db, \
                 patch("src.api.v1.routes.Course") as course_model, \
-                patch("src.api.v1.routes.ordered_courses_sql",
+                patch("src.agent.course_vectors.ordered_courses_sql",
                       return_value=[{"title": "Intro to GIS"}] * 2), \
-                patch("src.api.v1.routes.stored_course_ranks", return_value={}), \
+                patch("src.agent.course_levels.stored_course_ranks", return_value={}), \
                 patch("src.api.v1.routes.get_llm_client", return_value=llm), \
-                patch("src.api.v1.routes.SkillNormalizer", return_value=normalizer), \
-                patch("src.api.v1.routes.build_trajectory", return_value=path):
+                patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
+                patch("src.agent.tools.path_tools.build_trajectory", return_value=path):
             course_model.query.order_by.return_value.all.return_value = [course, course]
             response = self.app.test_client().post(
                 "/api/generate", json=body if body is not None else {"description": LEARNER_TEXT})
@@ -187,11 +187,11 @@ class GenerateRouteSpanTests(unittest.TestCase):
         normalizer.normalize_list.side_effect = lambda skills: list(skills)
         with patch.object(Config, "COURSE_LEVELS", "demote"), \
                 patch("src.api.v1.routes.db"), \
-                patch("src.api.v1.routes.ordered_courses_sql", return_value=list(offered)), \
-                patch("src.api.v1.routes.stored_course_ranks", return_value={"1": 2, "2": 0}), \
+                patch("src.agent.course_vectors.ordered_courses_sql", return_value=list(offered)), \
+                patch("src.agent.course_levels.stored_course_ranks", return_value={"1": 2, "2": 0}), \
                 patch("src.api.v1.routes.get_llm_client", return_value=ScriptedLLM(reply)), \
-                patch("src.api.v1.routes.SkillNormalizer", return_value=normalizer), \
-                patch("src.api.v1.routes.build_trajectory", return_value=path) as build:
+                patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
+                patch("src.agent.tools.path_tools.build_trajectory", return_value=path) as build:
             response = self.app.test_client().post("/api/generate", json={"description": LEARNER_TEXT})
         self.assertEqual(response.status_code, 200)
         self.assertEqual([c["id"] for c in build.call_args.args[2]], [2, 1])

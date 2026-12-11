@@ -1,0 +1,187 @@
+"""Path tools (Phase 3, D25): the steps of /generate as typed functions.
+
+extract_profile -> search_courses -> build_path is the fixed workflow of
+/generate; check_prerequisites answers one course on its own. The route, the
+eval runner (eval/run_eval.py, rescore_paths, replay_paths) and later the MCP
+server (D26) call these functions, so the eval measures the production code.
+
+Courses come from a CourseCatalog: DatabaseCatalog for the app (pgvector order,
+course_level table), the snapshot catalog in eval/run_eval.py for the eval.
+Each tool keeps the trace span the route had (`skills.normalize`,
+`courses.load`, `courses.levels`, `path.build`).
+"""
+from pydantic import BaseModel, Field
+
+from src.agent.course_levels import RANK, level_filter
+from src.agent.embeddings import encode
+from src.agent.tools.profile_pipeline import ProfilePipeline
+from src.agent.tools.skill_normalizer import SkillNormalizer
+from src.agent.tools.trajectory_builder import build_trajectory, prereq_satisfied_check
+from src.config import Config
+from src.tracing import get_tracer, set_attrs
+
+BUILDERS = {  # builder name -> build_trajectory options (`--builder` in the eval)
+    "first-fit": {"chain_prereqs": False},
+    "chain": {"chain_prereqs": True},
+    "max-cover": {"chain_prereqs": False, "pick": "max-cover"},
+    "chain-max-cover": {"chain_prereqs": True, "pick": "max-cover"},
+}
+LEVEL_MODES = ("off", "demote", "drop")
+PREREQ_THRESHOLD = 0.75  # build_trajectory's default `threshold`
+
+
+class Profile(BaseModel):
+    """A learner profile with normalized skills (extract_profile)."""
+    title: str = ""
+    description: str = ""
+    level: str | None = None  # beginner | intermediate | advanced, or None if unknown
+    current_skills: list[str] = Field(default_factory=list)
+    target_skills: list[str] = Field(default_factory=list)
+
+
+class PathResult(BaseModel):
+    """A learning path (build_path). trajectory items are the builder's course dicts."""
+    trajectory: list[dict]
+    skills_covered: list[str]
+    skills_missing: list[str]
+
+
+class GroupCheck(BaseModel):
+    items: list[str]
+    met: bool
+    unmet: list[str]
+
+
+class PrerequisiteCheck(BaseModel):
+    """Whether a course is open to a learner (check_prerequisites)."""
+    unlocked: bool
+    groups: list[GroupCheck]
+
+
+class CourseCatalog:
+    """Where courses come from. `order` names the course order for traces."""
+    order = "created"
+
+    def ordered(self, target_skills: list[str]) -> list[dict]:
+        """All courses as dicts, nearest to the target skills first."""
+        raise NotImplementedError
+
+    def course_ranks(self) -> dict[str, int]:
+        """course id (str) -> level rank (0-2) for the labelled courses."""
+        raise NotImplementedError
+
+
+class DatabaseCatalog(CourseCatalog):
+    """The app's courses: pgvector order (COURSE_ORDER) and the course_level table."""
+
+    def __init__(self, order=None):
+        self.order = order or Config.COURSE_ORDER
+
+    def ordered(self, target_skills):
+        if self.order == "vector":
+            from src.agent.course_vectors import ordered_courses_sql
+            return ordered_courses_sql(target_skills)
+        from src.models import Course
+        return [c.to_dict() for c in Course.query.order_by(Course.created_at.asc()).all()]
+
+    def course_ranks(self):
+        from src.agent.course_levels import stored_course_ranks
+        return stored_course_ranks()
+
+
+def extract_profile(description: str, llm, normalizer=None, pipeline=None) -> Profile | None:
+    """Learner profile from free text: the LLM extraction, then skill normalization.
+
+    None when the LLM gives no valid profile. `normalizer` is reset first (fresh
+    per request, its embedding cache kept); `pipeline` lets the caller read
+    last_errors (the eval).
+    """
+    pipeline = pipeline or ProfilePipeline(llm)
+    raw = pipeline.run(description)
+    if not raw:
+        return None
+    if normalizer is None:
+        normalizer = SkillNormalizer()
+    else:
+        normalizer.known_skills, normalizer.embeddings = [], []
+    with get_tracer().start_as_current_span("skills.normalize") as step:
+        current = normalizer.normalize_list(raw["current_profile"]["skills"])
+        future = normalizer.normalize_list(raw["future_profile"]["skills"])
+        set_attrs(step, **{"eduflex.current_skills": len(current),
+                           "eduflex.target_skills": len(future)})
+    return Profile(title=raw.get("title") or "", description=raw.get("description") or "",
+                   level=raw.get("level"), current_skills=current, target_skills=future)
+
+
+def search_courses(target_skills: list[str], learner_level: str | None, catalog: CourseCatalog,
+                   levels: str | None = None, rerank: bool = False) -> list[dict]:
+    """Courses in the order the builder should try them.
+
+    Nearest to the target skills first (catalog order); with rerank, the top is
+    reordered by the cross-encoder (eval only, D23); with levels "demote"
+    (default COURSE_LEVELS) or "drop", courses two levels from the learner are
+    moved to the end or removed (D22).
+    """
+    levels = levels or Config.COURSE_LEVELS
+    if levels not in LEVEL_MODES:
+        raise ValueError(f"levels must be one of {LEVEL_MODES}, not {levels!r}")
+    tracer = get_tracer()
+    with tracer.start_as_current_span("courses.load") as step:
+        courses = catalog.ordered(target_skills)
+        set_attrs(step, **{"eduflex.courses": len(courses), "eduflex.course_order": catalog.order})
+    if rerank:
+        from src.agent.course_rerank import rerank as cross_encoder_rerank
+        courses = cross_encoder_rerank(courses, target_skills)
+    if levels != "off":
+        with tracer.start_as_current_span("courses.levels") as step:
+            courses = level_filter(courses, RANK.get(learner_level), catalog.course_ranks(), levels)
+            set_attrs(step, **{"eduflex.learner_level": learner_level or "unknown"})
+    return courses
+
+
+def build_path(current_skills: list[str], target_skills: list[str], courses: list[dict],
+               builder: str = "chain") -> PathResult:
+    """A path from the current to the target skills, trying courses in the given order.
+
+    The courses are copied first: the builder adds an embedding to each one.
+    """
+    with get_tracer().start_as_current_span("path.build") as step:
+        trajectory, insight = build_trajectory(current_skills, target_skills,
+                                               [dict(c) for c in courses], **BUILDERS[builder])
+        result = PathResult(trajectory=trajectory, skills_covered=insight["skills_covered"],
+                            skills_missing=insight.get("skills_missing", []))
+        set_attrs(step, **{"eduflex.path_length": len(result.trajectory),
+                           "eduflex.skills_covered": len(result.skills_covered),
+                           "eduflex.skills_missing": len(result.skills_missing)})
+    return result
+
+
+def check_prerequisites(course: dict, known_skills: list[str], course_titles=(),
+                        threshold: float = PREREQ_THRESHOLD) -> PrerequisiteCheck:
+    """Which prerequisite groups of a course the learner meets.
+
+    The builder's rule: a course is unlocked when it has no prerequisite groups
+    or any non-empty group is met; a group is met when every item is. An item
+    naming a course (a course code, or a title in `course_titles`) must be in
+    `known_skills` exactly; any other item needs a known skill with embedding
+    similarity >= threshold.
+    """
+    raw = course.get("prerequisite_skills") or []
+    titles = {t.lower() for t in course_titles}
+    known = list(known_skills)
+    known_emb = encode(known, cache=False) if known else None
+    groups = []
+    for group in raw:
+        if not group:
+            continue
+        unmet = [item for item in group if not _item_met(item, known, known_emb, threshold, titles)]
+        groups.append(GroupCheck(items=list(group), met=not unmet, unmet=unmet))
+    return PrerequisiteCheck(unlocked=not raw or any(g.met for g in groups), groups=groups)
+
+
+def _item_met(item, known, known_emb, threshold, titles):
+    if not item:
+        return True
+    if known_emb is None:  # no known skills: only a course reference could be met, and it is not
+        return False
+    return prereq_satisfied_check([item], known, known_emb, threshold, titles)
