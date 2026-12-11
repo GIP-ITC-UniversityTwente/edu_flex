@@ -18,6 +18,7 @@ from pathlib import Path
 
 from eval.run_eval import BUILDERS, EVAL_DIR, course_ranks_from_labels, file_sha, order_courses
 from src.agent.course_levels import RANK, level_filter
+from src.agent.course_rerank import rerank
 from src.agent.course_vectors import snapshot_vectors
 from src.agent.tools.trajectory_builder import build_trajectory
 
@@ -51,6 +52,8 @@ def main():
                 continue
             start = time.perf_counter()
             offered = order_courses(courses, out["target_skills"], order, vectors)
+            if data["meta"].get("rerank"):
+                offered = rerank(offered, out["target_skills"])
             if course_rank is not None:
                 offered = level_filter(offered, RANK.get(out.get("level")), course_rank, "demote")
             trajectory, insight = build_trajectory(out["current_skills"], out["target_skills"],

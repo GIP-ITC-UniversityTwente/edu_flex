@@ -43,6 +43,7 @@ from src.agent.tools.skill_normalizer import SkillNormalizer  # noqa: E402
 from src.agent.embeddings import get_embedding_model  # noqa: E402
 from src.agent.course_lexical import hybrid_order  # noqa: E402
 from src.agent.course_levels import RANK, level_filter  # noqa: E402
+from src.agent.course_rerank import rerank  # noqa: E402
 from src.agent.course_vectors import embed, order_by_similarity, query_text, snapshot_vectors  # noqa: E402
 from src.agent.tools.trajectory_builder import build_trajectory  # noqa: E402
 from src.config import Config  # noqa: E402
@@ -193,7 +194,7 @@ def score_output(case, profile, current, future, trajectory, insight, by_title, 
 
 
 def run_once(case, llm, normalizer, courses, by_title, k, order="created", vectors=None, builder="chain",
-             course_rank=None):
+             course_rank=None, use_rerank=False):
     """One pass of /generate for one case. Returns a dict of metrics and outputs."""
     llm.reset()
     normalizer.known_skills, normalizer.embeddings = [], []  # fresh per request, as in the route
@@ -210,6 +211,8 @@ def run_once(case, llm, normalizer, courses, by_title, k, order="created", vecto
 
     if profile is not None:
         offered = order_courses(courses, future, order, vectors)
+        if use_rerank:  # --rerank, as the route with COURSE_RERANK=on
+            offered = rerank(offered, future)
         if course_rank is not None:  # --levels demote, as the route with COURSE_LEVELS=demote
             offered = level_filter(offered, RANK.get(profile.get("level")), course_rank, "demote")
         trajectory, insight = build_trajectory(current, future, copy.deepcopy(offered),
@@ -300,6 +303,8 @@ def main():
     parser.add_argument("--levels", choices=["off", "demote"], default="demote",
                         help="difficulty: move courses two levels from the predicted learner level to the end "
                              "(course levels from eval/data/course_levels.json, equal to the course_level table)")
+    parser.add_argument("--rerank", action="store_true",
+                        help="reorder the top of the course order with the cross-encoder (src/agent/course_rerank.py)")
     parser.add_argument("--ollama-host", help="overrides LLM_HOST, e.g. http://localhost")
     parser.add_argument("--ollama-port", help="overrides LLM_PORT")
     args = parser.parse_args()
@@ -324,6 +329,7 @@ def main():
         "cases_sha": file_sha(args.cases), "courses_sha": file_sha(args.courses),
         "git": git_commit(), "skill_match_threshold": SKILL_MATCH_THRESHOLD,
         "course_order": args.order, "builder": args.builder, "course_levels": args.levels,
+        "rerank": args.rerank,
     }
     print(f"Run {run_id}: {len(cases)} cases x {args.repeats} repeats", flush=True)
 
@@ -331,7 +337,7 @@ def main():
     for r in range(args.repeats):
         for c in cases:
             res = run_once(c, llm, normalizer, courses, by_title, args.k, args.order, vectors, args.builder,
-                           course_rank)
+                           course_rank, args.rerank)
             runs[c["id"]].append(res)
             print(f"  repeat {r + 1} {c['id']}: valid={res['valid']:.0f} "
                   f"path={len(res.get('output', {}).get('path', []))} "

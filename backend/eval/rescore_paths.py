@@ -26,6 +26,7 @@ from pathlib import Path
 from eval.run_eval import (BUILDERS, EVAL_DIR, file_sha, git_commit, order_courses, score_output, summarise,
                            write_markdown)
 from eval.score_levels import RANK, level_filter, load_ranks
+from src.agent.course_rerank import rerank
 from src.agent.course_vectors import snapshot_vectors
 from src.agent.tools.trajectory_builder import build_trajectory
 
@@ -42,6 +43,8 @@ def main():
                              "labelled learner level")
     parser.add_argument("--learner-level", choices=["label", "predicted"], default="label",
                         help="learner level for --level-filter: the reviewed label, or the level the run's profile predicted")
+    parser.add_argument("--rerank", action="store_true",
+                        help="reorder the top of the course order with the cross-encoder (before --level-filter)")
     parser.add_argument("--label", required=True)
     parser.add_argument("--cases", default=str(EVAL_DIR / "cases.jsonl"))
     parser.add_argument("--courses", default=str(EVAL_DIR / "data" / "courses_snapshot.json"))
@@ -77,6 +80,8 @@ def main():
             current, future = out["current_skills"], out["target_skills"]
             start = time.perf_counter()
             offered = order_courses(courses, future, args.order, vectors)
+            if args.rerank:
+                offered = rerank(offered, future)
             if args.level_filter:
                 learner = (learner_rank.get(case_id) if args.learner_level == "label"
                            else RANK.get(out.get("level")))
@@ -97,7 +102,7 @@ def main():
 
     run_id = f"{datetime.now():%Y%m%d-%H%M}-{src_meta['provider']}-{args.label}"
     meta = dict(src_meta, run_id=run_id, rescored_from=src_meta["run_id"], course_order=args.order,
-                builder=args.builder, level_filter=args.level_filter,
+                builder=args.builder, rerank=args.rerank, level_filter=args.level_filter,
                 learner_level=args.learner_level if args.level_filter else None,
                 courses_sha=file_sha(args.courses), git=git_commit())
     summary = summarise(runs, cases, meta["repeats"])
