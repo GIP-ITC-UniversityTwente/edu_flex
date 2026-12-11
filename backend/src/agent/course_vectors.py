@@ -18,6 +18,9 @@ Two implementations of the same order:
 - order_by_similarity(): the eval, in Python on the frozen course snapshot.
 eval/check_vector_order.py checks that both give the same order.
 Courses without a vector (new, or not yet backfilled) come last, in creation order.
+
+Only courses the requester may see are offered (F22): public courses, plus a
+logged-in user's own private ones (the rule of GET /courses; visible_courses).
 """
 import hashlib
 
@@ -97,8 +100,18 @@ def snapshot_vectors(courses):
     return {c["id"]: v for c, v in zip(courses, vecs)}
 
 
-def ordered_courses_sql(target_skills, learner_text=None, mode="skills"):
-    """Course rows (dicts) for /generate, nearest to the query vector first (pgvector)."""
+def visible_courses(user_id=None):
+    """SQL condition for the courses a requester may be offered (F22): public ones,
+    plus the user's own when logged in. A NULL is_public counts as private."""
+    from src.models import Course
+
+    public = Course.is_public.is_(True)
+    return public | (Course.user_id == user_id) if user_id else public
+
+
+def ordered_courses_sql(target_skills, learner_text=None, mode="skills", user_id=None):
+    """Course rows (dicts) for /generate, nearest to the query vector first (pgvector),
+    limited to the courses the user may see (visible_courses)."""
     from sqlalchemy import and_
 
     from src import db
@@ -106,13 +119,15 @@ def ordered_courses_sql(target_skills, learner_text=None, mode="skills"):
 
     q = query_vector(target_skills, learner_text, mode)
     if q is None:
-        rows = Course.query.order_by(Course.created_at.asc(), Course.id.asc()).all()
+        rows = (Course.query.filter(visible_courses(user_id))
+                .order_by(Course.created_at.asc(), Course.id.asc()).all())
         return [c.to_dict() for c in rows]
 
     distance = CourseEmbedding.embedding.cosine_distance(q)
     rows = (db.session.query(Course)
             .outerjoin(CourseEmbedding, and_(CourseEmbedding.course_id == Course.id,
                                              CourseEmbedding.model == MODEL_NAME))
+            .filter(visible_courses(user_id))
             .order_by(distance.asc().nulls_last(), Course.created_at.asc(), Course.id.asc())
             .all())
     return [c.to_dict() for c in rows]

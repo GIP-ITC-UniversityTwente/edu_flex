@@ -131,7 +131,8 @@ class RouteTests(unittest.TestCase):
         path = ([{"title": "Intro to GIS"}], {"skills_covered": ["GIS"], "skills_missing": []})
         llm = ScriptedLLM(json.dumps(PROFILE))
         with patch("src.api.v1.routes.db") as db_, \
-                patch("src.agent.course_vectors.ordered_courses_sql", return_value=[{"title": "Intro to GIS"}]), \
+                patch("src.agent.course_vectors.ordered_courses_sql",
+                      return_value=[{"title": "Intro to GIS"}]) as self.sql, \
                 patch("src.agent.course_levels.stored_course_ranks", return_value={}), \
                 patch("src.api.v1.routes.get_llm_client", return_value=llm), \
                 patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
@@ -160,6 +161,7 @@ class RouteTests(unittest.TestCase):
         self.assertEqual((user_id, session, text, title), ("u1", None, "I am a surveyor", "Surveyor to GIS Analyst"))
         stored = json.loads(self.saved[0])  # as serialised when save_turn ran
         self.assertNotIn("session_id", stored)
+        self.assertEqual(self.sql.call_args.args[3], "u1")  # own private courses too (F22)
         self.assertEqual(stored["trajectory"], body["trajectory"])
 
     def test_logged_in_continues_own_session(self):

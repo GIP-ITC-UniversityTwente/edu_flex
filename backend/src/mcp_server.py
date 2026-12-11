@@ -92,6 +92,7 @@ def app_context():
 
 
 def catalog():
+    """The app's courses as an anonymous requester sees them: public courses only (F22)."""
     return pt.DatabaseCatalog()
 
 

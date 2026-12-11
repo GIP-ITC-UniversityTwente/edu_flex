@@ -161,14 +161,25 @@ class DatabaseCatalogTests(unittest.TestCase):
     def test_vector_order_uses_pgvector_query(self):
         with patch("src.agent.course_vectors.ordered_courses_sql", return_value=[{"id": 1}]) as sql:
             self.assertEqual(pt.DatabaseCatalog("vector").ordered(["GIS"]), [{"id": 1}])
-        sql.assert_called_once_with(["GIS"], None, Config.COURSE_QUERY)
+        sql.assert_called_once_with(["GIS"], None, Config.COURSE_QUERY, None)
 
     def test_query_defaults_to_config_and_passes_learner_text(self):
         with patch.object(Config, "COURSE_QUERY", "skills"):
             self.assertEqual(pt.DatabaseCatalog().query, "skills")
         with patch("src.agent.course_vectors.ordered_courses_sql", return_value=[]) as sql:
             pt.DatabaseCatalog("vector", "mean").ordered(["GIS"], "I love maps.")
-        sql.assert_called_once_with(["GIS"], "I love maps.", "mean")
+        sql.assert_called_once_with(["GIS"], "I love maps.", "mean", None)
+
+    def test_user_id_reaches_the_visibility_filter(self):
+        with patch("src.agent.course_vectors.ordered_courses_sql", return_value=[]) as sql:
+            pt.DatabaseCatalog("vector", "mean", user_id="u1").ordered(["GIS"])
+        self.assertEqual(sql.call_args.args[3], "u1")
+        with patch("src.agent.course_vectors.visible_courses", return_value="visible") as visible, \
+                patch("src.models.Course") as course:
+            course.query.filter.return_value.order_by.return_value.all.return_value = []
+            pt.DatabaseCatalog("created", user_id="u1").ordered(["GIS"])
+        visible.assert_called_once_with("u1")
+        course.query.filter.assert_called_once_with("visible")
 
 
 if __name__ == "__main__":

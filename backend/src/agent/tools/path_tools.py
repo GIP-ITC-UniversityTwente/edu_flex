@@ -84,18 +84,24 @@ class CourseCatalog:
 
 
 class DatabaseCatalog(CourseCatalog):
-    """The app's courses: pgvector order (COURSE_ORDER, COURSE_QUERY) and the course_level table."""
+    """The app's courses: pgvector order (COURSE_ORDER, COURSE_QUERY) and the course_level table.
 
-    def __init__(self, order=None, query=None):
+    Only public courses, plus user_id's own private ones when given (F22).
+    """
+
+    def __init__(self, order=None, query=None, user_id=None):
         self.order = order or Config.COURSE_ORDER
         self.query = query or Config.COURSE_QUERY
+        self.user_id = user_id
 
     def ordered(self, target_skills, learner_text=None):
         if self.order == "vector":
             from src.agent.course_vectors import ordered_courses_sql
-            return ordered_courses_sql(target_skills, learner_text, self.query)
+            return ordered_courses_sql(target_skills, learner_text, self.query, self.user_id)
+        from src.agent.course_vectors import visible_courses
         from src.models import Course
-        return [c.to_dict() for c in Course.query.order_by(Course.created_at.asc()).all()]
+        return [c.to_dict() for c in Course.query.filter(visible_courses(self.user_id))
+                .order_by(Course.created_at.asc()).all()]
 
     def course_ranks(self):
         from src.agent.course_levels import stored_course_ranks

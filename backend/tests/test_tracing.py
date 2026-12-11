@@ -199,7 +199,7 @@ class GenerateRouteSpanTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual([c["id"] for c in build.call_args.args[2]], [2, 1])
         # The learner's own text joins the course query (F23, COURSE_QUERY)
-        sql.assert_called_once_with(["GIS", "Python"], LEARNER_TEXT, Config.COURSE_QUERY)
+        sql.assert_called_once_with(["GIS", "Python"], LEARNER_TEXT, Config.COURSE_QUERY, None)  # anonymous: public only (F22)
         (load,) = spans_by_name()["courses.load"]
         self.assertEqual(load.attributes["eduflex.course_query"], Config.COURSE_QUERY)
         self.assertIs(load.attributes["eduflex.learner_text"], True)

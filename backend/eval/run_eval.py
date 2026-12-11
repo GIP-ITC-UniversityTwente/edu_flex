@@ -166,7 +166,10 @@ class SnapshotCatalog(CourseCatalog):
         self._ranks = course_rank or {}
 
     def ordered(self, target_skills, learner_text=None):
-        return order_courses(self.courses, target_skills, self.order, self.vectors, learner_text, self.query)
+        # Anonymous, like the eval's requests: public courses only (F22, as visible_courses).
+        # Snapshots without the field count as public; None (NULL) counts as private.
+        courses = [c for c in self.courses if c.get("is_public", True) is True]
+        return order_courses(courses, target_skills, self.order, self.vectors, learner_text, self.query)
 
     def course_ranks(self):
         return self._ranks

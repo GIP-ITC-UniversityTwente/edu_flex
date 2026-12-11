@@ -103,7 +103,9 @@ def generate_trajectory():
             pipeline = ProfilePipeline(get_llm_client())
             profile = extract_profile(user_description, pipeline.llm, pipeline=pipeline)
             if profile:
-                courses = search_courses(profile.target_skills, profile.level, DatabaseCatalog(),
+                # Public courses, plus the learner's own private ones (F22)
+                courses = search_courses(profile.target_skills, profile.level,
+                                         DatabaseCatalog(user_id=user_id),
                                          learner_text=user_description)
                 path = build_path(profile.current_skills, profile.target_skills, courses)
                 trajectory = path.trajectory

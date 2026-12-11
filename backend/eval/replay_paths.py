@@ -5,7 +5,8 @@ to matching code must reproduce every saved path and skills_missing exactly:
     python -m eval.replay_paths eval/results/<run>.json [--courses eval/data/courses_snapshot.json]
 
 The course order is the run's own (`course_order` in its meta; creation order
-for runs before Phase 2). Exit 0 when every run matches, 1 otherwise. Also prints the builder's time per
+for runs before Phase 2), and so is the vector query (`course_query`; target
+skills only for runs before F23/D29, else with each case's description from --cases). Exit 0 when every run matches, 1 otherwise. Also prints the builder's time per
 request, so speed-ups can be measured without the LLM's noise.
 """
 import argparse
@@ -23,6 +24,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("result", help="saved main-eval run (.json)")
     parser.add_argument("--courses", default=str(EVAL_DIR / "data" / "courses_snapshot.json"))
+    parser.add_argument("--cases", default=str(EVAL_DIR / "cases.jsonl"))
     args = parser.parse_args()
 
     data = json.loads(Path(args.result).read_text(encoding="utf-8"))
@@ -38,7 +40,15 @@ def main():
     builder = data["meta"].get("builder", "first-fit")  # runs before the chain option used first-fit
     course_rank = (course_ranks_from_labels(EVAL_DIR / "data" / "course_levels.json")
                    if data["meta"].get("course_levels") == "demote" else None)
-    catalog = SnapshotCatalog(courses, order, course_rank)
+    query = data["meta"].get("course_query", "skills")  # runs before D29 used the target skills only
+    descriptions = {}
+    if query != "skills":
+        if file_sha(args.cases) != data["meta"]["cases_sha"]:
+            print("cases_sha differs from the run", file=sys.stderr)
+            return 2
+        lines = Path(args.cases).read_text(encoding="utf-8").splitlines()
+        descriptions = {c["id"]: c["description"] for c in (json.loads(x) for x in lines if x.strip())}
+    catalog = SnapshotCatalog(courses, order, course_rank, query=query)
     levels = "demote" if course_rank is not None else "off"
 
     checked, mismatches, seconds = 0, [], []
@@ -49,7 +59,8 @@ def main():
                 continue
             start = time.perf_counter()
             offered = search_courses(out["target_skills"], out.get("level"), catalog, levels,
-                                     bool(data["meta"].get("rerank")))
+                                     bool(data["meta"].get("rerank")),
+                                     learner_text=descriptions.get(case_id))
             result = build_path(out["current_skills"], out["target_skills"], offered, builder)
             seconds.append(time.perf_counter() - start)
             checked += 1
@@ -57,7 +68,7 @@ def main():
             if path != out["path"] or result.skills_missing != out["skills_missing"]:
                 mismatches.append((case_id, i))
 
-    print(f"course order {order}, builder {builder}, levels {data['meta'].get('course_levels', 'off')}; replayed {checked} runs: {checked - len(mismatches)} identical, {len(mismatches)} differ")
+    print(f"course order {order}, query {query}, builder {builder}, levels {data['meta'].get('course_levels', 'off')}; replayed {checked} runs: {checked - len(mismatches)} identical, {len(mismatches)} differ")
     if mismatches:
         print("differ:", mismatches[:20])
     if seconds:

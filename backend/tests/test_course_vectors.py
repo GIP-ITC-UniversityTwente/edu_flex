@@ -97,6 +97,28 @@ class QueryVectorTests(unittest.TestCase):
                                                          "I love maps.", "mean")], [2, 1])
 
 
+class VisibilityTests(unittest.TestCase):
+    """F22: only public courses, plus a logged-in user's own private ones."""
+
+    def sql(self, user_id):
+        from sqlalchemy.dialects import postgresql
+        expr = cv.visible_courses(user_id)
+        return str(expr.compile(dialect=postgresql.dialect(), compile_kwargs={"literal_binds": True}))
+
+    def test_anonymous_sees_public_only(self):
+        self.assertEqual(self.sql(None), "course.is_public IS true")
+
+    def test_user_also_sees_own_courses(self):
+        self.assertEqual(self.sql("u1"), "course.is_public IS true OR course.user_id = 'u1'")
+
+    def test_eval_snapshot_offers_public_only(self):
+        from eval.run_eval import SnapshotCatalog
+        courses = [{"id": 1, "is_public": True}, {"id": 2, "is_public": False},
+                   {"id": 3, "is_public": None}, {"id": 4}]
+        catalog = SnapshotCatalog(courses, "created")
+        self.assertEqual([c["id"] for c in catalog.ordered(["GIS"])], [1, 4])
+
+
 class RefreshTests(unittest.TestCase):
     """refresh_course_embedding with the session and model replaced."""
 
