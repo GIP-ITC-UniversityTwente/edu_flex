@@ -12,7 +12,7 @@ case's length. The anchors alone define the labels.
 
 Each long case has a short control: the same profiles with only their first
 anchor skills, so length can be judged on its own (`kind` long / long-control,
-`pair` links the two). Labels are drafted by Claude for owner review.
+`pair` links the two). Labels drafted by Claude, reviewed by the owner 2026-12-11.
     python -m eval.build_long_cases        # writes eval/long_cases.jsonl, prints lengths
 """
 import json
@@ -197,7 +197,7 @@ CASES = [
     ("long-009", ["gis_tech", "surveyor", "cartographer"], "eo_expert", 91, 91,
      ["GIS", "Digitising", "Land Surveying", "Cartography"],
      ["Optical Remote Sensing", "Radar Remote Sensing", "Image Classification", "Earth Observation"],
-     ["201500062", "202500039", "202500042", "202500043", "201900065", "202500053"]),
+     ["201500062", "202500042", "202500043", "201900065", "202500053"]),
     ("long-010", ["teacher"], "disaster", 20, 91,
      ["Teaching", "Geography", "Fieldwork"],
      ["Disaster Risk Assessment", "Multi-Hazard Risk Mapping", "Disaster Response", "Resilience Planning"],
@@ -246,7 +246,7 @@ def build():
                 "acceptable_courses": acceptable,
                 "must_not_include": [],
                 "notes": "Synthetic profiles (D11), built by eval/build_long_cases.py. "
-                         "Generic filler (option b). Labels drafted by Claude 2026-12-11; owner review pending.",
+                         "Generic filler (option b). Labels drafted by Claude, owner-reviewed 2026-12-11.",
             })
     return cases
 
