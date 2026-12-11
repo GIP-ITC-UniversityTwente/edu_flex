@@ -1,0 +1,1938 @@
+{
+ "meta": {
+  "created": "2026-12-11 07:26",
+  "provider": "hosted",
+  "model": "UTM",
+  "votes": 3,
+  "courses_sha": "e0511f84fc24",
+  "prompt_sha": "43fd1b70a6da",
+  "unparsable_answers": 0,
+  "reviewed": false
+ },
+ "labels": {
+  "110": {
+   "title": "Thermal Infrared Remote Sensing: From Theory to Applications",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course builds on foundational remote sensing concepts and requires specific prerequisites like knowledge of earth materials, focusing on applying theory to practical instrumentation and data analysis.",
+   "source": "llm"
+  },
+  "41": {
+   "title": "Quantitative Remote Sensing of Vegetation Parameters",
+   "level": "intermediate",
+   "votes": [
+    "advanced",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course requires prior knowledge of GIS and remote sensing fundamentals to apply specialized quantitative methods and radiative transfer modeling.",
+   "source": "llm"
+  },
+  "52": {
+   "title": "Geospatial Database Engineering",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of desktop GIS, vector data, and SQL, building on these basics to teach specialized geospatial database engineering concepts.",
+   "source": "llm"
+  },
+  "106": {
+   "title": "International Module",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires applying complex frameworks like 'wicked problems' and conducting independent research, which assumes foundational knowledge typical of a master's level student.",
+   "source": "llm"
+  },
+  "42": {
+   "title": "Academic Research Skills - ME/SET/CEM/CME",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course introduces fundamental academic research skills such as literature review and proposal writing with no listed prerequisites.",
+   "source": "llm"
+  },
+  "43": {
+   "title": "Academic Research",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course introduces fundamental concepts of academic research and research design for Master's students with no listed prerequisites.",
+   "source": "llm"
+  },
+  "44": {
+   "title": "AT Participation in Large Multidisciplinary Project",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no prerequisites and focuses on practical participation in a multidisciplinary project, which is typical for introductory or foundational experience.",
+   "source": "llm"
+  },
+  "45": {
+   "title": "Food and Water Security",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course involves complex interdisciplinary research design and data analysis typical of a master's core curriculum, despite listing no formal prerequisites.",
+   "source": "llm"
+  },
+  "46": {
+   "title": "3D Printing; Processes And Use",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers basic working principles, benefits, drawbacks, and design rules for additive manufacturing with no listed prerequisites.",
+   "source": "llm"
+  },
+  "48": {
+   "title": "Semester 4 – The Digital Society",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course is part of the first-year OSIRIS programme, has no prerequisites, and focuses on introducing fundamental academic competencies and interdisciplinary lenses for new students.",
+   "source": "llm"
+  },
+  "49": {
+   "title": "Geospatial Programming and Data Mastery",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course explicitly lists no prerequisites and focuses on teaching fundamental Python concepts and basic geospatial data operations from scratch.",
+   "source": "llm"
+  },
+  "50": {
+   "title": "Radar Remote Sensing",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers specialized topics like InSAR, polarimetric decomposition, and phase unwrapping, requiring solid prior knowledge and programming skills in Python, MATLAB, or R.",
+   "source": "llm"
+  },
+  "51": {
+   "title": "Drinking Water, Sanitation and Hygiene (WASH) for Improved Health",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge in programming, data science, and statistics to perform data analysis and visualization tasks.",
+   "source": "llm"
+  },
+  "53": {
+   "title": "A First Practical Course in Electronics",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course is explicitly titled 'A First Practical Course', has no prerequisites, and focuses on fundamental concepts and basic usage of equipment.",
+   "source": "llm"
+  },
+  "102": {
+   "title": "Physically-based Hazard Modelling",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers specialized physically-based modelling techniques for multiple hazard types, implying prior knowledge of fundamental geoscience and modelling concepts despite the lack of listed prerequisites.",
+   "source": "llm"
+  },
+  "54": {
+   "title": "Academic Research Skills",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course introduces fundamental academic research skills with no listed prerequisites, targeting newcomers to scientific methodology.",
+   "source": "llm"
+  },
+  "55": {
+   "title": "S4: Empirical research project",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "intermediate",
+    "advanced"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course involves complex spatio-temporal modeling and research-level problem decomposition, implying significant prior expertise despite the lack of listed prerequisites.",
+   "source": "llm"
+  },
+  "56": {
+   "title": "SIS II: Digital Elevation Models and their Uses",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title 'SIS II' and focus on specialized techniques like photogrammetry and ALS processing imply it builds upon foundational GIS knowledge, despite the lack of listed prerequisites.",
+   "source": "llm"
+  },
+  "57": {
+   "title": "S3: Mathematics: Complex systems",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course focuses on mathematical modeling of complex systems, requiring foundational mathematical skills and understanding of concepts like non-linearity and feedback loops, typical of a core master-level course.",
+   "source": "llm"
+  },
+  "64": {
+   "title": "Machine Learning for Geospatial Sciences",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of Python, mathematics, and statistics to apply machine learning algorithms to geospatial data, fitting the profile of a core master-level course.",
+   "source": "llm"
+  },
+  "58": {
+   "title": "Climate Adaptation",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course involves complex, multi-source data analysis and interdisciplinary project work typical of a master's core curriculum, despite listing no formal prerequisites.",
+   "source": "llm"
+  },
+  "59": {
+   "title": "Planning for Disaster Resilient Cities",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course aims for a 'deeper understanding' of complex risk components and requires applying integrated qualitative and quantitative methods, which assumes prior foundational knowledge in urban planning or risk management despite the lack of listed prerequisites.",
+   "source": "llm"
+  },
+  "60": {
+   "title": "Scientific Programming for Geospatial Sciences",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior Python knowledge and covers multiple programming paradigms and geospatial data structures, typical of a core master's level course.",
+   "source": "llm"
+  },
+  "61": {
+   "title": "Academic Research Skills",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course introduces fundamental academic research skills and has no listed prerequisites, indicating it is designed for newcomers to the field.",
+   "source": "llm"
+  },
+  "62": {
+   "title": "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title explicitly states 'Introduction' and lists no prerequisites, indicating it covers fundamental concepts for newcomers.",
+   "source": "llm"
+  },
+  "65": {
+   "title": "Modelling and Mapping",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "intermediate",
+    "advanced"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course requires substantial prerequisites in Earth Observation, spectroscopy, and mapping, and involves designing complex machine learning workflows.",
+   "source": "llm"
+  },
+  "66": {
+   "title": "Challenge Q1",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course explicitly lists no prerequisites and aims to integrate bachelor-level knowledge, indicating it is an introductory challenge for newcomers to the specific CBL methodology.",
+   "source": "llm"
+  },
+  "67": {
+   "title": "Water Cycle in the Anthropocene",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires applying remote sensing and reanalysis data to quantify water budgets, implying prior knowledge of hydrology and data processing despite no formal prerequisites.",
+   "source": "llm"
+  },
+  "91": {
+   "title": "Geospatial for Health",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "beginner"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course covers specialized applications of spatial analysis and epidemiology, implying a need for foundational knowledge in geospatial technologies or data science despite the lack of listed prerequisites.",
+   "source": "llm"
+  },
+  "68": {
+   "title": "Introduction to Data-Driven Hazard Modelling",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course is explicitly titled 'Introduction', lists no prerequisites, and starts from the basics of descriptive statistics and R programming.",
+   "source": "llm"
+  },
+  "69": {
+   "title": "Urban & Land Geo-data Acquisition and Dissemination",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires substantial prerequisites in GIS, remote sensing, and ICT tools, indicating it builds on foundational knowledge rather than introducing it.",
+   "source": "llm"
+  },
+  "70": {
+   "title": "Adapting to Climate Change using Spatial Data and Insights",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course assumes foundational knowledge in GIS, statistics, and earth system processes, typical of a master-level core track.",
+   "source": "llm"
+  },
+  "88": {
+   "title": "Modelling Multi-Hazards & Risk",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "advanced",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course requires prior knowledge of GIS and spatial data and involves applying physically-based modeling and quantitative risk assessment techniques typical of a master's level core course.",
+   "source": "llm"
+  },
+  "89": {
+   "title": "Natural Resources Management Fundamentals",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of GIS and remote sensing, indicating it builds on foundational technical skills rather than introducing the field from scratch.",
+   "source": "llm"
+  },
+  "90": {
+   "title": "Fundamental Spatial Data Engineering and Innovations",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course is a compulsory foundation course for students with diverse backgrounds, explicitly aiming to establish a common baseline of fundamental knowledge and skills.",
+   "source": "llm"
+  },
+  "92": {
+   "title": "Personal Pursuit 2",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course focuses on foundational self-directed learning and project design skills with no listed prerequisites, making it suitable for newcomers to the academic process.",
+   "source": "llm"
+  },
+  "108": {
+   "title": "Academic Research Skills",
+   "level": "beginner",
+   "votes": [
+    "intermediate",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course introduces fundamental academic research skills and methodology to master students with no listed prerequisites, serving as a foundational introduction to the research process.",
+   "source": "llm"
+  },
+  "109": {
+   "title": "Designing Land and Urban Information Systems",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of relational databases and SQL, and focuses on applying systems analysis and design methods, which builds upon basic technical foundations.",
+   "source": "llm"
+  },
+  "94": {
+   "title": "Advanced Geospatial Analysis & TimeSeries",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title explicitly states 'Advanced' and requires applying complex statistical and machine learning techniques to spatio-temporal data, implying solid prior knowledge in GIS and data analysis.",
+   "source": "llm"
+  },
+  "96": {
+   "title": "SER: Semester 3",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers fundamental topics like cell components and processes with no listed prerequisites, indicating an introductory level.",
+   "source": "llm"
+  },
+  "30": {
+   "title": "Earth Observation for Resource Security 1",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of GIS, spatial data engineering, and programming, indicating it builds on foundational skills rather than introducing them.",
+   "source": "llm"
+  },
+  "72": {
+   "title": "Volunteered Geographic Information and Geo Citizen Science",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and introduces fundamental concepts of VGI and citizen science, making it suitable for newcomers to the field.",
+   "source": "llm"
+  },
+  "73": {
+   "title": "3D modelling for City Digital Twins based on geospatial information",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "Although no formal prerequisites are listed, the course requires applying specialized techniques like CityGML, BIM, and FME, which typically assume foundational GIS knowledge.",
+   "source": "llm"
+  },
+  "74": {
+   "title": "Semester 6: Graduation semester",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires demonstrating advanced academic competencies and executing a design or research project, which presupposes the completion of prior coursework.",
+   "source": "llm"
+  },
+  "75": {
+   "title": "S3:Natural Sciences:Electronics & Physical Computing",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and focuses on creating a basic working prototype, indicating an introductory level for newcomers.",
+   "source": "llm"
+  },
+  "76": {
+   "title": "Urban and Land Futures Studio",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course involves complex systemic analysis and collaborative design of interventions, typical of a core master-level studio course.",
+   "source": "llm"
+  },
+  "77": {
+   "title": "MSc Research and Proposal",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "This is a 40 EC master's thesis course requiring independent research, literature review, and defense, which presupposes completion of all prior coursework.",
+   "source": "llm"
+  },
+  "78": {
+   "title": "Internship Project",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course requires applying professional skills and core knowledge in a real-world work environment, which assumes prior mastery of the field.",
+   "source": "llm"
+  },
+  "79": {
+   "title": "Urban Futures Modelling",
+   "level": "advanced",
+   "votes": [
+    "intermediate",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course requires substantial prerequisites in statistics, urban planning, and spatial databases, and covers specialized modelling techniques like agent-based models and logistic regression.",
+   "source": "llm"
+  },
+  "80": {
+   "title": "4CID for Complex Learning",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires applying a specific instructional design model to complex tasks, implying prior knowledge of educational design fundamentals despite no formal prerequisites.",
+   "source": "llm"
+  },
+  "81": {
+   "title": "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires applying OGC standards and developing complex web applications, implying prior knowledge of GIS fundamentals and web technologies despite no formal prerequisites listed.",
+   "source": "llm"
+  },
+  "82": {
+   "title": "Big Geodata Processing",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior programming skills in Python and builds upon GIS fundamentals to teach scalable data management and distributed computing techniques.",
+   "source": "llm"
+  },
+  "71": {
+   "title": "Internship",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "advanced",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The internship requires integrating master-level M-GEO knowledge with practical applications, implying prior completion of core coursework.",
+   "source": "llm"
+  },
+  "83": {
+   "title": "Urban & Land Futures",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and covers broad introductory concepts like urbanisation and governance fundamentals.",
+   "source": "llm"
+  },
+  "84": {
+   "title": "Geospatial data: concepts, acquisition and management",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers fundamental concepts of geospatial data, remote sensing, and GIS with no listed prerequisites, indicating it is an introductory course.",
+   "source": "llm"
+  },
+  "85": {
+   "title": "Internship",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires students to operationalize profile expertise and function in professional settings, implying prior academic knowledge and skills.",
+   "source": "llm"
+  },
+  "107": {
+   "title": "3D Modeling & Animation",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course teaches fundamental modeling and basic animation techniques with no listed prerequisites.",
+   "source": "llm"
+  },
+  "86": {
+   "title": "Personal Pursuit 3",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course focuses on self-directed learning and personal interest projects without requiring specific subject knowledge or prior academic prerequisites.",
+   "source": "llm"
+  },
+  "87": {
+   "title": "Water and Carbon Dynamics in Ecosystems",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of remote sensing or core geography courses plus programming skills to perform complex modeling and data analysis tasks.",
+   "source": "llm"
+  },
+  "97": {
+   "title": "Radar Remote Sensing",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers specialized techniques like InSAR and PolSAR decomposition, requiring solid prior knowledge of remote sensing and programming skills in Python, MATLAB, or R.",
+   "source": "llm"
+  },
+  "98": {
+   "title": "Anticipating and Responding to Disasters",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "intermediate",
+    "beginner"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and focuses on explaining fundamental concepts and applications of anticipatory action and disaster response.",
+   "source": "llm"
+  },
+  "95": {
+   "title": "Statistics for pre masters",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course is explicitly designed for pre-master students with no prior statistics background, covering fundamental concepts like basic sampling, descriptive statistics, and introductory R programming.",
+   "source": "llm"
+  },
+  "99": {
+   "title": "S3: Project: Real-world challenges in complex spatio-temporal systems",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course focuses on complex, wicked problems requiring interdisciplinary integration and systems thinking, which assumes solid prior knowledge and practice in the field.",
+   "source": "llm"
+  },
+  "100": {
+   "title": "Personal Pursuit 1",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no prerequisites and focuses on introductory self-directed learning and basic academic competence development.",
+   "source": "llm"
+  },
+  "101": {
+   "title": "Spatial analyses of ecosystem services: nature’s benefits to people",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires GIS prerequisites and focuses on applying specialized spatial analysis methods to ecosystem services, typical of a master-level core course.",
+   "source": "llm"
+  },
+  "103": {
+   "title": "Academic Research Skills in CEM/CME",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "beginner"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course focuses on applying research methodologies and critical analysis within a specific field, assuming students are already engaged in master-level studies.",
+   "source": "llm"
+  },
+  "104": {
+   "title": "Academic Research & Skills",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course introduces fundamental research concepts and skills with no listed prerequisites, targeting students preparing for their first bachelor assignment.",
+   "source": "llm"
+  },
+  "105": {
+   "title": "Academic Research Skills",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course teaches fundamental academic skills like literature review and proposal writing with no listed prerequisites, serving as an introduction to research methodology.",
+   "source": "llm"
+  },
+  "1": {
+   "title": "Earth Observation for Resource Security 2",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "It is the second part of a series requiring completion of a prerequisite course and multiple foundational courses in GIS, programming, and spatial data engineering.",
+   "source": "llm"
+  },
+  "2": {
+   "title": "Environmental Monitoring with Satellite Image Time Series",
+   "level": "advanced",
+   "votes": [
+    "intermediate",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course requires substantial prerequisites in geo-information science and earth observation, and covers specialized methods like ARMA modeling and time series segmentation.",
+   "source": "llm"
+  },
+  "3": {
+   "title": "Planning for Liveable Cities",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "beginner",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course integrates multiple specialized urban planning concepts like geospatial analysis and social equity, implying a core master-level curriculum despite the lack of listed prerequisites.",
+   "source": "llm"
+  },
+  "4": {
+   "title": "SIS I: Spatial Data Visualization",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and focuses on fundamental cartographic design principles and basic visualization techniques.",
+   "source": "llm"
+  },
+  "5": {
+   "title": "Placement Course for Exchange Students ITC",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course is a 0-credit administrative placement for exchange students with no academic prerequisites or subject-specific content.",
+   "source": "llm"
+  },
+  "6": {
+   "title": "Multi-Hazard Risk Assessment",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers specialized quantitative methods and multi-hazard interactions typical of a master's level core subject, despite lacking listed prerequisites.",
+   "source": "llm"
+  },
+  "7": {
+   "title": "Participatory Planning Tools and Processes",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of GIS and geo-databases and involves designing and implementing complex planning support systems.",
+   "source": "llm"
+  },
+  "8": {
+   "title": "Semester 3 – Grand challenges",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires applying academic competencies at an advanced level to tackle wicked problems, indicating a high level of prior knowledge and synthesis.",
+   "source": "llm"
+  },
+  "9": {
+   "title": "Geographic Information Systems",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no prerequisites and focuses on explaining fundamental GIS concepts and basic application methods.",
+   "source": "llm"
+  },
+  "15": {
+   "title": "Weather and Climate",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and focuses on explaining fundamental physical processes and basic analytic tools for newcomers.",
+   "source": "llm"
+  },
+  "36": {
+   "title": "SER: Semester 6",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers fundamental cell biology concepts with no listed prerequisites, indicating an introductory level.",
+   "source": "llm"
+  },
+  "63": {
+   "title": "Academic Research Skills",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course introduces fundamental academic research skills with no listed prerequisites, targeting newcomers to the field.",
+   "source": "llm"
+  },
+  "10": {
+   "title": "Earth Observation with Unmanned Aerial Vehicles",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of remote sensing and involves applying complex data processing and deep learning techniques to specific applications.",
+   "source": "llm"
+  },
+  "11": {
+   "title": "Advanced Machine Learning for Geospatial Sciences",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title explicitly states 'Advanced', covers specialized deep learning topics like transformers and GNNs, and requires prior knowledge in machine learning, geospatial applications, and Python.",
+   "source": "llm"
+  },
+  "12": {
+   "title": "SIS III: Volunteered Geographic Information",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title 'SIS III' indicates it is a follow-up to previous courses, and the learning outcomes involve specialized research methods and critical analysis of data quality.",
+   "source": "llm"
+  },
+  "93": {
+   "title": "Academic Skills",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no prerequisites and focuses on fundamental academic skills like writing and critical reading, which are introductory competencies for new students.",
+   "source": "llm"
+  },
+  "13": {
+   "title": "3D Geoinformatics for Engineering Applications",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of geospatial concepts and computer skills, indicating it builds upon foundational basics rather than introducing them from scratch.",
+   "source": "llm"
+  },
+  "14": {
+   "title": "3D bioprinting",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "Although no prerequisites are listed, the course covers specialized topics like rheology, bio-ink development, and hardware construction, implying a need for foundational knowledge in materials science or engineering.",
+   "source": "llm"
+  },
+  "16": {
+   "title": "UAV for Earth Observation",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course involves applying specialized techniques like SfM and semantic segmentation, implying prior knowledge of geospatial fundamentals despite no formal prerequisites listed.",
+   "source": "llm"
+  },
+  "17": {
+   "title": "Geospatial analysis and interpretation",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers core GIS and remote sensing techniques like spatial analysis and image classification, which typically assume basic familiarity with geospatial concepts despite no formal prerequisites being listed.",
+   "source": "llm"
+  },
+  "18": {
+   "title": "Responsible Land Administration",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of land administration as a prerequisite and builds upon it to explore responsible practices and frameworks.",
+   "source": "llm"
+  },
+  "19": {
+   "title": "Fundamentals of GIS and Earth Observation",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course is explicitly titled 'Fundamentals', has no prerequisites, and aims to establish a common baseline of basic concepts for students from diverse backgrounds.",
+   "source": "llm"
+  },
+  "20": {
+   "title": "AI- and Image-guided Robotics: From Theory to Medical Applications",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires solid prior knowledge in linear algebra and robotics or related engineering fields, and covers specialized state-of-the-art applications and complex system integration.",
+   "source": "llm"
+  },
+  "21": {
+   "title": "Academic Research Skills",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course introduces fundamental academic research skills like literature review and proposal writing with no prerequisites listed.",
+   "source": "llm"
+  },
+  "22": {
+   "title": "Hands-on Measurement Techniques for Earth, Water, and Ecosystem Monitoring for Remote Sensing Applications",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires substantial prior knowledge in remote sensing, GIS, and a specific domain like water or vegetation, and focuses on designing complex field campaigns and evaluating data quality.",
+   "source": "llm"
+  },
+  "23": {
+   "title": "AT Participation in Large Multidisciplinary Project",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires students to define and execute a state-of-the-art Advanced Technology project, implying solid prior knowledge and research-level autonomy.",
+   "source": "llm"
+  },
+  "24": {
+   "title": "Semester 5: Exchange",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course aim explicitly requires demonstrating academic competencies on an advanced level as a new engineer.",
+   "source": "llm"
+  },
+  "25": {
+   "title": "5G/6G Communication and Sensing Channels",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires extensive prerequisites in electromagnetics, signal processing, and wireless transmission, and focuses on specialized 5G/6G channel modeling and radar sensing techniques.",
+   "source": "llm"
+  },
+  "26": {
+   "title": "S6: Individual research or design project (Capstone project)",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "It is a capstone project in the final semester requiring students to demonstrate full research or design competencies and develop a professional signature.",
+   "source": "llm"
+  },
+  "27": {
+   "title": "SPG II: Spatial Knowledge Management",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title 'SPG II' indicates it is a follow-up to a previous course, and the learning outcomes involve analyzing complex concepts like actor networks and critical GIS, which assume prior foundational knowledge.",
+   "source": "llm"
+  },
+  "28": {
+   "title": "TE II: GeoAI",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge in remote sensing and Python programming, and covers core machine learning concepts like model selection and basic deep learning implementation.",
+   "source": "llm"
+  },
+  "29": {
+   "title": "Organizing Land Information in Practice",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course involves systematic assessment, strategy development, and process modeling, which typically require foundational knowledge of land administration and geoinformation despite the lack of listed prerequisites.",
+   "source": "llm"
+  },
+  "31": {
+   "title": "3D Image Reconstruction & Visualisation",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of medical image modalities, processing, and segmentation, and focuses on applying these fundamentals to 3D reconstruction tasks.",
+   "source": "llm"
+  },
+  "32": {
+   "title": "Impact Monitoring and Management",
+   "level": "intermediate",
+   "votes": [
+    "advanced",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course requires prerequisites in GIS and remote sensing and involves applying analytical tools to Earth observation data, indicating a core master-level competency.",
+   "source": "llm"
+  },
+  "33": {
+   "title": "Advanced Image Analysis",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title explicitly states 'Advanced', covers specialized deep learning methods, and requires prior programming and image analysis knowledge.",
+   "source": "llm"
+  },
+  "34": {
+   "title": "S3: Ethics, policy and governance of wicked problems",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course involves critical analysis of complex ethical and policy dimensions in wicked problems, which typically requires foundational knowledge in governance or social sciences despite the lack of listed prerequisites.",
+   "source": "llm"
+  },
+  "35": {
+   "title": "Fundamental Programming for Geospatial Data Analysis",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course is a foundation course with no prerequisites, focusing on fundamental Python concepts and basic geospatial analysis for students from diverse backgrounds.",
+   "source": "llm"
+  },
+  "47": {
+   "title": "Earth Observation",
+   "level": "beginner",
+   "votes": [
+    "intermediate",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and covers fundamental concepts of generating information from satellite images and basic image processing techniques.",
+   "source": "llm"
+  },
+  "37": {
+   "title": "Environmental Monitoring with Integrated EO Data and Time Series",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires applying specific Earth Observation and time series analysis techniques like ARMA and segmentation, which typically assume foundational knowledge in remote sensing and statistics despite no formal prerequisites listed.",
+   "source": "llm"
+  },
+  "38": {
+   "title": "TE I: Systems Analysis & Dynamic Modelling",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course introduces fundamental concepts like conceptual diagrams and simple ODEs, requiring only basic algebra and statistics as prerequisites.",
+   "source": "llm"
+  },
+  "39": {
+   "title": "Engaging Climate Communication",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no prerequisites and focuses on introductory skills like applied improvisation and basic communication principles for newcomers.",
+   "source": "llm"
+  },
+  "40": {
+   "title": "SPG I: Institutionalizing Spatial Information Systems in Policy and the Market Place",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires applying complex theories like value chain analysis and policy change models to institutionalize spatial information systems, which assumes prior knowledge of the field despite no formal prerequisites listed.",
+   "source": "llm"
+  },
+  "113": {
+   "title": "Predictive Modelling",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires foundational knowledge in statistics, programming, and linear algebra to apply machine learning techniques, typical of a core master's level course.",
+   "source": "llm"
+  },
+  "114": {
+   "title": "Graduation Project",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires substantial prerequisites in multiple specialized data science domains and involves a capstone project integrating complex skills like MLOps and scientific communication.",
+   "source": "llm"
+  },
+  "115": {
+   "title": "Data Exploration",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires basic programming and statistics as prerequisites and covers core data science methods like EDA and machine learning, typical of a master's level core course.",
+   "source": "llm"
+  },
+  "116": {
+   "title": "Deep Learning and Deployment",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires substantial prerequisites in machine learning, programming, and API development, and covers specialized topics like MLOps and deployment architecture.",
+   "source": "llm"
+  },
+  "121": {
+   "title": "SPG I: Institutionalizing Spatial Information Systems in Policy and the Market Place",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course applies specific theories like value chain and policy change models to spatial information systems, assuming foundational knowledge of the field despite no listed prerequisites.",
+   "source": "llm"
+  },
+  "122": {
+   "title": "Food and Water Security",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "Although no formal prerequisites are listed, the course requires applying advanced geospatial methods like remote sensing and multi-criteria evaluation to design interventions, which assumes foundational knowledge in spatial engineering.",
+   "source": "llm"
+  },
+  "123": {
+   "title": "Internship Project",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires applying core spatial engineering knowledge and professional skills in a real-world setting, which assumes prior mastery of the field's fundamentals.",
+   "source": "llm"
+  },
+  "124": {
+   "title": "Academic Skills",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no prerequisites and focuses on fundamental academic skills like writing and critical reading, which are introductory competencies for new students.",
+   "source": "llm"
+  },
+  "125": {
+   "title": "Climate Transition in the IJssel Delta",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires applying complex skills like spatial-temporal data analysis and stakeholder engagement, typical of a core master's level course, despite no listed prerequisites.",
+   "source": "llm"
+  },
+  "126": {
+   "title": "International Module Y1",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no prerequisites and focuses on broadening perspectives and soft skills rather than specialized technical knowledge.",
+   "source": "llm"
+  },
+  "117": {
+   "title": "SIS I: Spatial Data Visualization",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and focuses on fundamental cartographic design principles and basic visualization techniques.",
+   "source": "llm"
+  },
+  "118": {
+   "title": "SIS III: Volunteered Geographic Information",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course title 'SIS III' indicates it is a follow-up to previous courses, and the learning outcomes involve specialized analysis of participatory research methods and data quality.",
+   "source": "llm"
+  },
+  "119": {
+   "title": "SPG II: Spatial Knowledge Management",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title 'SPG II' indicates it is a follow-up to a previous course, and the learning outcomes involve analyzing complex concepts like actor networks and critical GIS, which assume prior foundational knowledge.",
+   "source": "llm"
+  },
+  "120": {
+   "title": "TE I: Systems Analysis & Dynamic Modelling",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "beginner",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course requires prior knowledge in algebra and statistics and involves applying conceptual modeling and ODE analysis, which builds upon basic mathematical foundations.",
+   "source": "llm"
+  },
+  "127": {
+   "title": "Geological Remote Sensing for Mining & Exploration",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires applying specific spectroscopic concepts and interpreting complex hyperspectral data, implying prior knowledge of remote sensing fundamentals despite no listed prerequisites.",
+   "source": "llm"
+  },
+  "131": {
+   "title": "Advanced Agent Based Modeling",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title suggests advanced content, but the aim explicitly starts with recalling basic programming and creating a first version of a model, indicating it builds on fundamentals rather than assuming deep prior expertise.",
+   "source": "llm"
+  },
+  "132": {
+   "title": "Geo Web App Building with Open Source Tools",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course explicitly lists no prerequisites and focuses on teaching basic building blocks of programming and web development from scratch.",
+   "source": "llm"
+  },
+  "133": {
+   "title": "ENVI Basics for GEOINT",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title explicitly states 'Basics' and lists no prerequisites, indicating it is an introductory course for newcomers to the ENVI software and GEOINT workflows.",
+   "source": "llm"
+  },
+  "134": {
+   "title": "Advanced ENVI for GEOINT",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title explicitly states 'Advanced' and covers specialized topics like deep learning, LiDAR processing, and custom automation in ENVI/IDL.",
+   "source": "llm"
+  },
+  "135": {
+   "title": "UAVs in Precision Agriculture",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course involves specialized application of UAV technology and image processing for agricultural analysis, implying prior knowledge of remote sensing or GIS fundamentals despite no listed prerequisites.",
+   "source": "llm"
+  },
+  "136": {
+   "title": "UAV Advanced Mission Planning and Data Acquisition",
+   "level": "advanced",
+   "votes": [
+    "intermediate",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course title explicitly states 'Advanced' and focuses on specialized mission planning and data acquisition strategies for professional applications.",
+   "source": "llm"
+  },
+  "137": {
+   "title": "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and focuses on building a specific application from scratch, suggesting it introduces the necessary concepts to newcomers.",
+   "source": "llm"
+  },
+  "138": {
+   "title": "Do Not Harm: Ethics for Drone Data Projects",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course introduces fundamental ethical concepts and stakeholder analysis for drone projects without requiring prior specialized knowledge or listed prerequisites.",
+   "source": "llm"
+  },
+  "139": {
+   "title": "Holistic Decision Making for Disaster Reconstruction",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and focuses on recognizing factors and exploring pathways, indicating an introductory level to the topic.",
+   "source": "llm"
+  },
+  "140": {
+   "title": "Introduction to Collect Earth Online",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title explicitly states 'Introduction', lists no prerequisites, and focuses on fundamental concepts and basic tool usage.",
+   "source": "llm"
+  },
+  "141": {
+   "title": "Introduction to ClimateSERV",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course is explicitly titled 'Introduction', lists no prerequisites, and focuses on basic tool usage and data recall.",
+   "source": "llm"
+  },
+  "142": {
+   "title": "Geospatial for Planetary Health",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "No prerequisites are listed, and the course title suggests an introductory overview of applying geospatial concepts to planetary health.",
+   "source": "llm"
+  },
+  "143": {
+   "title": "Geospatial Auditing of Public Funds",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "intermediate"
+   ],
+   "agreement": 0.67,
+   "tied": false,
+   "reason": "The course has no listed prerequisites and introduces the specific application of geospatial auditing to public funds, suggesting it is an introductory overview.",
+   "source": "llm"
+  },
+  "129": {
+   "title": "Structure from Motion",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers specialized computer vision techniques like epipolar geometry, bundle adjustment, and full SfM pipeline implementation, which require solid prior knowledge in photogrammetry and programming.",
+   "source": "llm"
+  },
+  "128": {
+   "title": "Earth Observation for Ecosystem Conservation",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no prerequisites and focuses on fundamental concepts like data types, image formation, and basic visualization techniques.",
+   "source": "llm"
+  },
+  "130": {
+   "title": "Introduction to Agent Based Modeling",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title explicitly states 'Introduction' and lists no prerequisites, indicating it covers fundamental concepts for newcomers.",
+   "source": "llm"
+  },
+  "144": {
+   "title": "Advanced GI Methods and Techniques",
+   "level": "advanced",
+   "votes": [
+    "advanced",
+    "advanced",
+    "advanced"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course title explicitly states 'Advanced' and covers specialized topics like machine learning and spatio-temporal modelling, building on GIS basics.",
+   "source": "llm"
+  },
+  "145": {
+   "title": "Design for manufacturing",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of mechanical design, CAD proficiency, and manufacturing basics, indicating it builds on foundational engineering concepts.",
+   "source": "llm"
+  },
+  "146": {
+   "title": "Multi Hazard Risk Assessment (MHRA)",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires foundational knowledge in GIS, statistics, and data analysis to perform specialized risk assessment and modeling tasks.",
+   "source": "llm"
+  },
+  "147": {
+   "title": "Environmental Monitoring with Satellite Image Time Series",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires prior knowledge of remote sensing, statistics, and Python, indicating it builds on foundational skills rather than introducing them.",
+   "source": "llm"
+  },
+  "148": {
+   "title": "Intellectueel eigendom",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course covers fundamental concepts of intellectual property law with no listed prerequisites.",
+   "source": "llm"
+  },
+  "149": {
+   "title": "Ontwerp voor schaalbaarheid",
+   "level": "intermediate",
+   "votes": [
+    "intermediate",
+    "intermediate",
+    "intermediate"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course requires foundational knowledge in statistics, process design, and quality management to apply specialized scalability and risk analysis techniques.",
+   "source": "llm"
+  },
+  "150": {
+   "title": "Effectief samenwerken in technische projecten",
+   "level": "beginner",
+   "votes": [
+    "beginner",
+    "beginner",
+    "beginner"
+   ],
+   "agreement": 1.0,
+   "tied": false,
+   "reason": "The course has no prerequisites and introduces fundamental soft skills and basic project management tools like Scrum and RACI.",
+   "source": "llm"
+  }
+ }
+}

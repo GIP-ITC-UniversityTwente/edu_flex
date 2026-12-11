@@ -1,0 +1,209 @@
+{
+ "meta": {
+  "rule": "The level a learner should start at in the target field. beginner: neither the target field nor relevant technical tools; intermediate: relevant technical or quantitative skills, or an adjacent field; advanced: expert in the target field or a closely adjacent one. null: background unknown, off-topic or out of catalogue (not scored).",
+  "drafted_by": "Claude, 2026-12-11",
+  "reviewed": false
+ },
+ "levels": {
+  "case-001": {
+   "level": "beginner",
+   "why": "civil engineer, basic statistics; new to GIS"
+  },
+  "case-002": {
+   "level": "intermediate",
+   "why": "experienced Python/ML developer; new to satellite imagery"
+  },
+  "case-003": {
+   "level": "beginner",
+   "why": "no technical background"
+  },
+  "case-004": {
+   "level": null,
+   "why": "background unknown (vague)"
+  },
+  "case-005": {
+   "level": "intermediate",
+   "why": "biologist using R and vegetation field data; new to satellite imagery"
+  },
+  "case-006": {
+   "level": "advanced",
+   "why": "senior remote sensing scientist"
+  },
+  "case-007": {
+   "level": null,
+   "why": "off-topic"
+  },
+  "case-008": {
+   "level": "beginner",
+   "why": "teacher, Excel only; new to GIS"
+  },
+  "case-009": {
+   "level": "beginner",
+   "why": "urban planner without technical tools; new to 3D city models"
+  },
+  "case-010": {
+   "level": "beginner",
+   "why": "nurse with Excel dashboards; new to mapping"
+  },
+  "case-011": {
+   "level": "intermediate",
+   "why": "hydrologist with MATLAB; new to radar"
+  },
+  "case-012": {
+   "level": "beginner",
+   "why": "agronomist, field trials only; new to drones and imagery"
+  },
+  "case-013": {
+   "level": "intermediate",
+   "why": "front-end developer; new to geospatial"
+  },
+  "case-014": {
+   "level": "intermediate",
+   "why": "PostgreSQL administrator; new to spatial data"
+  },
+  "case-015": {
+   "level": "intermediate",
+   "why": "land surveyor with GNSS; adjacent field"
+  },
+  "case-016": {
+   "level": "beginner",
+   "why": "emergency coordinator; no geodata skills"
+  },
+  "case-017": {
+   "level": "intermediate",
+   "why": "experienced geologist; new to hyperspectral remote sensing"
+  },
+  "case-018": {
+   "level": "intermediate",
+   "why": "ecologist who builds population models"
+  },
+  "case-019": {
+   "level": "beginner",
+   "why": "policy officer; no technical skills"
+  },
+  "case-020": {
+   "level": "intermediate",
+   "why": "statistician using R daily"
+  },
+  "case-021": {
+   "level": "intermediate",
+   "why": "data scientist, Python and SQL; new to geospatial data"
+  },
+  "case-022": {
+   "level": "intermediate",
+   "why": "water engineer with hydraulic models; new to Earth observation"
+  },
+  "case-023": {
+   "level": "beginner",
+   "why": "forest officer doing field inventories; new to imagery"
+  },
+  "case-024": {
+   "level": "intermediate",
+   "why": "architect working with BIM and 3D models"
+  },
+  "case-025": {
+   "level": "beginner",
+   "why": "community coordinator; no technical skills"
+  },
+  "case-026": {
+   "level": "intermediate",
+   "why": "spatial planner working on zoning plans"
+  },
+  "case-027": {
+   "level": "intermediate",
+   "why": "thermal camera auditor; new to satellites"
+  },
+  "case-028": {
+   "level": "advanced",
+   "why": "imagery analyst already working with ENVI/GEOINT"
+  },
+  "case-029": {
+   "level": "beginner",
+   "why": "auditor; no geodata skills"
+  },
+  "case-030": {
+   "level": "intermediate",
+   "why": "machine learning engineer; new to deployment"
+  },
+  "case-031": {
+   "level": "beginner",
+   "why": "business analyst with Excel; new to modelling"
+  },
+  "case-032": {
+   "level": "beginner",
+   "why": "just finished high school"
+  },
+  "case-033": {
+   "level": "beginner",
+   "why": "never programmed"
+  },
+  "case-034": {
+   "level": "beginner",
+   "why": "returning to work, no technical skills stated"
+  },
+  "case-035": {
+   "level": null,
+   "why": "background unknown (vague)"
+  },
+  "case-036": {
+   "level": null,
+   "why": "background unknown (vague)"
+  },
+  "case-037": {
+   "level": null,
+   "why": "background unknown (vague)"
+  },
+  "case-038": {
+   "level": "beginner",
+   "why": "forester with field knowledge; new to drones"
+  },
+  "case-039": {
+   "level": "beginner",
+   "why": "agronomist with irrigation systems; new to satellite imagery"
+  },
+  "case-040": {
+   "level": "beginner",
+   "why": "municipal policy officer; new to GIS"
+  },
+  "case-041": {
+   "level": "advanced",
+   "why": "PhD in machine learning, published on CNNs"
+  },
+  "case-042": {
+   "level": "advanced",
+   "why": "ten years as a GIS developer"
+  },
+  "case-043": {
+   "level": null,
+   "why": "off-topic"
+  },
+  "case-044": {
+   "level": null,
+   "why": "off-topic"
+  },
+  "case-045": {
+   "level": "beginner",
+   "why": "nurse; new to spatial epidemiology"
+  },
+  "case-046": {
+   "level": "beginner",
+   "why": "Excel only; new to remote sensing"
+  },
+  "case-047": {
+   "level": null,
+   "why": "out of catalogue"
+  },
+  "case-048": {
+   "level": null,
+   "why": "out of catalogue"
+  },
+  "case-049": {
+   "level": "beginner",
+   "why": "water department engineer, Excel and basic scripting; 'don't know where to start'"
+  },
+  "case-050": {
+   "level": "beginner",
+   "why": "farmer using a phone; new to drones"
+  }
+ }
+}
