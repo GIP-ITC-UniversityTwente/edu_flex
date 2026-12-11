@@ -160,10 +160,13 @@ def build_path(current_skills: Skills, target_skills: Annotated[Skills, Field(mi
                learner_level: Level | None = None, description: Description | None = None) -> LearningPath:
     """A learning path from the current to the target skills, built as /generate builds it (vector
     order, difficulty demote, prerequisite chaining). Pass the learner's description to order courses
-    exactly as /generate does. Lists the target skills no course covers."""
+    exactly as /generate does. Lists the target skills no course covers. Empty, with every target
+    skill missing, when the request lies outside the catalogue (as /generate)."""
     with app_context():
-        courses = pt.search_courses(target_skills, learner_level, catalog(), learner_text=description)
-        path = pt.build_path(current_skills, target_skills, courses)
+        cat = catalog()
+        courses = pt.search_courses(target_skills, learner_level, cat, learner_text=description)
+        fit = pt.catalogue_fit(target_skills, courses, cat, description)
+        path = pt.build_path(current_skills, target_skills, courses, fit=fit)
     steps = [PathStep(title=t["title"], aim=t.get("aim"), skills_gained=t.get("skills_gained") or [],
                       covered_skills=t.get("covered_skills") or [], credits=t.get("credits"), url=t.get("url"))
              for t in path.trajectory]

@@ -1,5 +1,6 @@
 """Tests for the path tools (src/agent/tools/path_tools.py, Phase 3, D25).
-Fake catalog, pipeline and normalizer; the embedding model only for check_prerequisites."""
+Fake catalog, pipeline and normalizer; the embedding model only for check_prerequisites
+and catalogue_fit."""
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -152,6 +153,63 @@ class CheckPrerequisitesTests(unittest.TestCase):
         self.assertFalse(pt.check_prerequisites({"prerequisite_skills": [[]]}, ["GIS"]).unlocked)
 
 
+class SimilarityCatalog(FakeCatalog):
+    def __init__(self, courses, best):
+        super().__init__(courses)
+        self.best = best
+
+    def best_similarity(self, target_skills, learner_text=None):
+        self.asked = (list(target_skills), learner_text)
+        return self.best
+
+
+class CatalogueFitTests(unittest.TestCase):
+    """F24, with the real embedding model: a catalogue of geospatial courses."""
+    courses = [{"title": "GIS", "skills_gained": ["Geographic Information Systems", "Spatial Analysis"]},
+               {"title": "Auditing", "skills_gained": ["geospatial auditing", "public funds auditing"]},
+               {"title": "No skills"}]
+    tax = ["German Tax Law", "Tax Compliance", "Tax Planning", "German Commercial Code", "Tax Auditing"]
+
+    def test_outside_when_few_skills_taught_and_no_close_course(self):
+        catalog = SimilarityCatalog(self.courses, 0.30)
+        fit = pt.catalogue_fit(self.tax, self.courses, catalog, "I want to learn German tax law.", "on")
+        self.assertLess(fit.skill_share, pt.FIT_MIN_SKILL_SHARE)
+        self.assertTrue(fit.outside)
+        self.assertEqual(catalog.asked, (self.tax, "I want to learn German tax law."))
+        path = pt.build_path(["Accounting"], self.tax, self.courses, fit=fit)
+        self.assertEqual(path, pt.PathResult(trajectory=[], skills_covered=[], skills_missing=self.tax))
+
+    def test_close_course_keeps_the_path(self):
+        fit = pt.catalogue_fit(self.tax, self.courses, SimilarityCatalog(self.courses, 0.60), mode="on")
+        self.assertFalse(fit.outside)
+
+    def test_taught_skills_keep_the_path(self):
+        target = ["Spatial Analysis", "Geographic Information Systems (QGIS)", "Cooking"]
+        fit = pt.catalogue_fit(target, self.courses, SimilarityCatalog(self.courses, 0.30), mode="on")
+        self.assertAlmostEqual(fit.skill_share, 2 / 3, places=6)  # parentheses removed, as in the builder
+        self.assertFalse(fit.outside)
+
+    def test_unknown_similarity_or_no_skills_never_empties(self):
+        self.assertFalse(pt.catalogue_fit(self.tax, self.courses, SimilarityCatalog(self.courses, None),
+                                          mode="on").outside)
+        fit = pt.catalogue_fit(self.tax, [{"title": "No skills"}], SimilarityCatalog([], 0.1), mode="on")
+        self.assertEqual((fit.skill_share, fit.outside), (None, False))
+
+    def test_off_and_default_mode(self):
+        catalog = SimilarityCatalog(self.courses, 0.30)
+        self.assertEqual(pt.catalogue_fit(self.tax, self.courses, catalog, mode="off"), pt.CatalogueFit())
+        with patch.object(Config, "CATALOGUE_FIT", "off"):
+            self.assertEqual(pt.catalogue_fit(self.tax, self.courses, catalog), pt.CatalogueFit())
+        with self.assertRaises(ValueError):
+            pt.catalogue_fit(self.tax, self.courses, catalog, mode="maybe")
+
+    def test_inside_fit_builds_as_before(self):
+        with patch.object(pt, "build_trajectory",
+                          return_value=([{"title": "A"}], {"skills_covered": ["GIS"], "skills_missing": []})):
+            path = pt.build_path([], ["GIS"], [{"title": "A"}], fit=pt.CatalogueFit(skill_share=1.0))
+        self.assertEqual([t["title"] for t in path.trajectory], ["A"])
+
+
 class DatabaseCatalogTests(unittest.TestCase):
     def test_order_defaults_to_config(self):
         with patch.object(Config, "COURSE_ORDER", "created"):
@@ -169,6 +227,12 @@ class DatabaseCatalogTests(unittest.TestCase):
         with patch("src.agent.course_vectors.ordered_courses_sql", return_value=[]) as sql:
             pt.DatabaseCatalog("vector", "mean").ordered(["GIS"], "I love maps.")
         sql.assert_called_once_with(["GIS"], "I love maps.", "mean", None)
+
+    def test_best_similarity_uses_pgvector_with_query_and_user(self):
+        with patch("src.agent.course_vectors.best_similarity_sql", return_value=0.42) as sql:
+            self.assertEqual(pt.DatabaseCatalog("vector", "mean", user_id="u1").best_similarity(["GIS"], "maps"),
+                             0.42)
+        sql.assert_called_once_with(["GIS"], "maps", "mean", "u1")
 
     def test_user_id_reaches_the_visibility_filter(self):
         with patch("src.agent.course_vectors.ordered_courses_sql", return_value=[]) as sql:

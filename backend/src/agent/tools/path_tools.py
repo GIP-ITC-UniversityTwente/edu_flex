@@ -10,13 +10,15 @@ course_level table), the snapshot catalog in eval/run_eval.py for the eval.
 Each tool keeps the trace span the route had (`skills.normalize`,
 `courses.load`, `courses.levels`, `path.build`).
 """
+import numpy as np
 from pydantic import BaseModel, Field
 
 from src.agent.course_levels import RANK, level_filter
 from src.agent.embeddings import encode
 from src.agent.tools.profile_pipeline import ProfilePipeline
 from src.agent.tools.skill_normalizer import SkillNormalizer
-from src.agent.tools.trajectory_builder import build_trajectory, prereq_satisfied_check
+from src.agent.tools.trajectory_builder import (build_trajectory, clean_for_embedding,
+                                                prereq_satisfied_check)
 from src.config import Config
 from src.tracing import get_tracer, set_attrs
 
@@ -39,6 +41,16 @@ CLARIFICATION_QUESTION = (
     "Which job or skills would you like to reach? For example: "
     "'I am a land surveyor and want to become a GIS analyst.'")
 PREREQ_THRESHOLD = 0.75  # build_trajectory's default `threshold`
+# Catalogue fit (F24): a request is outside the catalogue when fewer than
+# FIT_MIN_SKILL_SHARE of its target skills are taught by some course (a course
+# skill at FIT_SKILL_THRESHOLD or more) and the nearest course is less similar
+# to the request than FIT_MIN_SIMILARITY. Chosen on saved runs (evaluation.md,
+# F24): every out-of-catalogue path caught for any share cut-off in 0.21-0.35
+# and similarity cut-off in 0.47-0.53; these are the middle of that range.
+CATALOGUE_FIT_MODES = ("on", "off")
+FIT_SKILL_THRESHOLD = PREREQ_THRESHOLD
+FIT_MIN_SKILL_SHARE = 0.25
+FIT_MIN_SIMILARITY = 0.50
 
 
 class Profile(BaseModel):
@@ -55,6 +67,13 @@ class PathResult(BaseModel):
     trajectory: list[dict]
     skills_covered: list[str]
     skills_missing: list[str]
+
+
+class CatalogueFit(BaseModel):
+    """How well the catalogue fits a request (catalogue_fit, F24). None: not measurable."""
+    skill_share: float | None = None
+    best_similarity: float | None = None
+    outside: bool = False
 
 
 class GroupCheck(BaseModel):
@@ -82,6 +101,10 @@ class CourseCatalog:
         """course id (str) -> level rank (0-2) for the labelled courses."""
         raise NotImplementedError
 
+    def best_similarity(self, target_skills: list[str], learner_text: str | None = None) -> float | None:
+        """Cosine similarity of the query to the nearest course, or None if unknown."""
+        return None
+
 
 class DatabaseCatalog(CourseCatalog):
     """The app's courses: pgvector order (COURSE_ORDER, COURSE_QUERY) and the course_level table.
@@ -106,6 +129,10 @@ class DatabaseCatalog(CourseCatalog):
     def course_ranks(self):
         from src.agent.course_levels import stored_course_ranks
         return stored_course_ranks()
+
+    def best_similarity(self, target_skills, learner_text=None):
+        from src.agent.course_vectors import best_similarity_sql
+        return best_similarity_sql(target_skills, learner_text, self.query, self.user_id)
 
 
 def extract_profile(description: str, llm, normalizer=None, pipeline=None) -> Profile | None:
@@ -163,12 +190,55 @@ def search_courses(target_skills: list[str], learner_level: str | None, catalog:
     return courses
 
 
+def catalogue_fit(target_skills: list[str], courses: list[dict], catalog: CourseCatalog,
+                  learner_text: str | None = None, mode: str | None = None) -> CatalogueFit:
+    """Whether the request lies outside the catalogue (F24).
+
+    skill_share: the share of target skills that some offered course teaches (a
+    course skill at FIT_SKILL_THRESHOLD or more); best_similarity: the catalog's
+    nearest course to the query (the same query as the course order). outside
+    when both are below their cut-offs and mode is "on" (default CATALOGUE_FIT).
+    One weak skill match (e.g. 'Tax Auditing' -> a geospatial auditing course)
+    then no longer builds a path for a topic the catalogue does not teach.
+    """
+    mode = mode or Config.CATALOGUE_FIT
+    if mode not in CATALOGUE_FIT_MODES:
+        raise ValueError(f"mode must be one of {CATALOGUE_FIT_MODES}, not {mode!r}")
+    fit = CatalogueFit()
+    if mode == "off":
+        return fit
+    with get_tracer().start_as_current_span("path.fit") as step:
+        targets = [clean_for_embedding(s) for s in target_skills if s and s.strip()]
+        rows = [encode(c["skills_gained"]) for c in courses if c.get("skills_gained")]
+        if targets and rows:
+            taught = _unit(np.vstack(rows))
+            best = (_unit(encode(targets, cache=False)) @ taught.T).max(axis=1)
+            fit.skill_share = float((best >= FIT_SKILL_THRESHOLD).mean())
+        fit.best_similarity = catalog.best_similarity(target_skills, learner_text)
+        fit.outside = (fit.skill_share is not None and fit.best_similarity is not None
+                       and fit.skill_share < FIT_MIN_SKILL_SHARE
+                       and fit.best_similarity < FIT_MIN_SIMILARITY)
+        set_attrs(step, **{"eduflex.fit_skill_share": fit.skill_share,
+                           "eduflex.fit_best_similarity": fit.best_similarity,
+                           "eduflex.outside_catalogue": fit.outside})
+    return fit
+
+
+def _unit(rows):
+    rows = np.asarray(rows, dtype=np.float32)
+    return rows / np.maximum(np.linalg.norm(rows, axis=1, keepdims=True), 1e-12)
+
+
 def build_path(current_skills: list[str], target_skills: list[str], courses: list[dict],
-               builder: str = "chain") -> PathResult:
+               builder: str = "chain", fit: CatalogueFit | None = None) -> PathResult:
     """A path from the current to the target skills, trying courses in the given order.
 
     The courses are copied first: the builder adds an embedding to each one.
+    With a fit that is outside the catalogue (catalogue_fit), the path is empty
+    and every target skill is missing.
     """
+    if fit is not None and fit.outside:
+        return PathResult(trajectory=[], skills_covered=[], skills_missing=list(target_skills))
     with get_tracer().start_as_current_span("path.build") as step:
         trajectory, insight = build_trajectory(current_skills, target_skills,
                                                [dict(c) for c in courses], **BUILDERS[builder])

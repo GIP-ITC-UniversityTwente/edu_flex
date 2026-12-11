@@ -63,6 +63,7 @@ class GenerateRouteInputTests(unittest.TestCase):
         with patch("src.api.v1.routes.db") as db, \
                 patch("src.agent.course_vectors.ordered_courses_sql", return_value=[{"title": "Intro to GIS"}]), \
                 patch("src.agent.course_levels.stored_course_ranks", return_value={}), \
+                patch("src.agent.course_vectors.best_similarity_sql", return_value=0.9), \
                 patch("src.api.v1.routes.get_llm_client", return_value=llm), \
                 patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
                 patch("src.agent.tools.path_tools.build_trajectory", return_value=path):

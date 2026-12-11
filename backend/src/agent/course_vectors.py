@@ -133,6 +133,27 @@ def ordered_courses_sql(target_skills, learner_text=None, mode="skills", user_id
     return [c.to_dict() for c in rows]
 
 
+def best_similarity_sql(target_skills, learner_text=None, mode="skills", user_id=None):
+    """Cosine similarity of the query vector to the nearest course the user may see
+    (pgvector), or None without target skills or stored vectors (F24)."""
+    from sqlalchemy import and_, func
+
+    from src import db
+    from src.models import Course, CourseEmbedding
+
+    q = query_vector(target_skills, learner_text, mode)
+    if q is None:
+        return None
+    distance = CourseEmbedding.embedding.cosine_distance(q)
+    nearest = (db.session.query(func.min(distance))
+               .select_from(Course)
+               .join(CourseEmbedding, and_(CourseEmbedding.course_id == Course.id,
+                                           CourseEmbedding.model == MODEL_NAME))
+               .filter(visible_courses(user_id))
+               .scalar())
+    return None if nearest is None else 1.0 - float(nearest)
+
+
 def refresh_course_embedding(course):
     """Insert or update the stored vector of one Course row if its text or model changed.
 

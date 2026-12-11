@@ -17,7 +17,7 @@ import time
 from pathlib import Path
 
 from eval.run_eval import EVAL_DIR, SnapshotCatalog, course_ranks_from_labels, file_sha
-from src.agent.tools.path_tools import build_path, search_courses
+from src.agent.tools.path_tools import build_path, catalogue_fit, search_courses
 
 
 def main():
@@ -41,8 +41,9 @@ def main():
     course_rank = (course_ranks_from_labels(EVAL_DIR / "data" / "course_levels.json")
                    if data["meta"].get("course_levels") == "demote" else None)
     query = data["meta"].get("course_query", "skills")  # runs before D29 used the target skills only
+    fit_mode = data["meta"].get("catalogue_fit", "off")  # runs before F24 had no catalogue fit
     descriptions = {}
-    if query != "skills":
+    if query != "skills" or fit_mode == "on":
         if file_sha(args.cases) != data["meta"]["cases_sha"]:
             print("cases_sha differs from the run", file=sys.stderr)
             return 2
@@ -61,14 +62,15 @@ def main():
             offered = search_courses(out["target_skills"], out.get("level"), catalog, levels,
                                      bool(data["meta"].get("rerank")),
                                      learner_text=descriptions.get(case_id))
-            result = build_path(out["current_skills"], out["target_skills"], offered, builder)
+            fit = catalogue_fit(out["target_skills"], offered, catalog, descriptions.get(case_id), fit_mode)
+            result = build_path(out["current_skills"], out["target_skills"], offered, builder, fit)
             seconds.append(time.perf_counter() - start)
             checked += 1
             path = [t["title"] for t in result.trajectory]
             if path != out["path"] or result.skills_missing != out["skills_missing"]:
                 mismatches.append((case_id, i))
 
-    print(f"course order {order}, query {query}, builder {builder}, levels {data['meta'].get('course_levels', 'off')}; replayed {checked} runs: {checked - len(mismatches)} identical, {len(mismatches)} differ")
+    print(f"course order {order}, query {query}, catalogue fit {fit_mode}, builder {builder}, levels {data['meta'].get('course_levels', 'off')}; replayed {checked} runs: {checked - len(mismatches)} identical, {len(mismatches)} differ")
     if mismatches:
         print("differ:", mismatches[:20])
     if seconds:

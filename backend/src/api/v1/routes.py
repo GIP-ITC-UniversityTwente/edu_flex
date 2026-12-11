@@ -12,7 +12,7 @@ from src.models import Course, Profile, Path
 from src.agent.llm_client import OllamaLLMClient, get_llm_client
 from src.agent.tools.skill_pipeline import SkillPipeline, ProfileSkillPipeline
 from src.agent.tools.path_tools import (
-    DatabaseCatalog, build_path, clarification, extract_profile, path_status, search_courses)
+    DatabaseCatalog, build_path, catalogue_fit, clarification, extract_profile, path_status, search_courses)
 from src.agent.tools.profile_pipeline import ProfilePipeline
 from src.store.user import get_user_by_id
 from src.store import chat as chat_store
@@ -104,10 +104,12 @@ def generate_trajectory():
             profile = extract_profile(user_description, pipeline.llm, pipeline=pipeline)
             if profile:
                 # Public courses, plus the learner's own private ones (F22)
-                courses = search_courses(profile.target_skills, profile.level,
-                                         DatabaseCatalog(user_id=user_id),
+                catalog = DatabaseCatalog(user_id=user_id)
+                courses = search_courses(profile.target_skills, profile.level, catalog,
                                          learner_text=user_description)
-                path = build_path(profile.current_skills, profile.target_skills, courses)
+                # Empty path when the request lies outside the catalogue (F24)
+                fit = catalogue_fit(profile.target_skills, courses, catalog, user_description)
+                path = build_path(profile.current_skills, profile.target_skills, courses, fit=fit)
                 trajectory = path.trajectory
                 status = path_status(profile, path)
 

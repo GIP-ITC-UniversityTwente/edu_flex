@@ -24,15 +24,17 @@ from pathlib import Path
 from eval.compare import CHECK_KEYS
 from eval.stats import case_values, paired_bootstrap, verdict
 
-# baseline-v11 (2026-12-11): v10 plus the PROFILE_PROMPT rule that keeps general
-# workplace skills and languages out of the target skills (D31). Before: baseline-v10,
+# baseline-v12 (2026-12-11): v11 plus the catalogue fit check (D32, CATALOGUE_FIT=on):
+# empty path for requests outside the catalogue. Before: baseline-v11,
+# 20261211-2114-hosted-v10-exclusion-rule-rerun (no workplace skills or languages as
+# target skills, D31); baseline-v10,
 # 20261211-1712-hosted-v10-query-mean (learner's description in the course query,
 # COURSE_QUERY=mean, D29); baseline-v9,
 # 20261211-1047-hosted-v8-levels-demote (difficulty-aware selection, --levels demote);
 # baseline-v8, 20261211-0022-hosted-v7-chain-live
 # (prerequisite chaining); baseline-v7, 20261210-2254-hosted-phase2-vector-order;
 # baseline-v6, 20261210-1951-hosted-f13-prereq-groups.
-BASELINE = Path(__file__).parent / "results" / "20261211-2114-hosted-v10-exclusion-rule-rerun.json"
+BASELINE = Path(__file__).parent / "results" / "20261211-2232-hosted-v11-catalogue-fit.json"
 
 # (metric key, label, higher_is_better, absolute tolerance or None for bootstrap only)
 GATES = [

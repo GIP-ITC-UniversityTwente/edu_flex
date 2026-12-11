@@ -37,6 +37,7 @@ BACKEND_DIR = Path(__file__).resolve().parent.parent
 EVAL_DIR = Path(__file__).resolve().parent
 load_dotenv(BACKEND_DIR / ".env")  # before importing src.config
 
+import numpy as np  # noqa: E402
 from sklearn.metrics.pairwise import cosine_similarity  # noqa: E402
 
 from src.agent.llm_client import HostedLLMClient, OllamaLLMClient  # noqa: E402
@@ -48,7 +49,7 @@ from src.agent.course_levels import RANK  # noqa: E402
 from src.agent.course_vectors import (QUERY_MODES, order_by_similarity, query_text,  # noqa: E402
                                      query_vector, snapshot_vectors)
 from src.agent.tools.path_tools import (  # noqa: E402
-    BUILDERS, CourseCatalog, build_path, extract_profile, search_courses)
+    BUILDERS, CATALOGUE_FIT_MODES, CourseCatalog, build_path, catalogue_fit, extract_profile, search_courses)
 from src.config import Config  # noqa: E402
 
 from eval.stats import METRICS  # noqa: E402
@@ -174,6 +175,16 @@ class SnapshotCatalog(CourseCatalog):
     def course_ranks(self):
         return self._ranks
 
+    def best_similarity(self, target_skills, learner_text=None):
+        q = query_vector(target_skills, learner_text, self.query)
+        if q is None:
+            return None
+        if self.vectors is None:
+            self.vectors = snapshot_vectors(self.courses)
+        sims = [float(np.dot(self.vectors[c["id"]], q)) for c in self.courses
+                if c.get("is_public", True) is True and c["id"] in self.vectors]
+        return max(sims) if sims else None
+
 
 def path_score(case, profile, path, by_title, k):
     """score_output for a path_tools Profile and PathResult."""
@@ -221,7 +232,7 @@ def score_output(case, profile, current, future, trajectory, insight, by_title, 
 
 
 def run_once(case, llm, normalizer, catalog, by_title, k, builder="chain", levels="demote",
-             use_rerank=False):
+             use_rerank=False, fit_mode="off"):
     """One pass of /generate for one case, through the path tools. Returns a dict of metrics and outputs."""
     llm.reset()
     start = time.perf_counter()
@@ -236,7 +247,8 @@ def run_once(case, llm, normalizer, catalog, by_title, k, builder="chain", level
     if profile is not None:
         offered = search_courses(profile.target_skills, profile.level, catalog, levels, use_rerank,
                                  learner_text=case["description"])
-        path = build_path(profile.current_skills, profile.target_skills, offered, builder)
+        fit = catalogue_fit(profile.target_skills, offered, catalog, case["description"], fit_mode)
+        path = build_path(profile.current_skills, profile.target_skills, offered, builder, fit)
         result.update(path_score(case, profile, path, by_title, k))
 
     result.update({
@@ -329,6 +341,8 @@ def main():
                              "(course levels from eval/data/course_levels.json, equal to the course_level table)")
     parser.add_argument("--rerank", action="store_true",
                         help="reorder the top of the course order with the cross-encoder (src/agent/course_rerank.py)")
+    parser.add_argument("--catalogue-fit", choices=CATALOGUE_FIT_MODES, default=Config.CATALOGUE_FIT,
+                        help="F24: empty path when the request lies outside the catalogue (as CATALOGUE_FIT)")
     parser.add_argument("--ollama-host", help="overrides LLM_HOST, e.g. http://localhost")
     parser.add_argument("--ollama-port", help="overrides LLM_PORT")
     args = parser.parse_args()
@@ -353,7 +367,7 @@ def main():
         "cases_sha": file_sha(args.cases), "courses_sha": file_sha(args.courses),
         "git": git_commit(), "skill_match_threshold": SKILL_MATCH_THRESHOLD,
         "course_order": args.order, "builder": args.builder, "course_levels": args.levels,
-        "rerank": args.rerank, "course_query": args.query,
+        "rerank": args.rerank, "course_query": args.query, "catalogue_fit": args.catalogue_fit,
     }
     print(f"Run {run_id}: {len(cases)} cases x {args.repeats} repeats", flush=True)
 
@@ -361,7 +375,7 @@ def main():
     for r in range(args.repeats):
         for c in cases:
             res = run_once(c, llm, normalizer, catalog, by_title, args.k, args.builder, args.levels,
-                           args.rerank)
+                           args.rerank, args.catalogue_fit)
             runs[c["id"]].append(res)
             print(f"  repeat {r + 1} {c['id']}: valid={res['valid']:.0f} "
                   f"path={len(res.get('output', {}).get('path', []))} "

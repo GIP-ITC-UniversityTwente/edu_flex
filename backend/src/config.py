@@ -95,6 +95,11 @@ class Config:
     # "off" leaves the order as it is.
     COURSE_LEVELS = os.environ.get("COURSE_LEVELS", "demote")
 
+    # Catalogue fit (F24, path_tools.catalogue_fit): "on" (default) gives an
+    # empty path when the request lies outside the catalogue (few target skills
+    # taught, and no course close to the request); "off" always builds a path.
+    CATALOGUE_FIT = os.environ.get("CATALOGUE_FIT", "on")
+
     # Tracing (F10, src/tracing.py): "log" (default), "otlp" or "none".
     # For otlp, the standard OTEL_EXPORTER_OTLP_ENDPOINT / _HEADERS apply.
     TRACING_EXPORTER = os.environ.get("TRACING_EXPORTER", "log")

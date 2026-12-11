@@ -145,6 +145,7 @@ class GenerateRouteSpanTests(unittest.TestCase):
                 patch("src.agent.course_vectors.ordered_courses_sql",
                       return_value=[{"title": "Intro to GIS"}] * 2), \
                 patch("src.agent.course_levels.stored_course_ranks", return_value={}), \
+                patch("src.agent.course_vectors.best_similarity_sql", return_value=0.9), \
                 patch("src.api.v1.routes.get_llm_client", return_value=llm), \
                 patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
                 patch("src.agent.tools.path_tools.build_trajectory", return_value=path):
@@ -168,7 +169,10 @@ class GenerateRouteSpanTests(unittest.TestCase):
         children = {s.name for s in EXPORTER.get_finished_spans()
                     if s.parent and s.parent.span_id == root.context.span_id}
         self.assertEqual(children, {"profile_extraction",
-                                    "skills.normalize", "courses.load", "courses.levels", "path.build"})
+                                    "skills.normalize", "courses.load", "courses.levels", "path.fit",
+                                    "path.build"})
+        self.assertFalse(spans["path.fit"][0].attributes["eduflex.outside_catalogue"])
+        self.assertEqual(spans["path.fit"][0].attributes["eduflex.fit_best_similarity"], 0.9)
         self.assertEqual(spans["llm.generate"][0].parent.span_id,
                          spans["profile_extraction"][0].context.span_id)
         self.assertEqual(root.attributes["eduflex.outcome"], "ok")
@@ -192,6 +196,7 @@ class GenerateRouteSpanTests(unittest.TestCase):
                 patch("src.api.v1.routes.db"), \
                 patch("src.agent.course_vectors.ordered_courses_sql", return_value=list(offered)) as sql, \
                 patch("src.agent.course_levels.stored_course_ranks", return_value={"1": 2, "2": 0}), \
+                patch("src.agent.course_vectors.best_similarity_sql", return_value=0.9), \
                 patch("src.api.v1.routes.get_llm_client", return_value=ScriptedLLM(reply)), \
                 patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
                 patch("src.agent.tools.path_tools.build_trajectory", return_value=path) as build:
