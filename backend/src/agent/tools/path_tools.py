@@ -27,6 +27,8 @@ BUILDERS = {  # builder name -> build_trajectory options (`--builder` in the eva
     "chain-max-cover": {"chain_prereqs": True, "pick": "max-cover"},
 }
 LEVEL_MODES = ("off", "demote", "drop")
+# Path status for the learner (Phase 3 step 3c): why a path is empty
+PATH_STATUSES = ("ok", "no_learning_goal", "no_matching_courses")
 PREREQ_THRESHOLD = 0.75  # build_trajectory's default `threshold`
 
 
@@ -154,6 +156,22 @@ def build_path(current_skills: list[str], target_skills: list[str], courses: lis
                            "eduflex.skills_covered": len(result.skills_covered),
                            "eduflex.skills_missing": len(result.skills_missing)})
     return result
+
+
+def path_status(profile: Profile, path: PathResult) -> str:
+    """Why the path looks the way it does (PATH_STATUSES).
+
+    no_learning_goal: the profile has no target skills (off-topic or too vague
+    text); no_matching_courses: target skills but no course on the path; ok:
+    a non-empty path. On baseline-v9 this gives no_learning_goal for all 15
+    off-topic runs and 5 of 20 vague runs, no_matching_courses for exactly the
+    10 out-of-catalogue runs, ok for all others.
+    """
+    if not profile.target_skills:
+        return "no_learning_goal"
+    if not path.trajectory:
+        return "no_matching_courses"
+    return "ok"
 
 
 def check_prerequisites(course: dict, known_skills: list[str], course_titles=(),

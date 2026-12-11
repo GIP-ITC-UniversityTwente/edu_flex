@@ -1,6 +1,5 @@
 import json
 import logging
-import traceback
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import (
     jwt_required,
@@ -13,7 +12,8 @@ from src.models import Course, ChatMessage, Profile, Path
 from src.agent.llm_client import OllamaLLMClient, get_llm_client
 from src.agent.tools.skill_pipeline import SkillPipeline, ProfileSkillPipeline
 from src.agent.tools.path_tools import (
-    DatabaseCatalog, build_path, extract_profile, search_courses)
+    DatabaseCatalog, build_path, extract_profile, path_status, search_courses)
+from src.agent.tools.profile_pipeline import ProfilePipeline
 from src.store.user import get_user_by_id
 from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
@@ -28,6 +28,17 @@ routes_bp = Blueprint('routes_bp', __name__)
 # occupational profiles; the longest current pair is 21,193 characters (measured
 # 2026-12-11), so this refuses no real request (owner choice, Phase 3 step 3).
 GENERATE_MAX_CHARS = 24000
+
+# Profile extraction failure (ProfilePipeline.last_failure) -> HTTP status,
+# reason code and message for /generate (Phase 3 step 3c)
+PROFILE_FAILURES = {
+    "timeout": (504, "model_timeout",
+                "The language model did not answer in time. Please try again."),
+    "unavailable": (503, "model_unavailable",
+                    "The language model is unavailable. Please try again later."),
+    "invalid": (502, "model_invalid_output",
+                "The language model gave no usable answer. Please rephrase and try again."),
+}
 
 
 def _generate_input(data):
@@ -80,7 +91,8 @@ def generate_trajectory():
         # 2. Run Agent Executor
         try:
             # Fixed workflow over the path tools (D25, src/agent/tools/path_tools.py)
-            profile = extract_profile(user_description, get_llm_client())
+            pipeline = ProfilePipeline(get_llm_client())
+            profile = extract_profile(user_description, pipeline.llm, pipeline=pipeline)
             if profile:
                 courses = search_courses(profile.target_skills, profile.level, DatabaseCatalog())
                 path = build_path(profile.current_skills, profile.target_skills, courses)
@@ -94,19 +106,23 @@ def generate_trajectory():
                     "trajectory": trajectory,
                     "skills_covered": path.skills_covered,
                     "skills_missing": path.skills_missing,
+                    "status": path_status(profile, path),
                 }
             else:
-                set_attrs(span, **{"eduflex.outcome": "profile_failed"})
+                status, reason, message = PROFILE_FAILURES.get(
+                    pipeline.last_failure, PROFILE_FAILURES["invalid"])
+                set_attrs(span, **{"eduflex.outcome": "profile_failed", "eduflex.failure": reason})
                 span.set_status(Status(StatusCode.ERROR, "profile extraction failed"))
-                return jsonify({"msg": "Failed to generate the profile"}), 500
+                return jsonify({"error": message, "reason": reason}), status
 
         except Exception as e:
-            traceback.print_exc()
-            print(e)
+            logging.exception("Path generation failed: %s", e)
+            db.session.rollback()
             set_attrs(span, **{"eduflex.outcome": "error"})
             span.record_exception(e)
             span.set_status(Status(StatusCode.ERROR, type(e).__name__))
-            return jsonify({"msg": f"Agent failed to generate the profile"}), 500
+            return jsonify({"error": "Path generation failed. Please try again.",
+                            "reason": "internal_error"}), 500
 
         # 3. Save Assistant Response in PostgreSQL
         with tracer.start_as_current_span("db.save_message"):
@@ -118,6 +134,7 @@ def generate_trajectory():
         set_attrs(span, **{
             "eduflex.outcome": "ok",
             "eduflex.path_length": len(trajectory),
+            "eduflex.path_status": agent_response["status"],
         })
         set_content(span, "eduflex.output", json.dumps(agent_response))
         return jsonify(agent_response), 200

@@ -172,6 +172,8 @@ class GenerateRouteSpanTests(unittest.TestCase):
         self.assertEqual(spans["llm.generate"][0].parent.span_id,
                          spans["profile_extraction"][0].context.span_id)
         self.assertEqual(root.attributes["eduflex.outcome"], "ok")
+        self.assertEqual(root.attributes["eduflex.path_status"], "ok")
+        self.assertEqual(body["status"], "ok")
         self.assertEqual(root.attributes["eduflex.input_chars"], len(LEARNER_TEXT))
         self.assertEqual(spans["courses.load"][0].attributes["eduflex.courses"], 2)
         self.assertEqual(spans["path.build"][0].attributes["eduflex.skills_missing"], 1)
@@ -215,9 +217,11 @@ class GenerateRouteSpanTests(unittest.TestCase):
 
     def test_profile_failure(self):
         response, _ = self.post(ScriptedLLM("x", "y", "z"))
-        self.assertEqual(response.status_code, 500)
+        self.assertEqual(response.status_code, 502)
         (root,) = spans_by_name()["generate"]
         self.assertEqual(root.attributes["eduflex.outcome"], "profile_failed")
+        self.assertEqual(root.attributes["eduflex.failure"], "model_invalid_output")
+        self.assertEqual(spans_by_name()["profile_extraction"][0].attributes["eduflex.failure"], "invalid")
         self.assertEqual(root.status.status_code, StatusCode.ERROR)
 
     def test_missing_description(self):

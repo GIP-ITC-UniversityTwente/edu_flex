@@ -152,6 +152,26 @@ class ProfilePipelineTest(unittest.TestCase):
         llm = FakeLLM(LLMError("LLM request failed: 502"), json.dumps(VALID))
         self.assertEqual(ProfilePipeline(llm).run("x"), VALID)
 
+    def test_last_failure_names_the_last_failed_attempt(self):
+        cases = {
+            "timeout": FakeLLM(LLMTimeout("slow")),
+            "unavailable": FakeLLM(LLMError("refused"), LLMError("refused"), LLMError("refused")),
+            "invalid": FakeLLM("x", "y", "z"),
+            "invalid after an error": FakeLLM(LLMError("refused"), "y", "z"),
+        }
+        expected = {"timeout": "timeout", "unavailable": "unavailable",
+                    "invalid": "invalid", "invalid after an error": "invalid"}
+        for name, llm in cases.items():
+            with self.subTest(name):
+                pipeline = ProfilePipeline(llm)
+                self.assertIsNone(pipeline.run("x"))
+                self.assertEqual(pipeline.last_failure, expected[name])
+
+    def test_success_after_failures_clears_last_failure(self):
+        pipeline = ProfilePipeline(FakeLLM(LLMError("refused"), json.dumps(VALID)))
+        self.assertEqual(pipeline.run("x"), VALID)
+        self.assertIsNone(pipeline.last_failure)
+
     def test_empty_reply_is_retried(self):
         llm = FakeLLM(None, json.dumps(VALID))
         self.assertEqual(ProfilePipeline(llm).run("x"), VALID)

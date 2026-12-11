@@ -20,13 +20,18 @@ Your previous reply could not be used: {error}
 Reply again with ONLY valid JSON in exactly the schema above. No markdown, no commentary."""
 
 
+# Why profile extraction failed (ProfilePipeline.last_failure; Phase 3 step 3c)
+FAILURES = ("timeout", "unavailable", "invalid")
+
+
 class ProfilePipeline:
     """Free text -> validated profile dict (see src/agent/schemas.ProfileOutput).
 
     Each reply is parsed and validated. On failure the prompt is sent again with
     the validation error appended, up to `retries` more times. A timeout is not
     retried (Phase 3 step 3b): the slow server would only get more load. After run():
-    last_retries = number of extra LLM calls, last_errors = one message per failed attempt.
+    last_retries = number of extra LLM calls, last_errors = one message per failed attempt,
+    last_failure = why the last attempt failed when run() returned None (FAILURES), else None.
     """
 
     def __init__(self, llm, retries=2):
@@ -34,6 +39,7 @@ class ProfilePipeline:
         self.retries = retries
         self.last_retries = 0
         self.last_errors = []
+        self.last_failure = None
 
     def run(self, user_text):
         """Return the validated profile as a dict, or None if every attempt failed.
@@ -48,6 +54,8 @@ class ProfilePipeline:
                 "eduflex.retries": self.last_retries,
                 "eduflex.failed_attempts": len(self.last_errors),
             })
+            if self.last_failure:
+                set_attrs(span, **{"eduflex.failure": self.last_failure})
             if profile is None:
                 span.set_status(Status(StatusCode.ERROR, "profile extraction failed"))
             return profile
@@ -57,6 +65,7 @@ class ProfilePipeline:
         prompt = base_prompt
         self.last_retries = 0
         self.last_errors = []
+        self.last_failure = None
 
         for attempt in range(1, self.retries + 2):
             if attempt > 1:
@@ -67,18 +76,22 @@ class ProfilePipeline:
             except LLMTimeout as e:
                 logging.error("LLM timeout, not retried: %s", e)
                 self.last_errors.append(f"LLM error: {e}")
+                self.last_failure = "timeout"
                 break
             except Exception as e:  # LLMError or unexpected client failure: retry the same prompt
                 logging.error("LLM ERROR: %s", e)
                 self.last_errors.append(f"LLM error: {e}")
+                self.last_failure = "unavailable"
                 continue
 
             profile, error = parse_profile(text)
             if profile is not None:
+                self.last_failure = None
                 return profile.model_dump()
 
             logging.warning("Profile output invalid (attempt %d/%d): %s", attempt, self.retries + 1, error)
             self.last_errors.append(error)
+            self.last_failure = "invalid"
             prompt = base_prompt + RETRY_SUFFIX.format(error=error)
 
         logging.error("Profile extraction failed after %d attempts", self.retries + 1)
