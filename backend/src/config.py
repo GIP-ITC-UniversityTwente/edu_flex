@@ -20,6 +20,9 @@ class Config:
 
     LLM_HOST = os.environ.get('LLM_HOST', 'http://localhost')
     LLM_PORT = os.environ.get('LLM_PORT', 11434)
+    # Seconds to wait for one LLM reply; unset = per-provider default
+    # (hosted 30, ollama 600; DEFAULT_TIMEOUT_SECONDS in src/agent/llm_client.py)
+    LLM_TIMEOUT_SECONDS = float(os.environ['LLM_TIMEOUT_SECONDS']) if os.environ.get('LLM_TIMEOUT_SECONDS') else None
 
     FRONTEND_URL = os.environ.get("FRONTEND_URL", "http://localhost:4200")
     FRONTEND_CALLBACK_PATH = os.environ.get(

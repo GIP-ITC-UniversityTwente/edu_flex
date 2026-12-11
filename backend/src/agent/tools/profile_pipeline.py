@@ -2,6 +2,7 @@ import logging
 
 from opentelemetry.trace import Status, StatusCode
 
+from src.agent.llm_client import LLMTimeout
 from src.agent.prompts import PROFILE_PROMPT
 from src.agent.schemas import parse_profile
 from src.tracing import get_tracer, set_attrs
@@ -23,7 +24,8 @@ class ProfilePipeline:
     """Free text -> validated profile dict (see src/agent/schemas.ProfileOutput).
 
     Each reply is parsed and validated. On failure the prompt is sent again with
-    the validation error appended, up to `retries` more times. After run():
+    the validation error appended, up to `retries` more times. A timeout is not
+    retried (Phase 3 step 3b): the slow server would only get more load. After run():
     last_retries = number of extra LLM calls, last_errors = one message per failed attempt.
     """
 
@@ -62,6 +64,10 @@ class ProfilePipeline:
                 logging.info("Retrying profile extraction (attempt %d/%d)", attempt, self.retries + 1)
             try:
                 text = self.llm.generate(prompt)
+            except LLMTimeout as e:
+                logging.error("LLM timeout, not retried: %s", e)
+                self.last_errors.append(f"LLM error: {e}")
+                break
             except Exception as e:  # LLMError or unexpected client failure: retry the same prompt
                 logging.error("LLM ERROR: %s", e)
                 self.last_errors.append(f"LLM error: {e}")

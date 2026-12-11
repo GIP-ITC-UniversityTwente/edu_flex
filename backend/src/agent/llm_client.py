@@ -3,6 +3,10 @@
 Pick a backend with `get_llm_client()`, which reads `LLM_PROVIDER` from the
 config ("hosted" by default, or "ollama"). Every call logs provider, model,
 latency and token usage and is traced as an `llm.generate` span (src/tracing.py).
+
+Each call has a time limit (Phase 3 step 3b): `timeout` seconds to read the
+reply, by default per provider (DEFAULT_TIMEOUT_SECONDS) or LLM_TIMEOUT_SECONDS,
+and at most CONNECT_TIMEOUT_SECONDS to connect. A timeout raises LLMTimeout.
 Prompts and responses are not logged, because they can contain learner text.
 """
 import logging
@@ -18,7 +22,11 @@ from src.tracing import get_tracer, set_attrs, set_content
 logger = logging.getLogger(__name__)
 
 DEFAULT_TEMPERATURE = 0.2
-REQUEST_TIMEOUT_SECONDS = 1800
+# Read time limit per call, by provider. Hosted: slowest of 5,858 eval calls
+# 9.1 s (p99.9 2.4 s), a 21k-character input 3.2-3.6 s (measured 2026-12-11).
+# Ollama on CPU takes about 70 s per request (D12). Was 1800 s for both.
+DEFAULT_TIMEOUT_SECONDS = {"hosted": 30, "ollama": 600}
+CONNECT_TIMEOUT_SECONDS = 10
 OLLAMA_DEFAULT_MODEL = "ministral-3:14b-instruct-2512-q4_K_M"
 HOSTED_DEFAULT_MODEL = "UTM"
 
@@ -27,13 +35,19 @@ class LLMError(Exception):
     """Raised when an LLM request fails or times out."""
 
 
+class LLMTimeout(LLMError):
+    """Raised when an LLM request takes longer than the client's timeout.
+    Callers do not retry it: a slow server is not helped by more calls."""
+
+
 class LLMClient(ABC):
     """Common interface for all LLM backends."""
 
     provider = "base"
 
-    def __init__(self, model):
+    def __init__(self, model, timeout=None):
         self.model = model
+        self.timeout = float(timeout or DEFAULT_TIMEOUT_SECONDS.get(self.provider, 60))
         # Metrics of the most recent call, for callers such as the eval runner
         self.last_call = None
 
@@ -49,6 +63,7 @@ class LLMClient(ABC):
                 "gen_ai.system": self.provider,
                 "gen_ai.request.model": self.model,
                 "gen_ai.request.temperature": temperature,
+                "eduflex.llm_timeout_s": self.timeout,
             })
             set_content(span, "gen_ai.prompt", prompt)
             start = time.perf_counter()
@@ -88,11 +103,12 @@ class LLMClient(ABC):
     def _post(self, url, payload, headers=None):
         try:
             response = requests.post(
-                url, json=payload, headers=headers, timeout=REQUEST_TIMEOUT_SECONDS)
+                url, json=payload, headers=headers,
+                timeout=(min(CONNECT_TIMEOUT_SECONDS, self.timeout), self.timeout))
             response.raise_for_status()
             return response.json()
         except requests.exceptions.Timeout:
-            raise LLMError("LLM request timed out")
+            raise LLMTimeout(f"LLM request timed out after {self.timeout:g} s")
         except requests.exceptions.RequestException as e:
             raise LLMError(f"LLM request failed: {e}")
 
@@ -102,8 +118,8 @@ class HostedLLMClient(LLMClient):
 
     provider = "hosted"
 
-    def __init__(self, url, token, model=HOSTED_DEFAULT_MODEL):
-        super().__init__(model)
+    def __init__(self, url, token, model=HOSTED_DEFAULT_MODEL, timeout=None):
+        super().__init__(model, timeout)
         self.url = url
         self.token = token
 
@@ -139,8 +155,9 @@ class OllamaLLMClient(LLMClient):
 
     provider = "ollama"
 
-    def __init__(self, host="http://localhost", port=11434, model=OLLAMA_DEFAULT_MODEL):
-        super().__init__(model)
+    def __init__(self, host="http://localhost", port=11434, model=OLLAMA_DEFAULT_MODEL,
+                 timeout=None):
+        super().__init__(model, timeout)
         self.base_url = f"{host}:{port}"
 
     def build_payload(self, prompt, temperature):
@@ -190,8 +207,10 @@ def get_llm_client(provider=None):
     """Return the LLM client chosen by `provider` or by `Config.LLM_PROVIDER`."""
     provider = (provider or Config.LLM_PROVIDER).strip().lower()
     if provider == "hosted":
-        return HostedLLMClient(url=Config.HF_URL, token=Config.HF_TOKEN)
+        return HostedLLMClient(url=Config.HF_URL, token=Config.HF_TOKEN,
+                               timeout=Config.LLM_TIMEOUT_SECONDS)
     if provider == "ollama":
-        return OllamaLLMClient(host=Config.LLM_HOST, port=Config.LLM_PORT)
+        return OllamaLLMClient(host=Config.LLM_HOST, port=Config.LLM_PORT,
+                               timeout=Config.LLM_TIMEOUT_SECONDS)
     raise ValueError(
         f"Unknown LLM_PROVIDER {provider!r}; expected 'hosted' or 'ollama'")

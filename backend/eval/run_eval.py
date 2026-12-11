@@ -291,10 +291,11 @@ def write_markdown(path, meta, summary, runs, cases):
 
 def make_client(args):
     if args.provider == "hosted":
-        return HostedLLMClient(url=Config.HF_URL, token=Config.HF_TOKEN), HOSTED_MIN_INTERVAL_S
+        return HostedLLMClient(url=Config.HF_URL, token=Config.HF_TOKEN,
+                               timeout=Config.LLM_TIMEOUT_SECONDS), HOSTED_MIN_INTERVAL_S
     host = args.ollama_host or Config.LLM_HOST
     port = args.ollama_port or Config.LLM_PORT
-    return OllamaLLMClient(host=host, port=port), 0.0
+    return OllamaLLMClient(host=host, port=port, timeout=Config.LLM_TIMEOUT_SECONDS), 0.0
 
 
 def main():

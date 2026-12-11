@@ -1,6 +1,7 @@
 import json
 import logging
 
+from src.agent.llm_client import LLMTimeout
 from src.agent.prompts import COURSE_PROMPT_PREREQUISITE_SKILLS, PROFILE_PROMPT_SKILLS
 
 
@@ -40,6 +41,9 @@ class SkillPipeline:
                 parsed = self.safe_json_loads(response)
                 if parsed is not None and isinstance(parsed, dict):
                     return parsed
+            except LLMTimeout as e:  # not retried (Phase 3 step 3b)
+                logging.error("LLM timeout, not retried: %s", e)
+                return None
             except Exception as e:
                 logging.error("LLM ERROR: %s", e)
             if attempt < retries:
@@ -86,6 +90,9 @@ class ProfileSkillPipeline:
                 parsed = self.safe_json_loads(response)
                 if parsed is not None and isinstance(parsed, dict):
                     return parsed
+            except LLMTimeout as e:  # not retried (Phase 3 step 3b)
+                logging.error("LLM timeout, not retried: %s", e)
+                return None
             except Exception as e:
                 logging.error("LLM ERROR: %s", e)
             if attempt < retries:

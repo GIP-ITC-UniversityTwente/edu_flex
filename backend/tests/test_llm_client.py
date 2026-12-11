@@ -12,7 +12,8 @@ import requests
 
 from src.agent import llm_client
 from src.agent.llm_client import (
-    HostedLLMClient, LLMError, OllamaLLMClient, get_llm_client)
+    HostedLLMClient, LLMError, LLMTimeout, OllamaLLMClient, get_llm_client)
+from src.config import Config
 
 
 def fake_response(json_data):
@@ -50,7 +51,7 @@ class HostedClientTest(unittest.TestCase):
             "Content-Type": "application/json",
             "Authorization": "Bearer t0k",
         })
-        self.assertEqual(kwargs["timeout"], 1800)
+        self.assertEqual(kwargs["timeout"], (10, 30.0))  # connect, read (Phase 3 step 3b)
 
     def test_strips_think_block(self):
         with mock.patch.object(llm_client.requests, "post",
@@ -79,6 +80,27 @@ class HostedClientTest(unittest.TestCase):
                 self.client.generate("hello")
         self.assertIn("ok=False", logs.output[0])
 
+    def test_timeout_is_an_llm_timeout_naming_the_limit(self):
+        with mock.patch.object(llm_client.requests, "post",
+                               side_effect=requests.exceptions.ReadTimeout()):
+            with self.assertRaisesRegex(LLMTimeout, "after 30 s"):
+                self.client.generate("hello")
+        self.assertTrue(issubclass(LLMTimeout, LLMError))
+
+    def test_connection_error_is_an_llm_error_not_a_timeout(self):
+        with mock.patch.object(llm_client.requests, "post",
+                               side_effect=requests.exceptions.ConnectionError("refused")):
+            with self.assertRaises(LLMError) as ctx:
+                self.client.generate("hello")
+        self.assertNotIsInstance(ctx.exception, LLMTimeout)
+
+    def test_explicit_timeout_and_short_connect(self):
+        client = HostedLLMClient(url="u", token="t", timeout=5)
+        with mock.patch.object(llm_client.requests, "post",
+                               return_value=fake_response(HOSTED_REPLY)) as post:
+            client.generate("hello")
+        self.assertEqual(post.call_args.kwargs["timeout"], (5, 5.0))
+
     def test_llm_error_is_still_an_exception(self):
         # Pipelines catch `Exception`; LLMError must keep being caught there.
         self.assertTrue(issubclass(LLMError, Exception))
@@ -103,6 +125,20 @@ class OllamaClientTest(unittest.TestCase):
             "options": {"temperature": 0.2},
         })
         self.assertEqual(text, "{\"ok\": true}")
+
+    def test_ollama_default_timeout_is_longer(self):
+        with mock.patch.object(llm_client.requests, "post",
+                               return_value=fake_response(OLLAMA_REPLY)) as post:
+            self.client.generate("hello")
+        self.assertEqual(post.call_args.kwargs["timeout"], (10, 600.0))
+
+    def test_factory_passes_configured_timeout(self):
+        for provider in ("hosted", "ollama"):
+            with self.subTest(provider), mock.patch.object(Config, "LLM_TIMEOUT_SECONDS", 12.5):
+                self.assertEqual(get_llm_client(provider).timeout, 12.5)
+            with self.subTest(provider + " default"), mock.patch.object(Config, "LLM_TIMEOUT_SECONDS", None):
+                self.assertEqual(get_llm_client(provider).timeout,
+                                 llm_client.DEFAULT_TIMEOUT_SECONDS[provider])
 
     def test_usage_maps_ollama_counters(self):
         with mock.patch.object(llm_client.requests, "post",

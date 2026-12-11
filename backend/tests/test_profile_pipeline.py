@@ -3,6 +3,7 @@ validate-and-retry loop in ProfilePipeline. A fake LLM; no network, no models.""
 import json
 import unittest
 
+from src.agent.llm_client import LLMError, LLMTimeout
 from src.agent.schemas import parse_profile
 from src.agent.tools.profile_pipeline import ProfilePipeline
 
@@ -132,6 +133,24 @@ class ProfilePipelineTest(unittest.TestCase):
         self.assertEqual(pipeline.run("x"), VALID)
         self.assertEqual(llm.prompts[0], llm.prompts[1])
         self.assertEqual(pipeline.last_retries, 1)
+
+    def test_timeout_is_not_retried(self):
+        llm = FakeLLM(LLMTimeout("LLM request timed out after 30 s"), json.dumps(VALID))
+        pipeline = ProfilePipeline(llm)
+        self.assertIsNone(pipeline.run("x"))
+        self.assertEqual(len(llm.prompts), 1)
+        self.assertEqual(pipeline.last_retries, 0)
+        self.assertEqual(pipeline.last_errors, ["LLM error: LLM request timed out after 30 s"])
+
+    def test_timeout_after_an_invalid_reply_stops(self):
+        llm = FakeLLM("not json", LLMTimeout("slow"), json.dumps(VALID))
+        pipeline = ProfilePipeline(llm)
+        self.assertIsNone(pipeline.run("x"))
+        self.assertEqual(len(llm.prompts), 2)
+
+    def test_other_llm_error_is_still_retried(self):
+        llm = FakeLLM(LLMError("LLM request failed: 502"), json.dumps(VALID))
+        self.assertEqual(ProfilePipeline(llm).run("x"), VALID)
 
     def test_empty_reply_is_retried(self):
         llm = FakeLLM(None, json.dumps(VALID))
