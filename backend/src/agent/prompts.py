@@ -27,6 +27,7 @@ Rules:
 - Provide only the final answer. Do not include any commentary, step-by-step breakdown, introduction, or thought process.
 - Avoid duplicates
 - Focus on technical and professional skills (not soft skills unless clearly relevant)
+- Do NOT list general workplace skills (planning own work, organising, communication, coordination, teamwork, deadlines, meetings, reports, documentation, onboarding, client contact) or languages as TARGET skills, even if the user lists them, unless the target job is about them
 
 User description:
 {user_input}

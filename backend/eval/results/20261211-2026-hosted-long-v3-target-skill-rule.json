@@ -1,0 +1,5328 @@
+{
+ "meta": {
+  "run_id": "20261211-2026-hosted-long-v3-target-skill-rule",
+  "provider": "hosted",
+  "model": "UTM",
+  "repeats": 5,
+  "k": 5,
+  "cases": 20,
+  "cases_sha": "f0972b7c7195",
+  "courses_sha": "e0511f84fc24",
+  "git": "acf3c70+dirty",
+  "skill_match_threshold": 0.7,
+  "course_order": "vector",
+  "builder": "chain",
+  "course_levels": "demote",
+  "rerank": false,
+  "course_query": "mean"
+ },
+ "summary": {
+  "valid": {
+   "mean": 1.0,
+   "stdev": 0.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "retries": {
+   "mean": 0.0,
+   "stdev": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "cur_precision": {
+   "mean": 0.3718075258075258,
+   "stdev": 0.02617416058431157,
+   "min": 0.3326488788988789,
+   "max": 0.40359584859584857
+  },
+  "cur_recall": {
+   "mean": 0.6655,
+   "stdev": 0.03587497580332128,
+   "min": 0.6158333333333333,
+   "max": 0.7141666666666666
+  },
+  "tgt_precision": {
+   "mean": 0.45938492063492065,
+   "stdev": 0.009980977198285905,
+   "min": 0.4430357142857143,
+   "max": 0.46882936507936507
+  },
+  "tgt_recall": {
+   "mean": 0.752,
+   "stdev": 0.006471089552772419,
+   "min": 0.745,
+   "max": 0.76
+  },
+  "hit_at_k": {
+   "mean": 0.93,
+   "stdev": 0.02738612787525827,
+   "min": 0.9,
+   "max": 0.95
+  },
+  "path_precision": {
+   "mean": 0.5325873015873016,
+   "stdev": 0.033831563257726904,
+   "min": 0.4766666666666667,
+   "max": 0.5625793650793651
+  },
+  "target_coverage": {
+   "mean": 0.8763928571428572,
+   "stdev": 0.00456757495063905,
+   "min": 0.8693452380952381,
+   "max": 0.8819642857142858
+  },
+  "violations": {
+   "mean": 0.0,
+   "stdev": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "path_len": {
+   "mean": 4.470000000000001,
+   "stdev": 0.20796634343085418,
+   "min": 4.2,
+   "max": 4.75
+  },
+  "llm_latency_s": {
+   "mean": 2.3597841479997443,
+   "stdev": 0.04226412235635064,
+   "min": 2.3085169599995425,
+   "max": 2.419048874998771
+  },
+  "total_latency_s": {
+   "mean": 3.368390082999686,
+   "stdev": 0.22892224186475962,
+   "min": 3.220328854999752,
+   "max": 3.7636023200000635
+  },
+  "prompt_tokens": {
+   "mean": 1135.3,
+   "stdev": 0.0,
+   "min": 1135.3,
+   "max": 1135.3
+  },
+  "completion_tokens": {
+   "mean": 223.63000000000002,
+   "stdev": 1.650227257077039,
+   "min": 221.4,
+   "max": 226.05
+  }
+ },
+ "runs": {
+  "long-001": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.4,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Land Surveyor to GIS Analyst",
+     "description": "Transition from field-based land surveying and CAD drafting to spatial data analysis, database management, and automated geoprocessing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Total Station Operation",
+      "GNSS Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Land Registry Interpretation",
+      "Boundary Description Analysis"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Thematic Mapping",
+      "Spatial Database Management",
+      "Geodata Quality Control",
+      "Python Geoprocessing"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration"
+     ],
+     "skills_missing": [
+      "Python Geoprocessing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.061013999998977,
+    "total_latency_s": 5.907003699998313,
+    "prompt_tokens": 761.0,
+    "completion_tokens": 183.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.6,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Land Surveyor to GIS Analyst",
+     "description": "Transition from field-based land surveying and CAD drafting to spatial data analysis, database management, and geospatial automation.",
+     "level": "intermediate",
+     "current_skills": [
+      "Total Station Operation",
+      "GNSS Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Land Registry Interpretation",
+      "Boundary Description Analysis"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Cartography",
+      "Spatial Database Management",
+      "Geodata Quality Control",
+      "Python Geoprocessing"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization",
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration"
+     ],
+     "skills_missing": [
+      "Python Geoprocessing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.958394599998428,
+    "total_latency_s": 3.02310690000013,
+    "prompt_tokens": 761.0,
+    "completion_tokens": 183.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.42857142857142855,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.6666666666666666,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Land Surveyor to GIS Analyst",
+     "description": "Transition from field-based land surveying and CAD drafting to spatial data analysis, geodatabase management, and automated geoprocessing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Total Station Operation",
+      "GNSS Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Land Registry Interpretation",
+      "Cadastral Surveying",
+      "Engineering Surveying"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Cartography",
+      "Spatial Databases",
+      "Geodata Quality",
+      "Python",
+      "Geoprocessing Automation"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Advanced GI Methods and Techniques",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": [
+      "Geoprocessing Automation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0747444000007818,
+    "total_latency_s": 2.818143399999826,
+    "prompt_tokens": 761.0,
+    "completion_tokens": 197.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4444444444444444,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Land Surveyor to GIS Analyst",
+     "description": "Transition from field-based surveying and CAD drafting to spatial data analysis, database management, and automated geoprocessing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Total Stations",
+      "GNSS Receivers",
+      "Cadastral Surveying",
+      "Engineering Surveying",
+      "Least Squares Adjustment",
+      "Control Networks",
+      "AutoCAD",
+      "Land Registry",
+      "Boundary Descriptions"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Overlay Analysis",
+      "Buffering",
+      "Network Analysis",
+      "Thematic Mapping",
+      "Cartography",
+      "Spatial Databases",
+      "Geodata Quality",
+      "Python",
+      "Geoprocessing Automation"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Advanced GI Methods and Techniques",
+      "SIS I: Spatial Data Visualization",
+      "Geospatial analysis and interpretation",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "Geoprocessing Automation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.384446600000956,
+    "total_latency_s": 3.241550599996117,
+    "prompt_tokens": 761.0,
+    "completion_tokens": 229.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4444444444444444,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Land Surveyor to GIS Analyst",
+     "description": "Transition from field-based land surveying and CAD drafting to spatial data analysis, cartography, and geodatabase management.",
+     "level": "intermediate",
+     "current_skills": [
+      "Total Stations",
+      "GNSS Receivers",
+      "Cadastral Surveying",
+      "Engineering Surveying",
+      "Least Squares Adjustment",
+      "Control Networks",
+      "AutoCAD",
+      "Land Registry",
+      "Boundary Descriptions"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Overlay Analysis",
+      "Buffering",
+      "Network Analysis",
+      "Thematic Mapping",
+      "Cartography",
+      "Spatial Databases",
+      "Geodata Quality",
+      "Python",
+      "Geoprocessing"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Advanced GI Methods and Techniques",
+      "SIS I: Spatial Data Visualization",
+      "Geospatial analysis and interpretation",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "Geoprocessing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.3103340999950888,
+    "total_latency_s": 3.1092140000037034,
+    "prompt_tokens": 761.0,
+    "completion_tokens": 230.0
+   }
+  ],
+  "long-001-short": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.42857142857142855,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.375,
+    "tgt_recall": 0.6,
+    "hit_at_k": 1.0,
+    "path_precision": 0.42857142857142855,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Land Surveyor to GIS Analyst",
+     "description": "Transition from field-based surveying and CAD drafting to spatial data management, analysis, and cartographic design.",
+     "level": "intermediate",
+     "current_skills": [
+      "Total Station Operation",
+      "GNSS Surveying",
+      "Least Squares Adjustment",
+      "Control Network Adjustment",
+      "AutoCAD",
+      "Cadastral Surveying",
+      "Engineering Surveying"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Overlay Analysis",
+      "Buffering",
+      "Network Analysis",
+      "Thematic Mapping",
+      "Cartography",
+      "Spatial Database Management",
+      "Geodata Quality Control"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial analysis and interpretation",
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration",
+      "SPG II: Spatial Knowledge Management",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.143984999995155,
+    "total_latency_s": 3.166723700000148,
+    "prompt_tokens": 566.0,
+    "completion_tokens": 205.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.6,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Land Surveyor to GIS Analyst",
+     "description": "Transition from field-based surveying and CAD drafting to spatial data management, analysis, and cartographic design.",
+     "level": "intermediate",
+     "current_skills": [
+      "Total Station Operation",
+      "GNSS Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Cadastral Surveying",
+      "Engineering Surveying"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Network Analysis",
+      "Cartographic Design",
+      "Thematic Mapping",
+      "Spatial Database Management",
+      "Geodata Quality Control"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial analysis and interpretation",
+      "SPG II: Spatial Knowledge Management",
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0113399000038044,
+    "total_latency_s": 2.865495700003521,
+    "prompt_tokens": 566.0,
+    "completion_tokens": 187.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.375,
+    "tgt_recall": 0.6,
+    "hit_at_k": 1.0,
+    "path_precision": 0.42857142857142855,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Land Surveyor to GIS Analyst",
+     "description": "Transition from field-based surveying and CAD drafting to spatial data management, analysis, and cartography.",
+     "level": "intermediate",
+     "current_skills": [
+      "Total Station Operation",
+      "GNSS Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Cadastral Surveying",
+      "Engineering Surveying"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Overlay Analysis",
+      "Buffering",
+      "Network Analysis",
+      "Thematic Mapping",
+      "Cartography",
+      "Spatial Database Management",
+      "Geodata Quality Control"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial analysis and interpretation",
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration",
+      "SPG II: Spatial Knowledge Management",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.089967699997942,
+    "total_latency_s": 3.0751177000056487,
+    "prompt_tokens": 566.0,
+    "completion_tokens": 197.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.4,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Land Surveyor to GIS Analyst",
+     "description": "Transition from field-based surveying and CAD drafting to spatial data management, analysis, and cartography.",
+     "level": "intermediate",
+     "current_skills": [
+      "Total Station",
+      "GNSS",
+      "Cadastral Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Thematic Mapping",
+      "Spatial Databases",
+      "Geodata Quality"
+     ],
+     "path": [
+      "Geospatial analysis and interpretation",
+      "Geographic Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7661905999993905,
+    "total_latency_s": 2.063879499997711,
+    "prompt_tokens": 566.0,
+    "completion_tokens": 162.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.6,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Land Surveyor to GIS Analyst",
+     "description": "Transition from field-based surveying and CAD drafting to spatial data management, analysis, and cartography.",
+     "level": "intermediate",
+     "current_skills": [
+      "Total Station Operation",
+      "GNSS Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Cadastral Surveying",
+      "Engineering Surveying"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Network Analysis",
+      "Thematic Mapping",
+      "Cartography",
+      "Spatial Database Management",
+      "Geodata Quality Control"
+     ],
+     "path": [
+      "Geospatial analysis and interpretation",
+      "Geographic Information Systems",
+      "SPG II: Spatial Knowledge Management",
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.900893799996993,
+    "total_latency_s": 2.7287301999967895,
+    "prompt_tokens": 566.0,
+    "completion_tokens": 185.0
+   }
+  ],
+  "long-002": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Urban Digital Twin Specialist",
+     "description": "Transition from traditional urban planning and stakeholder management to specialized 3D modeling, geospatial data processing, and digital twin integration.",
+     "level": "intermediate",
+     "current_skills": [
+      "Zoning",
+      "Land Use Planning",
+      "Stakeholder Engagement",
+      "Spatial Impact Assessment",
+      "Policy Advice",
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Data",
+      "Lidar Processing",
+      "Point Clouds",
+      "Urban Scenario Modeling",
+      "Sensor Data Integration",
+      "City Dashboards"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "City Dashboards"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.2188118999984,
+    "total_latency_s": 2.815256199995929,
+    "prompt_tokens": 951.0,
+    "completion_tokens": 207.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Urban Digital Twin Specialist",
+     "description": "Transition from traditional urban planning and policy advisory to specialized digital twin modeling, geospatial data processing, and sensor integration.",
+     "level": "intermediate",
+     "current_skills": [
+      "Zoning",
+      "Land Use Planning",
+      "Stakeholder Engagement",
+      "Spatial Impact Assessment",
+      "Policy Advice",
+      "Urban Planning",
+      "Housing Projects",
+      "Mobility Projects"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Data",
+      "Lidar Processing",
+      "Point Clouds",
+      "Urban Scenario Modeling",
+      "Sensor Data Integration",
+      "City Dashboards"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "City Dashboards"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.3935385000004317,
+    "total_latency_s": 2.931240899997647,
+    "prompt_tokens": 951.0,
+    "completion_tokens": 218.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Urban Planner to Urban Digital Twin Specialist",
+     "description": "Transition from traditional urban planning and policy advisory to specialized digital twin modeling, involving the shift from manual spatial assessment and stakeholder engagement to automated 3D city modeling, lidar data processing, and real-time sensor integration.",
+     "level": "intermediate",
+     "current_skills": [
+      "Urban Planning",
+      "Zoning",
+      "Land Use Planning",
+      "Stakeholder Engagement",
+      "Spatial Impact Assessment",
+      "Policy Advice",
+      "Housing Projects",
+      "Mobility Projects"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Data",
+      "Lidar Processing",
+      "Point Clouds",
+      "Building Modeling",
+      "Terrain Modeling",
+      "Urban Scenario Modeling",
+      "Sensor Data Integration",
+      "City Dashboards"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Advanced ENVI for GEOINT",
+      "Multi-Hazard Risk Assessment"
+     ],
+     "skills_missing": [
+      "City Dashboards"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.6088200000012876,
+    "total_latency_s": 3.302753700001631,
+    "prompt_tokens": 951.0,
+    "completion_tokens": 249.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Urban Digital Twin Specialist",
+     "description": "Transition from traditional urban planning and stakeholder management to specialized digital twin creation, involving 3D modeling, geospatial data processing, and sensor integration.",
+     "level": "intermediate",
+     "current_skills": [
+      "Zoning",
+      "Land Use Planning",
+      "Stakeholder Engagement",
+      "Spatial Impact Assessment",
+      "Policy Advice",
+      "Urban Planning",
+      "Housing Projects",
+      "Mobility Projects"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Data",
+      "Lidar Processing",
+      "Point Clouds",
+      "Urban Scenario Modeling",
+      "Sensor Data Integration",
+      "City Dashboards"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "City Dashboards"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.359127700001409,
+    "total_latency_s": 2.8525416999982554,
+    "prompt_tokens": 951.0,
+    "completion_tokens": 225.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Urban Digital Twin Specialist",
+     "description": "Transition from traditional urban planning and policy advisory to specialized digital twin modeling, leveraging spatial analysis expertise while acquiring advanced 3D modeling and geospatial data processing skills.",
+     "level": "intermediate",
+     "current_skills": [
+      "Urban Planning",
+      "Zoning",
+      "Land Use Planning",
+      "Stakeholder Engagement",
+      "Spatial Impact Assessment",
+      "Policy Advice",
+      "Housing Projects",
+      "Mobility Projects"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Data",
+      "Lidar Processing",
+      "Point Clouds",
+      "Urban Scenario Modeling",
+      "Sensor Data Integration",
+      "City Dashboards"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "City Dashboards"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.2804084999952465,
+    "total_latency_s": 2.807919699997001,
+    "prompt_tokens": 951.0,
+    "completion_tokens": 227.0
+   }
+  ],
+  "long-002-short": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.6666666666666666,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Urban Digital Twin Specialist",
+     "description": "Transition from traditional urban planning and stakeholder engagement to advanced 3D city modeling, lidar data processing, and spatial scenario simulation.",
+     "level": "intermediate",
+     "current_skills": [
+      "Zoning",
+      "Land Use Planning",
+      "Stakeholder Engagement",
+      "Spatial Impact Assessment",
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Data",
+      "Lidar Processing",
+      "Point Clouds",
+      "Urban Scenario Modeling"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.987985400002799,
+    "total_latency_s": 2.3191536000013,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 186.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Urban Digital Twin Specialist",
+     "description": "Transition from traditional urban planning and stakeholder engagement to advanced 3D city modeling and geospatial data processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Zoning",
+      "Land Use Planning",
+      "Stakeholder Engagement",
+      "Spatial Impact Assessment",
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Data Processing",
+      "Lidar Point Clouds",
+      "Urban Scenario Modeling"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.9635533999971813,
+    "total_latency_s": 2.3202874999988126,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 179.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Urban Digital Twin Specialist",
+     "description": "Transition from traditional urban planning and stakeholder engagement to specialized 3D modeling and geospatial data processing for digital twins.",
+     "level": "intermediate",
+     "current_skills": [
+      "Zoning",
+      "Land Use Planning",
+      "Stakeholder Engagement",
+      "Spatial Impact Assessment",
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Data Processing",
+      "Lidar Point Clouds",
+      "Urban Scenario Modeling"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.9337698000017554,
+    "total_latency_s": 2.2677146999994875,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 181.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5714285714285714,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Urban Digital Twin Specialist",
+     "description": "Transition from traditional urban planning and stakeholder engagement to specialized 3D modeling and geospatial data processing for digital twins.",
+     "level": "intermediate",
+     "current_skills": [
+      "Zoning",
+      "Land Use Planning",
+      "Stakeholder Engagement",
+      "Spatial Impact Assessment",
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Data",
+      "Lidar Processing",
+      "Point Clouds",
+      "Terrain Modeling",
+      "Urban Scenario Modeling"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.03994380000222,
+    "total_latency_s": 2.441509899996163,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 191.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Urban Digital Twin Specialist",
+     "description": "Transition from traditional urban planning and stakeholder engagement to specialized digital twin creation, involving 3D modeling, LiDAR processing, and spatial scenario simulation.",
+     "level": "intermediate",
+     "current_skills": [
+      "Zoning",
+      "Land Use Planning",
+      "Stakeholder Engagement",
+      "Spatial Impact Assessment",
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D City Modeling",
+      "Digital Twins",
+      "Geospatial Data Processing",
+      "LiDAR Point Clouds",
+      "Terrain Modeling",
+      "Urban Scenario Modeling"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.9888124000062817,
+    "total_latency_s": 2.409050299997034,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 194.0
+   }
+  ],
+  "long-003": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.375,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.625,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.42857142857142855,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Agronomist to UAV Precision Agriculture Specialist",
+     "description": "Transition from traditional agronomy and field trial management to drone-based precision agriculture, focusing on UAV mission planning, multispectral data processing, and variable-rate application strategies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Crop Nutrition",
+      "Soil Fertility",
+      "Crop Protection",
+      "Field Trials",
+      "Soil Analysis",
+      "Fertiliser Application",
+      "Agricultural Regulations",
+      "Subsidies"
+     ],
+     "target_skills": [
+      "UAV Mission Planning",
+      "Drone Operation",
+      "Multispectral Imagery",
+      "Crop Health Mapping",
+      "Vegetation Index Mapping",
+      "Variable-Rate Application",
+      "Weather Data Integration",
+      "Precision Agriculture"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "UAV Advanced Mission Planning and Data Acquisition",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Earth Observation",
+      "Impact Monitoring and Management",
+      "Hands-on Measurement Techniques for Earth, Water, and Ecosystem Monitoring for Remote Sensing Applications",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Variable-Rate Application"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.473921099997824,
+    "total_latency_s": 4.478230799999437,
+    "prompt_tokens": 1114.0,
+    "completion_tokens": 234.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.375,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Agronomist to UAV Precision Agriculture Specialist",
+     "description": "Transition from traditional agronomy and field trial management to specialized drone operations, multispectral data processing, and variable-rate application planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "Crop Nutrition",
+      "Soil Fertility",
+      "Crop Protection",
+      "Field Trials",
+      "Soil Analysis",
+      "Fertiliser Application",
+      "Agricultural Regulations",
+      "Subsidies"
+     ],
+     "target_skills": [
+      "Drone Operations",
+      "Multispectral Imagery",
+      "Vegetation Index Mapping",
+      "Variable-Rate Application",
+      "Weather Data Integration",
+      "Crop Health Analysis"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Earth Observation",
+      "Impact Monitoring and Management",
+      "Hands-on Measurement Techniques for Earth, Water, and Ecosystem Monitoring for Remote Sensing Applications",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Variable-Rate Application"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.311264099997061,
+    "total_latency_s": 4.055735799993272,
+    "prompt_tokens": 1114.0,
+    "completion_tokens": 213.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.375,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5714285714285714,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8571428571428572,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Agronomist to UAV Precision Agriculture Specialist",
+     "description": "Transition from traditional agronomic advisory and field trial management to specialized drone-based crop monitoring and variable-rate application planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "Crop Nutrition",
+      "Soil Fertility",
+      "Crop Protection",
+      "Field Trial Design",
+      "Soil Analysis",
+      "Fertiliser Application",
+      "Agricultural Regulations",
+      "Subsidy Compliance"
+     ],
+     "target_skills": [
+      "Drone Mission Planning",
+      "UAV Operation",
+      "Multispectral Imagery Processing",
+      "Vegetation Index Mapping",
+      "Variable-Rate Application",
+      "Weather Data Integration",
+      "Precision Agriculture"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Earth Observation",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Variable-Rate Application"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.314663199998904,
+    "total_latency_s": 3.0325486000001547,
+    "prompt_tokens": 1114.0,
+    "completion_tokens": 220.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.375,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.625,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Agronomist to UAV Precision Agriculture Specialist",
+     "description": "Transition from traditional agronomy and field trial management to drone-based precision agriculture, focusing on UAV mission planning, multispectral data processing, and variable-rate application strategies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Crop Nutrition",
+      "Soil Fertility",
+      "Crop Protection",
+      "Field Trial Design",
+      "Soil Analysis",
+      "Fertiliser Planning",
+      "Agricultural Regulations",
+      "Subsidy Compliance"
+     ],
+     "target_skills": [
+      "UAV Mission Planning",
+      "Drone Operation",
+      "Multispectral Imagery",
+      "Crop Health Mapping",
+      "Vegetation Index Analysis",
+      "Variable-Rate Application",
+      "Weather Data Integration",
+      "Precision Agriculture"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "UAV Advanced Mission Planning and Data Acquisition",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Earth Observation",
+      "Impact Monitoring and Management",
+      "Hands-on Measurement Techniques for Earth, Water, and Ecosystem Monitoring for Remote Sensing Applications"
+     ],
+     "skills_missing": [
+      "Variable-Rate Application"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.4719710999997915,
+    "total_latency_s": 3.918612800000119,
+    "prompt_tokens": 1114.0,
+    "completion_tokens": 236.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.375,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Agronomist to UAV Precision Agriculture Specialist",
+     "description": "Transition from traditional agronomy and field trial management to drone-based crop monitoring and variable-rate application planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "Crop Nutrition",
+      "Soil Fertility",
+      "Crop Protection",
+      "Field Trials",
+      "Soil Analysis",
+      "Fertiliser Application",
+      "Agricultural Regulations",
+      "Subsidies"
+     ],
+     "target_skills": [
+      "Drone Mission Planning",
+      "UAV Flight Operations",
+      "Multispectral Imagery",
+      "Crop Health Mapping",
+      "Vegetation Index Analysis",
+      "Variable-Rate Application",
+      "Weather Data Integration",
+      "Precision Agriculture"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "UAV Advanced Mission Planning and Data Acquisition",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Earth Observation",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Variable-Rate Application"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.2682640999992145,
+    "total_latency_s": 3.1322623000014573,
+    "prompt_tokens": 1114.0,
+    "completion_tokens": 223.0
+   }
+  ],
+  "long-003-short": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Agronomist to UAV Precision Agriculture Specialist",
+     "description": "Transition from traditional agronomic advisory and field trial management to specialized drone-based crop monitoring and variable-rate application planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "Crop Nutrition",
+      "Soil Fertility",
+      "Crop Protection",
+      "Field Trials",
+      "Soil Analysis",
+      "Fertiliser Planning"
+     ],
+     "target_skills": [
+      "Drone Mission Planning",
+      "UAV Operation",
+      "Multispectral Imagery",
+      "Vegetation Index Mapping",
+      "Crop Health Analysis",
+      "Variable-Rate Application"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Variable-Rate Application"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0793269999994664,
+    "total_latency_s": 2.6557486000019708,
+    "prompt_tokens": 560.0,
+    "completion_tokens": 196.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Agronomist to UAV Precision Agriculture Specialist",
+     "description": "Transition from traditional agronomic advisory and field trial management to specialized drone-based crop monitoring and variable-rate application planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "Crop Nutrition",
+      "Soil Fertility",
+      "Crop Protection",
+      "Field Trial Design",
+      "Soil Analysis Interpretation",
+      "Fertiliser Planning"
+     ],
+     "target_skills": [
+      "Drone Mission Planning",
+      "UAV Operation",
+      "Multispectral Imagery Processing",
+      "Vegetation Index Mapping",
+      "Variable-Rate Application Planning"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Variable-Rate Application Planning"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0534539000000223,
+    "total_latency_s": 2.615140900001279,
+    "prompt_tokens": 560.0,
+    "completion_tokens": 194.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.8,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Agronomist to UAV Precision Agriculture Specialist",
+     "description": "Transition from traditional agronomic advisory and field trial management to specialized drone operations, multispectral data processing, and variable-rate application planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "Crop Nutrition",
+      "Soil Fertility",
+      "Crop Protection",
+      "Field Trials",
+      "Soil Analysis",
+      "Fertiliser Planning"
+     ],
+     "target_skills": [
+      "Drone Operations",
+      "Multispectral Imagery",
+      "Vegetation Index Mapping",
+      "Variable-Rate Application",
+      "Precision Agriculture"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Hands-on Measurement Techniques for Earth, Water, and Ecosystem Monitoring for Remote Sensing Applications"
+     ],
+     "skills_missing": [
+      "Variable-Rate Application"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0306377000015345,
+    "total_latency_s": 2.8659704999954556,
+    "prompt_tokens": 560.0,
+    "completion_tokens": 191.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Agronomist to UAV Precision Agriculture Specialist",
+     "description": "Transition from traditional agronomic advisory and field trial management to specialized drone-based crop monitoring and variable-rate application planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "Crop Nutrition",
+      "Soil Fertility",
+      "Crop Protection",
+      "Field Trial Design",
+      "Soil Analysis",
+      "Fertiliser Planning"
+     ],
+     "target_skills": [
+      "Drone Mission Planning",
+      "UAV Operation",
+      "Multispectral Imagery Processing",
+      "Vegetation Index Mapping",
+      "Variable-Rate Application"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Variable-Rate Application"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.039830900001107,
+    "total_latency_s": 2.5710178000008455,
+    "prompt_tokens": 560.0,
+    "completion_tokens": 191.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Agronomist to UAV Precision Agriculture Specialist",
+     "description": "Transition from traditional agronomic advisory and field trial management to specialized drone-based crop monitoring and variable-rate application planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "Crop Nutrition",
+      "Soil Fertility",
+      "Crop Protection",
+      "Field Trials",
+      "Soil Analysis",
+      "Fertiliser Planning"
+     ],
+     "target_skills": [
+      "Drone Mission Planning",
+      "UAV Operation",
+      "Multispectral Imagery",
+      "Vegetation Index Mapping",
+      "Variable-Rate Application",
+      "Crop Health Analysis"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Variable-Rate Application"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.00500959999772,
+    "total_latency_s": 2.5313110999995843,
+    "prompt_tokens": 560.0,
+    "completion_tokens": 196.0
+   }
+  ],
+  "long-004": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.38461538461538464,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2857142857142857,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 0.5714285714285714,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Software Developer to Geospatial Web Developer",
+     "description": "Transition from general software development to geospatial web development by leveraging existing web and database skills while acquiring specialized knowledge in spatial data handling, OGC standards, and mapping libraries.",
+     "level": "intermediate",
+     "current_skills": [
+      "Java",
+      "TypeScript",
+      "Web Development",
+      "SQL",
+      "Relational Databases",
+      "REST APIs",
+      "CI/CD",
+      "Project Management",
+      "Team Coordination",
+      "Documentation",
+      "Client Communication",
+      "English",
+      "Dutch"
+     ],
+     "target_skills": [
+      "OpenLayers",
+      "Leaflet",
+      "OGC Web Services",
+      "PostGIS",
+      "Spatial Data",
+      "Geospatial APIs",
+      "Open Source GIS"
+     ],
+     "path": [
+      "Geo Web App Building with Open Source Tools",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures",
+      "Geospatial Programming and Data Mastery"
+     ],
+     "skills_missing": [
+      "OpenLayers",
+      "Leaflet",
+      "PostGIS"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.5944235999995726,
+    "total_latency_s": 3.3988114000021596,
+    "prompt_tokens": 1277.0,
+    "completion_tokens": 245.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.8333333333333334,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.5,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to Geospatial Web Developer",
+     "description": "Transition from general web development to geospatial web development, leveraging existing backend and API skills while acquiring specialized knowledge in spatial data handling, OGC standards, and mapping libraries.",
+     "level": "intermediate",
+     "current_skills": [
+      "Java",
+      "TypeScript",
+      "SQL",
+      "REST APIs",
+      "CI/CD",
+      "Web Development"
+     ],
+     "target_skills": [
+      "OpenLayers",
+      "Leaflet",
+      "OGC Web Services",
+      "PostGIS",
+      "Spatial Data",
+      "Geospatial Web Applications"
+     ],
+     "path": [
+      "Geo Web App Building with Open Source Tools",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "OpenLayers",
+      "Leaflet",
+      "PostGIS"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.1308113999984926,
+    "total_latency_s": 2.6274274999959744,
+    "prompt_tokens": 1277.0,
+    "completion_tokens": 196.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.4285714285714286,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to Geospatial Web Developer",
+     "description": "Transition from general web development to specialized geospatial web development, focusing on spatial data handling and mapping libraries.",
+     "level": "intermediate",
+     "current_skills": [
+      "Java",
+      "TypeScript",
+      "Relational Databases",
+      "SQL",
+      "REST APIs",
+      "CI/CD Pipelines"
+     ],
+     "target_skills": [
+      "OpenLayers",
+      "Leaflet",
+      "OGC Web Services",
+      "PostGIS",
+      "Spatial Data",
+      "Geospatial Web Applications",
+      "Open Source Tools"
+     ],
+     "path": [
+      "Geo Web App Building with Open Source Tools",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "OpenLayers",
+      "Leaflet",
+      "PostGIS",
+      "Open Source Tools"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0395983999987948,
+    "total_latency_s": 2.5836232000001473,
+    "prompt_tokens": 1277.0,
+    "completion_tokens": 194.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.8333333333333334,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.5,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to Geospatial Web Developer",
+     "description": "Transition from general web development to specialized geospatial application development, focusing on spatial data handling and mapping libraries.",
+     "level": "intermediate",
+     "current_skills": [
+      "Java",
+      "TypeScript",
+      "SQL",
+      "REST APIs",
+      "CI/CD",
+      "Web Development"
+     ],
+     "target_skills": [
+      "OpenLayers",
+      "Leaflet",
+      "OGC Web Services",
+      "PostGIS",
+      "Spatial Data",
+      "Geospatial Web Applications"
+     ],
+     "path": [
+      "Geo Web App Building with Open Source Tools",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "OpenLayers",
+      "Leaflet",
+      "PostGIS"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.9517982000033953,
+    "total_latency_s": 2.4101422000021557,
+    "prompt_tokens": 1277.0,
+    "completion_tokens": 183.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.7142857142857143,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.4285714285714286,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to Geospatial Web Developer",
+     "description": "Transition from general web development to specialized geospatial web development, leveraging existing backend and API skills while acquiring spatial data handling and mapping library expertise.",
+     "level": "intermediate",
+     "current_skills": [
+      "Java",
+      "TypeScript",
+      "SQL",
+      "REST APIs",
+      "CI/CD",
+      "Web Development",
+      "Database Design"
+     ],
+     "target_skills": [
+      "OpenLayers",
+      "Leaflet",
+      "OGC Web Services",
+      "PostGIS",
+      "Spatial Data",
+      "Geospatial Web Applications",
+      "Open Source GIS Tools"
+     ],
+     "path": [
+      "Geo Web App Building with Open Source Tools",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "OpenLayers",
+      "Leaflet",
+      "PostGIS",
+      "Open Source GIS Tools"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0558202999964124,
+    "total_latency_s": 2.612890399999742,
+    "prompt_tokens": 1277.0,
+    "completion_tokens": 204.0
+   }
+  ],
+  "long-004-short": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5714285714285714,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.4285714285714286,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to Geospatial Web Developer",
+     "description": "Transition from general web development to specialized geospatial mapping and spatial data management.",
+     "level": "intermediate",
+     "current_skills": [
+      "Java",
+      "TypeScript",
+      "Web Development",
+      "Relational Databases",
+      "SQL",
+      "REST APIs",
+      "API Documentation"
+     ],
+     "target_skills": [
+      "OpenLayers",
+      "Leaflet",
+      "Interactive Web Maps",
+      "OGC Web Services",
+      "Geodata Publishing",
+      "PostGIS",
+      "Spatial Data Querying"
+     ],
+     "path": [
+      "Geo Web App Building with Open Source Tools",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "OpenLayers",
+      "Leaflet",
+      "Geodata Publishing",
+      "PostGIS"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0523427999942214,
+    "total_latency_s": 2.5894784000047366,
+    "prompt_tokens": 549.0,
+    "completion_tokens": 191.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5714285714285714,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.4285714285714286,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to Geospatial Web Developer",
+     "description": "Transition from general web development to specialized geospatial mapping and spatial data management.",
+     "level": "intermediate",
+     "current_skills": [
+      "Java",
+      "TypeScript",
+      "Web Development",
+      "Relational Databases",
+      "SQL",
+      "REST APIs",
+      "API Documentation"
+     ],
+     "target_skills": [
+      "OpenLayers",
+      "Leaflet",
+      "Interactive Web Maps",
+      "OGC Web Services",
+      "Geodata Publishing",
+      "PostGIS",
+      "Spatial Data Querying"
+     ],
+     "path": [
+      "Geo Web App Building with Open Source Tools",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "OpenLayers",
+      "Leaflet",
+      "Geodata Publishing",
+      "PostGIS"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0305933999989065,
+    "total_latency_s": 2.4523647999958484,
+    "prompt_tokens": 549.0,
+    "completion_tokens": 191.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5714285714285714,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.5,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to Geospatial Web Developer",
+     "description": "Transition from general web development to specialized geospatial application development, focusing on spatial data handling and mapping libraries.",
+     "level": "intermediate",
+     "current_skills": [
+      "Java",
+      "TypeScript",
+      "Web Development",
+      "SQL",
+      "Relational Databases",
+      "REST APIs",
+      "API Documentation"
+     ],
+     "target_skills": [
+      "OpenLayers",
+      "Leaflet",
+      "OGC Web Services",
+      "PostGIS",
+      "Spatial Data",
+      "Geospatial APIs"
+     ],
+     "path": [
+      "Geo Web App Building with Open Source Tools",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "OpenLayers",
+      "Leaflet",
+      "PostGIS"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.010935899998003,
+    "total_latency_s": 2.433605799997167,
+    "prompt_tokens": 549.0,
+    "completion_tokens": 189.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5714285714285714,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.4285714285714286,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to Geospatial Web Developer",
+     "description": "Transition from general web development to specialized geospatial mapping and spatial data management.",
+     "level": "intermediate",
+     "current_skills": [
+      "Java",
+      "TypeScript",
+      "Web Development",
+      "Relational Databases",
+      "SQL",
+      "REST APIs",
+      "API Documentation"
+     ],
+     "target_skills": [
+      "OpenLayers",
+      "Leaflet",
+      "Interactive Web Maps",
+      "OGC Web Services",
+      "Geodata Publishing",
+      "PostGIS",
+      "Spatial Data Querying"
+     ],
+     "path": [
+      "Geo Web App Building with Open Source Tools",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "OpenLayers",
+      "Leaflet",
+      "Geodata Publishing",
+      "PostGIS"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0205187999963528,
+    "total_latency_s": 2.444208700006129,
+    "prompt_tokens": 549.0,
+    "completion_tokens": 191.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5714285714285714,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.4285714285714286,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to Geospatial Web Developer",
+     "description": "Transition from general web development to specialized geospatial web development, focusing on spatial data handling and mapping libraries.",
+     "level": "intermediate",
+     "current_skills": [
+      "Java",
+      "TypeScript",
+      "Web Development",
+      "Relational Databases",
+      "SQL",
+      "REST APIs",
+      "API Documentation"
+     ],
+     "target_skills": [
+      "OpenLayers",
+      "Leaflet",
+      "Interactive Web Maps",
+      "OGC Web Services",
+      "Geodata Publishing",
+      "PostGIS",
+      "Spatial Data Querying"
+     ],
+     "path": [
+      "Geo Web App Building with Open Source Tools",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": [
+      "OpenLayers",
+      "Leaflet",
+      "Geodata Publishing",
+      "PostGIS"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.01313189999928,
+    "total_latency_s": 2.4449669000023277,
+    "prompt_tokens": 549.0,
+    "completion_tokens": 197.0
+   }
+  ],
+  "long-005": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.13333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5714285714285714,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk Analyst",
+     "description": "Transition from civil engineering and hydrology to specialized flood risk analysis, leveraging existing hydraulic modeling and data analysis skills while adopting geospatial hazard mapping and multi-hazard resilience assessment.",
+     "level": "intermediate",
+     "current_skills": [
+      "Drainage Design",
+      "Culvert Design",
+      "Hydraulic Structures",
+      "Structural Load Calculation",
+      "Bridge Engineering",
+      "Retaining Wall Design",
+      "Technical Drawings",
+      "Bills of Quantities",
+      "Construction Supervision",
+      "Rainfall Analysis",
+      "River Discharge Analysis",
+      "Groundwater Modeling",
+      "Water Balance Reporting",
+      "Drought Assessment",
+      "Gauge Station Maintenance"
+     ],
+     "target_skills": [
+      "Flood Hazard Mapping",
+      "Geospatial Data Analysis",
+      "Flood Scenario Modeling",
+      "Impact Assessment",
+      "Multi-Hazard Risk Assessment",
+      "Community Resilience",
+      "Risk Reduction",
+      "Early Warning Systems"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Climate Adaptation",
+      "Planning for Disaster Resilient Cities"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 3.1441593000054127,
+    "total_latency_s": 5.148158900003182,
+    "prompt_tokens": 1518.0,
+    "completion_tokens": 300.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.23076923076923078,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk Analyst",
+     "description": "Transition from civil infrastructure design and hydrological modeling to specialized flood hazard mapping, risk assessment, and resilience planning.",
+     "level": "advanced",
+     "current_skills": [
+      "Drainage Design",
+      "Hydraulic Structures",
+      "Structural Analysis",
+      "Technical Drawing",
+      "Bill of Quantities",
+      "Construction Supervision",
+      "Hydrology",
+      "Rainfall Analysis",
+      "River Discharge",
+      "Groundwater Modeling",
+      "Water Balance",
+      "Drought Assessment",
+      "Gauge Station Maintenance"
+     ],
+     "target_skills": [
+      "Flood Hazard Mapping",
+      "Geospatial Analysis",
+      "Flood Modeling",
+      "Risk Assessment",
+      "Multi-Hazard Analysis",
+      "Community Resilience",
+      "Risk Reduction",
+      "Early Warning Systems"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Physically-based Hazard Modelling",
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.807109200002742,
+    "total_latency_s": 3.7873185999997077,
+    "prompt_tokens": 1518.0,
+    "completion_tokens": 263.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.25,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk Analyst",
+     "description": "Transition from civil infrastructure design and hydrological modeling to specialized flood hazard mapping, multi-hazard risk assessment, and early warning systems.",
+     "level": "intermediate",
+     "current_skills": [
+      "Drainage Design",
+      "Hydraulic Structures",
+      "Structural Analysis",
+      "Technical Drawing",
+      "Bill of Quantities",
+      "Construction Supervision",
+      "Hydrological Modeling",
+      "Rainfall-Runoff Modeling",
+      "Groundwater Modeling",
+      "Water Balance Analysis",
+      "Gauge Station Maintenance",
+      "Time Series Analysis"
+     ],
+     "target_skills": [
+      "Flood Hazard Mapping",
+      "Geospatial Analysis",
+      "Flood Modeling",
+      "Risk Assessment",
+      "Multi-Hazard Analysis",
+      "Community Resilience",
+      "Early Warning Systems",
+      "Risk Reduction"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.6737150000044494,
+    "total_latency_s": 3.7459115000019665,
+    "prompt_tokens": 1518.0,
+    "completion_tokens": 256.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.18181818181818182,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5714285714285714,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk Analyst",
+     "description": "Transition from civil infrastructure design and hydrological modeling to specialized flood risk assessment, geospatial hazard mapping, and multi-hazard resilience planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "Drainage Design",
+      "Hydraulic Structures",
+      "Structural Load Calculation",
+      "Technical Drawings",
+      "Bills of Quantities",
+      "Construction Supervision",
+      "Rainfall Analysis",
+      "River Discharge Analysis",
+      "Groundwater Modeling",
+      "Water Balance Reporting",
+      "Gauge Station Maintenance"
+     ],
+     "target_skills": [
+      "Flood Hazard Mapping",
+      "Geospatial Data",
+      "Flood Scenario Modeling",
+      "Impact Assessment",
+      "Multi-Hazard Risk Assessment",
+      "Community Resilience",
+      "Risk Reduction",
+      "Early Warning Systems"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Climate Adaptation",
+      "Planning for Disaster Resilient Cities"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.7323106000039843,
+    "total_latency_s": 4.33405589999893,
+    "prompt_tokens": 1518.0,
+    "completion_tokens": 263.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.18181818181818182,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5714285714285714,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk Analyst",
+     "description": "Transition from civil infrastructure design and hydrological modeling to specialized flood hazard mapping, scenario modeling, and multi-hazard risk assessment.",
+     "level": "intermediate",
+     "current_skills": [
+      "Drainage Design",
+      "Hydraulic Structures",
+      "Structural Load Calculation",
+      "Technical Drawings",
+      "Bills of Quantities",
+      "Construction Supervision",
+      "Rainfall Analysis",
+      "River Discharge Analysis",
+      "Groundwater Modeling",
+      "Water Balance Reporting",
+      "Gauge Station Maintenance"
+     ],
+     "target_skills": [
+      "Flood Hazard Mapping",
+      "Geospatial Data",
+      "Flood Scenario Modeling",
+      "Impact Assessment",
+      "Multi-Hazard Risk Assessment",
+      "Community Resilience",
+      "Risk Reduction",
+      "Early Warning Systems"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Climate Adaptation",
+      "Planning for Disaster Resilient Cities"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.614832400002342,
+    "total_latency_s": 4.226435700002185,
+    "prompt_tokens": 1518.0,
+    "completion_tokens": 260.0
+   }
+  ],
+  "long-005-short": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk Analyst",
+     "description": "Transition from structural and hydrological engineering to specialized flood hazard modeling and risk assessment.",
+     "level": "advanced",
+     "current_skills": [
+      "Drainage Design",
+      "Hydraulic Structures",
+      "Structural Load Analysis",
+      "Technical Drawing",
+      "Bills of Quantities",
+      "Rainfall Analysis",
+      "River Discharge Analysis",
+      "Groundwater Modeling",
+      "Water Balance Reporting",
+      "Drought Assessment"
+     ],
+     "target_skills": [
+      "Flood Hazard Mapping",
+      "Geospatial Data Analysis",
+      "Flood Scenario Modeling",
+      "Impact Assessment",
+      "Multi-Hazard Risk Assessment",
+      "Community Resilience"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Food and Water Security",
+      "Planning for Disaster Resilient Cities",
+      "Advanced GI Methods and Techniques",
+      "Modelling Multi-Hazards & Risk"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.435256400000071,
+    "total_latency_s": 3.686664799999562,
+    "prompt_tokens": 583.0,
+    "completion_tokens": 229.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.75,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 8.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk Analyst",
+     "description": "Transition from structural and hydrological engineering to specialized flood risk assessment, leveraging existing hydraulic modeling and data analysis skills while adopting geospatial hazard mapping and multi-hazard resilience frameworks.",
+     "level": "intermediate",
+     "current_skills": [
+      "Drainage Design",
+      "Hydraulic Structures",
+      "Structural Load Analysis",
+      "Technical Drawing",
+      "Bills of Quantities",
+      "Rainfall Analysis",
+      "River Discharge Analysis",
+      "Groundwater Modeling",
+      "Water Balance Reporting",
+      "Drought Assessment"
+     ],
+     "target_skills": [
+      "Flood Hazard Mapping",
+      "Exposure Mapping",
+      "Geospatial Analysis",
+      "Flood Scenario Modeling",
+      "Impact Assessment",
+      "Multi-Hazard Risk Assessment",
+      "Community Resilience Assessment"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Planning for Disaster Resilient Cities",
+      "Introduction to Data-Driven Hazard Modelling",
+      "Modelling Multi-Hazards & Risk"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.709121400002914,
+    "total_latency_s": 4.884478699997999,
+    "prompt_tokens": 583.0,
+    "completion_tokens": 256.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.8333333333333334,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk Analyst",
+     "description": "Transition from structural and hydrological engineering to specialized flood hazard modeling and risk assessment.",
+     "level": "intermediate",
+     "current_skills": [
+      "Drainage Design",
+      "Hydraulic Structures",
+      "Structural Load Analysis",
+      "Technical Drawings",
+      "Bills of Quantities",
+      "Rainfall Analysis",
+      "River Discharge Analysis",
+      "Groundwater Modeling",
+      "Water Balance Reporting",
+      "Drought Assessment"
+     ],
+     "target_skills": [
+      "Flood Hazard Mapping",
+      "Geospatial Data Analysis",
+      "Flood Scenario Modeling",
+      "Impact Assessment",
+      "Multi-Hazard Risk Assessment",
+      "Community Resilience Analysis"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Planning for Disaster Resilient Cities",
+      "Introduction to Data-Driven Hazard Modelling",
+      "Modelling Multi-Hazards & Risk"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.4461834999965504,
+    "total_latency_s": 4.04726529999607,
+    "prompt_tokens": 583.0,
+    "completion_tokens": 232.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk Analyst",
+     "description": "Transition from structural and hydrological engineering to specialized flood hazard modeling and risk assessment.",
+     "level": "intermediate",
+     "current_skills": [
+      "Drainage Design",
+      "Hydraulic Structures",
+      "Structural Analysis",
+      "Technical Drawing",
+      "Bills of Quantities",
+      "Hydrological Analysis",
+      "Rainfall-Runoff Modeling",
+      "Groundwater Modeling",
+      "Water Balance Analysis"
+     ],
+     "target_skills": [
+      "Flood Hazard Mapping",
+      "Geospatial Analysis",
+      "Flood Modeling",
+      "Exposure Assessment",
+      "Multi-Hazard Risk Assessment",
+      "Community Resilience"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.280834400000458,
+    "total_latency_s": 3.0530694000044605,
+    "prompt_tokens": 583.0,
+    "completion_tokens": 214.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2222222222222222,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.8333333333333334,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk Analyst",
+     "description": "Transition from structural and hydrological engineering to specialized flood hazard modeling and risk assessment.",
+     "level": "intermediate",
+     "current_skills": [
+      "Drainage Design",
+      "Hydraulic Structures",
+      "Structural Load Analysis",
+      "Technical Drawings",
+      "Bills of Quantities",
+      "Rainfall Analysis",
+      "River Discharge Analysis",
+      "Groundwater Modeling",
+      "Water Balance Reporting"
+     ],
+     "target_skills": [
+      "Flood Hazard Mapping",
+      "Geospatial Data Analysis",
+      "Flood Scenario Modeling",
+      "Impact Assessment",
+      "Multi-Hazard Risk Assessment",
+      "Community Resilience Analysis"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Planning for Disaster Resilient Cities",
+      "Introduction to Data-Driven Hazard Modelling",
+      "Modelling Multi-Hazards & Risk"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.2906291999970563,
+    "total_latency_s": 3.7433763000008184,
+    "prompt_tokens": 583.0,
+    "completion_tokens": 225.0
+   }
+  ],
+  "long-006": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4444444444444444,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.1,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 10.0,
+    "output": {
+     "title": "Data Analyst to Geospatial Machine Learning Engineer",
+     "description": "Transition from general data analysis and reporting to specialized geospatial AI engineering, focusing on deep learning for satellite imagery, spatial feature engineering, and cloud-based geodata processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Descriptive Statistics",
+      "Regression Analysis",
+      "Data Cleaning",
+      "Data Integration"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Satellite Image Segmentation",
+      "Image Classification",
+      "Spatial Feature Engineering",
+      "Spatial Cross-Validation",
+      "Big Geodata Processing",
+      "Distributed Computing",
+      "Cloud Platforms",
+      "Model Deployment",
+      "Geospatial AI"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Earth Observation",
+      "Environmental Monitoring with Satellite Image Time Series",
+      "Designing Land and Urban Information Systems",
+      "Deep Learning and Deployment",
+      "Big Geodata Processing"
+     ],
+     "skills_missing": [
+      "Spatial Cross-Validation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.593038599996362,
+    "total_latency_s": 5.26222240000061,
+    "prompt_tokens": 1657.0,
+    "completion_tokens": 244.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4444444444444444,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.1,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 10.0,
+    "output": {
+     "title": "Data Analyst to Geospatial Machine Learning Engineer",
+     "description": "Transition from general data analysis and reporting to specialized geospatial AI engineering, focusing on deep learning for satellite imagery, spatial feature engineering, and cloud-based geodata processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Descriptive Statistics",
+      "Regression Analysis",
+      "Data Cleaning",
+      "Data Integration"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Satellite Image Segmentation",
+      "Image Classification",
+      "Spatial Feature Engineering",
+      "Spatial Cross-Validation",
+      "Big Geodata Processing",
+      "Distributed Computing",
+      "Cloud Platforms",
+      "Model Deployment",
+      "Geospatial AI"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Earth Observation",
+      "Environmental Monitoring with Satellite Image Time Series",
+      "Designing Land and Urban Information Systems",
+      "Deep Learning and Deployment",
+      "Big Geodata Processing"
+     ],
+     "skills_missing": [
+      "Spatial Cross-Validation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.6426926999993157,
+    "total_latency_s": 4.8887948999981745,
+    "prompt_tokens": 1657.0,
+    "completion_tokens": 244.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4444444444444444,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.1,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 10.0,
+    "output": {
+     "title": "Data Analyst to Geospatial Machine Learning Engineer",
+     "description": "Transition from general data analysis and reporting to specialized geospatial AI engineering, focusing on deep learning, spatial feature engineering, and cloud-based geodata processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Descriptive Statistics",
+      "Regression Analysis",
+      "Data Cleaning",
+      "Data Integration"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Satellite Image Segmentation",
+      "Image Classification",
+      "Spatial Feature Engineering",
+      "Spatial Cross-Validation",
+      "Big Geodata Processing",
+      "Distributed Computing",
+      "Cloud Platforms",
+      "Model Deployment",
+      "Geospatial AI"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Earth Observation",
+      "Environmental Monitoring with Satellite Image Time Series",
+      "Designing Land and Urban Information Systems",
+      "Deep Learning and Deployment",
+      "Big Geodata Processing"
+     ],
+     "skills_missing": [
+      "Spatial Cross-Validation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.465197799996531,
+    "total_latency_s": 4.750847899995279,
+    "prompt_tokens": 1657.0,
+    "completion_tokens": 241.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4444444444444444,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.1,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 10.0,
+    "output": {
+     "title": "Data Analyst to Geospatial Machine Learning Engineer",
+     "description": "Transition from general data analysis and business reporting to specialized geospatial AI engineering, focusing on deep learning for satellite imagery, spatial feature engineering, and cloud-based geodata processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Descriptive Statistics",
+      "Regression Analysis",
+      "Data Cleaning",
+      "Data Integration"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Satellite Image Segmentation",
+      "Image Classification",
+      "Spatial Feature Engineering",
+      "Spatial Cross-Validation",
+      "Big Geodata Processing",
+      "Distributed Computing",
+      "Cloud Platforms",
+      "Model Deployment",
+      "Geospatial AI"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Earth Observation",
+      "Environmental Monitoring with Satellite Image Time Series",
+      "Designing Land and Urban Information Systems",
+      "Deep Learning and Deployment",
+      "Big Geodata Processing"
+     ],
+     "skills_missing": [
+      "Spatial Cross-Validation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.462398600000597,
+    "total_latency_s": 4.703836100001354,
+    "prompt_tokens": 1657.0,
+    "completion_tokens": 245.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4444444444444444,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.1111111111111111,
+    "target_coverage": 0.9,
+    "violations": 0.0,
+    "path_len": 9.0,
+    "output": {
+     "title": "Data Analyst to Geospatial Machine Learning Engineer",
+     "description": "Transition from general data analysis and business reporting to specialized geospatial AI engineering, focusing on deep learning for satellite imagery, spatial feature engineering, and cloud-based geodata processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Descriptive Statistics",
+      "Regression Analysis",
+      "Data Cleaning",
+      "Data Integration"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Satellite Image Segmentation",
+      "Image Classification",
+      "Spatial Feature Engineering",
+      "Spatial Cross-Validation",
+      "Geospatial Big Data",
+      "Cloud Platforms",
+      "Distributed Computing",
+      "Model Deployment",
+      "Geospatial AI"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Food and Water Security",
+      "Data Exploration",
+      "Geospatial data: concepts, acquisition and management",
+      "Earth Observation",
+      "Environmental Monitoring with Satellite Image Time Series",
+      "Designing Land and Urban Information Systems",
+      "Deep Learning and Deployment",
+      "Big Geodata Processing"
+     ],
+     "skills_missing": [
+      "Spatial Cross-Validation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.4744573999996646,
+    "total_latency_s": 4.501598499999091,
+    "prompt_tokens": 1657.0,
+    "completion_tokens": 246.0
+   }
+  ],
+  "long-006-short": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5714285714285714,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.375,
+    "tgt_recall": 0.75,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Data Analyst to Geospatial Machine Learning Engineer",
+     "description": "Transition from general business data analysis and dashboarding to specialized geospatial AI engineering, focusing on deep learning for satellite imagery and distributed geodata processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Descriptive Statistics",
+      "Regression Analysis"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Satellite Image Segmentation",
+      "Image Classification",
+      "Spatial Feature Engineering",
+      "Spatial Cross-Validation",
+      "Geospatial Data Processing",
+      "Distributed Computing",
+      "Cloud Platforms"
+     ],
+     "path": [
+      "Fundamental Programming for Geospatial Data Analysis",
+      "Geospatial analysis and interpretation",
+      "Earth Observation",
+      "Scientific Programming for Geospatial Sciences",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "Spatial Cross-Validation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.2824374999981956,
+    "total_latency_s": 3.337381599994842,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 215.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5714285714285714,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.375,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Data Analyst to Geospatial Machine Learning Engineer",
+     "description": "Transition from general business data analysis to specialized geospatial AI engineering, focusing on deep learning for satellite imagery and distributed geodata processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Descriptive Statistics",
+      "Regression Analysis"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Image Segmentation",
+      "Image Classification",
+      "Spatial Feature Engineering",
+      "Spatial Cross-Validation",
+      "Geospatial Data Processing",
+      "Distributed Computing",
+      "Cloud Platforms"
+     ],
+     "path": [
+      "Semester 4 – The Digital Society",
+      "Food and Water Security",
+      "Machine Learning for Geospatial Sciences",
+      "Advanced Machine Learning for Geospatial Sciences",
+      "Scientific Programming for Geospatial Sciences",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "Spatial Cross-Validation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.2449637000026996,
+    "total_latency_s": 3.418992900005833,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 210.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5714285714285714,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.375,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Data Analyst to Geospatial Machine Learning Engineer",
+     "description": "Transition from general data analysis and business intelligence to specialized geospatial AI engineering, focusing on deep learning for satellite imagery and distributed geodata processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Descriptive Statistics",
+      "Regression Analysis"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Image Segmentation",
+      "Image Classification",
+      "Spatial Feature Engineering",
+      "Spatial Cross-Validation",
+      "Geospatial Data Processing",
+      "Distributed Computing",
+      "Cloud Platforms"
+     ],
+     "path": [
+      "Semester 4 – The Digital Society",
+      "Food and Water Security",
+      "Machine Learning for Geospatial Sciences",
+      "Advanced Machine Learning for Geospatial Sciences",
+      "Scientific Programming for Geospatial Sciences",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "Spatial Cross-Validation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.2500055999989854,
+    "total_latency_s": 3.352269499999238,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 212.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5714285714285714,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.375,
+    "tgt_recall": 0.75,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Data Analyst to Geospatial Machine Learning Engineer",
+     "description": "Transition from traditional business analytics and dashboarding to specialized geospatial AI engineering, focusing on deep learning for satellite imagery and distributed geodata processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Descriptive Statistics",
+      "Regression Analysis"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Satellite Image Segmentation",
+      "Image Classification",
+      "Spatial Feature Engineering",
+      "Spatial Cross-Validation",
+      "Geospatial Data Processing",
+      "Distributed Computing",
+      "Cloud Platforms"
+     ],
+     "path": [
+      "Fundamental Programming for Geospatial Data Analysis",
+      "Geospatial analysis and interpretation",
+      "Earth Observation",
+      "Scientific Programming for Geospatial Sciences",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "Spatial Cross-Validation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.2854962999990676,
+    "total_latency_s": 3.254054199998791,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 214.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5714285714285714,
+    "cur_recall": 0.8,
+    "tgt_precision": 0.375,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Data Analyst to Geospatial Machine Learning Engineer",
+     "description": "Transition from business data analysis and dashboarding to engineering deep learning models for geospatial data on distributed cloud platforms.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Excel",
+      "Python",
+      "Pandas",
+      "Power BI",
+      "Descriptive Statistics",
+      "Regression Analysis"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Image Segmentation",
+      "Image Classification",
+      "Spatial Feature Engineering",
+      "Spatial Cross-Validation",
+      "Geospatial Data Processing",
+      "Distributed Computing",
+      "Cloud Platforms"
+     ],
+     "path": [
+      "Semester 4 – The Digital Society",
+      "Food and Water Security",
+      "Machine Learning for Geospatial Sciences",
+      "Advanced Machine Learning for Geospatial Sciences",
+      "Scientific Programming for Geospatial Sciences",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "Spatial Cross-Validation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.156359300002805,
+    "total_latency_s": 3.280285599998024,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 206.0
+   }
+  ],
+  "long-007": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.16666666666666666,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2857142857142857,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Transition from Field Ecologist to Earth Observation Specialist",
+     "description": "Shift from manual field data collection and environmental impact assessments to automated satellite-based monitoring, remote sensing analysis, and large-scale ecosystem mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Impact Assessments",
+      "Water Sampling",
+      "Soil Sampling",
+      "Air Quality Sampling",
+      "Environmental Legislation",
+      "Permitting",
+      "Monitoring Reporting",
+      "Vegetation Survey",
+      "Animal Population Survey",
+      "Habitat Assessment",
+      "Species Identification",
+      "Field Database Management"
+     ],
+     "target_skills": [
+      "Satellite Image Time Series",
+      "Land Cover Change Monitoring",
+      "Vegetation Parameter Retrieval",
+      "Optical Remote Sensing",
+      "Radar Remote Sensing",
+      "Ecosystem Mapping",
+      "Deforestation Mapping",
+      "Earth Observation Data",
+      "Remote Sensing Validation",
+      "Field Data Integration"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Spatial analyses of ecosystem services: nature’s benefits to people",
+      "Natural Resources Management Fundamentals",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.9491367999944487,
+    "total_latency_s": 5.018946800002595,
+    "prompt_tokens": 1943.0,
+    "completion_tokens": 277.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.16666666666666666,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4444444444444444,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2857142857142857,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Environmental Scientist to Earth Observation Specialist",
+     "description": "Transition from field-based ecological monitoring and regulatory compliance to satellite-based remote sensing analysis and geospatial data processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Impact Assessments",
+      "Water Sampling",
+      "Soil Sampling",
+      "Air Quality Sampling",
+      "Environmental Legislation",
+      "Permitting",
+      "Regulatory Reporting",
+      "Vegetation Survey",
+      "Animal Population Survey",
+      "Habitat Assessment",
+      "Species Identification",
+      "Field Databases"
+     ],
+     "target_skills": [
+      "Satellite Image Time Series",
+      "Optical Remote Sensing",
+      "Radar Remote Sensing",
+      "Vegetation Parameter Retrieval",
+      "Ecosystem Mapping",
+      "Deforestation Mapping",
+      "Land Cover Change Monitoring",
+      "Remote Sensing Validation",
+      "Earth Observation Data"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Spatial analyses of ecosystem services: nature’s benefits to people",
+      "Natural Resources Management Fundamentals",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.828123200000846,
+    "total_latency_s": 4.475515899997845,
+    "prompt_tokens": 1943.0,
+    "completion_tokens": 261.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.16666666666666666,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2857142857142857,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Environmental Scientist to Earth Observation Specialist",
+     "description": "Transition from field-based ecological monitoring and regulatory compliance to satellite-based remote sensing analysis and geospatial data processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Impact Assessments",
+      "Water Quality Sampling",
+      "Soil Quality Sampling",
+      "Air Quality Sampling",
+      "Environmental Legislation",
+      "Permitting",
+      "Regulatory Reporting",
+      "Vegetation Surveying",
+      "Animal Population Surveying",
+      "Habitat Assessment",
+      "Species Identification",
+      "Field Data Recording"
+     ],
+     "target_skills": [
+      "Satellite Image Time Series",
+      "Land Cover Change Monitoring",
+      "Optical Remote Sensing",
+      "Radar Remote Sensing",
+      "Vegetation Parameter Retrieval",
+      "Ecosystem Mapping",
+      "Deforestation Mapping",
+      "Earth Observation Data",
+      "Remote Sensing Validation",
+      "Field Data Integration"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Spatial analyses of ecosystem services: nature’s benefits to people",
+      "Natural Resources Management Fundamentals",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.861902700002247,
+    "total_latency_s": 4.596586899999238,
+    "prompt_tokens": 1943.0,
+    "completion_tokens": 275.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.16666666666666666,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2857142857142857,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Environmental Scientist to Earth Observation Specialist",
+     "description": "Transition from field-based ecological monitoring and regulatory compliance to satellite-based remote sensing and geospatial analysis for environmental monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Impact Assessments",
+      "Water Quality Sampling",
+      "Soil Quality Sampling",
+      "Air Quality Sampling",
+      "Environmental Legislation",
+      "Permitting",
+      "Regulatory Reporting",
+      "Vegetation Surveying",
+      "Animal Population Surveying",
+      "Habitat Assessment",
+      "Species Identification",
+      "Field Data Recording"
+     ],
+     "target_skills": [
+      "Satellite Image Time Series",
+      "Land Cover Change Monitoring",
+      "Optical Remote Sensing",
+      "Radar Remote Sensing",
+      "Vegetation Parameter Retrieval",
+      "Ecosystem Mapping",
+      "Deforestation Mapping",
+      "Earth Observation Data",
+      "Remote Sensing Validation",
+      "Field Data Integration"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Spatial analyses of ecosystem services: nature’s benefits to people",
+      "Natural Resources Management Fundamentals",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.8560533999989275,
+    "total_latency_s": 4.462370399996871,
+    "prompt_tokens": 1943.0,
+    "completion_tokens": 273.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.16666666666666666,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2857142857142857,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Environmental Scientist to Earth Observation Specialist",
+     "description": "Transition from field-based ecological monitoring and regulatory compliance to satellite-based remote sensing and geospatial analysis for environmental monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Impact Assessments",
+      "Water Sampling",
+      "Soil Sampling",
+      "Air Quality Sampling",
+      "Environmental Legislation",
+      "Permitting",
+      "Regulatory Reporting",
+      "Vegetation Survey",
+      "Animal Population Survey",
+      "Habitat Assessment",
+      "Species Identification",
+      "Field Databases"
+     ],
+     "target_skills": [
+      "Satellite Image Time Series",
+      "Land Cover Change Monitoring",
+      "Optical Remote Sensing",
+      "Radar Remote Sensing",
+      "Vegetation Parameter Retrieval",
+      "Ecosystem Mapping",
+      "Deforestation Mapping",
+      "Earth Observation Data",
+      "Remote Sensing Validation",
+      "Field Data Integration"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Spatial analyses of ecosystem services: nature’s benefits to people",
+      "Natural Resources Management Fundamentals",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.8197275000056834,
+    "total_latency_s": 4.503590600004827,
+    "prompt_tokens": 1943.0,
+    "completion_tokens": 269.0
+   }
+  ],
+  "long-007-short": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Field Ecology to Earth Observation Specialist",
+     "description": "Shift from on-site ecological surveying and regulatory compliance to remote sensing-based environmental monitoring using satellite data.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Impact Assessment",
+      "Water Sampling",
+      "Soil Sampling",
+      "Air Quality Sampling",
+      "Environmental Legislation",
+      "Permitting",
+      "Vegetation Survey",
+      "Animal Population Survey",
+      "Habitat Assessment",
+      "Species Identification"
+     ],
+     "target_skills": [
+      "Satellite Image Time Series",
+      "Land Cover Change Monitoring",
+      "Optical Remote Sensing",
+      "Radar Remote Sensing",
+      "Vegetation Parameter Retrieval",
+      "Ecosystem Mapping",
+      "Deforestation Mapping",
+      "Earth Observation Data"
+     ],
+     "path": [
+      "Earth Observation for Ecosystem Conservation",
+      "Geospatial data: concepts, acquisition and management",
+      "Spatial analyses of ecosystem services: nature’s benefits to people",
+      "Natural Resources Management Fundamentals"
+     ],
+     "skills_missing": [
+      "Land Cover Change Monitoring"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.517546399998537,
+    "total_latency_s": 3.555650699992839,
+    "prompt_tokens": 573.0,
+    "completion_tokens": 238.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Field Ecologist to Earth Observation Specialist",
+     "description": "Shift from in-situ ecological surveys and environmental compliance to remote sensing-based environmental monitoring using satellite data.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Impact Assessment",
+      "Water Sampling",
+      "Soil Sampling",
+      "Air Quality Sampling",
+      "Environmental Legislation",
+      "Permitting",
+      "Vegetation Survey",
+      "Animal Population Survey",
+      "Habitat Assessment",
+      "Species Identification"
+     ],
+     "target_skills": [
+      "Satellite Image Time Series",
+      "Land Cover Change Monitoring",
+      "Optical Remote Sensing",
+      "Radar Remote Sensing",
+      "Vegetation Parameter Retrieval",
+      "Ecosystem Mapping",
+      "Deforestation Mapping",
+      "Earth Observation Data"
+     ],
+     "path": [
+      "Earth Observation for Ecosystem Conservation",
+      "Geospatial data: concepts, acquisition and management",
+      "Spatial analyses of ecosystem services: nature’s benefits to people",
+      "Natural Resources Management Fundamentals"
+     ],
+     "skills_missing": [
+      "Land Cover Change Monitoring"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.51118950000091,
+    "total_latency_s": 3.457630800003244,
+    "prompt_tokens": 573.0,
+    "completion_tokens": 239.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Transition from Field Ecology to Earth Observation Specialist",
+     "description": "Shift from traditional field-based ecological assessment and environmental compliance to remote sensing-based environmental monitoring using satellite data.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Impact Assessment",
+      "Environmental Sampling",
+      "Environmental Legislation",
+      "Field Surveys",
+      "Habitat Assessment",
+      "Species Identification"
+     ],
+     "target_skills": [
+      "Satellite Image Time Series",
+      "Optical Remote Sensing",
+      "Radar Remote Sensing",
+      "Vegetation Parameter Retrieval",
+      "Ecosystem Mapping",
+      "Deforestation Monitoring"
+     ],
+     "path": [
+      "Earth Observation for Ecosystem Conservation",
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Spatial analyses of ecosystem services: nature’s benefits to people",
+      "Natural Resources Management Fundamentals"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.075523700004851,
+    "total_latency_s": 2.944483899998886,
+    "prompt_tokens": 573.0,
+    "completion_tokens": 194.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 0.875,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Field Ecologist to Earth Observation Specialist",
+     "description": "Shift from on-site ecological surveying and regulatory compliance to remote sensing analysis and satellite data interpretation for environmental monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Impact Assessments",
+      "Water Sampling",
+      "Soil Sampling",
+      "Air Quality Sampling",
+      "Environmental Legislation",
+      "Permitting",
+      "Vegetation Surveying",
+      "Animal Population Surveying",
+      "Habitat Assessment",
+      "Species Identification"
+     ],
+     "target_skills": [
+      "Satellite Image Time Series",
+      "Land Cover Change Monitoring",
+      "Optical Remote Sensing",
+      "Radar Remote Sensing",
+      "Vegetation Parameter Retrieval",
+      "Ecosystem Mapping",
+      "Deforestation Mapping",
+      "Earth Observation Data"
+     ],
+     "path": [
+      "Earth Observation for Ecosystem Conservation",
+      "Geospatial data: concepts, acquisition and management",
+      "Spatial analyses of ecosystem services: nature’s benefits to people",
+      "Natural Resources Management Fundamentals"
+     ],
+     "skills_missing": [
+      "Land Cover Change Monitoring"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.5613633999964804,
+    "total_latency_s": 3.7021135999966646,
+    "prompt_tokens": 573.0,
+    "completion_tokens": 244.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Transition from Field Ecologist to Earth Observation Specialist",
+     "description": "Shift from on-site ecological surveying and regulatory compliance to remote sensing analysis using satellite data for environmental monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Impact Assessments",
+      "Environmental Sampling",
+      "Environmental Legislation",
+      "Field Surveys",
+      "Habitat Assessment",
+      "Species Identification"
+     ],
+     "target_skills": [
+      "Satellite Image Time Series",
+      "Optical Remote Sensing",
+      "Radar Remote Sensing",
+      "Vegetation Parameter Retrieval",
+      "Land Cover Mapping",
+      "Deforestation Monitoring"
+     ],
+     "path": [
+      "Earth Observation for Ecosystem Conservation",
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Introduction to Collect Earth Online",
+      "Natural Resources Management Fundamentals"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0967671999969753,
+    "total_latency_s": 2.9535395999992033,
+    "prompt_tokens": 573.0,
+    "completion_tokens": 197.0
+   }
+  ],
+  "long-008": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2727272727272727,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2857142857142857,
+    "target_coverage": 0.8571428571428572,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Geology Technician to Geological Remote Sensing Specialist",
+     "description": "Transition from field-based geological sampling and mining operations to specialized remote sensing analysis for mineral exploration and geological mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Core Logging",
+      "Rock Description",
+      "Sample Preparation",
+      "Geochemical Analysis",
+      "Geological Mapping",
+      "Sample Database Management",
+      "Open-Pit Mine Planning",
+      "Ore Reserve Estimation",
+      "Slope Stability Assessment",
+      "Mine Safety",
+      "Environmental Permitting"
+     ],
+     "target_skills": [
+      "Multispectral Imagery",
+      "Mineral Mapping",
+      "Alteration Zone Mapping",
+      "Thermal Infrared Remote Sensing",
+      "Radar Interferometry",
+      "Ground Deformation Monitoring",
+      "Mineral Exploration"
+     ],
+     "path": [
+      "Geological Remote Sensing for Mining & Exploration",
+      "Geospatial data: concepts, acquisition and management",
+      "Weather and Climate",
+      "Hands-on Measurement Techniques for Earth, Water, and Ecosystem Monitoring for Remote Sensing Applications",
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Alteration Zone Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.76556459999847,
+    "total_latency_s": 5.321169900002133,
+    "prompt_tokens": 2326.0,
+    "completion_tokens": 255.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.38461538461538464,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Mining Engineering to Geological Remote Sensing",
+     "description": "Leveraging strong geological field experience and mining engineering fundamentals to pivot into specialized remote sensing applications for mineral exploration and hazard monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Mining Engineering",
+      "Core Logging",
+      "Rock Description",
+      "Sample Preparation",
+      "Geochemical Analysis",
+      "Geological Mapping",
+      "Database Management",
+      "Mine Planning",
+      "Ore Reserve Estimation",
+      "Slope Stability",
+      "Mine Safety",
+      "Environmental Permits"
+     ],
+     "target_skills": [
+      "Multispectral Imagery",
+      "Thermal Infrared Remote Sensing",
+      "Radar Interferometry",
+      "Ground Deformation Monitoring",
+      "Mineral Exploration",
+      "Alteration Zone Mapping"
+     ],
+     "path": [
+      "Geological Remote Sensing for Mining & Exploration",
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Alteration Zone Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.81231690000277,
+    "total_latency_s": 3.6750927999964915,
+    "prompt_tokens": 2326.0,
+    "completion_tokens": 259.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.38461538461538464,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Mining Operations to Geological Remote Sensing",
+     "description": "Leverage foundational geological and mining engineering expertise to specialize in remote sensing techniques for mineral exploration and geological mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Mining Engineering",
+      "Core Logging",
+      "Rock Description",
+      "Sample Preparation",
+      "Geochemical Analysis",
+      "Geological Mapping",
+      "Database Management",
+      "Mine Planning",
+      "Ore Reserve Estimation",
+      "Slope Stability",
+      "Mine Safety",
+      "Environmental Permits"
+     ],
+     "target_skills": [
+      "Multispectral Imagery",
+      "Thermal Infrared Remote Sensing",
+      "Radar Interferometry",
+      "Ground Deformation Monitoring",
+      "Mineral Exploration",
+      "Alteration Zone Mapping"
+     ],
+     "path": [
+      "Geological Remote Sensing for Mining & Exploration",
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Alteration Zone Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.7098372999971616,
+    "total_latency_s": 3.5441596000018762,
+    "prompt_tokens": 2326.0,
+    "completion_tokens": 256.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Mining Operations to Geological Remote Sensing",
+     "description": "Leveraging foundational geological and mining engineering expertise to pivot into specialized remote sensing applications for mineral exploration and geological mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Mining Engineering",
+      "Core Logging",
+      "Rock Description",
+      "Geochemical Sample Preparation",
+      "Geological Mapping",
+      "Sample Database Management",
+      "Open-Pit Mine Planning",
+      "Ore Reserve Estimation",
+      "Slope Stability Analysis",
+      "Mine Safety",
+      "Environmental Permitting"
+     ],
+     "target_skills": [
+      "Multispectral Imagery",
+      "Thermal Infrared Remote Sensing",
+      "Radar Interferometry",
+      "Mineral Exploration",
+      "Alteration Zone Mapping",
+      "Ground Deformation Monitoring"
+     ],
+     "path": [
+      "Geological Remote Sensing for Mining & Exploration",
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Alteration Zone Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.7033899999951245,
+    "total_latency_s": 3.558914900000673,
+    "prompt_tokens": 2326.0,
+    "completion_tokens": 257.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8571428571428572,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Mining Operations to Geological Remote Sensing",
+     "description": "Leveraging foundational geological and mining engineering expertise to specialize in remote sensing technologies for mineral exploration and geological mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Mining Engineering",
+      "Core Logging",
+      "Rock Sample Description",
+      "Geochemical Sample Preparation",
+      "Geological Mapping",
+      "Sample Database Management",
+      "Open-Pit Mine Planning",
+      "Ore Reserve Estimation",
+      "Slope Stability Analysis",
+      "Mine Safety",
+      "Environmental Permitting"
+     ],
+     "target_skills": [
+      "Multispectral Imagery",
+      "Thermal Infrared Remote Sensing",
+      "Radar Interferometry",
+      "Mineral Exploration",
+      "Alteration Zone Mapping",
+      "Ground Deformation Monitoring",
+      "Geological Mapping"
+     ],
+     "path": [
+      "Geological Remote Sensing for Mining & Exploration",
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Alteration Zone Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.77675480000471,
+    "total_latency_s": 3.661275600003137,
+    "prompt_tokens": 2326.0,
+    "completion_tokens": 264.0
+   }
+  ],
+  "long-008-short": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Mining Engineering to Geological Remote Sensing",
+     "description": "Leveraging foundational geological and mining expertise to specialize in remote sensing techniques for mineral exploration and hazard monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Core Logging",
+      "Rock Description",
+      "Sample Preparation",
+      "Geochemical Analysis",
+      "Geological Mapping",
+      "Mine Planning",
+      "Production Scheduling",
+      "Reserve Estimation",
+      "Slope Stability",
+      "Mine Safety"
+     ],
+     "target_skills": [
+      "Multispectral Imagery",
+      "Mineral Mapping",
+      "Alteration Zone Mapping",
+      "Thermal Infrared Remote Sensing",
+      "Radar Interferometry",
+      "Ground Deformation Monitoring"
+     ],
+     "path": [
+      "Geological Remote Sensing for Mining & Exploration",
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Alteration Zone Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.4880021999997552,
+    "total_latency_s": 3.4253786000044784,
+    "prompt_tokens": 581.0,
+    "completion_tokens": 236.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Mining Geology to Remote Sensing Specialist",
+     "description": "Shift from traditional field-based geological surveying and mine planning to advanced remote sensing techniques for mineral mapping and deformation monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Core Logging",
+      "Rock Description",
+      "Sample Preparation",
+      "Geochemical Analysis",
+      "Geological Mapping",
+      "Mine Planning",
+      "Production Scheduling",
+      "Reserve Estimation",
+      "Slope Stability",
+      "Mine Safety"
+     ],
+     "target_skills": [
+      "Multispectral Imagery",
+      "Mineral Mapping",
+      "Alteration Zone Mapping",
+      "Thermal Infrared Remote Sensing",
+      "Radar Interferometry",
+      "Ground Deformation Monitoring"
+     ],
+     "path": [
+      "Geological Remote Sensing for Mining & Exploration",
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Alteration Zone Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.5063290999969468,
+    "total_latency_s": 3.297896200005198,
+    "prompt_tokens": 581.0,
+    "completion_tokens": 239.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "From Mining Engineer to Geological Remote Sensing Specialist",
+     "description": "Transition from field-based geological mapping and mine planning to specialized remote sensing techniques for mineral exploration and deformation monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Core Logging",
+      "Rock Description",
+      "Sample Preparation",
+      "Geochemical Analysis",
+      "Geological Mapping",
+      "Mine Planning",
+      "Production Scheduling",
+      "Reserve Estimation",
+      "Slope Stability",
+      "Mine Safety"
+     ],
+     "target_skills": [
+      "Multispectral Imagery",
+      "Mineral Mapping",
+      "Alteration Zone Mapping",
+      "Thermal Infrared Remote Sensing",
+      "Radar Interferometry",
+      "Ground Deformation Monitoring"
+     ],
+     "path": [
+      "Geological Remote Sensing for Mining & Exploration",
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Alteration Zone Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.467439200001536,
+    "total_latency_s": 3.2240956999958144,
+    "prompt_tokens": 581.0,
+    "completion_tokens": 236.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Geology Technician to Geological Remote Sensing Specialist",
+     "description": "Transition from field-based geological and mining operations to specialized remote sensing analysis for mineral mapping and deformation monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Core Logging",
+      "Rock Description",
+      "Sample Preparation",
+      "Geochemical Analysis",
+      "Geological Mapping",
+      "Open-Pit Mine Planning",
+      "Production Scheduling",
+      "Ore Reserve Estimation",
+      "Slope Stability Analysis",
+      "Mine Safety Assessment"
+     ],
+     "target_skills": [
+      "Multispectral Imagery",
+      "Mineral Mapping",
+      "Alteration Zone Mapping",
+      "Thermal Infrared Remote Sensing",
+      "Radar Interferometry",
+      "Ground Deformation Monitoring"
+     ],
+     "path": [
+      "Geological Remote Sensing for Mining & Exploration",
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Alteration Zone Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.523482700002205,
+    "total_latency_s": 3.302142200001981,
+    "prompt_tokens": 581.0,
+    "completion_tokens": 241.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3,
+    "cur_recall": 0.75,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Mining Engineering to Geological Remote Sensing",
+     "description": "Shift from field-based geological and mining operations to specialized remote sensing analysis for mineral exploration and geohazard monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Core Logging",
+      "Rock Description",
+      "Sample Preparation",
+      "Geochemical Analysis",
+      "Geological Mapping",
+      "Open-Pit Mine Planning",
+      "Production Scheduling",
+      "Ore Reserve Estimation",
+      "Slope Stability Analysis",
+      "Mine Safety"
+     ],
+     "target_skills": [
+      "Multispectral Imagery",
+      "Mineral Mapping",
+      "Alteration Zone Mapping",
+      "Thermal Infrared Remote Sensing",
+      "Radar Interferometry",
+      "Ground Deformation Monitoring"
+     ],
+     "path": [
+      "Geological Remote Sensing for Mining & Exploration",
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Alteration Zone Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.5429953999991994,
+    "total_latency_s": 3.2997039999972912,
+    "prompt_tokens": 581.0,
+    "completion_tokens": 242.0
+   }
+  ],
+  "long-009": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.07142857142857142,
+    "cur_recall": 0.25,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Transition from GIS Technician to Earth Observation Expert",
+     "description": "Leveraging existing GIS, cartography, and surveying expertise to master satellite imagery processing, remote sensing analysis, and machine learning classification for Earth observation applications.",
+     "level": "intermediate",
+     "current_skills": [
+      "ArcGIS",
+      "QGIS",
+      "Vector Data Editing",
+      "Database Management",
+      "Map Production",
+      "Georeferencing",
+      "Total Station Operation",
+      "GNSS Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Land Registry Interpretation",
+      "Cartographic Design",
+      "Map Generalization",
+      "Web Mapping"
+     ],
+     "target_skills": [
+      "Optical Satellite Imagery",
+      "Radar Remote Sensing",
+      "Machine Learning Classification",
+      "Data Fusion",
+      "Resource Monitoring"
+     ],
+     "path": [
+      "Earth Observation",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Data Fusion"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.820567700000538,
+    "total_latency_s": 3.4857398999956786,
+    "prompt_tokens": 3933.0,
+    "completion_tokens": 248.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.06666666666666667,
+    "cur_recall": 0.25,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "GIS Technician to Earth Observation Expert",
+     "description": "Transition from traditional GIS and land surveying to advanced Earth Observation, leveraging existing geospatial data management skills to master satellite imagery processing, remote sensing analysis, and machine learning-based classification.",
+     "level": "intermediate",
+     "current_skills": [
+      "ArcGIS",
+      "QGIS",
+      "Vector Data Editing",
+      "Database Management",
+      "Map Production",
+      "Georeferencing",
+      "Total Stations",
+      "GNSS Receivers",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Land Registry Interpretation",
+      "Cartography",
+      "Map Generalization",
+      "Web Mapping",
+      "Symbol Design"
+     ],
+     "target_skills": [
+      "Optical Satellite Imagery",
+      "Radar Remote Sensing",
+      "Machine Learning",
+      "Image Classification",
+      "Data Fusion",
+      "Resource Monitoring"
+     ],
+     "path": [
+      "Earth Observation",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Data Fusion"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.933252500006347,
+    "total_latency_s": 3.4432405999978073,
+    "prompt_tokens": 3933.0,
+    "completion_tokens": 260.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.125,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Transition from GIS Technician to Earth Observation Expert",
+     "description": "Leveraging existing GIS, surveying, and cartography expertise to specialize in satellite data processing, remote sensing analysis, and machine learning-based image classification.",
+     "level": "intermediate",
+     "current_skills": [
+      "ArcGIS",
+      "QGIS",
+      "Vector Data Digitization",
+      "Address Database Management",
+      "Utility Network Management",
+      "Map Series Production",
+      "Georeferencing",
+      "Total Station Operation",
+      "GNSS Receiver Operation",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Land Registry Interpretation",
+      "Topographic Mapping",
+      "Thematic Mapping",
+      "Map Generalization",
+      "Cartographic Design"
+     ],
+     "target_skills": [
+      "Optical Satellite Imagery Processing",
+      "Radar Remote Sensing",
+      "Machine Learning Image Classification",
+      "EO-GIS Data Fusion",
+      "Resource Monitoring"
+     ],
+     "path": [
+      "Earth Observation",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "EO-GIS Data Fusion"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.847454499999003,
+    "total_latency_s": 3.4150666000059573,
+    "prompt_tokens": 3933.0,
+    "completion_tokens": 270.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.06666666666666667,
+    "cur_recall": 0.25,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Transition from GIS Technician to Earth Observation Expert",
+     "description": "Leveraging existing geospatial data management, surveying, and cartography skills to master satellite imagery processing, remote sensing analysis, and machine learning-based classification.",
+     "level": "intermediate",
+     "current_skills": [
+      "ArcGIS",
+      "QGIS",
+      "Vector Data Editing",
+      "Database Maintenance",
+      "Map Production",
+      "Georeferencing",
+      "Total Station Operation",
+      "GNSS Receiver Operation",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Land Registry Interpretation",
+      "Cartography",
+      "Map Generalization",
+      "Web Mapping",
+      "Map Design"
+     ],
+     "target_skills": [
+      "Optical Satellite Imagery",
+      "Radar Remote Sensing",
+      "Machine Learning",
+      "Image Classification",
+      "Data Fusion",
+      "Resource Monitoring"
+     ],
+     "path": [
+      "Earth Observation",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Data Fusion"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.6527494999972987,
+    "total_latency_s": 3.1278275000004214,
+    "prompt_tokens": 3933.0,
+    "completion_tokens": 259.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.07142857142857142,
+    "cur_recall": 0.25,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "GIS Technician to Earth Observation Expert",
+     "description": "Transition from traditional GIS and surveying to advanced Earth Observation, leveraging existing geospatial data management and mapping skills to master satellite imagery processing, remote sensing analysis, and machine learning-based classification.",
+     "level": "intermediate",
+     "current_skills": [
+      "ArcGIS",
+      "QGIS",
+      "Vector Data Editing",
+      "Database Management",
+      "Cartography",
+      "Georeferencing",
+      "Total Station Operation",
+      "GNSS Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Land Registry Interpretation",
+      "Map Generalization",
+      "Web Map Preparation",
+      "Symbol Design"
+     ],
+     "target_skills": [
+      "Optical Satellite Imagery",
+      "Radar Remote Sensing",
+      "Image Classification",
+      "Machine Learning",
+      "Data Fusion",
+      "Resource Monitoring"
+     ],
+     "path": [
+      "Earth Observation",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Data Fusion"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.7234127999981865,
+    "total_latency_s": 3.1997082000016235,
+    "prompt_tokens": 3933.0,
+    "completion_tokens": 257.0
+   }
+  ],
+  "long-009-short": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.75,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from GIS Technician to Earth Observation Expert",
+     "description": "Leveraging existing geospatial data management, surveying, and cartographic skills to master satellite image processing, radar remote sensing, and machine learning classification.",
+     "level": "intermediate",
+     "current_skills": [
+      "ArcGIS",
+      "QGIS",
+      "Vector Data Editing",
+      "Database Management",
+      "Map Production",
+      "Total Station Operation",
+      "GNSS Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Topographic Mapping",
+      "Thematic Mapping",
+      "Data Generalization",
+      "Web Mapping"
+     ],
+     "target_skills": [
+      "Optical Satellite Imagery",
+      "Radar Remote Sensing",
+      "Image Classification",
+      "Machine Learning"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "Radar Remote Sensing",
+      "Fundamentals of GIS and Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.4604827000002842,
+    "total_latency_s": 3.3266941999972914,
+    "prompt_tokens": 609.0,
+    "completion_tokens": 232.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.07692307692307693,
+    "cur_recall": 0.25,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.75,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "GIS Technician to Earth Observation Expert",
+     "description": "Transition from traditional GIS and surveying to advanced Earth Observation, focusing on satellite imagery processing, radar remote sensing, and machine learning-based classification.",
+     "level": "intermediate",
+     "current_skills": [
+      "ArcGIS",
+      "QGIS",
+      "Vector Data Editing",
+      "Database Management",
+      "Map Production",
+      "Total Station",
+      "GNSS",
+      "Cadastral Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Cartography",
+      "Data Generalization",
+      "Web Mapping"
+     ],
+     "target_skills": [
+      "Optical Satellite Imagery",
+      "Radar Remote Sensing",
+      "Image Classification",
+      "Machine Learning"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "Radar Remote Sensing",
+      "Fundamentals of GIS and Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.363206699999864,
+    "total_latency_s": 3.0807243999952334,
+    "prompt_tokens": 609.0,
+    "completion_tokens": 224.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Transition from GIS Technician to Earth Observation Expert",
+     "description": "Leveraging existing geospatial data management and surveying expertise to specialize in satellite image processing, radar remote sensing, and machine learning-based classification.",
+     "level": "intermediate",
+     "current_skills": [
+      "ArcGIS",
+      "QGIS",
+      "Vector Data Editing",
+      "Database Management",
+      "Map Production",
+      "Total Station",
+      "GNSS",
+      "Cadastral Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Topographic Mapping",
+      "Thematic Mapping",
+      "Data Generalization",
+      "Web Mapping"
+     ],
+     "target_skills": [
+      "Optical Satellite Imagery",
+      "Radar Remote Sensing",
+      "Image Processing",
+      "Image Analysis",
+      "Machine Learning",
+      "Image Classification"
+     ],
+     "path": [
+      "Earth Observation",
+      "Fundamentals of GIS and Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.603024700001697,
+    "total_latency_s": 2.926380800003244,
+    "prompt_tokens": 609.0,
+    "completion_tokens": 248.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.07692307692307693,
+    "cur_recall": 0.25,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.75,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "From GIS Technician to Earth Observation Expert",
+     "description": "Transition from traditional surveying and vector-based GIS mapping to advanced satellite data processing and machine learning-based image analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "ArcGIS",
+      "QGIS",
+      "Vector Data Editing",
+      "Database Management",
+      "Map Production",
+      "Total Station",
+      "GNSS",
+      "Cadastral Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Cartography",
+      "Data Generalization",
+      "Web Mapping"
+     ],
+     "target_skills": [
+      "Optical Satellite Imagery",
+      "Radar Remote Sensing",
+      "Image Classification",
+      "Machine Learning"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "Radar Remote Sensing",
+      "Fundamentals of GIS and Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.218192199994519,
+    "total_latency_s": 2.947446599995601,
+    "prompt_tokens": 609.0,
+    "completion_tokens": 219.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.07692307692307693,
+    "cur_recall": 0.25,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.75,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from GIS Technician to Earth Observation Expert",
+     "description": "Leverage existing geospatial data management and surveying expertise to master satellite image processing, radar remote sensing, and machine learning classification.",
+     "level": "intermediate",
+     "current_skills": [
+      "ArcGIS",
+      "QGIS",
+      "Vector Data Editing",
+      "Database Management",
+      "Map Production",
+      "Total Station",
+      "GNSS",
+      "Cadastral Surveying",
+      "Least Squares Adjustment",
+      "AutoCAD",
+      "Cartography",
+      "Data Generalization",
+      "Web Mapping"
+     ],
+     "target_skills": [
+      "Optical Satellite Imagery",
+      "Radar Remote Sensing",
+      "Image Classification",
+      "Machine Learning"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "Radar Remote Sensing",
+      "Fundamentals of GIS and Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.373599300000933,
+    "total_latency_s": 3.09888669999782,
+    "prompt_tokens": 609.0,
+    "completion_tokens": 226.0
+   }
+  ],
+  "long-010": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.1,
+    "cur_recall": 0.3333333333333333,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Geography Teacher to Disaster Risk Analyst",
+     "description": "Transition from secondary education to disaster risk analysis, leveraging spatial literacy and assessment skills while acquiring specialized hazard modeling and resilience planning capabilities.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geography",
+      "Map Reading",
+      "Field Trip Coordination",
+      "Student Assessment",
+      "Report Writing",
+      "Onboarding Coordination",
+      "Feedback Management",
+      "Project Coordination",
+      "English",
+      "Dutch"
+     ],
+     "target_skills": [
+      "Hazard Assessment",
+      "Exposure Analysis",
+      "Vulnerability Assessment",
+      "Multi-Hazard Mapping",
+      "Geospatial Data",
+      "Disaster Response Planning",
+      "Resilient Reconstruction",
+      "Urban Resilience Advisory"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Holistic Decision Making for Disaster Reconstruction"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.5176101999968523,
+    "total_latency_s": 3.7106835000013234,
+    "prompt_tokens": 1546.0,
+    "completion_tokens": 235.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.1,
+    "cur_recall": 0.3333333333333333,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Geography Teacher to Disaster Risk Analyst",
+     "description": "Transition from secondary education to disaster risk analysis, leveraging spatial literacy and assessment skills while acquiring specialized hazard modeling and resilience planning capabilities.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geography Teaching",
+      "Map Usage",
+      "Field Trip Coordination",
+      "Student Assessment",
+      "Report Coordination",
+      "Onboarding Coordination",
+      "Feedback Sharing",
+      "Bilingual Communication",
+      "Hybrid Work Procedures",
+      "Project Deadline Management"
+     ],
+     "target_skills": [
+      "Hazard Assessment",
+      "Exposure Analysis",
+      "Vulnerability Assessment",
+      "Multi-Hazard Mapping",
+      "Geospatial Data",
+      "Disaster Response Planning",
+      "Resilient Reconstruction",
+      "Urban Resilience Advisory"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Holistic Decision Making for Disaster Reconstruction"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.573850000000675,
+    "total_latency_s": 3.589689599997655,
+    "prompt_tokens": 1546.0,
+    "completion_tokens": 241.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.07142857142857142,
+    "cur_recall": 0.3333333333333333,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Geography Teacher to Disaster Risk Analyst",
+     "description": "Transition from secondary education to disaster risk analysis, leveraging spatial literacy and assessment skills while acquiring specialized hazard modeling and resilience planning capabilities.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geography Teaching",
+      "Map Usage",
+      "Field Trip Coordination",
+      "Student Assessment",
+      "Report Coordination",
+      "Onboarding Coordination",
+      "Feedback Sharing",
+      "Client Communication",
+      "Procedure Organization",
+      "Deadline Management",
+      "Team Meeting Coordination",
+      "Task Prioritization",
+      "English",
+      "Dutch"
+     ],
+     "target_skills": [
+      "Hazard Assessment",
+      "Exposure Analysis",
+      "Vulnerability Assessment",
+      "Multi-Hazard Mapping",
+      "Geospatial Data",
+      "Disaster Response Planning",
+      "Resilient Reconstruction",
+      "Urban Resilience Advisory"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Holistic Decision Making for Disaster Reconstruction"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.7473658000017167,
+    "total_latency_s": 3.8066866000008304,
+    "prompt_tokens": 1546.0,
+    "completion_tokens": 264.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.07142857142857142,
+    "cur_recall": 0.3333333333333333,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Geography Teacher to Disaster Risk Analyst",
+     "description": "Transition from secondary education to disaster risk analysis, leveraging geographic expertise and spatial data skills while acquiring specialized hazard assessment and resilience planning capabilities.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geography Teaching",
+      "Map Usage",
+      "Field Trip Coordination",
+      "Student Assessment",
+      "Report Coordination",
+      "Onboarding Coordination",
+      "Feedback Sharing",
+      "Hybrid Work Communication",
+      "Procedure Organization",
+      "Deadline Management",
+      "Team Meeting Coordination",
+      "Task Prioritization",
+      "English",
+      "Dutch"
+     ],
+     "target_skills": [
+      "Hazard Assessment",
+      "Exposure Analysis",
+      "Vulnerability Assessment",
+      "Multi-Hazard Mapping",
+      "Geospatial Data",
+      "Disaster Response Planning",
+      "Resilient Reconstruction",
+      "Urban Resilience Advisory"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Holistic Decision Making for Disaster Reconstruction"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.6766643000009935,
+    "total_latency_s": 3.676968300002045,
+    "prompt_tokens": 1546.0,
+    "completion_tokens": 267.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.09090909090909091,
+    "cur_recall": 0.3333333333333333,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Secondary School Geography Teacher to Disaster Risk Analyst",
+     "description": "Transition from educational instruction and field coordination to specialized disaster risk assessment, geospatial hazard mapping, and resilience planning.",
+     "level": "beginner",
+     "current_skills": [
+      "Geography Teaching",
+      "Map Usage",
+      "Field Trip Coordination",
+      "Student Assessment",
+      "Report Coordination",
+      "Onboarding Coordination",
+      "Feedback Sharing",
+      "Bilingual Communication",
+      "Hybrid Work Procedures",
+      "Project Deadline Management",
+      "Team Meeting Coordination"
+     ],
+     "target_skills": [
+      "Hazard Assessment",
+      "Exposure Analysis",
+      "Vulnerability Assessment",
+      "Geospatial Data Mapping",
+      "Multi-Hazard Risk Mapping",
+      "Disaster Response Planning",
+      "Resilient Reconstruction",
+      "Disaster Resilience Advisory"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Holistic Decision Making for Disaster Reconstruction"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.6363268999994034,
+    "total_latency_s": 3.643654499996046,
+    "prompt_tokens": 1546.0,
+    "completion_tokens": 251.0
+   }
+  ],
+  "long-010-short": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.3333333333333333,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Geography Teacher to Disaster Risk Analyst",
+     "description": "Transition from secondary education to professional disaster risk analysis, leveraging geographic knowledge for hazard assessment and geospatial mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geography Teaching",
+      "Map Usage",
+      "Field Trip Coordination"
+     ],
+     "target_skills": [
+      "Hazard Assessment",
+      "Vulnerability Analysis",
+      "Geospatial Mapping",
+      "Disaster Response Planning",
+      "Resilient Reconstruction"
+     ],
+     "path": [
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Holistic Decision Making for Disaster Reconstruction"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7953643000000739,
+    "total_latency_s": 2.662948700002744,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 165.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.3333333333333333,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Geography Teacher to Disaster Risk Analyst",
+     "description": "Transition from secondary education to professional disaster risk analysis, leveraging geographic knowledge for hazard assessment and geospatial mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geography Teaching",
+      "Map Usage",
+      "Field Trip Organization"
+     ],
+     "target_skills": [
+      "Hazard Assessment",
+      "Exposure Analysis",
+      "Vulnerability Assessment",
+      "Geospatial Mapping",
+      "Disaster Response Planning",
+      "Resilient Reconstruction"
+     ],
+     "path": [
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Holistic Decision Making for Disaster Reconstruction"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8409694000001764,
+    "total_latency_s": 2.5142605000000913,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 171.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.75,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Geography Teacher to Disaster Risk Analyst",
+     "description": "Transition from secondary education to professional disaster risk analysis, leveraging geographical knowledge for hazard assessment and geospatial mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geography",
+      "Map Reading",
+      "Fieldwork",
+      "Education"
+     ],
+     "target_skills": [
+      "Hazard Assessment",
+      "Vulnerability Analysis",
+      "Geospatial Mapping",
+      "Disaster Response Planning",
+      "Resilient Reconstruction"
+     ],
+     "path": [
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Holistic Decision Making for Disaster Reconstruction"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7951029000032577,
+    "total_latency_s": 2.4632323999976506,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 167.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.3333333333333333,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Geography Teacher to Disaster Risk Analyst",
+     "description": "Transition from secondary education to professional disaster risk analysis, leveraging geographic literacy and field experience to master hazard assessment and geospatial risk mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geography Teaching",
+      "Map Literacy",
+      "Field Trip Coordination"
+     ],
+     "target_skills": [
+      "Hazard Assessment",
+      "Vulnerability Analysis",
+      "Geospatial Mapping",
+      "Disaster Response Planning",
+      "Resilient Reconstruction"
+     ],
+     "path": [
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Holistic Decision Making for Disaster Reconstruction"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7683716999963508,
+    "total_latency_s": 2.4932222999996156,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 171.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.3333333333333333,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Geography Teacher to Disaster Risk Analyst",
+     "description": "Transition from secondary education to professional disaster risk analysis, leveraging geographical knowledge for hazard assessment and geospatial mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geography Teaching",
+      "Map Usage",
+      "Field Trip Organization"
+     ],
+     "target_skills": [
+      "Hazard Assessment",
+      "Exposure Analysis",
+      "Vulnerability Assessment",
+      "Geospatial Mapping",
+      "Disaster Response Planning",
+      "Resilient Reconstruction"
+     ],
+     "path": [
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Holistic Decision Making for Disaster Reconstruction"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8418022999976529,
+    "total_latency_s": 2.518176899997343,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 171.0
+   }
+  ]
+ }
+}
