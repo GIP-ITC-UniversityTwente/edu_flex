@@ -4,8 +4,10 @@ Store tests run on an in-memory SQLite database with only the user and chat
 tables. Route tests replace the store, the model and the path builder; no
 network, no models, no PostgreSQL.
 """
+import itertools
 import json
 import unittest
+from datetime import datetime, timedelta, timezone
 from unittest.mock import MagicMock, patch
 
 from flask import Flask
@@ -46,7 +48,12 @@ class StoreTests(unittest.TestCase):
                          [("user", "I am a surveyor"), ("assistant", RESPONSE),
                           ("user", "And Python?"), ("assistant", RESPONSE)])
 
-    def test_list_is_per_user_newest_first_with_turns(self):
+    @patch("src.store.chat._now")
+    def test_list_is_per_user_newest_first_with_turns(self, now):
+        # One second per turn: the real clock can give two turns the same time
+        # (Windows), and the id then decides the order, which made this flaky.
+        start = datetime(2026, 12, 11, tzinfo=timezone.utc)
+        now.side_effect = (start + timedelta(seconds=i) for i in itertools.count())
         first = store.save_turn("u1", None, "one", RESPONSE, "First")
         second = store.save_turn("u1", None, "two", RESPONSE, "Second")
         store.save_turn("u2", None, "other", RESPONSE, "Other user")
