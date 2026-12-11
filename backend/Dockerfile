@@ -43,9 +43,18 @@ USER appuser
 # Expose the production port
 EXPOSE 5001
 
+# Two PyTorch/OpenMP threads per process: 4 workers x 2 = 8 CPUs. With the
+# default (4 per process) concurrent requests in different workers fight over
+# the cores: measured 2026-12-11 in this container, 4 path builds at once took
+# 7.7-10.3 s each, with 2 threads 1.1 s (alone 0.5 vs 0.6 s). Match it to the
+# worker count and CPUs if either changes.
+ENV OMP_NUM_THREADS=2
+
 # Run the application using Gunicorn.
 # --preload builds the app (and loads the embedding model) once in the master
 # process; the 4 workers are forked from it and share the model weights instead
 # of loading 4 copies (F12). Nothing may run model inference or open a database
 # connection at startup, because those would then be shared across the fork.
+# gunicorn.conf.py (read from /app) warms each worker's course encoding cache
+# after the fork instead.
 CMD ["gunicorn", "--bind", "0.0.0.0:5001", "--workers", "4", "--threads", "2", "--preload", "app:app"]
