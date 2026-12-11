@@ -24,6 +24,32 @@ from opentelemetry.trace import Status, StatusCode
 
 routes_bp = Blueprint('routes_bp', __name__)
 
+# Longest /generate description accepted. The app builds descriptions from two
+# occupational profiles; the longest current pair is 21,193 characters (measured
+# 2026-12-11), so this refuses no real request (owner choice, Phase 3 step 3).
+GENERATE_MAX_CHARS = 24000
+
+
+def _generate_input(data):
+    """(description, None) for a valid /generate body, else (None, (error, status)).
+
+    The description must be a non-empty string of at most GENERATE_MAX_CHARS
+    characters after trimming surrounding whitespace.
+    """
+    if not isinstance(data, dict):
+        return None, ("Request body must be a JSON object", 400)
+    description = data.get('description')
+    if description is None:
+        return None, ("Missing 'description'", 400)
+    if not isinstance(description, str):
+        return None, ("'description' must be a string", 400)
+    description = description.strip()
+    if not description:
+        return None, ("Missing 'description'", 400)
+    if len(description) > GENERATE_MAX_CHARS:
+        return None, (f"'description' is longer than {GENERATE_MAX_CHARS} characters", 413)
+    return description, None
+
 
 @routes_bp.route('/generate', methods=['POST'])
 @limiter.limit("20 per minute")
@@ -34,12 +60,11 @@ def generate_trajectory():
     """
     tracer = get_tracer()
     with tracer.start_as_current_span("generate") as span:
-        data = request.get_json() or {}
-        user_description = data.get('description')
-
-        if not user_description:
-            set_attrs(span, **{"eduflex.outcome": "bad_request"})
-            return jsonify({"error": "Missing 'message'"}), 400
+        user_description, problem = _generate_input(request.get_json(silent=True))
+        if problem:
+            error, status = problem
+            set_attrs(span, **{"eduflex.outcome": "bad_request", "eduflex.bad_request": error})
+            return jsonify({"error": error}), status
 
         set_attrs(span, **{"eduflex.input_chars": len(user_description)})
         set_content(span, "eduflex.input", user_description)
