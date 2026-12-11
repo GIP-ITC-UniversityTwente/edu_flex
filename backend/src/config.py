@@ -93,11 +93,6 @@ class Config:
     TRACE_CONTENT = os.environ.get("TRACE_CONTENT", "false").lower() == "true"
     OTEL_SERVICE_NAME = os.environ.get("OTEL_SERVICE_NAME", "eduflex-backend")
 
-    # One-time exchange code TTL. Short-lived on purpose: the code only
-    # needs to survive the redirect round trip.
-    EXCHANGE_CODE_TTL_SECONDS = int(
-        os.environ.get("EXCHANGE_CODE_TTL_SECONDS", 60))
-
     GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID")
     GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET")
 

@@ -105,7 +105,7 @@ def login(provider: str):
         return jsonify({"error": f"Unsupported provider '{provider}'"}), 404
 
     # Stashed in the session so the callback knows where to send the user
-    # back to on the frontend once the exchange code is minted.
+    # back to on the frontend after setting the login cookies.
     return_to = request.args.get("return_to")
     session["oauth_return_to"] = return_to or (
         current_app.config["FRONTEND_URL"] +

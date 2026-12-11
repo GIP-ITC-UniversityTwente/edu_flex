@@ -1,56 +1,7 @@
-import time
-import uuid
-import threading
-
 from flask_jwt_extended import (
     create_access_token,
     create_refresh_token
 )
-
-# ---------------------------------------------------------------------------
-# One-time exchange code store
-#
-# In-memory + thread-lock is fine for a single-process dev server or a single
-# gunicorn worker. For multi-worker/multi-instance deployments, swap this for
-# Redis (SETEX code -> payload, then GETDEL on exchange) so every worker sees
-# the same codes.
-# ---------------------------------------------------------------------------
-
-
-class _ExchangeCodeStore:
-    def __init__(self):
-        self._store: dict[str, tuple[float, dict]] = {}
-        self._lock = threading.Lock()
-
-    def create(self, payload: dict, ttl_seconds: int) -> str:
-        code = uuid.uuid4().hex
-        expires_at = time.time() + ttl_seconds
-        with self._lock:
-            self._purge_expired()
-            self._store[code] = (expires_at, payload)
-        print("Store A: ", self._store)
-        return code
-
-    def consume(self, code: str) -> dict | None:
-        """Fetch and delete in one step so a code can only be used once."""
-        with self._lock:
-            entry = self._store.pop(code, None)
-        print("Store B: ", self._store)
-        if entry is None:
-            return None
-        expires_at, payload = entry
-        if expires_at < time.time():
-            return None
-        return payload
-
-    def _purge_expired(self):
-        now = time.time()
-        expired = [c for c, (exp, _) in self._store.items() if exp < now]
-        for c in expired:
-            self._store.pop(c, None)
-
-
-exchange_codes = _ExchangeCodeStore()
 
 
 # ---------------------------------------------------------------------------
