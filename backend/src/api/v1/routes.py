@@ -20,7 +20,8 @@ from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
 from src.tracing import get_tracer, set_attrs, set_content
 from src.agent.course_vectors import ordered_courses_sql, refresh_course_embedding
-from src.agent.course_levels import RANK, level_filter, stored_course_ranks
+from src.agent.course_levels import (
+    RANK, level_filter, stored_course_ranks, set_author_level, course_difficulties)
 from opentelemetry.trace import Status, StatusCode
 
 routes_bp = Blueprint('routes_bp', __name__)
@@ -417,7 +418,7 @@ def get_courses():
     else:
         courses = Course.query.filter_by(is_public=True).order_by(
             Course.id.desc()).all()
-    return jsonify([c.to_dict() for c in courses]), 200
+    return jsonify(_with_difficulty(courses)), 200
 
 
 @routes_bp.route('/courses/<int:course_id>', methods=['GET'])
@@ -435,7 +436,7 @@ def get_course(course_id: int):
                 "msg": "This course is private and you do not have permission to view it."
             }), 403
 
-    return jsonify(course.to_dict()), 200
+    return jsonify(_with_difficulty([course])[0]), 200
 
 
 @routes_bp.route('/courses', methods=['POST'])
@@ -472,8 +473,9 @@ def create_course():
     db.session.add(course)
     db.session.commit()
     _refresh_embedding(course)
+    _set_level(course, data.get('difficulty'))
 
-    return jsonify(course.to_dict()), 201
+    return jsonify(_with_difficulty([course])[0]), 201
 
 
 def _refresh_embedding(course):
@@ -488,6 +490,38 @@ def _refresh_embedding(course):
     except Exception as e:
         db.session.rollback()
         logging.error("Course embedding refresh failed for course %s: %s", course.id, e)
+
+
+def _set_level(course, difficulty):
+    """Store the author's level from the course form in course_level.
+
+    "unknown" or a missing value keeps any stored level. A failure here must not
+    undo the course change; it is logged and the course keeps its old level.
+    """
+    try:
+        if set_author_level(course, difficulty):
+            db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        logging.error("Course level update failed for course %s: %s", course.id, e)
+
+
+def _with_difficulty(courses):
+    """Course dicts for the API with `difficulty`: the stored level or "unknown".
+
+    Added here rather than in Course.to_dict, so the course dicts the path
+    pipeline uses stay as they are.
+    """
+    dicts = [c.to_dict() for c in courses]
+    try:
+        levels = course_difficulties(c.id for c in courses)
+    except Exception as e:
+        db.session.rollback()
+        logging.error("Course level lookup failed: %s", e)
+        levels = {}
+    for d in dicts:
+        d["difficulty"] = levels.get(d["id"], "unknown")
+    return dicts
 
 
 @routes_bp.route('/courses/<int:course_id>', methods=['PUT', 'PATCH'])
@@ -525,12 +559,13 @@ def edit_course(course_id: int):
         db.session.rollback()
         return jsonify({"error": "Course update failed", "details": str(e)}), 500
     _refresh_embedding(course)
+    _set_level(course, data.get('difficulty'))
 
     # 5. Return the updated resource context
     return jsonify({
         "status": "success",
         "message": "Course updated successfully",
-        "data": course.to_dict()
+        "data": _with_difficulty([course])[0]
     }), 200
 
 

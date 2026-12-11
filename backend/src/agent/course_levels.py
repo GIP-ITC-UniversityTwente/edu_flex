@@ -6,7 +6,8 @@ the builder uses them only when no other course teaches a missing skill
 ("demote"; measured in docs/evaluation.md, Difficulty). The learner's level
 comes from the profile (`level` in PROFILE_PROMPT); course levels from the
 course_level table, filled from the owner-reviewed labels by
-scripts/load_course_levels.py. The eval applies the same rule
+scripts/load_course_levels.py and, for new or edited courses, from the level
+the author picks in the course form (set_author_level). The eval applies the same rule
 (eval/score_levels.py imports it).
 """
 import hashlib
@@ -51,3 +52,51 @@ def stored_course_ranks():
     """course id (str) -> rank from the course_level table."""
     from src.models import CourseLevel
     return {str(row.course_id): RANK[row.level] for row in CourseLevel.query.all()}
+
+
+AUTHOR_SOURCE = "author"
+
+
+def as_level(difficulty):
+    """The level an author chose in the course form, or None for anything else
+    ("unknown", missing, not a string)."""
+    if not isinstance(difficulty, str):
+        return None
+    level = difficulty.strip().lower()
+    return level if level in RANK else None
+
+
+def set_author_level(course, difficulty):
+    """Store the level the author chose for a Course row in course_level.
+
+    Only beginner, intermediate and advanced count. Anything else keeps what is
+    stored, so saving a course without touching the select does not wipe a
+    reviewed level. A row that already has this level is left alone and keeps
+    its source. Returns True when a row was written; the caller commits.
+    """
+    level = as_level(difficulty)
+    if level is None:
+        return False
+    from src import db
+    from src.models import CourseLevel
+
+    row = db.session.get(CourseLevel, course.id)
+    if row is not None and row.level == level:
+        return False
+    sha = level_sha(course.to_dict())
+    if row is None:
+        db.session.add(CourseLevel(course_id=course.id, level=level,
+                                   source=AUTHOR_SOURCE, text_sha=sha))
+    else:
+        row.level, row.source, row.text_sha = level, AUTHOR_SOURCE, sha
+    return True
+
+
+def course_difficulties(course_ids):
+    """course id (int) -> stored level for the given ids, in one query."""
+    from src.models import CourseLevel
+    ids = list(course_ids)
+    if not ids:
+        return {}
+    rows = CourseLevel.query.filter(CourseLevel.course_id.in_(ids)).all()
+    return {row.course_id: row.level for row in rows}
