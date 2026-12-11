@@ -4,6 +4,7 @@ import json
 from pydantic import BaseModel, ConfigDict, StrictStr, ValidationError, field_validator
 
 MAX_ERROR_CHARS = 500
+LEARNER_LEVELS = ("beginner", "intermediate", "advanced")
 
 
 class _Lenient(BaseModel):
@@ -34,8 +35,18 @@ class ProfileOutput(_Lenient):
     (the route used .get(..., "") before); both skill lists are required."""
     title: StrictStr = ""
     description: StrictStr = ""
+    level: str | None = None
     current_profile: CurrentProfile
     future_profile: FutureProfile
+
+    @field_validator("level", mode="before")
+    @classmethod
+    def _known_level_or_none(cls, v):
+        # The learner's starting level in the target field. Lenient on purpose: an
+        # unknown or missing value becomes None (no retry), so it cannot cost skills.
+        if isinstance(v, str) and v.strip().lower() in LEARNER_LEVELS:
+            return v.strip().lower()
+        return None
 
 
 def format_validation_error(err: ValidationError) -> str:

@@ -144,6 +144,7 @@ class GenerateRouteSpanTests(unittest.TestCase):
                 patch("src.api.v1.routes.Course") as course_model, \
                 patch("src.api.v1.routes.ordered_courses_sql",
                       return_value=[{"title": "Intro to GIS"}] * 2), \
+                patch("src.api.v1.routes.stored_course_ranks", return_value={}), \
                 patch("src.api.v1.routes.get_llm_client", return_value=llm), \
                 patch("src.api.v1.routes.SkillNormalizer", return_value=normalizer), \
                 patch("src.api.v1.routes.build_trajectory", return_value=path):
@@ -166,7 +167,7 @@ class GenerateRouteSpanTests(unittest.TestCase):
         children = {s.name for s in EXPORTER.get_finished_spans()
                     if s.parent and s.parent.span_id == root.context.span_id}
         self.assertEqual(children, {"db.save_message", "profile_extraction",
-                                    "skills.normalize", "courses.load", "path.build"})
+                                    "skills.normalize", "courses.load", "courses.levels", "path.build"})
         self.assertEqual(len(spans["db.save_message"]), 2)
         self.assertEqual(spans["llm.generate"][0].parent.span_id,
                          spans["profile_extraction"][0].context.span_id)
@@ -177,6 +178,33 @@ class GenerateRouteSpanTests(unittest.TestCase):
         # One trace for the whole request
         self.assertEqual(len({s.context.trace_id for s in EXPORTER.get_finished_spans()}), 1)
         self.assertNotIn("Enschede", all_attribute_text())
+
+    def test_course_levels_demote_moves_far_courses_back(self):
+        reply = json.dumps(dict(json.loads(VALID), level="beginner"))
+        offered = [{"id": 1, "title": "Advanced SAR"}, {"id": 2, "title": "Intro to GIS"}]
+        path = ([{"title": "Intro to GIS"}], {"skills_covered": ["GIS"], "skills_missing": []})
+        normalizer = MagicMock()
+        normalizer.normalize_list.side_effect = lambda skills: list(skills)
+        with patch.object(Config, "COURSE_LEVELS", "demote"), \
+                patch("src.api.v1.routes.db"), \
+                patch("src.api.v1.routes.ordered_courses_sql", return_value=list(offered)), \
+                patch("src.api.v1.routes.stored_course_ranks", return_value={"1": 2, "2": 0}), \
+                patch("src.api.v1.routes.get_llm_client", return_value=ScriptedLLM(reply)), \
+                patch("src.api.v1.routes.SkillNormalizer", return_value=normalizer), \
+                patch("src.api.v1.routes.build_trajectory", return_value=path) as build:
+            response = self.app.test_client().post("/api/generate", json={"description": LEARNER_TEXT})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual([c["id"] for c in build.call_args.args[2]], [2, 1])
+        (span,) = spans_by_name()["courses.levels"]
+        self.assertEqual(span.attributes["eduflex.learner_level"], "beginner")
+
+    def test_course_levels_demote_by_default(self):
+        self.assertEqual(Config.COURSE_LEVELS, "demote")
+
+    def test_course_levels_off_skips_the_span(self):
+        with patch.object(Config, "COURSE_LEVELS", "off"):
+            self.post(ScriptedLLM(VALID))
+        self.assertNotIn("courses.levels", spans_by_name())
 
     def test_trace_content_adds_input_and_output(self):
         with patch.object(Config, "TRACE_CONTENT", True):

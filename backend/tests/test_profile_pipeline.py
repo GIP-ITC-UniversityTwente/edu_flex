@@ -6,7 +6,7 @@ import unittest
 from src.agent.schemas import parse_profile
 from src.agent.tools.profile_pipeline import ProfilePipeline
 
-VALID = {"title": "T", "description": "D",
+VALID = {"title": "T", "description": "D", "level": "beginner",
          "current_profile": {"skills": ["Python", "Excel"]},
          "future_profile": {"target_job": "GIS Analyst", "skills": ["GIS"]}}
 
@@ -49,6 +49,18 @@ class ParseProfileTest(unittest.TestCase):
         profile, error = parse_profile(json.dumps(VALID))
         self.assertIsNone(error)
         self.assertEqual(profile.model_dump(), VALID)
+
+    def test_level_is_normalised(self):
+        profile, error = parse_profile(with_(level=" Intermediate "))
+        self.assertIsNone(error)
+        self.assertEqual(profile.level, "intermediate")
+
+    def test_unknown_or_missing_level_is_none_not_an_error(self):
+        for value in ("expert", "", 3, None, ["beginner"]):
+            profile, error = parse_profile(with_(level=value))
+            self.assertIsNone(error, value)
+            self.assertIsNone(profile.level, value)
+        self.assertIsNone(parse_profile(with_(level=DELETE))[0].level)
 
     def test_optional_text_fields_default_to_empty(self):
         profile, _ = parse_profile(with_(title=DELETE, description=DELETE, future_profile__target_job=DELETE))

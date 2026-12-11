@@ -80,6 +80,12 @@ class Config:
     # creation order, as a fallback).
     COURSE_ORDER = os.environ.get("COURSE_ORDER", "vector")
 
+    # Difficulty-aware selection (D21): "demote" moves courses two levels away
+    # from the learner's predicted level (profile `level`) after all others,
+    # using the course_level table (default since baseline-v9, 2026-12-11);
+    # "off" leaves the order as it is.
+    COURSE_LEVELS = os.environ.get("COURSE_LEVELS", "demote")
+
     # Tracing (F10, src/tracing.py): "log" (default), "otlp" or "none".
     # For otlp, the standard OTEL_EXPORTER_OTLP_ENDPOINT / _HEADERS apply.
     TRACING_EXPORTER = os.environ.get("TRACING_EXPORTER", "log")

@@ -7,7 +7,8 @@
   "courses_sha": "e0511f84fc24",
   "prompt_sha": "43fd1b70a6da",
   "unparsable_answers": 0,
-  "reviewed": false
+  "reviewed": true,
+  "review": "Owner reviewed 2026-12-11: majority vote kept for every course (no corrections; no ties)."
  },
  "labels": {
   "110": {

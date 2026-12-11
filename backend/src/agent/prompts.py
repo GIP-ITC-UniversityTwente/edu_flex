@@ -6,6 +6,10 @@ Your task:
 - Infer missing but implied skills
 - Identify the TARGET job and required skills
 - Generate a meaningful title and description of this transformation from the CURRENT to TARGET job profile.
+- Judge the user's starting LEVEL in the TARGET field:
+  - "beginner": no background in the target field and no relevant technical tools
+  - "intermediate": relevant technical or quantitative skills, or experience in an adjacent field
+  - "advanced": expert in the target field or a closely adjacent one
 
 Edge cases:
 - If the user says they have no skills, return an empty list for current_profile.skills
@@ -32,6 +36,7 @@ Please return ONLY valid JSON in the following schema and apply the rules specif
 {
   "title": "",
   "description": "",
+  "level": "beginner | intermediate | advanced",
   "current_profile": {
     "skills": []
   },

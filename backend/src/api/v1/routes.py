@@ -20,6 +20,7 @@ from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
 from src.tracing import get_tracer, set_attrs, set_content
 from src.agent.course_vectors import ordered_courses_sql, refresh_course_embedding
+from src.agent.course_levels import RANK, level_filter, stored_course_ranks
 from opentelemetry.trace import Status, StatusCode
 
 routes_bp = Blueprint('routes_bp', __name__)
@@ -80,6 +81,12 @@ def generate_trajectory():
                         courses = [course.to_dict() for course in courses]
                     set_attrs(step, **{"eduflex.courses": len(courses),
                                        "eduflex.course_order": Config.COURSE_ORDER})
+
+                if Config.COURSE_LEVELS == "demote":
+                    with tracer.start_as_current_span("courses.levels") as step:
+                        learner = RANK.get(profile.get("level"))
+                        courses = level_filter(courses, learner, stored_course_ranks(), "demote")
+                        set_attrs(step, **{"eduflex.learner_level": profile.get("level") or "unknown"})
 
                 with tracer.start_as_current_span("path.build") as step:
                     trajectory, insight = build_trajectory(current, future, courses)

@@ -2,7 +2,8 @@
  "meta": {
   "rule": "The level a learner should start at in the target field. beginner: neither the target field nor relevant technical tools; intermediate: relevant technical or quantitative skills, or an adjacent field; advanced: expert in the target field or a closely adjacent one. null: background unknown, off-topic or out of catalogue (not scored).",
   "drafted_by": "Claude, 2026-12-11",
-  "reviewed": false
+  "reviewed": true,
+  "review": "Owner reviewed 2026-12-11: drafts accepted (no corrections)."
  },
  "levels": {
   "case-001": {

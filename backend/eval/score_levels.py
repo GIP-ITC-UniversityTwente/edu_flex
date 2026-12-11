@@ -22,8 +22,8 @@ from pathlib import Path
 
 from eval.run_eval import EVAL_DIR
 from eval.stats import case_mean, case_values, paired_bootstrap, verdict
+from src.agent.course_levels import RANK, level_filter  # noqa: F401  (shared with the route)
 
-RANK = {"beginner": 0, "intermediate": 1, "advanced": 2}
 METRICS = [
     ("level_mismatch", "level mismatch (2 levels away)"),
     ("too_hard", "too hard (above learner level)"),
@@ -43,6 +43,14 @@ def load_levels(course_levels, case_levels, courses):
     learners = json.loads(Path(case_levels).read_text(encoding="utf-8"))["levels"]
     learner_level = {k: RANK[v["level"]] for k, v in learners.items() if v.get("level")}
     return title_level, learner_level
+
+
+def load_ranks(course_levels, case_levels):
+    """(course id -> rank, case id -> rank) from the label files."""
+    by_id = json.loads(Path(course_levels).read_text(encoding="utf-8"))["labels"]
+    learners = json.loads(Path(case_levels).read_text(encoding="utf-8"))["levels"]
+    return ({k: RANK[v["level"]] for k, v in by_id.items()},
+            {k: RANK[v["level"]] for k, v in learners.items() if v.get("level")})
 
 
 def score_run(path_titles, learner, title_level):
@@ -71,6 +79,27 @@ def scored_runs(result_file, title_level, learner_level):
     return data["meta"]["run_id"], runs
 
 
+def learner_level_accuracy(result_file, learner_level):
+    """(exact, within one level, cases) of the profile's predicted level against the
+    labelled learner level, case-weighted; None if the run saved no levels."""
+    data = json.loads(Path(result_file).read_text(encoding="utf-8"))
+    if not any("level" in (r.get("output") or {}) for reps in data["runs"].values() for r in reps):
+        return None
+    exact, near = {}, {}
+    for case_id, reps in data["runs"].items():
+        label = learner_level.get(case_id)
+        for r in reps:
+            out = r.get("output")
+            if label is None or not out:
+                continue
+            pred = RANK.get(out.get("level"))  # missing or unknown counts as wrong
+            exact.setdefault(case_id, []).append(float(pred == label))
+            near.setdefault(case_id, []).append(float(pred is not None and abs(pred - label) <= 1))
+    if not exact:
+        return None
+    return case_mean(exact), case_mean(near), len(exact)
+
+
 def fmt(x, signed=False):
     return "-" if x is None else (f"{x:+.3f}" if signed else f"{x:.3f}")
 
@@ -91,6 +120,10 @@ def main():
     if len(scored) == 1:
         run_id, runs = scored[0]
         print(f"# Level fit: {run_id}\n\n| metric | value | cases |\n|---|---|---|")
+        acc = learner_level_accuracy(args.runs[0], learner_level)
+        if acc:
+            print(f"| predicted learner level = label | {acc[0]:.3f} | {acc[2]} |")
+            print(f"| predicted learner level within one | {acc[1]:.3f} | {acc[2]} |")
         for key, label in METRICS:
             vals = case_values(runs, key)
             print(f"| {label} | {fmt(case_mean(vals) if vals else None)} | {len(vals)} |")

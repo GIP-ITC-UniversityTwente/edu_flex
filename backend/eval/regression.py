@@ -24,10 +24,11 @@ from pathlib import Path
 from eval.compare import CHECK_KEYS
 from eval.stats import case_values, paired_bootstrap, verdict
 
-# baseline-v8 (2026-12-11): vector course order plus prerequisite chaining in the
-# builder (--builder chain). Before: baseline-v7, 20261210-2254-hosted-phase2-vector-order
-# (vector order, first-fit builder); baseline-v6, 20261210-1951-hosted-f13-prereq-groups.
-BASELINE = Path(__file__).parent / "results" / "20261211-0022-hosted-v7-chain-live.json"
+# baseline-v9 (2026-12-11): v8 plus difficulty-aware selection (learner level in the
+# profile prompt, --levels demote). Before: baseline-v8, 20261211-0022-hosted-v7-chain-live
+# (prerequisite chaining); baseline-v7, 20261210-2254-hosted-phase2-vector-order;
+# baseline-v6, 20261210-1951-hosted-f13-prereq-groups.
+BASELINE = Path(__file__).parent / "results" / "20261211-1047-hosted-v8-levels-demote.json"
 
 # (metric key, label, higher_is_better, absolute tolerance or None for bootstrap only)
 GATES = [

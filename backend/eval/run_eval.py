@@ -42,6 +42,7 @@ from src.agent.tools.profile_pipeline import ProfilePipeline  # noqa: E402
 from src.agent.tools.skill_normalizer import SkillNormalizer  # noqa: E402
 from src.agent.embeddings import get_embedding_model  # noqa: E402
 from src.agent.course_lexical import hybrid_order  # noqa: E402
+from src.agent.course_levels import RANK, level_filter  # noqa: E402
 from src.agent.course_vectors import embed, order_by_similarity, query_text, snapshot_vectors  # noqa: E402
 from src.agent.tools.trajectory_builder import build_trajectory  # noqa: E402
 from src.config import Config  # noqa: E402
@@ -136,6 +137,12 @@ BUILDERS = {  # --builder name -> build_trajectory options
 }
 
 
+def course_ranks_from_labels(path):
+    """course id (str) -> level rank from the reviewed label file."""
+    labels = json.loads(Path(path).read_text(encoding="utf-8"))["labels"]
+    return {k: RANK[v["level"]] for k, v in labels.items()}
+
+
 def order_courses(courses, target_skills, order, vectors):
     """Course order offered to the builder: snapshot (creation) order, or nearest to
     the target skills first (Phase 2, same rule as the route's pgvector query)."""
@@ -176,6 +183,7 @@ def score_output(case, profile, current, future, trajectory, insight, by_title, 
         "output": {
             "title": profile.get("title"),
             "description": profile.get("description"),
+            "level": profile.get("level"),
             "current_skills": current,
             "target_skills": future,
             "path": [t["title"] for t in trajectory],
@@ -184,7 +192,8 @@ def score_output(case, profile, current, future, trajectory, insight, by_title, 
     }
 
 
-def run_once(case, llm, normalizer, courses, by_title, k, order="created", vectors=None, builder="chain"):
+def run_once(case, llm, normalizer, courses, by_title, k, order="created", vectors=None, builder="chain",
+             course_rank=None):
     """One pass of /generate for one case. Returns a dict of metrics and outputs."""
     llm.reset()
     normalizer.known_skills, normalizer.embeddings = [], []  # fresh per request, as in the route
@@ -201,6 +210,8 @@ def run_once(case, llm, normalizer, courses, by_title, k, order="created", vecto
 
     if profile is not None:
         offered = order_courses(courses, future, order, vectors)
+        if course_rank is not None:  # --levels demote, as the route with COURSE_LEVELS=demote
+            offered = level_filter(offered, RANK.get(profile.get("level")), course_rank, "demote")
         trajectory, insight = build_trajectory(current, future, copy.deepcopy(offered),
                                                **BUILDERS[builder])
         result.update(score_output(case, profile, current, future, trajectory, insight, by_title, k))
@@ -286,6 +297,9 @@ def main():
                         help="course order offered to the builder (Phase 2): snapshot order or nearest to the target skills")
     parser.add_argument("--builder", choices=list(BUILDERS), default="chain",
                         help="path builder: first fitting course; chain bridges locked courses via their prerequisites; max-cover takes the course covering most missing skills")
+    parser.add_argument("--levels", choices=["off", "demote"], default="demote",
+                        help="difficulty: move courses two levels from the predicted learner level to the end "
+                             "(course levels from eval/data/course_levels.json, equal to the course_level table)")
     parser.add_argument("--ollama-host", help="overrides LLM_HOST, e.g. http://localhost")
     parser.add_argument("--ollama-port", help="overrides LLM_PORT")
     args = parser.parse_args()
@@ -296,6 +310,8 @@ def main():
     courses = json.loads(Path(args.courses).read_text(encoding="utf-8"))
     by_title = {c["title"]: c for c in courses}
     vectors = snapshot_vectors(courses) if args.order != "created" else None
+    course_rank = (course_ranks_from_labels(EVAL_DIR / "data" / "course_levels.json")
+                   if args.levels == "demote" else None)
 
     client, min_interval = make_client(args)
     llm = MeteredLLM(client, min_interval)
@@ -307,14 +323,15 @@ def main():
         "repeats": args.repeats, "k": args.k, "cases": len(cases),
         "cases_sha": file_sha(args.cases), "courses_sha": file_sha(args.courses),
         "git": git_commit(), "skill_match_threshold": SKILL_MATCH_THRESHOLD,
-        "course_order": args.order, "builder": args.builder,
+        "course_order": args.order, "builder": args.builder, "course_levels": args.levels,
     }
     print(f"Run {run_id}: {len(cases)} cases x {args.repeats} repeats", flush=True)
 
     runs = {c["id"]: [] for c in cases}
     for r in range(args.repeats):
         for c in cases:
-            res = run_once(c, llm, normalizer, courses, by_title, args.k, args.order, vectors, args.builder)
+            res = run_once(c, llm, normalizer, courses, by_title, args.k, args.order, vectors, args.builder,
+                           course_rank)
             runs[c["id"]].append(res)
             print(f"  repeat {r + 1} {c['id']}: valid={res['valid']:.0f} "
                   f"path={len(res.get('output', {}).get('path', []))} "
