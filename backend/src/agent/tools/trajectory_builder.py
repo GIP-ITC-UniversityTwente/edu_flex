@@ -110,11 +110,17 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
     if soft_untaught:
         taught = [c["gained_emb"] for c in courses if c.get("gained_emb") is not None and c["gained_emb"].size]
         taught_emb = np.vstack(taught) if taught else None
-        items = {item for c in courses for group in c.get("prerequisite_skills", []) or [] for item in group
-                 if item and not (is_course_code(item) or item.lower() in course_titles
-                                  or is_programme_reference(item))}
-        untaught = frozenset(item for item in items if taught_emb is None
-                             or cosine_similarity(encode([item]), taught_emb)[0].max() < threshold)
+        items = sorted({item for c in courses for group in c.get("prerequisite_skills", []) or [] for item in group
+                        if item and not (is_course_code(item) or item.lower() in course_titles
+                                         or is_programme_reference(item))})
+        if items and taught_emb is not None:
+            # one similarity call for all items (one call per item cost about 0.17 s per request);
+            # each item is still encoded alone, so its cached embedding is the one the checks use
+            item_emb = np.vstack([encode([item]) for item in items])
+            best = cosine_similarity(item_emb, taught_emb).max(axis=1)
+            untaught = frozenset(item for item, sim in zip(items, best) if sim < threshold)
+        else:
+            untaught = frozenset(items)
 
     # Clean target skills to improve embedding quality
     target_skills_clean = [clean_for_embedding(
