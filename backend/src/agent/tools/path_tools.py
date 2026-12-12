@@ -31,6 +31,8 @@ BUILDERS = {  # builder name -> build_trajectory options (`--builder` in the eva
     "chain-cov70": {"chain_prereqs": True, "coverage_threshold": 0.70},
     "chain-cov75": {"chain_prereqs": True, "coverage_threshold": 0.75},
     "chain-cov80": {"chain_prereqs": True, "coverage_threshold": 0.80},
+    # Default since baseline-v13 (D33): prerequisite items no offered course teaches do not block
+    "chain-soft": {"chain_prereqs": True, "soft_untaught": True},
 }
 LEVEL_MODES = ("off", "demote", "drop")
 # Path status for the learner (Phase 3 step 3c): why a path is empty
@@ -230,7 +232,7 @@ def _unit(rows):
 
 
 def build_path(current_skills: list[str], target_skills: list[str], courses: list[dict],
-               builder: str = "chain", fit: CatalogueFit | None = None) -> PathResult:
+               builder: str = "chain-soft", fit: CatalogueFit | None = None) -> PathResult:
     """A path from the current to the target skills, trying courses in the given order.
 
     The courses are copied first: the builder adds an embedding to each one.

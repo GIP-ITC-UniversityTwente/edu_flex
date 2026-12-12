@@ -231,7 +231,7 @@ def score_output(case, profile, current, future, trajectory, insight, by_title, 
     }
 
 
-def run_once(case, llm, normalizer, catalog, by_title, k, builder="chain", levels="demote",
+def run_once(case, llm, normalizer, catalog, by_title, k, builder="chain-soft", levels="demote",
              use_rerank=False, fit_mode="off"):
     """One pass of /generate for one case, through the path tools. Returns a dict of metrics and outputs."""
     llm.reset()
@@ -334,7 +334,7 @@ def main():
     parser.add_argument("--query", choices=QUERY_MODES, default=Config.COURSE_QUERY,
                         help="vector query (F23): target skills only, or with the case description "
                              "(mean of the two embeddings, as COURSE_QUERY=mean; concat: one embedding)")
-    parser.add_argument("--builder", choices=list(BUILDERS), default="chain",
+    parser.add_argument("--builder", choices=list(BUILDERS), default="chain-soft",
                         help="path builder: first fitting course; chain bridges locked courses via their prerequisites; max-cover takes the course covering most missing skills")
     parser.add_argument("--levels", choices=["off", "demote"], default="demote",
                         help="difficulty: move courses two levels from the predicted learner level to the end "

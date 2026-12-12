@@ -37,7 +37,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("result", help="saved main-eval run (.json)")
     parser.add_argument("--order", choices=["created", "vector", "hybrid"], required=True)
-    parser.add_argument("--builder", choices=list(BUILDERS), default="chain")
+    parser.add_argument("--builder", choices=list(BUILDERS), default="chain-soft")
     parser.add_argument("--level-filter", choices=["drop", "demote"],
                         help="oracle experiment: drop, or move to the end, courses two levels from the "
                              "labelled learner level")

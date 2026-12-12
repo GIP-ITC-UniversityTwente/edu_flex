@@ -7,6 +7,16 @@ from sklearn.metrics.pairwise import cosine_similarity
 from src.agent.tools.post_processor import is_course_code
 
 
+# A prerequisite item naming part of a study programme ('m-geo core courses',
+# 'ut ee module 8 - ...'), not a skill: soft_untaught never assumes it (it blocks
+# as before), like a course reference.
+PROGRAMME_REFERENCE = re.compile(r"\b(courses?|modules?|programmes?|programs?)\b", re.IGNORECASE)
+
+
+def is_programme_reference(item: str) -> bool:
+    return bool(PROGRAMME_REFERENCE.search(item))
+
+
 def clean_for_embedding(skill: str) -> str:
     """
     Remove parenthetical examples from skill strings before embedding.
@@ -21,12 +31,16 @@ def extract_numeric(text: str) -> int:
     return 0
 
 
-def prereq_satisfied_check(prereq_group, user_skills, user_emb, threshold, course_titles=None):
+def prereq_satisfied_check(prereq_group, user_skills, user_emb, threshold, course_titles=None,
+                           assumed=frozenset()):
     """
     Checks if a single prerequisite group is satisfied.
-    A group is satisfied if all its items are satisfied.
+    A group is satisfied if all its items are satisfied. Items in `assumed`
+    (background no course teaches, soft_untaught) count as met.
     """
     for prereq_skill in prereq_group:
+        if prereq_skill in assumed:
+            continue
         # Detect whether this requirement refers to a course
         is_course_ref = is_course_code(prereq_skill) or (
             course_titles and prereq_skill.lower() in course_titles)
@@ -50,7 +64,7 @@ def prereq_satisfied_check(prereq_group, user_skills, user_emb, threshold, cours
 
 
 def build_trajectory(current_skills, target_skills, courses, threshold=0.75, coverage_threshold=0.65,
-                     chain_prereqs=True, max_bridges=2, pick="first"):
+                     chain_prereqs=True, max_bridges=2, pick="first", soft_untaught=False):
     """
     Builds a recommended course trajectory from current_skills to target_skills.
     Returns:
@@ -67,6 +81,10 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
     (2026-12-11); chain_prereqs=False gives the old first-fit builder.
     pick="max-cover" takes, among all eligible courses, the one that covers the
     most missing skills instead of the first (ties keep the given order).
+    soft_untaught (build_path's default builder "chain-soft" since baseline-v13, D33): a prerequisite item
+    that no offered course teaches (no course skill at `threshold` or more; not a
+    course or programme reference) does not block; each path step then lists the items it
+    assumed in "assumed_background".
     """
 
     # Academic_year for the url of the courses
@@ -86,6 +104,17 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
     for course in courses:
         course["gained_emb"] = encode(course.get(
             "skills_gained", [])) if course.get("skills_gained", []) else None
+
+    # Prerequisite items no offered course teaches (soft_untaught only)
+    untaught = frozenset()
+    if soft_untaught:
+        taught = [c["gained_emb"] for c in courses if c.get("gained_emb") is not None and c["gained_emb"].size]
+        taught_emb = np.vstack(taught) if taught else None
+        items = {item for c in courses for group in c.get("prerequisite_skills", []) or [] for item in group
+                 if item and not (is_course_code(item) or item.lower() in course_titles
+                                  or is_programme_reference(item))}
+        untaught = frozenset(item for item in items if taught_emb is None
+                             or cosine_similarity(encode([item]), taught_emb)[0].max() < threshold)
 
     # Clean target skills to improve embedding quality
     target_skills_clean = [clean_for_embedding(
@@ -113,7 +142,7 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
         groups = course.get("prerequisite_skills", [])
         if not groups:
             return True
-        return any(group and prereq_satisfied_check(group, skills, emb, threshold, course_titles)
+        return any(group and prereq_satisfied_check(group, skills, emb, threshold, course_titles, untaught)
                    for group in groups)
 
     def find_bridges(locked):
@@ -126,7 +155,7 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
                 continue
             bridges = []
             for item in group:
-                if not item:
+                if not item or item in untaught:
                     continue
                 is_course_ref = is_course_code(item) or item.lower() in course_titles
                 if is_course_ref:
@@ -157,7 +186,8 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
                 continue
             after = list(user_skills) + [s for b in bridges for s in b.get("skills_gained", [])
                                          if s not in user_skills]
-            if not prereq_satisfied_check(group, after, encode(after, cache=False), threshold, course_titles):
+            if not prereq_satisfied_check(group, after, encode(after, cache=False), threshold, course_titles,
+                                          untaught):
                 continue
             if best is None or len(bridges) < len(best):
                 best = bridges
@@ -171,7 +201,7 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
         covered_missing_skills = list(set(covered_missing_skills))
         skills_covered.extend(covered_missing_skills)
 
-        trajectory.append({
+        step = {
             "title": course["title"],
             "description": course.get("content", ""),
             "aim": course.get("aim", ""),
@@ -180,7 +210,11 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
             "credits": course.get("credits"),
             "duration": extract_numeric(course.get('credits')) * 28,
             "url": course.get("url", f"https://utwente.osiris-student.nl/onderwijscatalogus/extern/cursus?cursuscode={course.get('course_code')}&collegejaar={academic_year}")
-        })
+        }
+        if soft_untaught:
+            step["assumed_background"] = sorted({item for group in course.get("prerequisite_skills", []) or []
+                                                 for item in group if item in untaught})
+        trajectory.append(step)
         visited_courses.add(course["title"])
 
         # Update user skills

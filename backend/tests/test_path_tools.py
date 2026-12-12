@@ -114,6 +114,11 @@ class BuildPathTests(unittest.TestCase):
         self.assertEqual(build.call_args.kwargs, {"chain_prereqs": False})
         self.assertEqual(courses, [{"title": "A"}])  # caller's dicts untouched
 
+    def test_default_builder_is_chain_soft(self):
+        with patch.object(pt, "build_trajectory", return_value=([], {"skills_covered": []})) as build:
+            pt.build_path([], ["GIS"], [])
+        self.assertEqual(build.call_args.kwargs, {"chain_prereqs": True, "soft_untaught": True})
+
     def test_unknown_builder_rejected(self):
         with self.assertRaises(KeyError):
             pt.build_path([], ["GIS"], [], "sideways")

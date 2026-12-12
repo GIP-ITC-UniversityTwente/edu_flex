@@ -115,7 +115,8 @@ class McpServerTests(unittest.IsolatedAsyncioTestCase):
                                                     "target_skills": ["GIS", "Python"]})
         data = result.structured_content
         self.assertEqual(data["steps"], [{"title": "Intro to GIS", "aim": "Maps.", "skills_gained": ["GIS"],
-                                          "covered_skills": ["GIS"], "credits": "5", "url": "u2"}])
+                                          "covered_skills": ["GIS"], "credits": "5", "url": "u2",
+                                          "assumed_background": []}])
         self.assertEqual(data["skills_missing"], ["Python"])
         self.assertEqual(build.call_args.args[:2], (["Surveying"], ["GIS", "Python"]))
 
