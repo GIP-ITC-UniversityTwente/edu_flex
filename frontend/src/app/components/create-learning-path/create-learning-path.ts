@@ -17,6 +17,7 @@ import { OccupationalProfile_DATA } from '../../static/data';
 import { ApiService } from '../../services/api.service';
 import { MAX_DESCRIPTION_LENGTH, PlotResponse } from '../../models';
 import { DESCRIPTION_EXAMPLES, DescriptionExample } from './description-examples';
+import { GenerationProgressComponent } from '../generation-progress/generation-progress';
 import {
   apiErrorMessage,
   emptyPathMessage,
@@ -38,7 +39,7 @@ const shortTitle = (text: string, max = 60): string => {
 
 @Component({
   selector: 'app-create-learning-path-component',
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, GenerationProgressComponent],
   templateUrl: './create-learning-path.html',
   styleUrl: './create-learning-path.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

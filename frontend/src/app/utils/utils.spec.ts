@@ -6,6 +6,7 @@ import {
   getPathFromLLMResponse,
   isRetryableError,
   parseCredits,
+  parseGenerateStream,
   withProgress,
 } from './utils';
 
@@ -153,5 +154,20 @@ describe('withProgress (D38)', () => {
     withProgress(path, []);
     expect(path.courses[1].completed).toBeUndefined();
     expect(path.courses[0].progress).toBe(100);
+  });
+});
+
+describe('parseGenerateStream (D40)', () => {
+  const stage = (s: string) => JSON.stringify({ type: 'stage', stage: s });
+
+  it('keeps the latest complete stage', () => {
+    expect(parseGenerateStream('')).toEqual({ stage: null, result: null });
+    expect(parseGenerateStream(`${stage('reading')}\n${stage('searching')}\n`).stage).toBe('searching');
+    expect(parseGenerateStream(`${stage('reading')}\n{"type": "stage", "sta`).stage).toBe('reading');
+  });
+
+  it('reads the result line and skips lines that are not JSON', () => {
+    const text = `${stage('reading')}\nnot json\n${JSON.stringify({ type: 'result', status: 503, body: { reason: 'x' } })}\n`;
+    expect(parseGenerateStream(text).result).toEqual({ status: 503, body: { reason: 'x' } });
   });
 });

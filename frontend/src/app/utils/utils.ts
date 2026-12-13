@@ -190,3 +190,33 @@ export function withProgress(path: EduflexLearningPath, completed: readonly stri
     })),
   };
 }
+
+/** What /generate/stream sent so far (D40): the latest stage, and the result once it came. */
+export interface GenerateStreamState {
+  stage: string | null;
+  result: { status: number; body: unknown } | null;
+}
+
+/**
+ * Read the NDJSON lines of /generate/stream (D40). Only complete lines
+ * count: the last line may still be arriving. Lines that are not JSON are
+ * skipped.
+ */
+export function parseGenerateStream(text: string): GenerateStreamState {
+  const state: GenerateStreamState = { stage: null, result: null };
+  const complete = text.slice(0, text.lastIndexOf('\n') + 1);
+  for (const line of complete.split('\n')) {
+    if (!line.trim()) continue;
+    let event: { type?: string; stage?: unknown; status?: unknown; body?: unknown };
+    try {
+      event = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (event.type === 'stage' && typeof event.stage === 'string') state.stage = event.stage;
+    if (event.type === 'result' && typeof event.status === 'number') {
+      state.result = { status: event.status, body: event.body };
+    }
+  }
+  return state;
+}
