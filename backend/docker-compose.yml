@@ -11,8 +11,9 @@ services:
       restart: unless-stopped
       ports:
         - "5001:5001"
-      volumes:
-       - "./:/app"
+      # No bind mount of ./ (F30): it exposed .env and notes.md inside the
+      # container and bypassed .dockerignore. The code comes from the image,
+      # so rebuild after a code change: docker compose up -d --build api
       depends_on:
         - ollama
         - redis
