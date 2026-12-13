@@ -1,5 +1,6 @@
 @if (courses().length) {
-<section class="rounded-md border border-[#2A3240] bg-[#161B22] p-5">
+<section class="rounded-md border p-5"
+  style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);">
   <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Your progress</h2>
   <p class="mt-1.5 text-sm text-[#EDEAE0]">
     <span class="font-display text-xl text-[#E6C878]">{{ doneCount() }} of {{ courses().length }}</span>
