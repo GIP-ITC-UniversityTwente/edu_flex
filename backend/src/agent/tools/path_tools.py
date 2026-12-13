@@ -137,15 +137,17 @@ class DatabaseCatalog(CourseCatalog):
         return best_similarity_sql(target_skills, learner_text, self.query, self.user_id)
 
 
-def extract_profile(description: str, llm, normalizer=None, pipeline=None) -> Profile | None:
+def extract_profile(description: str, llm, normalizer=None, pipeline=None,
+                    earlier: list[str] | None = None) -> Profile | None:
     """Learner profile from free text: the LLM extraction, then skill normalization.
 
     None when the LLM gives no valid profile. `normalizer` is reset first (fresh
     per request, its embedding cache kept); `pipeline` lets the caller read
-    last_errors (the eval).
+    last_errors (the eval). `earlier`: the learner's earlier messages in the
+    session, oldest first; they go into the prompt with the description (D42).
     """
     pipeline = pipeline or ProfilePipeline(llm)
-    raw = pipeline.run(description)
+    raw = pipeline.run(description, earlier) if earlier else pipeline.run(description)
     if not raw:
         return None
     if normalizer is None:

@@ -108,6 +108,8 @@ def generate_trajectory():
     an optional `session_id` continues one of their sessions, otherwise a new
     session starts; the response carries `session_id`. Anonymous requests are
     not stored (`session_id` null) and a `session_id` they send is ignored.
+    In a continued session the learner's earlier messages go to the profile
+    prompt with the new one, so follow-ups build on them (D42).
     Traced as one `generate` span with a child per step (see src/tracing.py).
     `/generate/stream` does the same work and also reports each stage.
     """
@@ -205,7 +207,10 @@ def _generate_steps(span, user_id, user_description, session):
     try:
         # Fixed workflow over the path tools (D25, src/agent/tools/path_tools.py)
         pipeline = ProfilePipeline(get_llm_client())
-        profile = extract_profile(user_description, pipeline.llm, pipeline=pipeline)
+        # A continued session: the learner's earlier messages go to the profile prompt (D42)
+        earlier = chat_store.earlier_learner_messages(session) if session is not None else []
+        set_attrs(span, **{"eduflex.earlier_messages": len(earlier)})
+        profile = extract_profile(user_description, pipeline.llm, pipeline=pipeline, earlier=earlier)
         if not profile:
             status, reason, message = PROFILE_FAILURES.get(
                 pipeline.last_failure, PROFILE_FAILURES["invalid"])

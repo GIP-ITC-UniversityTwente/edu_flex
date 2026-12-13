@@ -19,6 +19,12 @@ snapshot the same way as the stored ones; needs `aim` in the snapshot). Default
 vector since baseline-v7, like the route; --order created gives the old order.
 --query (default COURSE_QUERY, "mean" since baseline-v10) adds the case's
 description to the vector query, as the route adds the learner's text (F23).
+
+Follow-up suite (D42): cases with `turns` (earlier learner messages; `description`
+is the follow-up), e.g. --cases eval/followup_cases.jsonl. --turns says what the
+pipeline gets: "last" (default), the follow-up alone; "prompt", the earlier turns
+in the profile prompt too (course search still reads the follow-up). Such runs
+add context recall and carryover violations (eval.stats.FOLLOWUP_METRICS).
 """
 import argparse
 import hashlib
@@ -52,10 +58,11 @@ from src.agent.tools.path_tools import (  # noqa: E402
     BUILDERS, CATALOGUE_FIT_MODES, CourseCatalog, build_path, catalogue_fit, extract_profile, search_courses)
 from src.config import Config  # noqa: E402
 
-from eval.stats import METRICS  # noqa: E402
+from eval.stats import FOLLOWUP_METRICS, METRICS  # noqa: E402
 
 SKILL_MATCH_THRESHOLD = 0.7   # cosine similarity (MiniLM) for "same skill"
 HOSTED_MIN_INTERVAL_S = 1.1   # stays under the 60 requests/min UTM limit (D10)
+TURN_MODES = ("last", "prompt")  # follow-up suite (D42): "last" = the follow-up alone; "prompt" = earlier turns in the profile prompt
 
 
 
@@ -124,6 +131,40 @@ def skill_scores(predicted, expected):
     precision = float((sim.max(axis=1) >= SKILL_MATCH_THRESHOLD).mean())
     recall = float((sim.max(axis=0) >= SKILL_MATCH_THRESHOLD).mean())
     return precision, recall
+
+
+def skills_reached(predicted, targets):
+    """How many `targets` some predicted skill reaches (cosine >= SKILL_MATCH_THRESHOLD)."""
+    if not predicted or not targets:
+        return 0
+    model = get_embedding_model()
+    sim = cosine_similarity(model.encode(predicted), model.encode(targets))
+    return int((sim.max(axis=0) >= SKILL_MATCH_THRESHOLD).sum())
+
+
+def followup_scores(case, current, future):
+    """Follow-up metrics (D42): share of `context_skills` found in the predicted current + target
+    skills (None when the case has none), and how many `forbidden_carryover` skills are still there."""
+    predicted = list(current) + list(future)
+    context = case.get("context_skills") or []
+    return {
+        "context_recall": skills_reached(predicted, context) / len(context) if context else None,
+        "carryover": float(skills_reached(predicted, case.get("forbidden_carryover") or [])),
+    }
+
+
+def learner_input(case, turns="last"):
+    """The text the pipeline reads for a case. Single-turn cases: the description.
+    Follow-up cases: the follow-up (with turns="prompt" the earlier turns go to the
+    profile prompt separately, see earlier_turns)."""
+    if turns not in TURN_MODES:
+        raise ValueError(f"turns must be one of {TURN_MODES}, not {turns!r}")
+    return case["description"]
+
+
+def earlier_turns(case, turns="last"):
+    """Earlier learner messages for the profile prompt: the case's turns with turns="prompt"."""
+    return list(case.get("turns") or []) if turns == "prompt" else None
 
 
 def course_keys(course):
@@ -208,7 +249,9 @@ def score_output(case, profile, current, future, trajectory, insight, by_title, 
     if case.get("expect_empty_path") and trajectory:
         violations += 1
 
+    extra = followup_scores(case, current, future) if "turns" in case else {}
     return {
+        **extra,
         "valid": 1.0,
         "cur_precision": cur_p, "cur_recall": cur_r,
         "tgt_precision": tgt_p, "tgt_recall": tgt_r,
@@ -232,22 +275,23 @@ def score_output(case, profile, current, future, trajectory, insight, by_title, 
 
 
 def run_once(case, llm, normalizer, catalog, by_title, k, builder="chain-soft", levels="demote",
-             use_rerank=False, fit_mode="off"):
+             use_rerank=False, fit_mode="off", turns="last"):
     """One pass of /generate for one case, through the path tools. Returns a dict of metrics and outputs."""
     llm.reset()
     start = time.perf_counter()
     result = {"valid": 0.0}
 
+    text = learner_input(case, turns)
     pipeline = ProfilePipeline(llm)
     try:
-        profile = extract_profile(case["description"], llm, normalizer, pipeline)
+        profile = extract_profile(text, llm, normalizer, pipeline, earlier_turns(case, turns))
     except (TypeError, KeyError, AttributeError):
         profile = None
 
     if profile is not None:
         offered = search_courses(profile.target_skills, profile.level, catalog, levels, use_rerank,
-                                 learner_text=case["description"])
-        fit = catalogue_fit(profile.target_skills, offered, catalog, case["description"], fit_mode)
+                                 learner_text=text)
+        fit = catalogue_fit(profile.target_skills, offered, catalog, text, fit_mode)
         path = build_path(profile.current_skills, profile.target_skills, offered, builder, fit)
         result.update(path_score(case, profile, path, by_title, k))
 
@@ -288,26 +332,30 @@ def fmt(v):
     return "-" if v is None else f"{v:.2f}"
 
 
-def write_markdown(path, meta, summary, runs, cases):
+def write_markdown(path, meta, summary, runs, cases, metrics=METRICS):
     lines = [f"# Eval run {meta['run_id']}", "",
              "| setting | value |", "|---|---|"]
-    lines += [f"| {k} | {v} |" for k, v in meta.items() if k != "run_id"]
+    lines += [f"| {k} | {v} |" for k, v in meta.items() if k not in ("run_id", "metrics")]
     lines += ["", "## Summary (mean over cases per repeat; then mean, stdev, min-max over repeats)", "",
               "| metric | mean | stdev | min | max |", "|---|---|---|---|---|"]
-    for key, label, _ in METRICS:
+    for key, label, _ in metrics:
         s = summary.get(key)
         lines.append(f"| {label} | " + (" | ".join(fmt(s[x]) for x in ("mean", "stdev", "min", "max"))
                                            if s else "- | - | - | -") + " |")
+    followup = any("turns" in c for c in cases)
+    extra_head, extra_rule = (" context recall | carryover |", "---|---|") if followup else ("", "")
     lines += ["", "## Per case (mean over repeats)", "",
-              "| case | kind | valid | cur P/R | tgt P/R | hit@k | path prec | viol | path len |",
-              "|---|---|---|---|---|---|---|---|---|"]
+              "| case | kind | valid | cur P/R | tgt P/R | hit@k | path prec | viol | path len |" + extra_head,
+              "|---|---|---|---|---|---|---|---|---|" + extra_rule]
     for c in cases:
         rs = runs[c["id"]]
-        m = {key: mean_or_none([r.get(key) for r in rs]) for key, _, _ in METRICS}
+        m = {key: mean_or_none([r.get(key) for r in rs]) for key, _, _ in METRICS + FOLLOWUP_METRICS}
+        extra = f" {fmt(m['context_recall'])} | {fmt(m['carryover'])} |" if followup else ""
         lines.append(
             f"| {c['id']} | {c.get('kind', '')} | {fmt(m['valid'])} | "
             f"{fmt(m['cur_precision'])}/{fmt(m['cur_recall'])} | {fmt(m['tgt_precision'])}/{fmt(m['tgt_recall'])} | "
-            f"{fmt(m['hit_at_k'])} | {fmt(m['path_precision'])} | {fmt(m['violations'])} | {fmt(m['path_len'])} |")
+            f"{fmt(m['hit_at_k'])} | {fmt(m['path_precision'])} | {fmt(m['violations'])} | {fmt(m['path_len'])} |"
+            + extra)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -343,6 +391,8 @@ def main():
                         help="reorder the top of the course order with the cross-encoder (src/agent/course_rerank.py)")
     parser.add_argument("--catalogue-fit", choices=CATALOGUE_FIT_MODES, default=Config.CATALOGUE_FIT,
                         help="F24: empty path when the request lies outside the catalogue (as CATALOGUE_FIT)")
+    parser.add_argument("--turns", choices=TURN_MODES, default="last",
+                        help="follow-up suite (D42): last = the follow-up alone; prompt = earlier turns in the profile prompt too")
     parser.add_argument("--ollama-host", help="overrides LLM_HOST, e.g. http://localhost")
     parser.add_argument("--ollama-port", help="overrides LLM_PORT")
     args = parser.parse_args()
@@ -369,25 +419,29 @@ def main():
         "course_order": args.order, "builder": args.builder, "course_levels": args.levels,
         "rerank": args.rerank, "course_query": args.query, "catalogue_fit": args.catalogue_fit,
     }
+    metrics = METRICS
+    if any("turns" in c for c in cases):
+        metrics = METRICS + FOLLOWUP_METRICS
+        meta.update({"suite": "followup", "turns": args.turns, "metrics": metrics})
     print(f"Run {run_id}: {len(cases)} cases x {args.repeats} repeats", flush=True)
 
     runs = {c["id"]: [] for c in cases}
     for r in range(args.repeats):
         for c in cases:
             res = run_once(c, llm, normalizer, catalog, by_title, args.k, args.builder, args.levels,
-                           args.rerank, args.catalogue_fit)
+                           args.rerank, args.catalogue_fit, args.turns)
             runs[c["id"]].append(res)
             print(f"  repeat {r + 1} {c['id']}: valid={res['valid']:.0f} "
                   f"path={len(res.get('output', {}).get('path', []))} "
                   f"llm={res['llm_latency_s']:.1f}s", flush=True)
 
-    summary = summarise(runs, cases, args.repeats)
+    summary = summarise(runs, cases, args.repeats, metrics)
     out_dir = EVAL_DIR / "results"
     out_dir.mkdir(exist_ok=True)
     (out_dir / f"{run_id}.json").write_text(
         json.dumps({"meta": meta, "summary": summary, "runs": runs}, indent=1, ensure_ascii=False),
         encoding="utf-8")
-    write_markdown(out_dir / f"{run_id}.md", meta, summary, runs, cases)
+    write_markdown(out_dir / f"{run_id}.md", meta, summary, runs, cases, metrics)
     print(f"Wrote eval/results/{run_id}.md and .json")
 
 

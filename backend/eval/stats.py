@@ -21,6 +21,12 @@ METRICS = [
     ("completion_tokens", "completion tokens per request", False),
 ]
 
+# Extra metrics for the follow-up suite (eval/followup_cases.jsonl, D42); only cases with `turns` have them.
+FOLLOWUP_METRICS = [
+    ("context_recall", "context recall (expected skills only in earlier turns)", True),
+    ("carryover", "carryover violations (dropped skills still present)", False),
+]
+
 
 def case_values(runs, key):
     """{case_id: [values of `key` over repeats]}, dropping None (metric not applicable)."""

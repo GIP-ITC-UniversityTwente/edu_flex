@@ -13,6 +13,10 @@ from src import db
 from src.models.chat import ChatSession, ChatSessionMessage, _now
 
 TITLE_CHARS = 200
+# Earlier learner messages sent to the profile prompt (D42): the newest few, within a size budget.
+# The eval measured up to two earlier messages (eval/followup_cases.jsonl).
+EARLIER_MAX_MESSAGES = 5
+EARLIER_MAX_CHARS = 24000
 SESSION_ID = re.compile(r"^[0-9a-f]{32}$")
 
 
@@ -49,6 +53,42 @@ def save_turn(user_id: str, session: ChatSession | None, description: str, respo
     session.updated_at = now
     db.session.commit()
     return session.id
+
+
+def earlier_learner_messages(session: ChatSession | None, max_messages: int = EARLIER_MAX_MESSAGES,
+                             max_chars: int = EARLIER_MAX_CHARS) -> list[str]:
+    """The learner's own earlier messages in a session, oldest first, for the profile prompt (D42).
+
+    Rebuild turns (/generate/refine, D37) are left out: their message is written by the app
+    ("Correct the path. ..."); they are recognised by `learner_text` in their stored reply.
+    Only the newest `max_messages` are kept, and, newest first, as many as fit in `max_chars`.
+    """
+    if session is None:
+        return []
+    messages = list(session.messages)
+    texts = []
+    for i, m in enumerate(messages):
+        if m.role != "user" or not (m.content or "").strip():
+            continue
+        reply = messages[i + 1] if i + 1 < len(messages) and messages[i + 1].role == "assistant" else None
+        if reply is not None and _is_refine_reply(reply.content):
+            continue
+        texts.append(m.content)
+    kept, used = [], 0
+    for text in reversed(texts[-max_messages:]):
+        if used + len(text) > max_chars:
+            break
+        kept.append(text)
+        used += len(text)
+    return kept[::-1]
+
+
+def _is_refine_reply(content: str) -> bool:
+    try:
+        reply = json.loads(content)
+    except (TypeError, ValueError):
+        return False
+    return isinstance(reply, dict) and "learner_text" in reply
 
 
 def list_sessions(user_id: str) -> list[dict]:
