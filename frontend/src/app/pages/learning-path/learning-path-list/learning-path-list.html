@@ -4,6 +4,9 @@
   <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
     <div>
       <h1 class="mt-1 text-2xl font-semibold tracking-tight text-[#12181B] sm:text-3xl">Learning Paths</h1>
+      @if (featuredRoutes().length > 1) {
+      <p class="mt-1 text-sm text-[#8A8371]">Tick "Compare" on two paths to see them side by side.</p>
+      }
     </div>
   </header>
 
@@ -33,6 +36,15 @@
       </div>
 
       <div class="flex justify-end gap-6 items-center">
+        @if (featuredRoutes().length > 1) {
+        <label class="mt-4 mr-auto inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-[#6B6455]"
+          [class.opacity-40]="compareIds().length === 2 && !isPicked(route.id)">
+          <input type="checkbox" class="h-3.5 w-3.5 cursor-pointer accent-[#C9992F]" [checked]="isPicked(route.id)"
+            [disabled]="compareIds().length === 2 && !isPicked(route.id)" (change)="toggleCompare(route.id)"
+            [attr.aria-label]="'Compare ' + route.sourceTitle + ' to ' + route.targetTitle" />
+          Compare
+        </label>
+        }
         <a routerLink="/learning-paths/{{route.id}}"
           class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#1E3A5F] hover:underline">
           View
@@ -71,4 +83,18 @@
     </article>
     }
   </div>
+
+  @if (compareIds().length) {
+  <div class="sticky bottom-4 z-20 mx-auto mt-6 flex max-w-md items-center justify-between gap-4 rounded-md border border-[#E4DCC5] bg-[#161B22] px-5 py-3 text-sm text-[#EDEAE0] shadow-lg"
+    role="status">
+    <span>{{ compareIds().length === 2 ? '2 paths picked' : '1 of 2 paths picked' }}</span>
+    <span class="flex items-center gap-3">
+      <button type="button" (click)="compareIds.set([])" class="cursor-pointer text-xs text-[#8992A3] hover:underline">Clear</button>
+      @if (compareIds().length === 2) {
+      <a [routerLink]="['/learning-paths/compare']" [queryParams]="compareQuery()"
+        class="rounded bg-[#E6C878] px-3 py-1.5 text-xs font-semibold text-[#161B22]">Compare →</a>
+      }
+    </span>
+  </div>
+  }
 </section>

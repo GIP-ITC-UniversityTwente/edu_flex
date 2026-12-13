@@ -1,0 +1,103 @@
+<section class="min-h-screen bg-[#F7F8FA] px-4 py-8 sm:px-8 lg:px-12">
+  <header class="mb-6">
+    <a routerLink="/learning-paths" class="text-xs font-medium text-[#1E3A5F] hover:underline">← Learning Paths</a>
+    <h1 class="mt-2 text-2xl font-semibold tracking-tight text-[#12181B] sm:text-3xl">Compare paths</h1>
+    @if (sides()) {
+    <p class="mt-1 text-sm text-[#6B6455]">
+      @if (shared().size) {
+      {{ shared().size }} {{ shared().size === 1 ? 'course is' : 'courses are' }} on both paths.
+      } @else {
+      The two paths share no courses.
+      }
+    </p>
+    }
+  </header>
+
+  @if (message()) {
+  <p class="rounded-md border border-[#E4DCC5] bg-[#FFFEFA] p-5 text-sm text-[#6B6455]" role="status">{{ message() }}</p>
+  } @else if (!sides()) {
+  <p class="text-sm text-[#8A8371]">Loading the paths…</p>
+  }
+
+  @if (sides(); as sides) {
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+    @for (side of sides; track side.id) {
+    <article class="rounded-md border border-[#E4DCC5] bg-[#FFFEFA] p-6">
+      <h2 class="text-[19px] text-[#12181B]">
+        <a [routerLink]="['/learning-paths', side.id]" class="hover:underline">{{ side.title }}</a>
+      </h2>
+      @if (side.path.description) {
+      <p class="mt-1 line-clamp-3 text-sm text-slate-500">{{ side.path.description }}</p>
+      }
+
+      <dl class="mt-4 grid grid-cols-2 gap-3 border-y border-[#EEE7D5] py-4 sm:grid-cols-4">
+        <div>
+          <dt class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8A8371]">Courses</dt>
+          <dd class="mt-0.5 text-lg text-[#2A2620]">{{ side.stats.courses.length }}</dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8A8371]">Goal met</dt>
+          <dd class="mt-0.5 text-lg text-[#2A2620]">
+            @if (side.stats.targets.length) {
+            {{ side.stats.met }} of {{ side.stats.targets.length }}
+            <span class="text-xs text-[#8A8371]">({{ side.stats.percentMet }}%)</span>
+            } @else { – }
+          </dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8A8371]">Credits</dt>
+          <dd class="mt-0.5 text-lg text-[#2A2620]">
+            {{ side.stats.credits === null ? '–' : formatCredits(side.stats.credits) + ' EC' }}
+            @if (side.stats.credits !== null && side.stats.creditsUnlisted) {
+            <span class="block text-xs text-[#8A8371]">{{ side.stats.creditsUnlisted }} not listed</span>
+            }
+          </dd>
+        </div>
+        <div>
+          <dt class="font-mono text-[10.5px] uppercase tracking-[0.08em] text-[#8A8371]">Hours</dt>
+          <dd class="mt-0.5 text-lg text-[#2A2620]">
+            {{ side.stats.hours === null ? '–' : side.stats.hours + ' h' }}
+            @if (side.stats.hours !== null && side.stats.hoursUnknown) {
+            <span class="block text-xs text-[#8A8371]">{{ side.stats.hoursUnknown }} unknown</span>
+            }
+          </dd>
+        </div>
+      </dl>
+
+      <h3 class="mt-5 font-mono text-[11px] uppercase tracking-widest text-[#8A8371]">Courses in order</h3>
+      <ol class="mt-2 space-y-1.5">
+        @for (title of side.stats.courses; track $index) {
+        <li class="flex items-baseline gap-2 text-sm text-[#2A2620]">
+          <span class="font-mono text-xs text-[#8A8371]">{{ $index + 1 }}.</span>
+          <span>{{ title }}</span>
+          @if (shared().has(title)) {
+          <span class="rounded bg-[#EAF1EC] px-1.5 py-0.5 text-[10.5px] font-medium text-[#2F6E66]">on both</span>
+          }
+        </li>
+        }
+      </ol>
+
+      @if (side.stats.targets.length) {
+      <h3 class="mt-5 font-mono text-[11px] uppercase tracking-widest text-[#8A8371]">Target skills</h3>
+      <ul class="mt-2 flex flex-wrap gap-1.5" [attr.aria-label]="'Target skills of ' + side.title">
+        @for (skill of side.stats.targets; track skill.label) {
+        <li class="rounded border px-2 py-0.5 text-xs" [class]="skill.state === 'covered' ? 'border-[#C9992F] text-[#2A2620]'
+            : skill.state === 'have' ? 'border-[#D8D2C2] text-[#8A8371]'
+            : 'border-dashed border-[#C9603F] text-[#C9603F]'">
+          {{ skill.label }}
+          <span class="sr-only">({{ skill.state === 'covered' ? 'taught by the path' : skill.state === 'have' ?
+            'already had' : 'not covered' }})</span>
+        </li>
+        }
+      </ul>
+      }
+    </article>
+    }
+  </div>
+  <p class="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#8A8371]">
+    <span><span class="mr-1 inline-block h-2.5 w-2.5 rounded-sm border border-[#C9992F]"></span>taught by the path</span>
+    <span><span class="mr-1 inline-block h-2.5 w-2.5 rounded-sm border border-[#D8D2C2]"></span>already had</span>
+    <span><span class="mr-1 inline-block h-2.5 w-2.5 rounded-sm border border-dashed border-[#C9603F]"></span>not covered</span>
+  </p>
+  }
+</section>

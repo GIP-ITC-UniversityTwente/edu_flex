@@ -1,4 +1,4 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CareerRoute, Difficulty, User } from '../../../models';
 import { StorageService } from '../../../services/storage.service';
@@ -23,6 +23,23 @@ export class LearningPathListPage implements OnInit {
   currentUser$ = this.authService.currentUser$;
 
   featuredRoutes = signal<CareerRoute[]>([]);
+
+  /** Ids of the paths picked for comparison, at most two (D41). */
+  readonly compareIds = signal<string[]>([]);
+  readonly compareQuery = computed(() => {
+    const [a, b] = this.compareIds();
+    return { a, b };
+  });
+
+  isPicked(id: string): boolean {
+    return this.compareIds().includes(id);
+  }
+
+  toggleCompare(id: string): void {
+    const ids = this.compareIds();
+    if (ids.includes(id)) this.compareIds.set(ids.filter((i) => i !== id));
+    else if (ids.length < 2) this.compareIds.set([...ids, id]);
+  }
 
   readonly difficultyLabel: Record<Difficulty, string> = {
     steady: 'Steady trail',
