@@ -1,0 +1,4 @@
+# Tests and lint (CI, local development); not in the Docker image.
+# The MCP SDK is included so the MCP server tests run instead of being skipped.
+-r requirements-mcp.txt
+ruff==0.17.7

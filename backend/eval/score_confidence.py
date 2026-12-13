@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 
-from eval.run_eval import EVAL_DIR, SnapshotCatalog, course_keys, course_ranks_from_labels
+from eval.run_eval import EVAL_DIR, SnapshotCatalog, course_ranks_from_labels
 from src.agent.course_vectors import embed, query_text
 from src.agent.embeddings import encode
 from src.agent.tools.path_tools import build_path, search_courses

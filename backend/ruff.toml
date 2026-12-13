@@ -1,0 +1,7 @@
+# Lint for CI (`ruff check .` from backend/). Only rules that catch likely bugs:
+# syntax errors (E9) and pyflakes (F: unused or undefined names, unused imports).
+# Style rules (line length, import order) are deliberately off; the code has not been formatted to them.
+target-version = "py312"
+
+[lint]
+select = ["E9", "F"]
