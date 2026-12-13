@@ -49,7 +49,8 @@
           </span>
         </div>
 
-        <h2 class="text-base font-semibold leading-snug text-[#12181B]">{{ profile.title }}</h2>
+        <h2 class="text-base font-semibold leading-snug text-[#12181B] cursor-pointer"
+          routerLink="/profiles/{{profile.id!}}">{{ profile.title }}</h2>
 
         @if (profile.description) {
         <p class="mt-1.5 line-clamp-6 text-sm text-slate-500">{{ profile.description }}</p>

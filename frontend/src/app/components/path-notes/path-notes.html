@@ -1,7 +1,8 @@
 @if (missingSkills().length || assumedBackground().length) {
 <div class="grid gap-4 md:grid-cols-2">
   @if (missingSkills().length) {
-  <section class="rounded-md border border-[#2A3240] bg-[#161B22] p-5">
+  <section class="rounded-md border p-5"
+    style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);">
     <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Not covered by this path</h2>
     <p class="mt-1.5 text-sm text-[#8992A3]">No course in our catalogue teaches these target skills yet. Look for
       them elsewhere.</p>
@@ -13,7 +14,8 @@
   </section>
   }
   @if (assumedBackground().length) {
-  <section class="rounded-md border border-[#2A3240] bg-[#161B22] p-5">
+  <section class="rounded-md border p-5"
+    style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);">
     <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Assumed background</h2>
     <p class="mt-1.5 text-sm text-[#8992A3]">These courses expect knowledge no course on offer teaches. The path
       assumes you already have it.</p>

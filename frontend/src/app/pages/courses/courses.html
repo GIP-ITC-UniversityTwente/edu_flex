@@ -64,7 +64,8 @@
           }
         </div>
 
-        <h2 class="text-base font-semibold leading-snug text-[#12181B]">{{ course.label }}</h2>
+        <h2 class="text-base font-semibold leading-snug text-[#12181B] cursor-pointer"
+          routerLink="/courses/{{course.id}}">{{ course.label }}</h2>
 
         @if (course.description) {
         <p class="mt-1.5 line-clamp-3 text-sm text-slate-500">{{ course.description }}</p>
