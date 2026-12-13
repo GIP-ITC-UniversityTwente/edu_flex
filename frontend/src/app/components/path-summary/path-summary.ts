@@ -1,23 +1,14 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from '@angular/core';
 import { EduflexLearningPath, PathCorrections } from '../../models';
 import { parseCredits } from '../../utils/utils';
+import { TargetSkill, targetSkills } from '../../utils/path-stats';
 
-export type TargetState = 'have' | 'covered' | 'missing';
+// Moved to utils/path-stats (shared with the compare view, D41); re-exported for existing imports
+export { skillKey } from '../../utils/path-stats';
+export type { TargetSkill, TargetState } from '../../utils/path-stats';
 
 /** A course the learner has already done, or wants left out. */
 export type CourseMark = 'done' | 'remove';
-
-export interface TargetSkill {
-  label: string;
-  state: TargetState;
-}
-
-/**
- * The backend compares target skills without their parenthetical examples
- * (`clean_for_embedding` in trajectory_builder.py), so covered and missing
- * skills come back in that form. Match on the same form.
- */
-export const skillKey = (skill: string): string => skill.replace(/\s*\(.*?\)/g, '').trim().toLowerCase();
 
 /**
  * What a path does with the learner's goal: how many target skills it covers,
@@ -92,10 +83,6 @@ export class PathSummaryComponent {
   }
 
   /** Target skills courses on the path teach (the path's concepts are the backend's skills_covered). */
-  private readonly covered = computed(() => (this.path()?.concepts ?? []).map((c) => c.label));
-
-  private readonly missing = computed(() => this.path()?.skills_missing ?? []);
-
   readonly currentSkills = computed(() => this.path()?.current_skills ?? []);
 
   /** True when the path carries the model's reading of the learner's text. */
@@ -105,21 +92,7 @@ export class PathSummaryComponent {
    * Every target skill with what the path does with it. Without the extracted
    * target skills (older paths), the targets are the covered plus the missing ones.
    */
-  readonly targets = computed<TargetSkill[]>(() => {
-    const covered = new Set(this.covered().map(skillKey));
-    const missing = new Set(this.missing().map(skillKey));
-    const labels = this.path()?.target_skills ?? [...this.covered(), ...this.missing()];
-    const seen = new Set<string>();
-    const targets: TargetSkill[] = [];
-    for (const label of labels) {
-      const key = skillKey(label);
-      if (!key || seen.has(key)) continue;
-      seen.add(key);
-      const state: TargetState = missing.has(key) ? 'missing' : covered.has(key) ? 'covered' : 'have';
-      targets.push({ label, state });
-    }
-    return targets;
-  });
+  readonly targets = computed<TargetSkill[]>(() => targetSkills(this.path()));
 
   readonly counts = computed(() => {
     const counts = { have: 0, covered: 0, missing: 0 };
