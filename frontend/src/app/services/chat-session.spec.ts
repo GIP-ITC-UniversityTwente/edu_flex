@@ -6,7 +6,7 @@ import { provideRouter } from '@angular/router';
 
 import { ApiService } from './api.service';
 import { ChatSessionService } from './chat-session.service';
-import { PlotResponse } from '../models';
+import { EduflexLearningPath, PlotResponse } from '../models';
 
 const SESSION_A = 'a'.repeat(32);
 const SESSION_B = 'b'.repeat(32);
@@ -94,5 +94,70 @@ describe('chat session on /generate', () => {
     api.generateFromDescriptions('a', 'b').subscribe();
     http.expectOne('/api/api/generate').flush(reply(null));
     expect(chat.current()).toBeNull();
+  });
+
+  it('keeps the text it sent with the reply, for corrections (D37)', () => {
+    let result: PlotResponse | undefined;
+    api.generateFromDescriptions('surveyor', 'GIS analyst').subscribe((r) => (result = r));
+    http.expectOne('/api/api/generate').flush(reply(null));
+    expect(result?.learner_text).toBe(api.buildDescription('surveyor', 'GIS analyst'));
+  });
+});
+
+describe('POST /generate/refine (D37)', () => {
+  let api: ApiService;
+  let chat: ChatSessionService;
+  let http: HttpTestingController;
+  const path = {
+    label: 'Surveyor to GIS Analyst',
+    description: 'From fieldwork to GIS.',
+    courses: [],
+    concepts: [],
+    learner_text: 'I am a surveyor',
+    level: 'beginner',
+    current_skills: ['Surveying'],
+    target_skills: ['GIS'],
+  } as EduflexLearningPath;
+  const corrections = { known_skills: ['GIS'], excluded_courses: ['Radar'], completed_courses: [] };
+
+  beforeEach(() => {
+    sessionStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection(), provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    api = TestBed.inject(ApiService);
+    chat = TestBed.inject(ChatSessionService);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    http.verify();
+    sessionStorage.clear();
+  });
+
+  it('sends the path, the learner text and the corrections in the current session', () => {
+    chat.use({ id: SESSION_A, title: 'x' });
+    api.refinePath(path, corrections).subscribe();
+    const req = http.expectOne('/api/api/generate/refine');
+    expect(req.request.body).toEqual({
+      description: 'I am a surveyor',
+      title: 'Surveyor to GIS Analyst',
+      summary: 'From fieldwork to GIS.',
+      level: 'beginner',
+      current_skills: ['Surveying'],
+      target_skills: ['GIS'],
+      known_skills: ['GIS'],
+      excluded_courses: ['Radar'],
+      completed_courses: [],
+      session_id: SESSION_A,
+    });
+    req.flush(reply(SESSION_A));
+  });
+
+  it('uses the session it is given (history)', () => {
+    api.refinePath(path, corrections, SESSION_B).subscribe();
+    const req = http.expectOne('/api/api/generate/refine');
+    expect(req.request.body.session_id).toBe(SESSION_B);
+    req.flush(reply(SESSION_B));
   });
 });

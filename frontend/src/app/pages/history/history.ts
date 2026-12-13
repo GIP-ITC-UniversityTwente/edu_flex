@@ -9,7 +9,7 @@ import { ConfirmDialogService } from '../../components/confirm-dialog/confirm-di
 import { ToastService } from '../../components/toast/toast.service';
 import { PathNotesComponent } from '../../components/path-notes/path-notes';
 import { PathSummaryComponent } from '../../components/path-summary/path-summary';
-import { ChatSessionDetail, ChatSessionSummary, EduflexLearningPath, PlotResponse } from '../../models';
+import { ChatSessionDetail, ChatSessionSummary, EduflexLearningPath, PathCorrections, PlotResponse } from '../../models';
 import { apiErrorMessage, emptyPathMessage, getPathFromLLMResponse } from '../../utils/utils';
 
 /** One question and answer of a session, ready to render. */
@@ -50,6 +50,9 @@ export class HistoryPage implements OnInit {
   readonly detailError = signal<string | null>(null);
   /** Index of the turn whose path is drawn inline. */
   readonly openTurn = signal<number | null>(null);
+  /** A corrected path is being rebuilt from the open turn (D37). */
+  readonly rebuilding = signal(false);
+  readonly rebuildMessage = signal<string | null>(null);
 
   ngOnInit(): void {
     this.loadSessions();
@@ -85,14 +88,17 @@ export class HistoryPage implements OnInit {
     this.router.navigate([], { queryParams: { session: session.id } });
   }
 
-  private loadSession(id: string): void {
+  /** Loads a session; with openLast, the newest turn's path is shown (after a rebuild). */
+  private loadSession(id: string, openLast = false): void {
     this.loadingDetail.set(true);
     this.detailError.set(null);
     this.openTurn.set(null);
+    this.rebuildMessage.set(null);
     this.api.getChatSession(id).subscribe({
       next: (detail) => {
         this.selected.set(detail);
         this.turns.set(this.toTurns(detail));
+        if (openLast && this.turns().length) this.openTurn.set(this.turns().length - 1);
         this.loadingDetail.set(false);
       },
       error: (err) => {
@@ -117,13 +123,41 @@ export class HistoryPage implements OnInit {
       const reply = message.content;
       turn.reply = reply;
       turn.notice = emptyPathMessage(reply);
-      turn.path = turn.notice === null ? getPathFromLLMResponse(reply) : null;
+      // A /generate turn's question is the learner's text; a refine reply carries it (D37)
+      turn.path =
+        turn.notice === null
+          ? getPathFromLLMResponse({ ...reply, learner_text: reply.learner_text ?? turn.question })
+          : null;
     }
     return turns;
   }
 
   togglePath(index: number): void {
     this.openTurn.set(this.openTurn() === index ? null : index);
+    this.rebuildMessage.set(null);
+  }
+
+  /** Rebuilds a turn's path with the learner's corrections as a new turn of this session (D37). */
+  rebuild(turn: Turn, corrections: PathCorrections): void {
+    const session = this.selected();
+    if (!session || !turn.path || this.rebuilding()) return;
+    this.rebuilding.set(true);
+    this.rebuildMessage.set(null);
+    this.api.refinePath(turn.path, corrections, session.id).subscribe({
+      next: (response) => {
+        this.rebuilding.set(false);
+        const notice = emptyPathMessage(response);
+        if (notice) {
+          this.rebuildMessage.set(`${notice} Your path was not changed.`);
+          return;
+        }
+        this.loadSession(session.id, true);
+      },
+      error: (err) => {
+        this.rebuilding.set(false);
+        this.rebuildMessage.set(apiErrorMessage(err, 'Rebuilding the path failed. Please try again.'));
+      },
+    });
   }
 
   /** Add the next generated path to this session, from the home page. */

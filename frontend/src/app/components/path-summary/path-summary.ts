@@ -1,8 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { EduflexLearningPath } from '../../models';
+import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from '@angular/core';
+import { EduflexLearningPath, PathCorrections } from '../../models';
 import { parseCredits } from '../../utils/utils';
 
 export type TargetState = 'have' | 'covered' | 'missing';
+
+/** A course the learner has already done, or wants left out. */
+export type CourseMark = 'done' | 'remove';
 
 export interface TargetSkill {
   label: string;
@@ -29,6 +32,64 @@ export const skillKey = (skill: string): string => skill.replace(/\s*\(.*?\)/g, 
 })
 export class PathSummaryComponent {
   readonly path = input<EduflexLearningPath | null>(null);
+
+  // ── Correct and regenerate (D37) ─────────────────────────────────────────
+  /** The page can rebuild a corrected path (path detail, history). */
+  readonly editable = input(false);
+  /** A rebuild is running. */
+  readonly rebuilding = input(false);
+  /** Why the last rebuild gave no new path, or what failed; null otherwise. */
+  readonly rebuildMessage = input<string | null>(null);
+  readonly rebuild = output<PathCorrections>();
+
+  /** Corrections need the learner's text and goal; paths saved before D37 have neither. */
+  readonly canCorrect = computed(
+    () => this.editable() && !!this.path()?.learner_text && !!this.path()?.target_skills?.length,
+  );
+
+  /** Target skills the learner says they already know; cleared when the path changes. */
+  readonly known = linkedSignal<EduflexLearningPath | null, ReadonlySet<string>>({
+    source: this.path,
+    computation: () => new Set<string>(),
+  });
+
+  /** Courses marked done or to remove, by title; cleared when the path changes. */
+  readonly courseMarks = linkedSignal<EduflexLearningPath | null, ReadonlyMap<string, CourseMark>>({
+    source: this.path,
+    computation: () => new Map<string, CourseMark>(),
+  });
+
+  readonly correctionCount = computed(() => this.known().size + this.courseMarks().size);
+
+  toggleKnown(skill: string): void {
+    const next = new Set(this.known());
+    if (!next.delete(skill)) next.add(skill);
+    this.known.set(next);
+  }
+
+  /** Marks a course done or to remove; the same mark again unmarks it. */
+  markCourse(title: string, mark: CourseMark): void {
+    const next = new Map(this.courseMarks());
+    if (next.get(title) === mark) next.delete(title);
+    else next.set(title, mark);
+    this.courseMarks.set(next);
+  }
+
+  clearCorrections(): void {
+    this.known.set(new Set());
+    this.courseMarks.set(new Map());
+  }
+
+  requestRebuild(): void {
+    if (!this.correctionCount() || this.rebuilding()) return;
+    const marked = (mark: CourseMark) =>
+      [...this.courseMarks()].filter(([, m]) => m === mark).map(([title]) => title);
+    this.rebuild.emit({
+      known_skills: [...this.known()],
+      excluded_courses: marked('remove'),
+      completed_courses: marked('done'),
+    });
+  }
 
   /** Target skills courses on the path teach (the path's concepts are the backend's skills_covered). */
   private readonly covered = computed(() => (this.path()?.concepts ?? []).map((c) => c.label));

@@ -252,6 +252,25 @@ def build_path(current_skills: list[str], target_skills: list[str], courses: lis
     return result
 
 
+def apply_corrections(current_skills: list[str], courses: list[dict], known_skills=(),
+                      excluded_courses=(), completed_courses=()) -> tuple[list[str], list[dict]]:
+    """The learner's corrections to a path (D37): (current skills, courses to try).
+
+    known_skills count as already had. completed_courses are left out and the
+    skills they teach count as had; those skills come from the catalogue rows,
+    not from the request. excluded_courses are left out. Course titles match
+    exactly, as the path's steps carry them.
+    """
+    completed = set(completed_courses)
+    left_out = completed | set(excluded_courses)
+    current = list(current_skills)
+    for skill in [*known_skills, *(s for c in courses if c.get("title") in completed
+                                  for s in c.get("skills_gained") or [])]:
+        if skill and skill not in current:
+            current.append(skill)
+    return current, [c for c in courses if c.get("title") not in left_out]
+
+
 def path_status(profile: Profile, path: PathResult) -> str:
     """Why the path looks the way it does (PATH_STATUSES).
 

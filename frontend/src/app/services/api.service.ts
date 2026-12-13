@@ -14,6 +14,8 @@ import {
   CareerRoute,
   ChatSessionDetail,
   ChatSessionSummary,
+  EduflexLearningPath,
+  PathCorrections,
   ProfileSkillSuggestionRequest,
   ProfileSkillSuggestionResponse,
 } from '../models';
@@ -229,9 +231,42 @@ export class ApiService {
    * the request sent once more without it, which starts a new session.
    */
   private generate(description: string): Observable<PlotResponse> {
-    const sessionId = this.chatSession.currentId();
+    // The reply does not repeat the learner's text; keep it for corrections (D37)
+    return this.inSession('/generate', { description }, this.chatSession.currentId()).pipe(
+      map((response) => ({ ...response, learner_text: response.learner_text ?? description })),
+    );
+  }
+
+  /**
+   * POST /generate/refine (D37): the path rebuilt with the learner's
+   * corrections, without asking the model again. Uses the path's skills,
+   * level and the learner's text; the turn goes to `sessionId` (default: the
+   * current chat session).
+   */
+  refinePath(
+    path: EduflexLearningPath,
+    corrections: PathCorrections,
+    sessionId: string | null = this.chatSession.currentId(),
+  ): Observable<PlotResponse> {
+    return this.inSession(
+      '/generate/refine',
+      {
+        description: path.learner_text ?? '',
+        title: path.label,
+        summary: path.description ?? '',
+        level: path.level ?? null,
+        current_skills: path.current_skills ?? [],
+        target_skills: path.target_skills ?? [],
+        ...corrections,
+      },
+      sessionId,
+    );
+  }
+
+  /** A /generate-style request in a chat session; see generate() for the 404 retry. */
+  private inSession(url: string, body: object, sessionId: string | null): Observable<PlotResponse> {
     const send = (id: string | null) =>
-      this.post<PlotResponse>('/generate', id ? { description, session_id: id } : { description });
+      this.post<PlotResponse>(url, id ? { ...body, session_id: id } : body);
     return send(sessionId).pipe(
       catchError((err) => {
         if (
