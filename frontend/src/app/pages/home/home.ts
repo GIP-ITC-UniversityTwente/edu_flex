@@ -26,8 +26,8 @@ import {
 import {
   apiErrorMessage,
   emptyPathMessage,
-  getPathFromLLMResponse,
   isRetryableError,
+  routeFromResponse,
 } from '../../utils/utils';
 import { StorageService } from '../../services/storage.service';
 import { Router, RouterModule } from '@angular/router';
@@ -216,26 +216,7 @@ export class HomePage implements OnInit {
     sourceTitles = this.sourceProfileControl.value!.map((prof) => prof.title).join(', '),
     targetTitle = this.targetProfileControl.value!.title,
   ): CareerRoute {
-    const learningPath: LearningPath = getPathFromLLMResponse(response);
-    // A course without listed credits has no hours (null, F33); it adds nothing to the total.
-    const duration = response.trajectory.reduce((sum, seg) => sum + (seg.duration ?? 0), 0);
-    const sparklines = response.trajectory.map((r) => (duration ? (r.duration ?? 0) / duration : 0));
-    const hoursPerWeek = 8;
-    const route: CareerRoute = {
-      id: learningPath.id ?? uuid.v4(),
-      sourceTitle: sourceTitles,
-      targetTitle: targetTitle,
-      difficulty: 'moderate',
-      durationHours: duration,
-      hoursPerWeek: hoursPerWeek,
-      milestoneCount: learningPath.courses.length,
-      sparkline: sparklines,
-      learningPath: learningPath,
-      current_skills: response.current_skills,
-      skills_covered: response.skills_covered,
-      target_skills: response.target_skills,
-    };
-    return route;
+    return routeFromResponse(response, sourceTitles, targetTitle);
   }
 
   private startGeneration(): void {

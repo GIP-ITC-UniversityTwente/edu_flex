@@ -171,6 +171,7 @@ class RouteTests(unittest.TestCase):
         self.assertNotIn("session_id", stored)
         self.assertEqual(self.sql.call_args.args[3], "u1")  # own private courses too (F22)
         self.assertEqual(stored["trajectory"], body["trajectory"])
+        self.assertIn("level", body)  # kept for /generate/refine (D37)
 
     def test_logged_in_continues_own_session(self):
         session = MagicMock()

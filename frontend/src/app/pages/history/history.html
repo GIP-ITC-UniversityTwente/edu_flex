@@ -107,7 +107,8 @@
             @if (openTurn() === i && turn.path) {
             <div class="mt-3 rounded-md bg-[#0f172a] p-3 text-[#EDEAE0]">
               <spacesuite-learning-path [learningPath]="turn.path"></spacesuite-learning-path>
-              <app-path-summary class="mt-3 block" [path]="turn.path" />
+              <app-path-summary class="mt-3 block" [path]="turn.path" [editable]="true" [rebuilding]="rebuilding()"
+                [rebuildMessage]="rebuildMessage()" (rebuild)="rebuild(turn, $event)" />
               <app-path-notes class="mt-3 block" [path]="turn.path" />
             </div>
             }

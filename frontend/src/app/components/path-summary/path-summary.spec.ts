@@ -94,6 +94,63 @@ describe('PathSummaryComponent', () => {
     expect(render(path({ current_skills: [] })).textContent).toContain('None found');
   });
 
+  describe('corrections (D37)', () => {
+    const editable = () => path({ learner_text: 'I am a hydrologist' });
+    const buttons = () => [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')];
+    const button = (text: string) => buttons().find((b) => b.textContent?.replace(/\s+/g, ' ').trim().startsWith(text))!;
+
+    it('offers no controls unless the page allows it and the path has the learner text', () => {
+      render(editable());
+      expect(component.canCorrect()).toBeFalse();
+      fixture.componentRef.setInput('editable', true);
+      render(path());
+      expect(component.canCorrect()).toBeFalse();
+      expect(buttons().length).toBe(0);
+    });
+
+    it('collects known skills and course marks, then asks for a rebuild', () => {
+      fixture.componentRef.setInput('editable', true);
+      render(editable());
+      const emitted: unknown[] = [];
+      component.rebuild.subscribe((c) => emitted.push(c));
+      expect(button('Statistics')).toBeUndefined(); // already had: nothing to correct
+      button('Radar').click();
+      buttons().find((b) => b.getAttribute('aria-label') === 'I have done Programming basics')!.click();
+      buttons().find((b) => b.getAttribute('aria-label') === 'Remove Intro to GIS')!.click();
+      fixture.detectChanges();
+      expect(fixture.nativeElement.textContent).toContain('3 corrections');
+      button('Rebuild path').click();
+      expect(emitted).toEqual([
+        { known_skills: ['Radar'], excluded_courses: ['Intro to GIS'], completed_courses: ['Programming basics'] },
+      ]);
+    });
+
+    it('unmarks on a second click, and clears', () => {
+      fixture.componentRef.setInput('editable', true);
+      render(editable());
+      component.markCourse('Intro to GIS', 'done');
+      component.markCourse('Intro to GIS', 'done');
+      component.toggleKnown('Radar');
+      expect(component.correctionCount()).toBe(1);
+      component.clearCorrections();
+      expect(component.correctionCount()).toBe(0);
+    });
+
+    it('forgets corrections when another path is shown', () => {
+      fixture.componentRef.setInput('editable', true);
+      render(editable());
+      component.toggleKnown('Radar');
+      render(editable());
+      expect(component.correctionCount()).toBe(0);
+    });
+
+    it('shows why a rebuild gave no new path', () => {
+      fixture.componentRef.setInput('editable', true);
+      fixture.componentRef.setInput('rebuildMessage', 'None of our courses teach the skills. Your path was not changed.');
+      expect(render(editable()).textContent).toContain('Your path was not changed.');
+    });
+  });
+
   it('renders nothing without a path', () => {
     expect(render(null).textContent?.trim()).toBe('');
   });

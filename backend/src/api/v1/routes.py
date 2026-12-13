@@ -12,7 +12,8 @@ from src.models import Course, Profile, Path
 from src.agent.llm_client import OllamaLLMClient, get_llm_client
 from src.agent.tools.skill_pipeline import SkillPipeline, ProfileSkillPipeline
 from src.agent.tools.path_tools import (
-    DatabaseCatalog, build_path, catalogue_fit, clarification, extract_profile, path_status, search_courses)
+    DatabaseCatalog, Profile as PathProfile, apply_corrections, build_path, catalogue_fit, clarification,
+    extract_profile, path_status, search_courses)
 from src.agent.tools.profile_pipeline import ProfilePipeline
 from src.store.user import get_user_by_id, is_admin
 from src.store import chat as chat_store
@@ -133,27 +134,7 @@ def generate_trajectory():
             pipeline = ProfilePipeline(get_llm_client())
             profile = extract_profile(user_description, pipeline.llm, pipeline=pipeline)
             if profile:
-                # Public courses, plus the learner's own private ones (F22)
-                catalog = DatabaseCatalog(user_id=user_id)
-                courses = search_courses(profile.target_skills, profile.level, catalog,
-                                         learner_text=user_description)
-                # Empty path when the request lies outside the catalogue (F24)
-                fit = catalogue_fit(profile.target_skills, courses, catalog, user_description)
-                path = build_path(profile.current_skills, profile.target_skills, courses, fit=fit)
-                trajectory = path.trajectory
-                status = path_status(profile, path)
-
-                agent_response = {
-                    "title": profile.title,
-                    "description": profile.description,
-                    "current_skills": profile.current_skills,
-                    "target_skills": profile.target_skills,
-                    "trajectory": trajectory,
-                    "skills_covered": path.skills_covered,
-                    "skills_missing": path.skills_missing,
-                    "status": status,
-                    "clarification": clarification(status),
-                }
+                agent_response = _path_reply(profile, user_description, user_id)
             else:
                 status, reason, message = PROFILE_FAILURES.get(
                     pipeline.last_failure, PROFILE_FAILURES["invalid"])
@@ -171,29 +152,174 @@ def generate_trajectory():
                             "reason": "internal_error"}), 500
 
         # 3. Keep the turn in the learner's history (logged in only)
-        saved_id, history = None, "anonymous"
-        if user_id:
-            with tracer.start_as_current_span("db.save_history"):
-                try:
-                    title = chat_store.session_title(profile.title, user_description)
-                    saved_id = chat_store.save_turn(
-                        user_id, session, user_description, agent_response, title)
-                    history = "continued" if session is not None else "new"
-                except Exception as e:
-                    # The path is still returned; only the history entry is lost
-                    logging.exception("Saving chat history failed: %s", e)
-                    db.session.rollback()
-                    history = "failed"
-        agent_response["session_id"] = saved_id
+        return _reply_with_history(span, user_id, session, user_description, profile.title,
+                                   user_description, agent_response)
 
-        set_attrs(span, **{
-            "eduflex.history": history,
-            "eduflex.outcome": "ok",
-            "eduflex.path_length": len(trajectory),
-            "eduflex.path_status": agent_response["status"],
-        })
-        set_content(span, "eduflex.output", json.dumps(agent_response))
-        return jsonify(agent_response), 200
+
+def _path_reply(profile, learner_text: str, user_id, corrections: dict | None = None) -> dict:
+    """The /generate reply for a profile: course search, catalogue fit, path, status.
+
+    With corrections (D37, /generate/refine) the learner's corrections are
+    applied to the current skills and the courses before the path is built.
+    """
+    # Public courses, plus the learner's own private ones (F22)
+    catalog = DatabaseCatalog(user_id=user_id)
+    courses = search_courses(profile.target_skills, profile.level, catalog, learner_text=learner_text)
+    # Empty path when the request lies outside the catalogue (F24); judged on
+    # every course, so leaving courses out does not change it
+    fit = catalogue_fit(profile.target_skills, courses, catalog, learner_text)
+    current = profile.current_skills
+    if corrections:
+        current, courses = apply_corrections(current, courses, **corrections)
+    path = build_path(current, profile.target_skills, courses, fit=fit)
+    status = path_status(profile, path)
+    return {
+        "title": profile.title,
+        "description": profile.description,
+        "level": profile.level,
+        "current_skills": current,
+        "target_skills": profile.target_skills,
+        "trajectory": path.trajectory,
+        "skills_covered": path.skills_covered,
+        "skills_missing": path.skills_missing,
+        "status": status,
+        "clarification": clarification(status),
+    }
+
+
+def _reply_with_history(span, user_id, session, turn_text: str, profile_title: str,
+                        learner_text: str, agent_response: dict):
+    """Store the turn for a logged-in learner, then answer with the path and session id.
+
+    turn_text is what the history shows as the learner's message; the session
+    title comes from the profile title, else the learner's text.
+    """
+    saved_id, history = None, "anonymous"
+    if user_id:
+        with get_tracer().start_as_current_span("db.save_history"):
+            try:
+                title = chat_store.session_title(profile_title, learner_text)
+                saved_id = chat_store.save_turn(user_id, session, turn_text, agent_response, title)
+                history = "continued" if session is not None else "new"
+            except Exception as e:
+                # The path is still returned; only the history entry is lost
+                logging.exception("Saving chat history failed: %s", e)
+                db.session.rollback()
+                history = "failed"
+    agent_response["session_id"] = saved_id
+
+    set_attrs(span, **{
+        "eduflex.history": history,
+        "eduflex.outcome": "ok",
+        "eduflex.path_length": len(agent_response["trajectory"]),
+        "eduflex.path_status": agent_response["status"],
+    })
+    set_content(span, "eduflex.output", json.dumps(agent_response))
+    return jsonify(agent_response), 200
+
+
+# Bounds for /generate/refine lists: far above a real path (at most a few
+# dozen skills and courses), low enough to keep the request small
+REFINE_MAX_ITEMS = 100
+REFINE_MAX_ITEM_CHARS = 300
+REFINE_SUMMARY_MAX_CHARS = 2000
+REFINE_LISTS = ("current_skills", "target_skills", "known_skills", "excluded_courses", "completed_courses")
+LEVELS = ("beginner", "intermediate", "advanced")
+
+
+def _refine_input(data):
+    """(fields, None) for a valid /generate/refine body, else (None, (error, status))."""
+    description, problem = _generate_input(data)
+    if problem:
+        return None, problem
+    fields = {"description": description}
+    for name in REFINE_LISTS:
+        value = data.get(name, [])
+        if not isinstance(value, list) or not all(isinstance(v, str) for v in value):
+            return None, (f"'{name}' must be a list of strings", 400)
+        items = [v.strip() for v in value if v.strip()]
+        if len(items) > REFINE_MAX_ITEMS or any(len(v) > REFINE_MAX_ITEM_CHARS for v in items):
+            return None, (f"'{name}' allows at most {REFINE_MAX_ITEMS} items of at most "
+                          f"{REFINE_MAX_ITEM_CHARS} characters", 400)
+        fields[name] = list(dict.fromkeys(items))
+    if not fields["target_skills"]:
+        return None, ("Missing 'target_skills'", 400)
+    title = data.get("title") or ""
+    if not isinstance(title, str) or len(title) > FORM_TITLE_MAX_CHARS:
+        return None, (f"'title' must be a string of at most {FORM_TITLE_MAX_CHARS} characters", 400)
+    fields["title"] = title.strip()
+    summary = data.get("summary") or ""
+    if not isinstance(summary, str) or len(summary) > REFINE_SUMMARY_MAX_CHARS:
+        return None, (f"'summary' must be a string of at most {REFINE_SUMMARY_MAX_CHARS} characters", 400)
+    fields["summary"] = summary.strip()
+    level = data.get("level")
+    if level is not None and level not in LEVELS:
+        return None, (f"'level' must be one of {', '.join(LEVELS)} or null", 400)
+    fields["level"] = level
+    return fields, None
+
+
+def _corrections_text(fields: dict) -> str:
+    """The learner's message for a refine turn in the chat history."""
+    parts = [f"{label}: {', '.join(fields[name])}." for name, label in (
+        ("known_skills", "I already know"), ("completed_courses", "I have done"),
+        ("excluded_courses", "Leave out"),
+    ) if fields[name]]
+    return " ".join(["Correct the path."] + parts)
+
+
+@routes_bp.route('/generate/refine', methods=['POST'])
+@limiter.limit("20 per minute")
+@jwt_required(optional=True)
+def refine_trajectory():
+    """A corrected path without asking the model again (D37).
+
+    The body carries what a /generate reply gave (`title`, `level`,
+    `current_skills`, `target_skills`, and its `description` as `summary`),
+    the learner's text (`description`) and
+    the corrections: `known_skills` count as had, `completed_courses` are left
+    out and their skills count as had, `excluded_courses` are left out. The
+    reply has the /generate shape plus `learner_text`, so a turn from the
+    history can be refined again. `session_id` works as for /generate.
+    """
+    with get_tracer().start_as_current_span("generate.refine") as span:
+        data = request.get_json(silent=True)
+        fields, problem = _refine_input(data)
+        if problem:
+            error, status = problem
+            set_attrs(span, **{"eduflex.outcome": "bad_request", "eduflex.bad_request": error})
+            return jsonify({"error": error}), status
+        set_attrs(span, **{f"eduflex.{name}": len(fields[name])
+                           for name in ("known_skills", "excluded_courses", "completed_courses")})
+
+        user_id = get_jwt_identity()
+        session = None
+        session_id = data.get("session_id")
+        if user_id and session_id is not None:
+            session = chat_store.find_session(user_id, session_id)
+            if session is None:
+                set_attrs(span, **{"eduflex.outcome": "session_not_found"})
+                return jsonify({"error": "Chat session not found", "reason": "session_not_found"}), 404
+
+        try:
+            profile = PathProfile(title=fields["title"], description=fields["summary"], level=fields["level"],
+                                  current_skills=fields["current_skills"],
+                                  target_skills=fields["target_skills"])
+            corrections = {name: fields[name]
+                           for name in ("known_skills", "excluded_courses", "completed_courses")}
+            agent_response = _path_reply(profile, fields["description"], user_id, corrections)
+            agent_response["learner_text"] = fields["description"]
+        except Exception as e:
+            logging.exception("Path refinement failed: %s", e)
+            db.session.rollback()
+            set_attrs(span, **{"eduflex.outcome": "error"})
+            span.record_exception(e)
+            span.set_status(Status(StatusCode.ERROR, type(e).__name__))
+            return jsonify({"error": "Rebuilding the path failed. Please try again.",
+                            "reason": "internal_error"}), 500
+
+        return _reply_with_history(span, user_id, session, _corrections_text(fields), fields["title"],
+                                   fields["description"], agent_response)
 
 
 @routes_bp.route('/generate/skills', methods=['POST'])

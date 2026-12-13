@@ -1,6 +1,6 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Concept, LearningPath } from 'spacesuite-learning-path-vis-lib';
-import { EduflexCourse, EduflexLearningPath, GenerateStatus, PlotResponse } from '../models';
+import { CareerRoute, EduflexCourse, EduflexLearningPath, GenerateStatus, PlotResponse } from '../models';
 import * as uuid from 'uuid';
 
 /**
@@ -94,11 +94,39 @@ export const getPathFromLLMResponse = (response: PlotResponse): EduflexLearningP
     skills_missing: response.skills_missing ?? [],
     current_skills: response.current_skills ?? [],
     target_skills: response.target_skills ?? [],
+    learner_text: response.learner_text,
+    level: response.level ?? null,
   };
   return learningPath;
 };
 
-export const getTotalDuration = (learningPath: LearningPath): string | undefined => {
+/** A route (what POST /paths and local storage keep) for a /generate or /generate/refine reply. */
+export const routeFromResponse = (
+  response: PlotResponse,
+  sourceTitle: string,
+  targetTitle: string,
+): CareerRoute => {
+  const learningPath = getPathFromLLMResponse(response);
+  // A course without listed credits has no hours (null, F33); it adds nothing to the total.
+  const duration = response.trajectory.reduce((sum, seg) => sum + (seg.duration ?? 0), 0);
+  const sparklines = response.trajectory.map((r) => (duration ? (r.duration ?? 0) / duration : 0));
+  return {
+    id: learningPath.id ?? uuid.v4(),
+    sourceTitle,
+    targetTitle,
+    difficulty: 'moderate',
+    durationHours: duration,
+    hoursPerWeek: 8,
+    milestoneCount: learningPath.courses.length,
+    sparkline: sparklines,
+    learningPath,
+    current_skills: response.current_skills,
+    skills_covered: response.skills_covered,
+    target_skills: response.target_skills,
+  };
+};
+
+export const getTotalDuration =(learningPath: LearningPath): string | undefined => {
   let totalHours = 0;
   learningPath.courses.forEach((course) => {
     // Assuming duration is in the format "X weeks" or "Y days" or "Z hours" or "N months"

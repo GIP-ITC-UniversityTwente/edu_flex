@@ -53,6 +53,9 @@ export interface EduflexLearningPath extends LearningPath {
   /** Skills the model read from the learner's text: what they have and what they aim for. */
   current_skills?: string[];
   target_skills?: string[];
+  /** What a corrected path is rebuilt from (D37); paths saved before have neither. */
+  learner_text?: string;
+  level?: string | null;
 }
 
 export interface PlotRequest {
@@ -93,6 +96,20 @@ export interface PlotResponse {
   /** A question for the learner when the status is no_learning_goal, else null. */
   clarification?: string | null;
   session_id?: string | null;
+  /** The learner's level the model read (beginner / intermediate / advanced), or null. */
+  level?: string | null;
+  /**
+   * The learner's own text the path was built from. /generate/refine replies
+   * carry it; for /generate replies the app adds the text it sent.
+   */
+  learner_text?: string;
+}
+
+/** The learner's corrections to a path (D37). Courses are named by title. */
+export interface PathCorrections {
+  known_skills: string[];
+  excluded_courses: string[];
+  completed_courses: string[];
 }
 
 /** One of the learner's chat sessions, as `GET /chat/sessions` lists it (D30). */
