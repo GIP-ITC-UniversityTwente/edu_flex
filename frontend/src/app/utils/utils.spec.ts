@@ -5,6 +5,7 @@ import {
   emptyPathMessage,
   getPathFromLLMResponse,
   isRetryableError,
+  parseCredits,
 } from './utils';
 
 const reply = (overrides: Partial<PlotResponse> = {}): PlotResponse => ({
@@ -21,7 +22,7 @@ const reply = (overrides: Partial<PlotResponse> = {}): PlotResponse => ({
       aim: 'a',
       skills_gained: ['GIS'],
       covered_skills: ['GIS'],
-      credits: ['5'],
+      credits: '5 EC',
       duration: 140,
       url: 'https://example.org',
       assumed_background: ['computer experience'],
@@ -100,5 +101,26 @@ describe('getPathFromLLMResponse', () => {
     const path = getPathFromLLMResponse(reply({ current_skills: ['Python'] }));
     expect(path.current_skills).toEqual(['Python']);
     expect(path.target_skills).toEqual(['GIS', 'Remote sensing']);
+  });
+
+  it('keeps each course’s credits text', () => {
+    expect(getPathFromLLMResponse(reply()).courses[0].credits).toBe('5 EC');
+    const none = reply();
+    none.trajectory[0].credits = null;
+    expect(getPathFromLLMResponse(none).courses[0].credits).toBe('');
+  });
+});
+
+describe('parseCredits', () => {
+  it('reads whole and decimal-comma credits', () => {
+    expect(parseCredits('5 EC')).toBe(5);
+    expect(parseCredits('2,5 EC')).toBe(2.5);
+    expect(parseCredits('0 EC')).toBe(0);
+  });
+
+  it('is null when no credits are listed', () => {
+    expect(parseCredits('')).toBeNull();
+    expect(parseCredits(null)).toBeNull();
+    expect(parseCredits(undefined)).toBeNull();
   });
 });

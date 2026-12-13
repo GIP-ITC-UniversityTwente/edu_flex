@@ -57,12 +57,27 @@
   <!-- Why each course is on the path -->
   @if (courseReasons().length) {
   <section class="rounded-md border border-[#2A3240] bg-[#161B22] p-5 md:col-span-2">
-    <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Why these courses</h2>
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Why these courses</h2>
+      @if (totals(); as total) {
+      <p class="text-sm text-[#EDEAE0]">
+        <span class="font-display text-lg text-[#E6C878]">{{ total.credits }} EC</span> in total
+        @if (total.unlisted) {
+        <span class="text-xs text-[#8992A3]">({{ total.unlisted }} {{ total.unlisted === 1 ? 'course lists' :
+          'courses list' }} no credits)</span>
+        }
+      </p>
+      }
+    </div>
     <ol class="mt-3 space-y-2.5">
       @for (course of courseReasons(); track $index) {
       <li class="text-sm">
         <span class="mr-2 font-mono text-xs text-[#8992A3]">{{ $index + 1 }}.</span>
         <span class="text-[#EDEAE0]">{{ course.label }}</span>
+        @if (course.credits !== undefined) {
+        <span class="ml-1 rounded border border-[#2A3240] px-1.5 py-0.5 font-mono text-[11px] text-[#8992A3]">{{
+          course.credits === null ? 'no EC listed' : formatCredits(course.credits) + ' EC' }}</span>
+        }
         @if (course.skills.length) {
         <span class="text-[#8992A3]"> teaches {{ course.skills.join(', ') }}</span>
         } @else {

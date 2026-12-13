@@ -41,7 +41,16 @@ export const emptyPathMessage = (response: PlotResponse): string | null => {
   }
 };
 
-export const getConceptByName = (concepts: Concept[], name: string): Concept | null => {
+/**
+ * The number of credits in a catalogue text such as "5 EC" or "2,5 EC" (Dutch
+ * decimal comma), or null when none is listed.
+ */
+export const parseCredits = (text: string | null | undefined): number | null => {
+  const match = (text ?? '').match(/\d+(?:[.,]\d+)?/);
+  return match ? Number(match[0].replace(',', '.')) : null;
+};
+
+export const getConceptByName =(concepts: Concept[], name: string): Concept | null => {
   return concepts.find((c) => c.label === name) ?? null;
 };
 
@@ -69,6 +78,7 @@ export const getPathFromLLMResponse = (response: PlotResponse): EduflexLearningP
       conceptIds: conceptIds,
       skills: course.skills_gained,
       assumed_background: course.assumed_background ?? [],
+      credits: course.credits ?? '',
     } as EduflexCourse);
   });
 
