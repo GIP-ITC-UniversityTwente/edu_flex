@@ -1,7 +1,7 @@
 <div class="lpc-shell flex items-start justify-center px-4 py-8">
   <div class="w-full max-w-4xl">
     <!-- ── Mode Selector ──────────────────────────────────────────────── -->
-    <div class="grid grid-cols-3 gap-3 mb-8">
+    <div class=" grid-cols-3 gap-3 mb-8 hidden">
       @for (mode of modes; track mode.id) {
       <button (click)="activeMode.set(mode.id)" [class.lpc-mode-active]="activeMode() === mode.id"
         class="lpc-mode-btn group relative flex flex-col items-center gap-2 p-4 rounded-xl border transition-all duration-300 text-center cursor-pointer">
