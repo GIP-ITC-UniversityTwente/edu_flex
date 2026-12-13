@@ -20,6 +20,7 @@
       <app-path-summary class="relative z-10 block mx-2 mt-4" [path]="selectedLearningPath" [editable]="true"
         [rebuilding]="rebuilding()" [rebuildMessage]="rebuildMessage()" (rebuild)="onRebuild($event)" />
       <app-path-notes class="relative z-10 block mx-2 mt-4" [path]="selectedLearningPath" />
+      <app-path-feedback class="relative z-10 block mx-2 mt-4" [path]="selectedLearningPath" [pathKey]="routeId()" />
     </ng-container>
     @if(!selectedLearningPath()) {
     <p class="text-slate-100">Learning Path Not found!</p>

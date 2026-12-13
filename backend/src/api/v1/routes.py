@@ -1,5 +1,6 @@
 import json
 import logging
+import re
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import (
     jwt_required,
@@ -18,9 +19,10 @@ from src.agent.tools.profile_pipeline import ProfilePipeline
 from src.store.user import get_user_by_id, is_admin
 from src.store import chat as chat_store
 from src.store import progress as progress_store
+from src.store import feedback as feedback_store
 from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
-from src.tracing import get_tracer, set_attrs, set_content
+from src.tracing import content_enabled, get_tracer, set_attrs, set_content
 from src.agent.course_vectors import refresh_course_embedding
 from src.agent.course_levels import set_author_level, course_difficulties
 from opentelemetry.trace import Status, StatusCode
@@ -188,6 +190,12 @@ def _path_reply(profile, learner_text: str, user_id, corrections: dict | None = 
     }
 
 
+def _trace_id(span):
+    """The span's trace id as 32 hex characters; None when tracing is off."""
+    ctx = span.get_span_context()
+    return format(ctx.trace_id, "032x") if ctx.is_valid else None
+
+
 def _reply_with_history(span, user_id, session, turn_text: str, profile_title: str,
                         learner_text: str, agent_response: dict):
     """Store the turn for a logged-in learner, then answer with the path and session id.
@@ -195,6 +203,8 @@ def _reply_with_history(span, user_id, session, turn_text: str, profile_title: s
     turn_text is what the history shows as the learner's message; the session
     title comes from the profile title, else the learner's text.
     """
+    # Feedback on this path refers to it by its trace (D39); kept in history too
+    agent_response["trace_id"] = _trace_id(span)
     saved_id, history = None, "anonymous"
     if user_id:
         with get_tracer().start_as_current_span("db.save_history"):
@@ -879,6 +889,115 @@ def _path_course_titles(path):
     courses = learning_path.get("courses")
     return [c["label"] for c in courses if isinstance(c, dict) and isinstance(c.get("label"), str)] \
         if isinstance(courses, list) else []
+
+
+FEEDBACK_REASON_MAX_CHARS = 1000
+FEEDBACK_MAX_TITLES = 50
+FEEDBACK_TITLE_MAX_CHARS = 300
+HEX32 = re.compile(r"^[0-9a-f]{32}$")
+
+
+class _FeedbackError(ValueError):
+    pass
+
+
+def _feedback_rating(data):
+    """rating (1 or -1, required) and reason (optional, trimmed, capped)."""
+    rating = data.get("rating")
+    if isinstance(rating, bool) or rating not in (1, -1):
+        raise _FeedbackError("'rating' must be 1 (useful) or -1 (not useful).")
+    reason = data.get("reason")
+    if reason is not None and not isinstance(reason, str):
+        raise _FeedbackError("'reason' must be text.")
+    reason = (reason or "").strip() or None
+    if reason and len(reason) > FEEDBACK_REASON_MAX_CHARS:
+        raise _FeedbackError(f"'reason' must be at most {FEEDBACK_REASON_MAX_CHARS} characters.")
+    return rating, reason
+
+
+def _feedback_input(data):
+    """Fields for new feedback (D39). What the browser says it rated is a
+    snapshot only; the learner's text is kept only when TRACE_CONTENT is on."""
+    if not isinstance(data, dict):
+        raise _FeedbackError("The body must be a JSON object.")
+    rating, reason = _feedback_rating(data)
+    trace_id = data.get("trace_id")
+    if trace_id is not None and not (isinstance(trace_id, str) and HEX32.match(trace_id)):
+        raise _FeedbackError("'trace_id' must be 32 lowercase hex characters.")
+    titles = data.get("course_titles", [])
+    if (not isinstance(titles, list) or len(titles) > FEEDBACK_MAX_TITLES
+            or not all(isinstance(x, str) and len(x) <= FEEDBACK_TITLE_MAX_CHARS for x in titles)):
+        raise _FeedbackError("'course_titles' must be a list of course titles.")
+    target = data.get("target_title")
+    if target is not None and not (isinstance(target, str) and len(target) <= FEEDBACK_TITLE_MAX_CHARS):
+        raise _FeedbackError("'target_title' must be text of at most 300 characters.")
+    learner_text = data.get("learner_text")
+    if learner_text is not None and not (isinstance(learner_text, str) and len(learner_text) <= GENERATE_MAX_CHARS):
+        raise _FeedbackError("'learner_text' must be text within the description limit.")
+    return {
+        "rating": rating, "reason": reason, "trace_id": trace_id,
+        "course_titles": [x.strip() for x in titles if x.strip()],
+        "target_title": (target or "").strip() or None,
+        "learner_text": learner_text if content_enabled() else None,
+    }
+
+
+def _record_feedback_span(trace_id, rating, reason):
+    """A span per feedback, so trace backends can find it by the rated trace."""
+    with get_tracer().start_as_current_span("feedback") as span:
+        set_attrs(span, **{"eduflex.feedback.trace_id": trace_id, "eduflex.feedback.rating": rating,
+                           "eduflex.feedback.has_reason": reason is not None})
+        set_content(span, "eduflex.feedback.reason", reason)
+
+
+@routes_bp.route('/feedback', methods=['POST'])
+@jwt_required(optional=True)
+@limiter.limit("10 per minute;100 per day")
+def create_feedback():
+    """Thumbs up or down on a generated path, by anyone (D39).
+
+    Body: rating (1 or -1), optional reason, trace_id (from the /generate
+    reply), course_titles, target_title, learner_text. Answers 201 with the
+    feedback id; whoever holds it may change the feedback with PUT.
+    """
+    try:
+        fields = _feedback_input(request.get_json(silent=True))
+    except _FeedbackError as e:
+        return jsonify({"error": str(e)}), 400
+    try:
+        feedback_id = feedback_store.create_feedback(user_id=get_jwt_identity(), **fields)
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return _internal_error("Saving feedback failed", e)
+    _record_feedback_span(fields["trace_id"], fields["rating"], fields["reason"])
+    return jsonify({"id": feedback_id}), 201
+
+
+@routes_bp.route('/feedback/<feedback_id>', methods=['PUT'])
+@limiter.limit("30 per minute")
+def update_feedback(feedback_id: str):
+    """Change a feedback's rating and reason (D39). The random id is the key."""
+    if not HEX32.match(feedback_id):
+        return jsonify({"error": "Feedback not found."}), 404
+    data = request.get_json(silent=True)
+    try:
+        if not isinstance(data, dict):
+            raise _FeedbackError("The body must be a JSON object.")
+        rating, reason = _feedback_rating(data)
+    except _FeedbackError as e:
+        return jsonify({"error": str(e)}), 400
+    try:
+        row = feedback_store.update_feedback(feedback_id, rating, reason)
+        if row is not None:
+            db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return _internal_error("Saving feedback failed", e)
+    if row is None:
+        return jsonify({"error": "Feedback not found."}), 404
+    _record_feedback_span(row.trace_id, rating, reason)
+    return jsonify({"id": feedback_id}), 200
 
 
 @routes_bp.route('/paths/<int:path_id>/progress', methods=['PUT'])

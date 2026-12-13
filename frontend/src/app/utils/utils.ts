@@ -96,6 +96,7 @@ export const getPathFromLLMResponse = (response: PlotResponse): EduflexLearningP
     target_skills: response.target_skills ?? [],
     learner_text: response.learner_text,
     level: response.level ?? null,
+    trace_id: response.trace_id ?? null,
   };
   return learningPath;
 };
