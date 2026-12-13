@@ -25,7 +25,7 @@ from src.api.auth.utils import (
 )
 
 from src.store.user import (
-    find_or_create_user, get_user_by_id, create_user, get_user_obj_by_email
+    find_or_create_user, get_user_by_id, create_user, get_user_obj_by_email, is_admin
 )
 from src.api.auth.limiter import limiter
 
@@ -205,7 +205,8 @@ def profile():
     if user is None:
         return jsonify({"error": "User profile not found"}), 400
 
-    return jsonify(user)
+    # is_admin: whether the frontend may offer course editing (F25, D34)
+    return jsonify({**user, "is_admin": is_admin(user["id"])})
 
 
 @auth_bp.route('/logout', methods=['POST'])

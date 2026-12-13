@@ -124,5 +124,29 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(status, 200)
 
 
+class ProfileFlagTests(unittest.TestCase):
+    """GET /auth/profile tells the frontend whether to offer course editing."""
+
+    @classmethod
+    def setUpClass(cls):
+        RouteTests.setUpClass.__func__(cls)
+
+    setUp = RouteTests.setUp
+    tearDown = RouteTests.tearDown
+
+    def profile(self, user):
+        with patch("src.api.auth.routes.get_user_by_id",
+                   side_effect=lambda uid: {"id": uid, "email": f"{uid}@example.org"}), \
+                patch("src.api.auth.routes.is_admin", side_effect=lambda uid: uid == "admin"):
+            response = self.app.test_client().get("/auth/profile", headers=self.headers[user])
+        self.assertEqual(response.status_code, 200)
+        return response.get_json()
+
+    def test_flag_per_user(self):
+        self.assertTrue(self.profile("admin")["is_admin"])
+        self.assertFalse(self.profile("owner")["is_admin"])
+        self.assertEqual(self.profile("owner")["email"], "owner@example.org")  # the rest is unchanged
+
+
 if __name__ == "__main__":
     unittest.main()

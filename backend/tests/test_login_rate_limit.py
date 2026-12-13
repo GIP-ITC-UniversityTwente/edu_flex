@@ -42,6 +42,18 @@ class LoginRateLimitTests(unittest.TestCase):
     def test_sixth_attempt_in_a_minute_is_refused(self):
         self.assertEqual(self.attempts(6), [401] * 5 + [429])
 
+    def test_refusal_is_json_with_retry_after(self):
+        with patch("src.api.auth.routes.get_user_obj_by_email", return_value=None):
+            client = self.app.test_client()
+            for _ in range(5):
+                client.post("/auth/login", json=BODY)
+            response = client.post("/auth/login", json=BODY)
+        self.assertEqual(response.status_code, 429)
+        body = response.get_json()
+        self.assertEqual(body["reason"], "rate_limited")
+        self.assertIn("5 per 1 minute", body["error"])
+        self.assertGreater(int(response.headers["Retry-After"]), 0)
+
     def test_hourly_default_still_applies(self):
         # 13 s apart: never 5 within one minute, but 50 within an hour
         codes = self.attempts(52, minutes_apart=13 / 60)
