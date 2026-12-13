@@ -17,6 +17,7 @@ from src.agent.tools.path_tools import (
 from src.agent.tools.profile_pipeline import ProfilePipeline
 from src.store.user import get_user_by_id, is_admin
 from src.store import chat as chat_store
+from src.store import progress as progress_store
 from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
 from src.tracing import get_tracer, set_attrs, set_content
@@ -851,7 +852,65 @@ def get_path(path_id: int):
                 "msg": "This path is private and you do not have permission to view it."
             }), 403
 
-    return jsonify(path.to_dict()), 200
+    data = path.to_dict()
+    if current_user_id and getattr(path, 'user_id', None) == current_user_id:
+        data["completed_courses"] = _owner_progress(path_id)
+    return jsonify(data), 200
+
+
+def _owner_progress(path_id):
+    """The owner's ticked courses (D38). Progress is extra: if it cannot be
+    read (for example before the path_progress migration), the path still
+    loads, without it."""
+    try:
+        return progress_store.completed_courses(path_id)
+    except Exception as e:
+        db.session.rollback()
+        logging.warning("Reading progress of path %s failed: %s", path_id, e)
+        return []
+
+
+PROGRESS_MAX_ITEMS = 100
+
+
+def _path_course_titles(path):
+    """Course titles on a saved path, in order (the library's `label`)."""
+    learning_path = path.learning_path if isinstance(path.learning_path, dict) else {}
+    courses = learning_path.get("courses")
+    return [c["label"] for c in courses if isinstance(c, dict) and isinstance(c.get("label"), str)] \
+        if isinstance(courses, list) else []
+
+
+@routes_bp.route('/paths/<int:path_id>/progress', methods=['PUT'])
+@jwt_required()
+@limiter.limit("60 per minute")
+def set_path_progress(path_id: int):
+    """The path's owner sets the courses they have finished (D38).
+
+    Body: {"completed_courses": [course titles on this path]}. Only the owner
+    (not an admin): progress is the learner's own. The stored list follows
+    the path's order; titles not on the path are refused.
+    """
+    path = Path.query.get_or_404(path_id)
+    if getattr(path, 'user_id', None) != get_jwt_identity():
+        return _forbidden("path")
+    data = request.get_json(silent=True)
+    items = data.get("completed_courses") if isinstance(data, dict) else None
+    if (not isinstance(items, list) or len(items) > PROGRESS_MAX_ITEMS
+            or not all(isinstance(i, str) for i in items)):
+        return jsonify({"error": "'completed_courses' must be a list of course titles on this path."}), 400
+    titles = _path_course_titles(path)
+    wanted = {i.strip() for i in items if i.strip()}
+    if wanted - set(titles):
+        return jsonify({"error": "Some titles are not courses on this path."}), 400
+    completed = [t for t in dict.fromkeys(titles) if t in wanted]
+    try:
+        progress_store.set_completed_courses(path_id, completed)
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        return _internal_error("Saving progress failed", e)
+    return jsonify({"completed_courses": completed}), 200
 
 
 @routes_bp.route('/paths', methods=['POST'])

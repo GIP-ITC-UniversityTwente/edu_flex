@@ -9,8 +9,13 @@
   <div class="flex-1 overflow-y-auto">
     <ng-container *ngIf="selectedLearningPath() as selectedLearningPath">
       <div class="mt-2 p-2">
-        <spacesuite-learning-path [learningPath]="selectedLearningPath"></spacesuite-learning-path>
+        <spacesuite-learning-path [learningPath]="drawnPath()!"></spacesuite-learning-path>
       </div>
+
+      @if (canTrack()) {
+      <app-path-progress class="relative z-10 block mx-2 mt-4" [path]="selectedLearningPath" [completed]="completed()"
+        [saving]="progressSaving()" [message]="progressMessage()" (changed)="onProgress($event)" />
+      }
 
       <app-path-summary class="relative z-10 block mx-2 mt-4" [path]="selectedLearningPath" [editable]="true"
         [rebuilding]="rebuilding()" [rebuildMessage]="rebuildMessage()" (rebuild)="onRebuild($event)" />

@@ -1,11 +1,12 @@
 import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
-import { PlotResponse } from '../models';
+import { EduflexLearningPath, PlotResponse } from '../models';
 import {
   apiErrorMessage,
   emptyPathMessage,
   getPathFromLLMResponse,
   isRetryableError,
   parseCredits,
+  withProgress,
 } from './utils';
 
 const reply = (overrides: Partial<PlotResponse> = {}): PlotResponse => ({
@@ -129,5 +130,23 @@ describe('parseCredits', () => {
     expect(parseCredits('')).toBeNull();
     expect(parseCredits(null)).toBeNull();
     expect(parseCredits(undefined)).toBeNull();
+  });
+});
+
+describe('withProgress (D38)', () => {
+  const path = {
+    label: 'P', description: 'd', concepts: [],
+    courses: [{ label: 'A', completed: true, progress: 100 }, { label: 'B' }],
+  } as unknown as EduflexLearningPath;
+
+  it('marks exactly the ticked courses, in the fields the library reads', () => {
+    const drawn = withProgress(path, ['B']);
+    expect(drawn.courses.map((c) => [c.completed, c.progress])).toEqual([[false, 0], [true, 100]]);
+  });
+
+  it('leaves the stored path unchanged', () => {
+    withProgress(path, []);
+    expect(path.courses[1].completed).toBeUndefined();
+    expect(path.courses[0].progress).toBe(100);
   });
 });

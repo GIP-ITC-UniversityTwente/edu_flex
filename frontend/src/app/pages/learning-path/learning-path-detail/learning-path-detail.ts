@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit } from '@angular/core';
+import { Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { LearningPathComponent } from 'spacesuite-learning-path-vis-lib';
@@ -7,13 +7,14 @@ import { StorageService } from '../../../services/storage.service';
 import { ApiService } from '../../../services/api.service';
 import { AuthService } from '../../../services/auth.service';
 import { CareerRoute, EduflexLearningPath, PathCorrections } from '../../../models';
-import { apiErrorMessage, emptyPathMessage, routeFromResponse } from '../../../utils/utils';
+import { apiErrorMessage, emptyPathMessage, routeFromResponse, withProgress } from '../../../utils/utils';
 import { PathNotesComponent } from '../../../components/path-notes/path-notes';
 import { PathSummaryComponent } from '../../../components/path-summary/path-summary';
+import { PathProgressComponent } from '../../../components/path-progress/path-progress';
 
 @Component({
   selector: 'app-learning-path-detail-page',
-  imports: [CommonModule, LearningPathComponent, PathNotesComponent, PathSummaryComponent],
+  imports: [CommonModule, LearningPathComponent, PathNotesComponent, PathSummaryComponent, PathProgressComponent],
   templateUrl: './learning-path-detail.html',
   styleUrl: './learning-path-detail.scss',
 })
@@ -42,6 +43,23 @@ export class LearningPathDetailPage implements OnInit {
   readonly rebuilding = signal(false);
   readonly rebuildMessage = signal<string | null>(null);
 
+  /**
+   * Progress (D38): the owner of a saved path (the backend sends
+   * `completed_courses` only to them) or the browser holding a path made
+   * while logged out may tick finished courses.
+   */
+  readonly canTrack = signal(false);
+  private readonly inLocalStorage = signal(false);
+  readonly completed = signal<string[]>([]);
+  readonly progressSaving = signal(false);
+  readonly progressMessage = signal<string | null>(null);
+
+  /** What the library draws: with the ticks when the path is tracked. */
+  readonly drawnPath = computed(() => {
+    const path = this.selectedLearningPath();
+    return path && this.canTrack() ? withProgress(path, this.completed()) : path;
+  });
+
   ngOnInit(): void {
     // A rebuilt path opens at a new id on this same page, so follow the id
     this.route.paramMap.subscribe((params) => {
@@ -53,17 +71,52 @@ export class LearningPathDetailPage implements OnInit {
   loadPath(routeId: string) {
     this.rebuildMessage.set(null);
     this.apiService.getPath(routeId).subscribe({
-      next: (path) => this.show(path),
+      next: (path) => this.show(path, false),
       error: (response) => {
         console.log('Failed to load paths: ' + (response.error?.msg ?? ''));
-        this.show(this.storageService.getRouteById(routeId));
+        this.show(this.storageService.getRouteById(routeId), true);
       },
     });
   }
 
-  private show(route: CareerRoute | null | undefined): void {
+  private show(route: CareerRoute | null | undefined, fromLocalStorage: boolean): void {
     this.selectedRoute.set(route ?? null);
     this.selectedLearningPath.set(withExtractedSkills(route));
+    this.inLocalStorage.set(fromLocalStorage && !!route);
+    this.canTrack.set(!!route && (fromLocalStorage || Array.isArray(route.completed_courses)));
+    this.completed.set(route?.completed_courses ?? []);
+    this.progressMessage.set(null);
+  }
+
+  /**
+   * Store new ticks (D38): in local storage for a path made while logged out,
+   * otherwise through PUT /paths/<id>/progress. The ticks show at once and
+   * go back if saving fails.
+   */
+  onProgress(completed: string[]): void {
+    const route = this.selectedRoute();
+    if (!route || !this.canTrack() || this.progressSaving()) return;
+    const before = this.completed();
+    this.completed.set(completed);
+    this.progressMessage.set(null);
+    if (this.inLocalStorage()) {
+      const updated = { ...route, completed_courses: completed };
+      this.selectedRoute.set(updated);
+      this.storageService.updateRoute(updated);
+      return;
+    }
+    this.progressSaving.set(true);
+    this.apiService.setPathProgress(route.id, completed).subscribe({
+      next: (saved) => {
+        this.progressSaving.set(false);
+        this.completed.set(saved.completed_courses);
+      },
+      error: (err) => {
+        this.progressSaving.set(false);
+        this.completed.set(before);
+        this.progressMessage.set(apiErrorMessage(err, 'Saving your progress failed. Please try again.'));
+      },
+    });
   }
 
   /**

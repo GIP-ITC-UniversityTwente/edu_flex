@@ -64,6 +64,13 @@ export class StorageService {
     }
   }
 
+  /** Replace a stored route by id (for example its progress, D38); unknown ids are ignored. */
+  updateRoute(route: CareerRoute): void {
+    const routes = this.getRoutesData();
+    if (!routes?.some((r) => r.id == route.id)) return;
+    this.setItem(this.ROUTES_DATA_PREFIX, routes.map((r) => (r.id == route.id ? route : r)));
+  }
+
   getRoutesData(): CareerRoute[] | null {
     if (this.isBrowser) return this.getItem<CareerRoute[]>(this.ROUTES_DATA_PREFIX);
 
