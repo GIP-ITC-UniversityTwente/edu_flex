@@ -19,6 +19,7 @@ import { CourseFormDrawerComponent } from './course-form-drawer.component';
 import { AuthService } from '../../services/auth.service';
 import { ToastService } from '../../components/toast/toast.service';
 import { ConfirmDialogService } from '../../components/confirm-dialog/confirm-dialog.service';
+import { apiErrorMessage } from '../../utils/utils';
 
 type DifficultyFilter = 'all' | CourseDifficulty;
 
@@ -167,7 +168,7 @@ export class CoursesPage implements OnInit {
           console.log('Editec course: ', addedCourse);
         },
         error: (error) => {
-          this.toast.error('There was an error when updating the course.');
+          this.toast.error(apiErrorMessage(error, 'There was an error when updating the course.'));
           console.log(error);
         },
       });
@@ -181,7 +182,7 @@ export class CoursesPage implements OnInit {
           this.toast.success('Course added successfully.');
         },
         error: (error) => {
-          this.toast.error('There was an error when adding the new course.');
+          this.toast.error(apiErrorMessage(error, 'There was an error when adding the new course.'));
           console.log(error);
         },
       });
@@ -236,8 +237,8 @@ export class CoursesPage implements OnInit {
               this.toast.success('Course deleted.');
               this.loadCourses();
             },
-            error: () => {
-              this.toast.error('Failed to delete course');
+            error: (error) => {
+              this.toast.error(apiErrorMessage(error, 'Failed to delete course.'));
             },
           });
         }
@@ -277,7 +278,7 @@ export class CoursesPage implements OnInit {
         );
       },
       error: (response) => {
-        this.toast.error('Failed to load courses: ' + (response.error?.msg ?? ''));
+        this.toast.error(apiErrorMessage(response, 'Failed to load courses.'));
         this.courses.set([]);
       },
     });

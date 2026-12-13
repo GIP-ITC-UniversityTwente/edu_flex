@@ -1,16 +1,55 @@
-import { Concept, Course, LearningPath } from 'spacesuite-learning-path-vis-lib';
-import { PlotResponse } from '../models';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Concept, LearningPath } from 'spacesuite-learning-path-vis-lib';
+import { EduflexCourse, EduflexLearningPath, GenerateStatus, PlotResponse } from '../models';
 import * as uuid from 'uuid';
+
+/**
+ * A readable message for a failed request. The backend answers errors as
+ * `{error, reason}` (older routes use `{msg}`); 429 carries `Retry-After`.
+ */
+export const apiErrorMessage = (err: unknown, fallback: string): string => {
+  if (!(err instanceof HttpErrorResponse)) return fallback;
+  if (err.status === 0) return 'Cannot reach the server. Check your connection and try again.';
+  if (err.status === 429) {
+    const seconds = Number(err.headers?.get('Retry-After'));
+    return seconds > 0
+      ? `Too many attempts. Please wait ${seconds} seconds and try again.`
+      : 'Too many attempts. Please wait a moment and try again.';
+  }
+  const body = err.error;
+  if (body && typeof body === 'object') {
+    const text = body.error ?? body.msg ?? body.message;
+    if (typeof text === 'string' && text.trim()) return text;
+  }
+  return fallback;
+};
+
+/** Model busy or slow (503 model_unavailable, 504 model_timeout): the same request may work later. */
+export const isRetryableError = (err: unknown): boolean =>
+  err instanceof HttpErrorResponse && (err.status === 503 || err.status === 504);
+
+/** Message for a 200 reply that has no path, or null when there is a path to show. */
+export const emptyPathMessage = (response: PlotResponse): string | null => {
+  const status: GenerateStatus = response.status ?? (response.trajectory.length ? 'ok' : 'no_matching_courses');
+  switch (status) {
+    case 'no_learning_goal':
+      return 'We could not find a learning goal in your description.';
+    case 'no_matching_courses':
+      return 'None of our courses teach the skills you are aiming for yet.';
+    default:
+      return response.trajectory.length ? null : 'No courses matched your description.';
+  }
+};
 
 export const getConceptByName = (concepts: Concept[], name: string): Concept | null => {
   return concepts.find((c) => c.label === name) ?? null;
 };
 
-export const getPathFromLLMResponse = (response: PlotResponse): LearningPath => {
+export const getPathFromLLMResponse = (response: PlotResponse): EduflexLearningPath => {
   const concepts: Concept[] = response.skills_covered.map((c) => {
     return { id: uuid.v4(), label: c, description: c };
   });
-  const courses: Course[] = [];
+  const courses: EduflexCourse[] = [];
 
   response.trajectory.forEach((course) => {
     const conceptIds: string[] = [];
@@ -29,17 +68,19 @@ export const getPathFromLLMResponse = (response: PlotResponse): LearningPath => 
       uri: course.url,
       conceptIds: conceptIds,
       skills: course.skills_gained,
-    } as Course);
+      assumed_background: course.assumed_background ?? [],
+    } as EduflexCourse);
   });
 
   const id = uuid.v4();
-  const learningPath: LearningPath = {
+  const learningPath: EduflexLearningPath = {
     id: id,
     label: response.title,
     description: response.description,
     uri: `/learning-paths/${id}`,
     courses: courses,
     concepts: concepts,
+    skills_missing: response.skills_missing ?? [],
   };
   return learningPath;
 };

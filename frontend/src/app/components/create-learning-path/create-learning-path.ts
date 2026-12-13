@@ -15,9 +15,25 @@ import { Course, LearningPath } from 'spacesuite-learning-path-vis-lib';
 import { CreationMode, OccupationalProfile } from '../../utils/interfaces';
 import { OccupationalProfile_DATA } from '../../static/data';
 import { ApiService } from '../../services/api.service';
-import { PlotResponse } from '../../models';
-import { getPathFromLLMResponse } from '../../utils/utils';
-import { response } from 'express';
+import { MAX_DESCRIPTION_LENGTH, PlotResponse } from '../../models';
+import {
+  apiErrorMessage,
+  emptyPathMessage,
+  getPathFromLLMResponse,
+  isRetryableError,
+} from '../../utils/utils';
+
+export interface GeneratedPath {
+  response: PlotResponse;
+  sourceTitle: string;
+  targetTitle: string;
+}
+
+/** Short title from a free-text description (cards show it; the paths table caps titles at 255). */
+const shortTitle = (text: string, max = 60): string => {
+  const flat = text.trim().replace(/\s+/g, ' ');
+  return flat.length > max ? flat.slice(0, max - 1).trimEnd() + '…' : flat;
+};
 
 @Component({
   selector: 'app-create-learning-path-component',
@@ -35,6 +51,8 @@ export class CreateLearningPathComponent {
   @Input() profiles: OccupationalProfile[] = [];
 
   @Output() addLearningPathEvent = new EventEmitter<LearningPath>();
+  /** A reply with a path; the parent keeps or saves it and opens the path page. */
+  @Output() pathGenerated = new EventEmitter<GeneratedPath>();
 
   activeMode = signal<CreationMode>('generate');
 
@@ -50,6 +68,24 @@ export class CreateLearningPathComponent {
   isGenerating = signal(false);
   generatedPath = signal<LearningPath | null>(null);
   generationError = signal<string | null>(null);
+  /** Why the reply had no path (status from POST /generate). */
+  generationNotice = signal<string | null>(null);
+  /** Follow-up question when no learning goal was found; answered in the target field. */
+  clarification = signal<string | null>(null);
+  canRetry = signal(false);
+
+  /** Characters the fixed sentence around the two fields adds to the description. */
+  private readonly descriptionOverhead = this.apiService.buildDescription('', '').length;
+  /** Per-field cap, so neither field alone can pass the backend limit. */
+  readonly maxFieldLength = MAX_DESCRIPTION_LENGTH - this.descriptionOverhead;
+  readonly maxDescriptionLength = MAX_DESCRIPTION_LENGTH;
+  descriptionLength = computed(
+    () =>
+      this.descriptionOverhead +
+      this.currentJobDescription().length +
+      this.targetJobDescription().length,
+  );
+  descriptionTooLong = computed(() => this.descriptionLength() > MAX_DESCRIPTION_LENGTH);
 
   // ── Select mode ───────────────────────────────────────────────────────────
   // profiles: OccupationalProfile[] = OccupationalProfile_DATA;
@@ -58,6 +94,8 @@ export class CreateLearningPathComponent {
   profileFilter = signal('');
   isLoadingSelected = signal(false);
   selectedPath = signal<LearningPath | null>(null);
+  selectedError = signal<string | null>(null);
+  selectedNotice = signal<string | null>(null);
 
   filteredProfiles = computed(() => {
     const q = this.profileFilter().toLowerCase();
@@ -72,7 +110,8 @@ export class CreateLearningPathComponent {
   canGenerate = computed(
     () =>
       this.currentJobDescription().trim().length > 10 &&
-      this.targetJobDescription().trim().length > 10,
+      this.targetJobDescription().trim().length > 10 &&
+      !this.descriptionTooLong(),
   );
 
   canSelectGenerate = computed(
@@ -145,19 +184,32 @@ export class CreateLearningPathComponent {
     if (!this.canGenerate()) return;
     this.isGenerating.set(true);
     this.generationError.set(null);
+    this.generationNotice.set(null);
+    this.clarification.set(null);
+    this.canRetry.set(false);
     this.generatedPath.set(null);
 
     this.apiService
       .generateFromDescriptions(this.currentJobDescription(), this.targetJobDescription())
       .subscribe({
-        next: (path) => {
-          this.generatedPath.set(getPathFromLLMResponse(path));
+        next: (response: PlotResponse) => {
           this.isGenerating.set(false);
+          const notice = emptyPathMessage(response);
+          if (notice !== null) {
+            this.generationNotice.set(notice);
+            this.clarification.set(response.clarification ?? null);
+            return;
+          }
+          this.generatedPath.set(getPathFromLLMResponse(response));
+          this.pathGenerated.emit({
+            response,
+            sourceTitle: shortTitle(this.currentJobDescription()),
+            targetTitle: shortTitle(this.targetJobDescription()),
+          });
         },
         error: (err) => {
-          this.generationError.set(
-            err instanceof Error ? err.message : 'Generation failed. Please try again.',
-          );
+          this.generationError.set(apiErrorMessage(err, 'Generation failed. Please try again.'));
+          this.canRetry.set(isRetryableError(err));
           this.isGenerating.set(false);
         },
       });
@@ -189,14 +241,23 @@ export class CreateLearningPathComponent {
 
     this.isLoadingSelected.set(true);
     this.selectedPath.set(null);
+    this.selectedError.set(null);
+    this.selectedNotice.set(null);
 
     this.apiService.generateFromProfiles([src], tgt).subscribe({
       next: (response) => {
-        this.selectedPath.set(getPathFromLLMResponse(response));
         this.isLoadingSelected.set(false);
+        const notice = emptyPathMessage(response);
+        if (notice !== null) {
+          this.selectedNotice.set(notice + ' Try a different target profile.');
+          return;
+        }
+        this.selectedPath.set(getPathFromLLMResponse(response));
+        this.pathGenerated.emit({ response, sourceTitle: src.title, targetTitle: tgt.title });
       },
       error: (err) => {
         this.selectedPath.set(null);
+        this.selectedError.set(apiErrorMessage(err, 'Generation failed. Please try again.'));
         this.isLoadingSelected.set(false);
       },
     });

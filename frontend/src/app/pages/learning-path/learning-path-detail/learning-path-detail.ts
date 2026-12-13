@@ -1,17 +1,17 @@
-import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Subscription } from 'rxjs';
 
-import { LearningPathComponent, LearningPath } from 'spacesuite-learning-path-vis-lib';
+import { LearningPathComponent } from 'spacesuite-learning-path-vis-lib';
 import { ActivatedRoute } from '@angular/router';
 import { StorageService } from '../../../services/storage.service';
 import { ApiService } from '../../../services/api.service';
 import { AuthService } from '../../../services/auth.service';
-import { User } from '../../../models';
+import { EduflexLearningPath } from '../../../models';
+import { PathNotesComponent } from '../../../components/path-notes/path-notes';
 
 @Component({
   selector: 'app-learning-path-detail-page',
-  imports: [CommonModule, LearningPathComponent],
+  imports: [CommonModule, LearningPathComponent, PathNotesComponent],
   templateUrl: './learning-path-detail.html',
   styleUrl: './learning-path-detail.scss',
 })
@@ -32,7 +32,7 @@ export class LearningPathDetailPage implements OnInit {
   coursesExpanded = false;
   profileExpanded = false;
 
-  selectedLearningPath = signal<LearningPath | null>(null);
+  selectedLearningPath = signal<EduflexLearningPath | null>(null);
 
   ngOnInit(): void {
     const routeId = this.route.snapshot?.paramMap.get('id');

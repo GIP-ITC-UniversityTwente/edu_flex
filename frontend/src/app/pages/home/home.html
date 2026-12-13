@@ -69,7 +69,7 @@
         <span class="text-[13px] text-[#8A8371]">
           @switch (generationState()) {
           @case ('generating') { Exploring the courses… }
-          @case ('error') { Something went wrong. Try again. }
+          @case ('error') { {{ canRetry() ? 'The model is busy or slow. Try again in a moment.' : 'Something went wrong.' }} }
           @default { Takes about 30 seconds to generate }
           }
         </span>
@@ -81,7 +81,9 @@
           @switch (generationState()) {
           @case ('generating') { <span>Generating your path…</span> }
           @case ('success') { <span>Generated - view path</span> }
-          @case ('error') { <span>Retry</span> }
+          @case ('error') {
+          @if (canRetry()) { <span>Retry</span> } @else { <span>Generate my path</span><span aria-hidden="true">→</span> }
+          }
           @default { <span>Generate my path</span><span aria-hidden="true">→</span> }
           }
         </button>
@@ -92,12 +94,57 @@
           @switch (generationState()) {
           @case ('generating') { <span>Generating your path…</span> }
           @case ('success') { <span>Generated - view path</span> }
-          @case ('error') { <span>Retry</span> }
+          @case ('error') {
+          @if (canRetry()) { <span>Retry</span> } @else { <span>Generate my path</span><span aria-hidden="true">→</span> }
+          }
           @default { <span>Generate my path</span><span aria-hidden="true">→</span> }
           }
         </button>
         }
       </div>
+
+      <!-- Why there is no path, or what failed (status / error from POST /generate) -->
+      @if (generationMessage(); as message) {
+      <div role="status" aria-live="polite"
+        class="mt-4 rounded border px-4 py-3 text-[13.5px]"
+        [ngClass]="generationState() === 'error' ? 'border-[#E8C3B5] bg-[#F7E9E3] text-[#8A3B22]' : 'border-[#E1D8C0] bg-[#FFFEFA] text-[#4A4030]'">
+        <p class="font-medium">{{ message }}</p>
+        @if (clarification(); as question) {
+        <p class="mt-1.5">{{ question }}</p>
+        <p class="mt-1.5 text-[12.5px] text-[#8A8371]">Pick or type a more specific target profile under "Heading to", then generate again.</p>
+        } @else if (generationState() !== 'error') {
+        <p class="mt-1.5 text-[12.5px] text-[#8A8371]">Try a different or broader target profile.</p>
+        }
+      </div>
+      }
+
+      <!-- Chat history (D30): logged-in turns go to one session; anonymous ones are not kept -->
+      @if (currentUser$ | async) {
+      @if (chatSession.current(); as session) {
+      <p class="mt-4 text-center text-[13px] text-[#8A8371]">
+        Adding to conversation <a routerLink="/history" [queryParams]="{ session: session.id }"
+          class="font-semibold text-[#2A2620] hover:text-[#C9992F]">“{{ session.title }}”</a> ·
+        <button type="button" (click)="chatSession.clear()"
+          class="cursor-pointer font-semibold text-[#2A2620] underline decoration-[#C9992F] underline-offset-4 hover:text-[#C9992F]">
+          Start a new conversation
+        </button>
+      </p>
+      }
+      } @else {
+      <p class="mt-4 text-center text-[13px] text-[#8A8371]">
+        <a routerLink="/login" class="font-semibold text-[#2A2620] underline decoration-[#C9992F] underline-offset-4 hover:text-[#C9992F]">Log in</a>
+        to keep a history of the paths you generate.
+      </p>
+      }
+
+      <!-- Opens the drawer form: free-text descriptions or a stored-profile browser -->
+      <p class="mt-4 text-center text-[13px] text-[#8A8371]">
+        Prefer your own words?
+        <button type="button" (click)="openDrawer()"
+          class="cursor-pointer font-semibold text-[#2A2620] underline decoration-[#C9992F] underline-offset-4 hover:text-[#C9992F]">
+          Describe your profiles instead
+        </button>
+      </p>
     </div>
 
     <!-- HERO TRAIL ILLUSTRATION -->
@@ -262,6 +309,7 @@
 <app-right-drawer-component [title]="'Build Your Learning Path'"
   [description]="'Map the skills gap between where you are and where you want to be - then generate a concrete, step-by-step journey.'"
   [isOpen]="drawerOpen()" width="620px" (closed)="closeDrawer()">
-  <app-create-learning-path-component (addLearningPathEvent)="onCreateLearningPath($event)" [modes]="modes"
+  <app-create-learning-path-component (addLearningPathEvent)="onCreateLearningPath($event)"
+    (pathGenerated)="onDrawerPathGenerated($event)" [modes]="modes"
     [profiles]="profiles()" />
 </app-right-drawer-component>

@@ -1,7 +1,6 @@
 import { Inject, inject, Injectable, PLATFORM_ID } from '@angular/core';
-import { EMPTY, Observable, map } from 'rxjs';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { API_BASE } from '../constants';
+import { EMPTY, Observable, catchError, map, tap, throwError } from 'rxjs';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { OccupationalProfile } from '../utils/interfaces';
 import { Concept, Course, LearningPath } from 'spacesuite-learning-path-vis-lib';
 import {
@@ -13,10 +12,13 @@ import {
   SkillSuggestionRequest,
   SkillSuggestionResponse,
   CareerRoute,
+  ChatSessionDetail,
+  ChatSessionSummary,
   ProfileSkillSuggestionRequest,
   ProfileSkillSuggestionResponse,
 } from '../models';
 import { isPlatformBrowser } from '@angular/common';
+import { ChatSessionService } from './chat-session.service';
 
 @Injectable({
   providedIn: 'root',
@@ -24,6 +26,7 @@ import { isPlatformBrowser } from '@angular/common';
 export class ApiService {
   private readonly isBrowser: boolean;
   readonly http = inject(HttpClient);
+  private readonly chatSession = inject(ChatSessionService);
 
   // readonly baseUrl = 'https://gip.itc.utwente.nl/ollama/api';
 
@@ -95,7 +98,6 @@ export class ApiService {
   }
 
   getCourses(): Observable<any[]> {
-    // API_BASE + '/courses/run?page=1&pageSize=10000'
     return this.get<any[]>('/courses');
   }
 
@@ -211,10 +213,56 @@ export class ApiService {
     return this.delete<any>(`/courses/${courseId}`);
   }
 
+  /** The text sent as `description` to `POST /generate`; its length is what the 24,000 limit counts. */
+  buildDescription(current: string, target: string): string {
+    return `My current profile is ${current}. I would like my target profile to be ${target}`;
+  }
+
   generateFromDescriptions(current: string, target: string): Observable<PlotResponse> {
-    return this.post<PlotResponse>('/generate', {
-      description: `My current profile is ${current}. I would like my target profile to be ${target}`,
-    });
+    return this.generate(this.buildDescription(current, target));
+  }
+
+  /**
+   * POST /generate, adding the turn to the current chat session (D30). The
+   * backend stores turns only for logged-in learners and ignores the id for
+   * anonymous ones. A deleted session (404 session_not_found) is dropped and
+   * the request sent once more without it, which starts a new session.
+   */
+  private generate(description: string): Observable<PlotResponse> {
+    const sessionId = this.chatSession.currentId();
+    const send = (id: string | null) =>
+      this.post<PlotResponse>('/generate', id ? { description, session_id: id } : { description });
+    return send(sessionId).pipe(
+      catchError((err) => {
+        if (
+          sessionId &&
+          err instanceof HttpErrorResponse &&
+          err.status === 404 &&
+          err.error?.reason === 'session_not_found'
+        ) {
+          this.chatSession.clear();
+          return send(null);
+        }
+        return throwError(() => err);
+      }),
+      tap((response) => this.chatSession.remember(response)),
+    );
+  }
+
+  /** The logged-in learner's chat sessions, most recently used first. */
+  getChatSessions(): Observable<ChatSessionSummary[]> {
+    return this.get<{ sessions: ChatSessionSummary[] }>('/chat/sessions').pipe(
+      map((res) => res?.sessions ?? []),
+    );
+  }
+
+  /** One session with its messages; assistant messages hold the `/generate` reply. */
+  getChatSession(sessionId: string): Observable<ChatSessionDetail> {
+    return this.get<ChatSessionDetail>(`/chat/sessions/${sessionId}`);
+  }
+
+  deleteChatSession(sessionId: string): Observable<{ status: string; id: string }> {
+    return this.delete<{ status: string; id: string }>(`/chat/sessions/${sessionId}`);
   }
 
   generateFromProfiles(

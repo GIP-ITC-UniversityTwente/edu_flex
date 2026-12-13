@@ -166,7 +166,7 @@
             <textarea [(ngModel)]="currentJobDescription" [ngModel]="currentJobDescription()"
               (ngModelChange)="currentJobDescription.set($event)"
               placeholder="e.g. I'm a junior frontend developer with 2 years of experience in React and CSS. I work on internal dashboards and have basic TypeScript skills..."
-              rows="6"
+              rows="6" [attr.maxlength]="maxFieldLength"
               class="lpc-textarea w-full rounded-xl p-4 text-sm text-slate-200 placeholder:text-slate-600 resize-none focus:outline-none transition-all duration-200"></textarea>
             <p class="text-xs text-slate-500 mt-1.5 text-right">{{ currentJobDescription().length }} chars</p>
           </div>
@@ -179,15 +179,27 @@
             </label>
             <textarea [ngModel]="targetJobDescription()" (ngModelChange)="targetJobDescription.set($event)"
               placeholder="e.g. I want to become a senior full-stack engineer, comfortable with Node.js, PostgreSQL, system design, and leading small teams on product features..."
-              rows="6"
+              rows="6" [attr.maxlength]="maxFieldLength"
               class="lpc-textarea w-full rounded-xl p-4 text-sm text-slate-200 placeholder:text-slate-600 resize-none focus:outline-none transition-all duration-200"></textarea>
             <p class="text-xs text-slate-500 mt-1.5 text-right">{{ targetJobDescription().length }} chars</p>
+            @if (clarification(); as question) {
+            <p class="mt-1 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-300">
+              {{ question }} Add it here, then generate again.
+            </p>
+            }
           </div>
         </div>
 
         <div class="mt-5 flex items-center justify-between">
-          <p class="text-xs text-slate-500">{{ canGenerate() ? 'Ready to generate your learning path' : 'Add at least 10
-            characters to each field' }}</p>
+          <p class="text-xs" [class.text-red-400]="descriptionTooLong()" [class.text-slate-500]="!descriptionTooLong()">
+            @if (descriptionTooLong()) {
+            Too long: {{ descriptionLength() }} of {{ maxDescriptionLength }} characters. Shorten one of the fields.
+            } @else if (canGenerate()) {
+            Ready to generate your learning path
+            } @else {
+            Add at least 10 characters to each field
+            }
+          </p>
           <button (click)="generatePath()" [disabled]="!canGenerate() || isGenerating()"
             class="lpc-generate-btn flex items-center gap-2 px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed">
             @if (isGenerating()) {
@@ -213,7 +225,22 @@
             <circle cx="12" cy="12" r="10" />
             <path d="M12 8v4m0 4h.01" />
           </svg>
-          {{ generationError() }}
+          <span class="flex-1">{{ generationError() }}</span>
+          @if (canRetry()) {
+          <button type="button" (click)="generatePath()" [disabled]="isGenerating()"
+            class="shrink-0 rounded-lg border border-red-500/40 px-3 py-1 text-xs font-semibold hover:bg-red-500/20 cursor-pointer">
+            Retry
+          </button>
+          }
+        </div>
+        }
+        @if (generationNotice()) {
+        <div role="status"
+          class="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300">
+          <p class="font-medium">{{ generationNotice() }}</p>
+          @if (!clarification()) {
+          <p class="mt-1 text-xs text-amber-400/80">Describe a different or broader target profile.</p>
+          }
         </div>
         }
       </div>
@@ -342,6 +369,15 @@
             }
           </button>
         </div>
+
+        @if (selectedError()) {
+        <div role="alert"
+          class="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">{{ selectedError() }}</div>
+        }
+        @if (selectedNotice()) {
+        <div role="status"
+          class="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300">{{ selectedNotice() }}</div>
+        }
       </div>
       }
     </div>
