@@ -72,6 +72,9 @@ def register():
 
 
 @auth_bp.route('/login', methods=['POST'])
+# Burst limit for password guessing (F26), on top of the default 50/hour and
+# 200/day per IP (override_defaults=False keeps those; a route limit alone replaces them)
+@limiter.limit("5 per minute", override_defaults=False)
 def form_login():
     data = request.get_json()
 
