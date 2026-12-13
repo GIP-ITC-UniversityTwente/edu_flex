@@ -81,6 +81,8 @@ export const getPathFromLLMResponse = (response: PlotResponse): EduflexLearningP
     courses: courses,
     concepts: concepts,
     skills_missing: response.skills_missing ?? [],
+    current_skills: response.current_skills ?? [],
+    target_skills: response.target_skills ?? [],
   };
   return learningPath;
 };
