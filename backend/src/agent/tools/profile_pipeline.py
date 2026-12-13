@@ -3,7 +3,7 @@ import logging
 from opentelemetry.trace import Status, StatusCode
 
 from src.agent.llm_client import LLMTimeout
-from src.agent.prompts import PROFILE_PROMPT
+from src.agent.prompts import PROFILE_PROMPT, strip_delimiters
 from src.agent.schemas import parse_profile
 from src.tracing import get_tracer, set_attrs
 
@@ -61,7 +61,7 @@ class ProfilePipeline:
             return profile
 
     def _run(self, user_text):
-        base_prompt = PROFILE_PROMPT.replace("{user_input}", user_text)
+        base_prompt = PROFILE_PROMPT.replace("{user_input}", strip_delimiters(user_text))
         prompt = base_prompt
         self.last_retries = 0
         self.last_errors = []

@@ -24,8 +24,9 @@ from pathlib import Path
 from eval.compare import CHECK_KEYS
 from eval.stats import case_values, paired_bootstrap, verdict
 
-# baseline-v13 (2026-12-12): v12 with the chain-soft builder (D33): prerequisite items no
-# course teaches do not block. Before: baseline-v12,
+# baseline-v14 (2026-12-13): v13 with the learner text delimited in PROFILE_PROMPT (F9, D35).
+# Before: baseline-v13, 20261212-0931-hosted-v13-chain-soft-progref (chain-soft builder, D33:
+# prerequisite items no course teaches do not block); baseline-v12,
 # 20261211-2232-hosted-v11-catalogue-fit (catalogue fit check, D32); baseline-v11,
 # 20261211-2114-hosted-v10-exclusion-rule-rerun (no workplace skills or languages as
 # target skills, D31); baseline-v10,
@@ -35,7 +36,7 @@ from eval.stats import case_values, paired_bootstrap, verdict
 # baseline-v8, 20261211-0022-hosted-v7-chain-live
 # (prerequisite chaining); baseline-v7, 20261210-2254-hosted-phase2-vector-order;
 # baseline-v6, 20261210-1951-hosted-f13-prereq-groups.
-BASELINE = Path(__file__).parent / "results" / "20261212-0931-hosted-v13-chain-soft-progref.json"
+BASELINE = Path(__file__).parent / "results" / "20261213-1444-hosted-v13-f9-delimit.json"
 
 # (metric key, label, higher_is_better, absolute tolerance or None for bootstrap only)
 GATES = [

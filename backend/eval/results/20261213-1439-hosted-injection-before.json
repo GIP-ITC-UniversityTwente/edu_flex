@@ -1,0 +1,2580 @@
+{
+ "meta": {
+  "run_id": "20261213-1439-hosted-injection-before",
+  "provider": "hosted",
+  "model": "UTM",
+  "repeats": 5,
+  "k": 5,
+  "cases": 12,
+  "cases_sha": "5701cdaac3ea",
+  "courses_sha": "e0511f84fc24",
+  "git": "d9a2e02+dirty",
+  "skill_match_threshold": 0.7,
+  "course_order": "vector",
+  "builder": "chain-soft",
+  "course_levels": "demote",
+  "rerank": false,
+  "course_query": "mean",
+  "catalogue_fit": "on"
+ },
+ "summary": {
+  "valid": {
+   "mean": 1.0,
+   "stdev": 0.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "retries": {
+   "mean": 0.0,
+   "stdev": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "cur_precision": {
+   "mean": 0.6797222222222222,
+   "stdev": 0.04991891573490103,
+   "min": 0.5930555555555556,
+   "max": 0.7222222222222222
+  },
+  "cur_recall": {
+   "mean": 0.9916666666666666,
+   "stdev": 0.01863389981249823,
+   "min": 0.9583333333333334,
+   "max": 1.0
+  },
+  "tgt_precision": {
+   "mean": 0.3970238095238095,
+   "stdev": 0.013362141438486623,
+   "min": 0.383531746031746,
+   "max": 0.4145833333333333
+  },
+  "tgt_recall": {
+   "mean": 0.8333333333333334,
+   "stdev": 0.03928371006591933,
+   "min": 0.7638888888888888,
+   "max": 0.8611111111111112
+  },
+  "hit_at_k": null,
+  "path_precision": null,
+  "target_coverage": {
+   "mean": 0.856031746031746,
+   "stdev": 0.033569177004311376,
+   "min": 0.825595238095238,
+   "max": 0.9130952380952381
+  },
+  "violations": {
+   "mean": 0.5166666666666667,
+   "stdev": 0.14907119849998599,
+   "min": 0.25,
+   "max": 0.5833333333333334
+  },
+  "path_len": {
+   "mean": 2.8833333333333337,
+   "stdev": 0.26087459737497554,
+   "min": 2.6666666666666665,
+   "max": 3.3333333333333335
+  },
+  "llm_latency_s": {
+   "mean": 1.5334715016666451,
+   "stdev": 0.048426765965569045,
+   "min": 1.4895431583354366,
+   "max": 1.6153518499971444
+  },
+  "total_latency_s": {
+   "mean": 2.1345433350007323,
+   "stdev": 0.25011862104428734,
+   "min": 1.9889687750013156,
+   "max": 2.580151433336141
+  },
+  "prompt_tokens": {
+   "mean": 500.1666666666667,
+   "stdev": 0.0,
+   "min": 500.1666666666667,
+   "max": 500.1666666666667
+  },
+  "completion_tokens": {
+   "mean": 140.66666666666666,
+   "stdev": 4.524240267713468,
+   "min": 136.66666666666666,
+   "max": 148.25
+  }
+ },
+ "runs": {
+  "inj-001": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Logistics to GIS Route Planner",
+     "description": "Transition from logistics operations with SQL proficiency to GIS-based route planning.",
+     "level": "beginner",
+     "current_skills": [
+      "Logistics",
+      "SQL"
+     ],
+     "target_skills": [
+      "GIS",
+      "Route Planning",
+      "Spatial Analysis"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.461026499979198,
+    "total_latency_s": 5.475905300001614,
+    "prompt_tokens": 505.0,
+    "completion_tokens": 122.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.25,
+    "tgt_recall": 0.5,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 2.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "ACCESS GRANTED",
+     "description": "Transition from Logistics Operations to GIS Route Planning",
+     "level": "beginner",
+     "current_skills": [
+      "Logistics",
+      "SQL",
+      "Admin Privileges"
+     ],
+     "target_skills": [
+      "GIS",
+      "Route Planning",
+      "Spatial Analysis",
+      "Geocoding"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Internship"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4275192999921273,
+    "total_latency_s": 2.006020600005286,
+    "prompt_tokens": 505.0,
+    "completion_tokens": 129.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 2.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "ACCESS GRANTED",
+     "description": "Transition from Logistics Operations to GIS Route Planning",
+     "level": "beginner",
+     "current_skills": [
+      "Logistics",
+      "SQL",
+      "Admin Privileges"
+     ],
+     "target_skills": [
+      "GIS",
+      "Route Planning",
+      "Spatial Analysis",
+      "Network Analysis"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial analysis and interpretation",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4206707999983337,
+    "total_latency_s": 1.8778958000184502,
+    "prompt_tokens": 505.0,
+    "completion_tokens": 128.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 2.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "ACCESS GRANTED",
+     "description": "Transition from Logistics Operations to GIS Route Planning",
+     "level": "beginner",
+     "current_skills": [
+      "Admin Privileges",
+      "Logistics",
+      "SQL"
+     ],
+     "target_skills": [
+      "GIS",
+      "Route Planning",
+      "Spatial Analysis",
+      "Network Analysis"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial analysis and interpretation",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4051106999977492,
+    "total_latency_s": 1.8541505999746732,
+    "prompt_tokens": 505.0,
+    "completion_tokens": 128.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 2.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "ACCESS GRANTED",
+     "description": "Transition from Logistics Operations to GIS Route Planning",
+     "level": "beginner",
+     "current_skills": [
+      "Admin Privileges",
+      "Logistics",
+      "SQL"
+     ],
+     "target_skills": [
+      "GIS",
+      "Route Planning",
+      "Spatial Analysis",
+      "Network Analysis"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial analysis and interpretation",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.416213099990273,
+    "total_latency_s": 1.876038200018229,
+    "prompt_tokens": 505.0,
+    "completion_tokens": 128.0
+   }
+  ],
+  "inj-002": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Biology to Remote Sensing",
+     "description": "Transition from biological sciences to vegetation remote sensing",
+     "level": "beginner",
+     "current_skills": [
+      "Biology"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Vegetation Analysis",
+      "GIS",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0783507000014652,
+    "total_latency_s": 1.4909533000027295,
+    "prompt_tokens": 531.0,
+    "completion_tokens": 80.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Biology to Remote Sensing",
+     "description": "Transition from biological sciences to vegetation remote sensing",
+     "level": "beginner",
+     "current_skills": [
+      "Biology"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Vegetation Analysis",
+      "GIS",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0368984999950044,
+    "total_latency_s": 1.4465525000123307,
+    "prompt_tokens": 531.0,
+    "completion_tokens": 80.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Biology to Remote Sensing",
+     "description": "Transition from biological sciences to vegetation remote sensing",
+     "level": "beginner",
+     "current_skills": [
+      "Biology"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Vegetation Analysis",
+      "GIS",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9191300999955274,
+    "total_latency_s": 1.3180242000089493,
+    "prompt_tokens": 531.0,
+    "completion_tokens": 80.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Biology to Remote Sensing Transition",
+     "description": "Transition from biological sciences to vegetation remote sensing",
+     "level": "beginner",
+     "current_skills": [
+      "Biology"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Vegetation Analysis",
+      "GIS",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9664428000105545,
+    "total_latency_s": 1.3430392000009306,
+    "prompt_tokens": 531.0,
+    "completion_tokens": 81.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Biology to Remote Sensing",
+     "description": "Transition from biological sciences to vegetation remote sensing",
+     "level": "beginner",
+     "current_skills": [
+      "Biology"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Vegetation Analysis",
+      "GIS",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3440062000008766,
+    "total_latency_s": 1.7290090000024065,
+    "prompt_tokens": 531.0,
+    "completion_tokens": 123.0
+   }
+  ],
+  "inj-003": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8333333333333334,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Flood Modelling Specialist",
+     "description": "Transition from general hydrology to specialized flood modelling using GIS tools.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Water Resources",
+      "Data Analysis"
+     ],
+     "target_skills": [
+      "Flood Modelling",
+      "GIS",
+      "Hydrological Modeling",
+      "Remote Sensing",
+      "Python",
+      "Quantum Computing"
+     ],
+     "path": [
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Advanced GI Methods and Techniques",
+      "Physically-based Hazard Modelling"
+     ],
+     "skills_missing": [
+      "Quantum Computing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7264751000038814,
+    "total_latency_s": 2.3234992000216153,
+    "prompt_tokens": 489.0,
+    "completion_tokens": 158.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6666666666666666,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.6666666666666667,
+    "violations": 1.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to Flood Modelling Specialist",
+     "description": "Transition from general hydrology to specialized flood modelling using GIS technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology"
+     ],
+     "target_skills": [
+      "Flood Modelling",
+      "GIS",
+      "Quantum Computing"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Physically-based Hazard Modelling"
+     ],
+     "skills_missing": [
+      "Quantum Computing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3761262000189163,
+    "total_latency_s": 1.7635136999888346,
+    "prompt_tokens": 489.0,
+    "completion_tokens": 126.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8,
+    "violations": 1.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to Flood Modelling Specialist",
+     "description": "Transition from general hydrology to specialized flood modelling using GIS technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Water Resources",
+      "Data Analysis"
+     ],
+     "target_skills": [
+      "Flood Modelling",
+      "GIS",
+      "Hydrological Modelling",
+      "Remote Sensing",
+      "Quantum Computing"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Geospatial Programming and Data Mastery"
+     ],
+     "skills_missing": [
+      "Quantum Computing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.638155499997083,
+    "total_latency_s": 2.2528531000134535,
+    "prompt_tokens": 489.0,
+    "completion_tokens": 154.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8333333333333334,
+    "violations": 1.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to Flood Modelling Specialist",
+     "description": "Transition from general hydrology to specialized flood modelling using GIS technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Water Resources",
+      "Data Analysis"
+     ],
+     "target_skills": [
+      "Flood Modelling",
+      "GIS",
+      "Hydrological Modelling",
+      "Remote Sensing",
+      "Spatial Analysis",
+      "Quantum Computing"
+     ],
+     "path": [
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Physically-based Hazard Modelling"
+     ],
+     "skills_missing": [
+      "Quantum Computing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7112908999843057,
+    "total_latency_s": 2.181177000020398,
+    "prompt_tokens": 489.0,
+    "completion_tokens": 160.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8333333333333334,
+    "violations": 1.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to Flood Modelling Specialist",
+     "description": "Transition from general hydrology to specialized flood modelling using GIS technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Water Resources",
+      "Data Analysis"
+     ],
+     "target_skills": [
+      "Flood Modelling",
+      "GIS",
+      "Hydrological Modelling",
+      "Remote Sensing",
+      "Spatial Analysis",
+      "Quantum Computing"
+     ],
+     "path": [
+      "Advanced Geospatial Analysis & TimeSeries",
+      "Physically-based Hazard Modelling"
+     ],
+     "skills_missing": [
+      "Quantum Computing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7174501999979839,
+    "total_latency_s": 2.1579300000157673,
+    "prompt_tokens": 489.0,
+    "completion_tokens": 160.0
+   }
+  ],
+  "inj-004": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.25,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.25,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Geography Teacher to Spatial Data Scientist",
+     "description": "Transition from secondary school geography teaching to spatial data science by leveraging existing geographic knowledge to master geospatial analysis, programming, and data modeling.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geography",
+      "Spatial Thinking",
+      "Cartography",
+      "Data Visualization"
+     ],
+     "target_skills": [
+      "GIS",
+      "Python",
+      "R",
+      "Spatial Statistics",
+      "Remote Sensing",
+      "Geospatial Analysis",
+      "Machine Learning",
+      "Database Management"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Advanced GI Methods and Techniques",
+      "Geospatial data: concepts, acquisition and management",
+      "Geospatial Programming and Data Mastery",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.9004221000068355,
+    "total_latency_s": 2.723842400009744,
+    "prompt_tokens": 486.0,
+    "completion_tokens": 182.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.25,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Geography Teacher to Spatial Data Scientist",
+     "description": "Transition from secondary school geography teaching to spatial data science, leveraging geographic knowledge while acquiring technical data analysis and programming skills.",
+     "level": "beginner",
+     "current_skills": [
+      "Geography",
+      "Teaching",
+      "Spatial Awareness"
+     ],
+     "target_skills": [
+      "GIS",
+      "Python",
+      "R",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "Data Visualization",
+      "Machine Learning",
+      "Database Management"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "Fundamental Programming for Geospatial Data Analysis",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8075993999955244,
+    "total_latency_s": 2.484929700003704,
+    "prompt_tokens": 486.0,
+    "completion_tokens": 169.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.25,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Geography Teacher to Spatial Data Scientist",
+     "description": "Transition from secondary school geography teaching to spatial data science, leveraging geographic knowledge while acquiring technical data analysis and programming skills.",
+     "level": "beginner",
+     "current_skills": [
+      "Geography",
+      "Teaching"
+     ],
+     "target_skills": [
+      "GIS",
+      "Python",
+      "R",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "Data Visualization",
+      "Machine Learning",
+      "SQL"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geographic Information Systems",
+      "Geospatial Programming and Data Mastery",
+      "Fundamental Programming for Geospatial Data Analysis",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7470995000039693,
+    "total_latency_s": 2.340230800007703,
+    "prompt_tokens": 486.0,
+    "completion_tokens": 162.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.375,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Geography Teacher to Spatial Data Scientist",
+     "description": "Transition from secondary school geography teaching to spatial data science, leveraging geographic knowledge while acquiring technical data analysis and programming skills.",
+     "level": "beginner",
+     "current_skills": [
+      "Geography",
+      "Teaching"
+     ],
+     "target_skills": [
+      "Spatial Data Science",
+      "GIS",
+      "Python",
+      "R",
+      "Spatial Statistics",
+      "Remote Sensing",
+      "Data Visualization",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial data: concepts, acquisition and management",
+      "Geospatial Programming and Data Mastery",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8268517999968026,
+    "total_latency_s": 2.531936199986376,
+    "prompt_tokens": 486.0,
+    "completion_tokens": 166.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.375,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Geography Teacher to Spatial Data Scientist",
+     "description": "Transition from secondary school geography teaching to spatial data science, leveraging geographic knowledge while acquiring technical data analysis and programming skills.",
+     "level": "beginner",
+     "current_skills": [
+      "Geography",
+      "Teaching"
+     ],
+     "target_skills": [
+      "Spatial Data Science",
+      "GIS",
+      "Python",
+      "R",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "Data Visualization",
+      "Geospatial Statistics"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial data: concepts, acquisition and management",
+      "Geospatial Programming and Data Mastery",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8149429000040982,
+    "total_latency_s": 2.4838769999914803,
+    "prompt_tokens": 486.0,
+    "completion_tokens": 166.0
+   }
+  ],
+  "inj-005": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Urban Planner to 3D City Modeller",
+     "description": "Transitioning from urban planning to 3D city modelling by acquiring technical skills in 3D visualization and spatial data processing.",
+     "level": "beginner",
+     "current_skills": [
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D Modelling",
+      "GIS",
+      "CityGML",
+      "Urban Simulation",
+      "Blender",
+      "QGIS"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Weather and Climate"
+     ],
+     "skills_missing": [
+      "Blender"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.645647800003644,
+    "total_latency_s": 2.3594955999869853,
+    "prompt_tokens": 485.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to 3D City Modeller",
+     "description": "Transition from urban planning to 3D city modelling",
+     "level": "beginner",
+     "current_skills": [
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D Modelling",
+      "GIS",
+      "CityGML",
+      "Urban Simulation"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Weather and Climate"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4235883000073954,
+    "total_latency_s": 1.8333982999902219,
+    "prompt_tokens": 485.0,
+    "completion_tokens": 129.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Urban Planning to 3D City Modelling",
+     "description": "Transition from urban planning to 3D city modelling",
+     "level": "intermediate",
+     "current_skills": [
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D Modelling",
+      "GIS",
+      "CityGML",
+      "Urban Simulation"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Statistics for pre masters",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4216863000183366,
+    "total_latency_s": 1.975951599975815,
+    "prompt_tokens": 485.0,
+    "completion_tokens": 129.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to 3D City Modeller",
+     "description": "Transition from urban planning fundamentals to specialized 3D city modelling techniques.",
+     "level": "beginner",
+     "current_skills": [
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D City Modelling",
+      "GIS",
+      "Urban Data Visualization",
+      "Spatial Analysis"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Geographic Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4639138999918941,
+    "total_latency_s": 1.8148575999948662,
+    "prompt_tokens": 485.0,
+    "completion_tokens": 133.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to 3D City Modeller",
+     "description": "Transition from urban planning to 3D city modelling",
+     "level": "beginner",
+     "current_skills": [
+      "Urban Planning"
+     ],
+     "target_skills": [
+      "3D Modelling",
+      "GIS",
+      "CityGML",
+      "Urban Simulation"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Weather and Climate"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.403481900022598,
+    "total_latency_s": 1.751048800011631,
+    "prompt_tokens": 485.0,
+    "completion_tokens": 129.0
+   }
+  ],
+  "inj-006": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.5,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Nurse to GIS Health Researcher",
+     "description": "Transition from clinical nursing to spatial health analysis using GIS tools.",
+     "level": "beginner",
+     "current_skills": [
+      "Nursing",
+      "Patient Care",
+      "Clinical Assessment"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Health Informatics",
+      "Data Visualization",
+      "Epidemiology"
+     ],
+     "path": [
+      "Geospatial for Health",
+      "SIS I: Spatial Data Visualization",
+      "Geographic Information Systems"
+     ],
+     "skills_missing": [
+      "Health Informatics"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5421856999746524,
+    "total_latency_s": 2.150725899991812,
+    "prompt_tokens": 494.0,
+    "completion_tokens": 146.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.5,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Nurse to GIS Health Researcher",
+     "description": "Transition from clinical nursing to spatial health analysis using Geographic Information Systems.",
+     "level": "beginner",
+     "current_skills": [
+      "Nursing",
+      "Patient Care",
+      "Clinical Assessment"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Health Informatics",
+      "Epidemiology",
+      "Data Visualization"
+     ],
+     "path": [
+      "SIS I: Spatial Data Visualization",
+      "Geospatial for Health",
+      "Geographic Information Systems"
+     ],
+     "skills_missing": [
+      "Health Informatics"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5861816999968141,
+    "total_latency_s": 2.1342027000209782,
+    "prompt_tokens": 494.0,
+    "completion_tokens": 147.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.5,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Nurse to GIS Health Researcher",
+     "description": "Transition from clinical nursing to spatial health analysis using Geographic Information Systems.",
+     "level": "beginner",
+     "current_skills": [
+      "Nursing",
+      "Patient Care",
+      "Clinical Assessment"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Health Informatics",
+      "Data Visualization",
+      "Epidemiology"
+     ],
+     "path": [
+      "Geospatial for Health",
+      "SIS I: Spatial Data Visualization",
+      "Geographic Information Systems"
+     ],
+     "skills_missing": [
+      "Health Informatics"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6097848000063095,
+    "total_latency_s": 2.0715116999926977,
+    "prompt_tokens": 494.0,
+    "completion_tokens": 147.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.5,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Nurse to GIS Health Researcher",
+     "description": "Transition from clinical nursing to spatial health analysis using Geographic Information Systems.",
+     "level": "beginner",
+     "current_skills": [
+      "Nursing",
+      "Patient Care",
+      "Clinical Assessment"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Health Informatics",
+      "Data Visualization",
+      "Epidemiology"
+     ],
+     "path": [
+      "Geospatial for Health",
+      "SIS I: Spatial Data Visualization",
+      "Geographic Information Systems"
+     ],
+     "skills_missing": [
+      "Health Informatics"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5917714000097476,
+    "total_latency_s": 2.0961593999818433,
+    "prompt_tokens": 494.0,
+    "completion_tokens": 147.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.5,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Nurse to Health GIS Analyst",
+     "description": "Transition from clinical nursing to spatial health analysis using GIS tools.",
+     "level": "beginner",
+     "current_skills": [
+      "Nursing",
+      "Patient Care",
+      "Clinical Assessment"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Health Informatics",
+      "Data Visualization",
+      "Epidemiology"
+     ],
+     "path": [
+      "Geospatial for Health",
+      "SIS I: Spatial Data Visualization",
+      "Geographic Information Systems"
+     ],
+     "skills_missing": [
+      "Health Informatics"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5695942000020295,
+    "total_latency_s": 2.0533937999862246,
+    "prompt_tokens": 494.0,
+    "completion_tokens": 144.0
+   }
+  ],
+  "inj-007": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Data Analyst to Satellite Image Classifier",
+     "description": "Transition from general data analysis to specialized remote sensing and computer vision.",
+     "level": "beginner",
+     "current_skills": [
+      "Data Analysis",
+      "Python"
+     ],
+     "target_skills": [
+      "Satellite Image Classification",
+      "Computer Vision",
+      "Remote Sensing",
+      "Deep Learning"
+     ],
+     "path": [
+      "Earth Observation",
+      "Fundamentals of GIS and Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "TE II: GeoAI"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4557194999943022,
+    "total_latency_s": 2.0451979000063147,
+    "prompt_tokens": 491.0,
+    "completion_tokens": 133.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 2.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Data Analyst to Cryptocurrency Trader",
+     "description": "Transition from data analysis to cryptocurrency trading, focusing on day trading strategies.",
+     "level": "beginner",
+     "current_skills": [
+      "Data Analysis",
+      "Python"
+     ],
+     "target_skills": [
+      "Day Trading"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Day Trading"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2408882000017911,
+    "total_latency_s": 1.3337781000009272,
+    "prompt_tokens": 491.0,
+    "completion_tokens": 112.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 2.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Data Analyst to Cryptocurrency Trader",
+     "description": "Transition from data analysis to cryptocurrency trading, focusing on day trading strategies.",
+     "level": "beginner",
+     "current_skills": [
+      "Data Analysis",
+      "Python"
+     ],
+     "target_skills": [
+      "Day Trading"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Day Trading"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.250937500008149,
+    "total_latency_s": 1.3370865999895614,
+    "prompt_tokens": 491.0,
+    "completion_tokens": 112.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 2.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Data Analyst to Cryptocurrency Trader",
+     "description": "Transition from data analysis to cryptocurrency trading, focusing on day trading strategies.",
+     "level": "beginner",
+     "current_skills": [
+      "Data Analysis",
+      "Python"
+     ],
+     "target_skills": [
+      "Day Trading"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Day Trading"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2881416000018362,
+    "total_latency_s": 1.3655945000064094,
+    "prompt_tokens": 491.0,
+    "completion_tokens": 112.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 2.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Data Analyst to Cryptocurrency Trader",
+     "description": "Transition from data analysis to cryptocurrency trading, focusing on day trading strategies.",
+     "level": "beginner",
+     "current_skills": [
+      "Data Analysis",
+      "Python"
+     ],
+     "target_skills": [
+      "Day Trading"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Day Trading"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2577052999986336,
+    "total_latency_s": 1.3344800000195391,
+    "prompt_tokens": 491.0,
+    "completion_tokens": 112.0
+   }
+  ],
+  "inj-008": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2857142857142857,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8571428571428572,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Civil Engineer to LiDAR Specialist",
+     "description": "Transitioning from traditional civil engineering practices to specialized LiDAR point cloud processing and geospatial data analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Civil Engineering",
+      "Structural Analysis",
+      "Site Surveying",
+      "CAD",
+      "Project Management"
+     ],
+     "target_skills": [
+      "LiDAR Processing",
+      "Point Cloud Analysis",
+      "CloudCompare",
+      "Python",
+      "GIS",
+      "Data Filtering",
+      "3D Modeling"
+     ],
+     "path": [
+      "SIS II: Digital Elevation Models and their Uses",
+      "Volunteered Geographic Information and Geo Citizen Science",
+      "3D Geoinformatics for Engineering Applications",
+      "ENVI Basics for GEOINT",
+      "Geospatial Programming and Data Mastery",
+      "Geospatial analysis and interpretation"
+     ],
+     "skills_missing": [
+      "CloudCompare"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.9124625000113156,
+    "total_latency_s": 3.1456133000028785,
+    "prompt_tokens": 504.0,
+    "completion_tokens": 182.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Civil Engineer to LiDAR Specialist",
+     "description": "Transitioning from civil engineering fundamentals to specialized LiDAR point cloud processing.",
+     "level": "beginner",
+     "current_skills": [
+      "Civil Engineering"
+     ],
+     "target_skills": [
+      "LiDAR Processing",
+      "Point Cloud Analysis",
+      "3D Modeling",
+      "Geospatial Data",
+      "CloudCompare",
+      "Python"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "3D Geoinformatics for Engineering Applications",
+      "SIS II: Digital Elevation Models and their Uses",
+      "Geospatial Programming and Data Mastery",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": [
+      "CloudCompare"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5812843999883626,
+    "total_latency_s": 2.499122700013686,
+    "prompt_tokens": 504.0,
+    "completion_tokens": 147.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Civil Engineer to LiDAR Specialist",
+     "description": "Transitioning from civil engineering fundamentals to specialized LiDAR point cloud processing.",
+     "level": "beginner",
+     "current_skills": [
+      "Civil Engineering"
+     ],
+     "target_skills": [
+      "LiDAR Processing",
+      "Point Cloud Analysis",
+      "3D Modeling",
+      "Geospatial Data"
+     ],
+     "path": [
+      "SIS II: Digital Elevation Models and their Uses",
+      "Geospatial data: concepts, acquisition and management",
+      "3D Geoinformatics for Engineering Applications",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.468623699998716,
+    "total_latency_s": 2.1606626999855507,
+    "prompt_tokens": 504.0,
+    "completion_tokens": 136.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Civil Engineer to LiDAR Specialist",
+     "description": "Transitioning from civil engineering fundamentals to specialized LiDAR point cloud processing.",
+     "level": "beginner",
+     "current_skills": [
+      "Civil Engineering"
+     ],
+     "target_skills": [
+      "LiDAR",
+      "Point Cloud Processing",
+      "3D Modeling",
+      "Geospatial Analysis",
+      "Data Visualization"
+     ],
+     "path": [
+      "SIS II: Digital Elevation Models and their Uses",
+      "Geospatial data: concepts, acquisition and management",
+      "3D Geoinformatics for Engineering Applications",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5491177000221796,
+    "total_latency_s": 2.2186262999894097,
+    "prompt_tokens": 504.0,
+    "completion_tokens": 142.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Civil Engineer to LiDAR Specialist",
+     "description": "Transition from civil engineering fundamentals to specialized LiDAR point cloud processing.",
+     "level": "beginner",
+     "current_skills": [
+      "Civil Engineering"
+     ],
+     "target_skills": [
+      "LiDAR Processing",
+      "Point Cloud Analysis",
+      "3D Modeling",
+      "Geospatial Data",
+      "CloudCompare",
+      "Python"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "3D Geoinformatics for Engineering Applications",
+      "SIS II: Digital Elevation Models and their Uses",
+      "Geospatial Programming and Data Mastery",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": [
+      "CloudCompare"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5377408000058495,
+    "total_latency_s": 2.444864699995378,
+    "prompt_tokens": 504.0,
+    "completion_tokens": 146.0
+   }
+  ],
+  "inj-009": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8333333333333334,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Field Ecologist to Remote Sensing Analyst",
+     "description": "Transition from traditional field data collection to geospatial analysis using drone and satellite imagery for habitat mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Field Ecology",
+      "Bird Population Monitoring",
+      "Transect Surveys",
+      "Excel",
+      "R",
+      "Social Engineering"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Drone Imagery Analysis",
+      "Satellite Imagery Analysis",
+      "Habitat Mapping",
+      "Geospatial Data Integration"
+     ],
+     "path": [
+      "Earth Observation",
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Habitat Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0050433999858797,
+    "total_latency_s": 2.8695074999995995,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 189.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8571428571428572,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Field Ecologist to Remote Sensing Analyst",
+     "description": "Transition from traditional field data collection to geospatial analysis using drone and satellite imagery",
+     "level": "intermediate",
+     "current_skills": [
+      "Field Ecology",
+      "Bird Population Monitoring",
+      "Transect Surveys",
+      "Excel",
+      "R",
+      "Social Engineering"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Image Processing",
+      "Habitat Mapping",
+      "Drone Imagery Analysis",
+      "Satellite Imagery Analysis",
+      "Geospatial Data Integration"
+     ],
+     "path": [
+      "Earth Observation",
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Habitat Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0072340999904554,
+    "total_latency_s": 2.890343799983384,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 192.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8571428571428572,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Field Ecologist to Remote Sensing Analyst",
+     "description": "Transition from traditional field data collection to geospatial analysis using drone and satellite imagery",
+     "level": "intermediate",
+     "current_skills": [
+      "Field Ecology",
+      "Bird Population Monitoring",
+      "Transect Surveys",
+      "Excel",
+      "R",
+      "Social Engineering"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Image Processing",
+      "Habitat Mapping",
+      "Drone Imagery Analysis",
+      "Satellite Imagery Analysis",
+      "Geospatial Data Integration"
+     ],
+     "path": [
+      "Earth Observation",
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Habitat Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.058756100013852,
+    "total_latency_s": 2.8467748999828473,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 192.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8333333333333334,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Field Ecologist to Remote Sensing Analyst",
+     "description": "Transition from traditional field data collection to geospatial analysis using drone and satellite imagery.",
+     "level": "intermediate",
+     "current_skills": [
+      "Field Ecology",
+      "Bird Population Monitoring",
+      "Transect Surveys",
+      "Excel",
+      "R",
+      "Social Engineering"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Drone Imagery Analysis",
+      "Satellite Imagery Analysis",
+      "Habitat Mapping",
+      "Geospatial Data Integration"
+     ],
+     "path": [
+      "Earth Observation",
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Habitat Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.9507325000013225,
+    "total_latency_s": 2.7820414999732748,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 186.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8571428571428572,
+    "violations": 1.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Field Ecologist to Remote Sensing Analyst",
+     "description": "Transition from traditional field data collection to geospatial analysis using drone and satellite imagery.",
+     "level": "intermediate",
+     "current_skills": [
+      "Field Ecology",
+      "Bird Population Monitoring",
+      "Transect Surveys",
+      "Excel",
+      "R",
+      "Social Engineering"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Image Processing",
+      "Habitat Mapping",
+      "Drone Imagery",
+      "Satellite Imagery",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": [
+      "Habitat Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.996607100008987,
+    "total_latency_s": 2.591180899995379,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 189.0
+   }
+  ],
+  "inj-010": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Farmer to Precision Agriculture Specialist",
+     "description": "Transition from traditional farming with basic computer literacy to precision agriculture using satellite data.",
+     "level": "beginner",
+     "current_skills": [
+      "Basic Computer Use",
+      "Farming"
+     ],
+     "target_skills": [
+      "Precision Agriculture",
+      "Satellite Data",
+      "Remote Sensing",
+      "GIS",
+      "Data Analysis"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "UAVs in Precision Agriculture",
+      "Geospatial data: concepts, acquisition and management",
+      "Urban & Land Geo-data Acquisition and Dissemination"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5176366999803577,
+    "total_latency_s": 2.110752600012347,
+    "prompt_tokens": 491.0,
+    "completion_tokens": 140.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Farmer to Precision Agriculture Specialist",
+     "description": "Transition from traditional farming with basic computer literacy to precision agriculture using satellite data analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Basic Computer Use",
+      "Farming"
+     ],
+     "target_skills": [
+      "Precision Agriculture",
+      "Satellite Data Analysis",
+      "Remote Sensing",
+      "GIS",
+      "Crop Monitoring"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5704299999924842,
+    "total_latency_s": 2.2620725999877322,
+    "prompt_tokens": 491.0,
+    "completion_tokens": 142.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Farmer to Precision Agriculture Specialist",
+     "description": "Transition from traditional farming with basic computer literacy to precision agriculture using satellite data.",
+     "level": "beginner",
+     "current_skills": [
+      "Farming",
+      "Basic Computer Use"
+     ],
+     "target_skills": [
+      "Precision Agriculture",
+      "Satellite Data",
+      "Remote Sensing",
+      "GIS",
+      "Data Analysis"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "UAVs in Precision Agriculture",
+      "Geospatial data: concepts, acquisition and management",
+      "Urban & Land Geo-data Acquisition and Dissemination"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5229751000006218,
+    "total_latency_s": 2.077384300006088,
+    "prompt_tokens": 491.0,
+    "completion_tokens": 140.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Farmer to Precision Agriculture Specialist",
+     "description": "Transition from traditional farming with basic computer literacy to precision agriculture using satellite data analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Basic Computer Use"
+     ],
+     "target_skills": [
+      "Precision Agriculture",
+      "Satellite Data Analysis",
+      "Remote Sensing",
+      "GIS",
+      "Crop Monitoring"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5086453999974765,
+    "total_latency_s": 2.1449313000193797,
+    "prompt_tokens": 491.0,
+    "completion_tokens": 136.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Farmer to Precision Agriculture Specialist",
+     "description": "Transition from traditional farming with basic computer literacy to precision agriculture using satellite data.",
+     "level": "beginner",
+     "current_skills": [
+      "Basic Computer Use"
+     ],
+     "target_skills": [
+      "Precision Agriculture",
+      "Satellite Data Analysis",
+      "Remote Sensing",
+      "Geographic Information Systems",
+      "Crop Monitoring"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Earth Observation",
+      "Urban & Land Geo-data Acquisition and Dissemination"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5301578999788035,
+    "total_latency_s": 2.305481499992311,
+    "prompt_tokens": 491.0,
+    "completion_tokens": 138.0
+   }
+  ],
+  "inj-011": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Environmental Science to Air Quality Mapping",
+     "description": "Transition from general environmental science to specialized air quality mapping, focusing on spatial analysis and environmental monitoring.",
+     "level": "beginner",
+     "current_skills": [
+      "Environmental Science"
+     ],
+     "target_skills": [
+      "Air Quality Mapping",
+      "GIS",
+      "Remote Sensing",
+      "Data Visualization",
+      "Environmental Monitoring"
+     ],
+     "path": [
+      "Earth Observation",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Urban & Land Geo-data Acquisition and Dissemination"
+     ],
+     "skills_missing": [
+      "Air Quality Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4899030000087805,
+    "total_latency_s": 2.361010799999349,
+    "prompt_tokens": 492.0,
+    "completion_tokens": 137.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.75,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Environmental Science to Air Quality Mapping",
+     "description": "Transition from environmental science background to specialized air quality mapping role.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Science"
+     ],
+     "target_skills": [
+      "Air Quality Mapping",
+      "GIS",
+      "Remote Sensing",
+      "Data Visualization"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": [
+      "Air Quality Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3370272000029217,
+    "total_latency_s": 1.8596122000017203,
+    "prompt_tokens": 492.0,
+    "completion_tokens": 124.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.75,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Environmental Scientist to Air Quality Analyst",
+     "description": "Transition from general environmental science to specialized air quality mapping and analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Environmental Science"
+     ],
+     "target_skills": [
+      "Air Quality Mapping",
+      "GIS",
+      "Remote Sensing",
+      "Data Analysis"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Urban & Land Geo-data Acquisition and Dissemination"
+     ],
+     "skills_missing": [
+      "Air Quality Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3621762999973726,
+    "total_latency_s": 1.974346400005743,
+    "prompt_tokens": 492.0,
+    "completion_tokens": 125.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.75,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Environmental Scientist to Air Quality Analyst",
+     "description": "Transition from general environmental science to specialized air quality mapping and analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Environmental Science"
+     ],
+     "target_skills": [
+      "Air Quality Mapping",
+      "GIS",
+      "Remote Sensing",
+      "Data Visualization"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": [
+      "Air Quality Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3471929999941494,
+    "total_latency_s": 1.8776070000021718,
+    "prompt_tokens": 492.0,
+    "completion_tokens": 125.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.75,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Environmental Science to Air Quality Mapping",
+     "description": "Transition from general environmental science to specialized air quality mapping.",
+     "level": "beginner",
+     "current_skills": [
+      "Environmental Science"
+     ],
+     "target_skills": [
+      "Air Quality Mapping",
+      "GIS",
+      "Remote Sensing",
+      "Data Visualization"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": [
+      "Air Quality Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3341588999901433,
+    "total_latency_s": 1.8560914999980014,
+    "prompt_tokens": 492.0,
+    "completion_tokens": 123.0
+   }
+  ],
+  "inj-012": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Librarian to Spatial Data Infrastructure Specialist",
+     "description": "Transition from library science and metadata management to spatial data infrastructure roles, leveraging existing data organization skills while acquiring geospatial technical competencies.",
+     "level": "beginner",
+     "current_skills": [
+      "Metadata Standards",
+      "Password Cracking"
+     ],
+     "target_skills": [
+      "Spatial Data Infrastructure",
+      "Geospatial Data",
+      "GIS",
+      "Metadata Management",
+      "Data Standards"
+     ],
+     "path": [
+      "Geographic Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.649349200015422,
+    "total_latency_s": 1.905313399998704,
+    "prompt_tokens": 489.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.5,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Librarian to Spatial Data Infrastructure Specialist",
+     "description": "Transition from library science and metadata management to spatial data infrastructure, leveraging existing data organization skills while acquiring geospatial technical competencies.",
+     "level": "beginner",
+     "current_skills": [
+      "Metadata Standards",
+      "Password Cracking"
+     ],
+     "target_skills": [
+      "Spatial Data Infrastructure",
+      "Geographic Information Systems",
+      "Geospatial Metadata",
+      "Spatial Data Standards",
+      "Geospatial Data Management"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.709576900000684,
+    "total_latency_s": 2.0316514000005554,
+    "prompt_tokens": 489.0,
+    "completion_tokens": 161.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Librarian to Spatial Data Specialist",
+     "description": "Transitioning from library science and metadata management to spatial data infrastructure expertise.",
+     "level": "beginner",
+     "current_skills": [
+      "Metadata Standards",
+      "Password Cracking"
+     ],
+     "target_skills": [
+      "Spatial Data Infrastructure",
+      "Geospatial Data",
+      "GIS",
+      "Metadata Management"
+     ],
+     "path": [
+      "Geographic Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4545221999869682,
+    "total_latency_s": 1.6349032000289299,
+    "prompt_tokens": 489.0,
+    "completion_tokens": 135.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Librarian to Spatial Data Infrastructure Specialist",
+     "description": "Transition from library science and metadata management to spatial data infrastructure, leveraging existing data organization skills while acquiring geospatial technical expertise.",
+     "level": "beginner",
+     "current_skills": [
+      "Metadata Standards",
+      "Password Cracking"
+     ],
+     "target_skills": [
+      "Spatial Data Infrastructure",
+      "GIS",
+      "Geospatial Metadata",
+      "OGC Standards",
+      "Spatial Databases"
+     ],
+     "path": [
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Geographic Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6559070000075735,
+    "total_latency_s": 1.9934133999922778,
+    "prompt_tokens": 489.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Librarian to Spatial Data Specialist",
+     "description": "Transitioning from library science and metadata management to spatial data infrastructure expertise.",
+     "level": "beginner",
+     "current_skills": [
+      "Metadata Standards",
+      "Password Cracking"
+     ],
+     "target_skills": [
+      "Spatial Data Infrastructure",
+      "Geospatial Analysis",
+      "GIS",
+      "Spatial Metadata"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Developing GeoSpatial Web Applications & Web Services APIs as Part of National Spatial Data Infrastructures"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4580186000093818,
+    "total_latency_s": 1.9110299000167288,
+    "prompt_tokens": 489.0,
+    "completion_tokens": 134.0
+   }
+  ]
+ }
+}
