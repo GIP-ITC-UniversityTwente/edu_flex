@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiService } from '../../../services/api.service';
 import { OccupationalProfile } from '../../../utils/interfaces';
 
 @Component({
   selector: 'app-profile-detail',
-  imports: [CommonModule],
+  imports: [CommonModule, RouterLink],
   templateUrl: './profile-detail.html',
   styleUrl: './profile-detail.scss',
 })

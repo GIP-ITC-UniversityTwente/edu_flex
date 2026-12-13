@@ -6,6 +6,9 @@
     <path d="M-50,60 C 250,20 420,90 680,40 S 1080,-10 1450,50" stroke="#2A3240" stroke-width="1" fill="none" />
     <path d="M-50,110 C 260,80 430,140 700,100 S 1090,50 1450,100" stroke="#2A3240" stroke-width="1" fill="none" />
   </svg>
+  <header>
+    <a routerLink="/courses" class="text-sm font-medium text-white hover:underline">← Courses</a>
+  </header>
   <div class="flex-1 overflow-y-auto">
     <ng-container *ngIf="course() as selectedCourse">
       <div class="mt-2 p-2">

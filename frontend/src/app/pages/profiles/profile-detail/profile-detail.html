@@ -1,5 +1,7 @@
-<div class="bg-[#0f172a] px-6 py-6 min-h-screen md:px-14 border-b border-[#2A3240]">
-
+<div class="px-6 py-6 min-h-screen md:px-14 border-b border-[#2A3240]">
+  <header>
+    <a routerLink="/profiles" class="text-sm font-medium text-gray-500 hover:underline">← Occupational Profiles</a>
+  </header>
   <div class="flex-1 overflow-y-auto">
     <ng-container *ngIf="profile() as selectedProfile">
       <div class="mt-2 p-2">

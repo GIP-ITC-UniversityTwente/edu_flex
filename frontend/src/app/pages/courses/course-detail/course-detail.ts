@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import * as uuid from 'uuid';
 import { CourseDetailPanelComponent } from 'spacesuite-learning-path-vis-lib';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { Course } from '../../../models';
 
@@ -10,7 +10,7 @@ import { ApiService } from '../../../services/api.service';
 
 @Component({
   selector: 'app-course-detail',
-  imports: [CommonModule, CourseDetailPanelComponent],
+  imports: [CommonModule, CourseDetailPanelComponent, RouterLink],
   templateUrl: './course-detail.html',
   styleUrl: './course-detail.scss',
 })

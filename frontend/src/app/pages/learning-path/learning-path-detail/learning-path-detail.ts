@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 import { LearningPathComponent } from 'spacesuite-learning-path-vis-lib';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -7,7 +8,12 @@ import { StorageService } from '../../../services/storage.service';
 import { ApiService } from '../../../services/api.service';
 import { AuthService } from '../../../services/auth.service';
 import { CareerRoute, EduflexLearningPath, PathCorrections } from '../../../models';
-import { apiErrorMessage, emptyPathMessage, routeFromResponse, withProgress } from '../../../utils/utils';
+import {
+  apiErrorMessage,
+  emptyPathMessage,
+  routeFromResponse,
+  withProgress,
+} from '../../../utils/utils';
 import { PathNotesComponent } from '../../../components/path-notes/path-notes';
 import { PathSummaryComponent } from '../../../components/path-summary/path-summary';
 import { PathProgressComponent } from '../../../components/path-progress/path-progress';
@@ -17,6 +23,7 @@ import { PathFeedbackComponent } from '../../../components/path-feedback/path-fe
   selector: 'app-learning-path-detail-page',
   imports: [
     CommonModule,
+    RouterLink,
     LearningPathComponent,
     PathNotesComponent,
     PathSummaryComponent,
@@ -124,7 +131,9 @@ export class LearningPathDetailPage implements OnInit {
       error: (err) => {
         this.progressSaving.set(false);
         this.completed.set(before);
-        this.progressMessage.set(apiErrorMessage(err, 'Saving your progress failed. Please try again.'));
+        this.progressMessage.set(
+          apiErrorMessage(err, 'Saving your progress failed. Please try again.'),
+        );
       },
     });
   }
@@ -148,7 +157,11 @@ export class LearningPathDetailPage implements OnInit {
           return;
         }
         const old = this.selectedRoute();
-        const next = routeFromResponse(response, old?.sourceTitle ?? '', old?.targetTitle ?? path.label);
+        const next = routeFromResponse(
+          response,
+          old?.sourceTitle ?? '',
+          old?.targetTitle ?? path.label,
+        );
         this.keepAndOpen(next);
       },
       error: (err) => this.rebuildFailed(err, 'Rebuilding the path failed. Please try again.'),
@@ -182,7 +195,9 @@ export class LearningPathDetailPage implements OnInit {
  * The route's learning path with the extracted skills filled in. Paths saved
  * before the learning path carried them still have them on the route itself.
  */
-export function withExtractedSkills(route: CareerRoute | null | undefined): EduflexLearningPath | null {
+export function withExtractedSkills(
+  route: CareerRoute | null | undefined,
+): EduflexLearningPath | null {
   const path = route?.learningPath;
   if (!path) return null;
   return {
