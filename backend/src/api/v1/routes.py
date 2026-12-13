@@ -190,7 +190,7 @@ def generate_skills():
             return jsonify({"error": "Failed to generate the skills"}), 500
 
     except Exception as e:
-        return jsonify({"error": f"Agent failed execution: {str(e)}"}), 500
+        return _internal_error("Skill generation failed", e)
 
     return jsonify(agent_response), 200
 
@@ -218,7 +218,7 @@ def profile_generate_skills():
             return jsonify({"error": "Failed to generate the skills"}), 500
 
     except Exception as e:
-        return jsonify({"error": f"Agent failed execution: {str(e)}"}), 500
+        return _internal_error("Skill generation failed", e)
 
     return jsonify(agent_response), 200
 
@@ -304,8 +304,10 @@ def import_profile():
     try:
         file_contents = file.read().decode('utf-8')
         data = json.loads(file_contents)
-    except Exception as e:
-        return jsonify({"msg": f"Invalid JSON format: {str(e)}"}), 400
+    except ValueError as e:
+        # UnicodeDecodeError and JSONDecodeError: about the learner's own file
+        # (position of the problem), so the text is safe and useful to show (F29)
+        return jsonify({"msg": f"Invalid JSON format: {e}"}), 400
 
     profiles_list = data if isinstance(data, list) else [data]
 
@@ -330,8 +332,9 @@ def import_profile():
             db.session.add(new_profile)
             saved_count += 1
         except Exception as e:
+            logging.warning("Profile import: profile at index %d failed: %s", index, e)
             warnings.append(
-                f"Profile at index {index} failed to save: {str(e)}")
+                f"Profile at index {index} failed to save: check its fields.")
 
     if saved_count > 0:
         db.session.commit()
@@ -402,7 +405,7 @@ def edit_profile(profile_id: int):
         db.session.commit()
     except Exception as e:
         db.session.rollback()
-        return jsonify({"error": "Profile update failed", "details": str(e)}), 500
+        return _internal_error("Profile update failed", e)
 
     return jsonify({
         "status": "success",
@@ -432,7 +435,7 @@ def delete_profile(profile_id):
         db.session.commit()
     except Exception as e:
         db.session.rollback()
-        return jsonify({"error": "Profile deletion failed", "details": str(e)}), 500
+        return _internal_error("Profile deletion failed", e)
 
     return jsonify({
         "status": "success",
@@ -514,6 +517,14 @@ def create_course():
     _set_level(course, data.get('difficulty'))
 
     return jsonify(_with_difficulty([course])[0]), 201
+
+
+def _internal_error(what, e):
+    """A failure the client cannot fix (F29): log the exception for operators and
+    tell the client only what failed, never the exception text (it can carry SQL,
+    table names or values)."""
+    logging.exception("%s: %s", what, e)
+    return jsonify({"error": f"{what}. Please try again.", "reason": "internal_error"}), 500
 
 
 def _forbidden(what):
@@ -606,7 +617,7 @@ def edit_course(course_id: int):
         db.session.commit()
     except Exception as e:
         db.session.rollback()
-        return jsonify({"error": "Course update failed", "details": str(e)}), 500
+        return _internal_error("Course update failed", e)
     _refresh_embedding(course)
     _set_level(course, data.get('difficulty'))
 
@@ -639,7 +650,7 @@ def delete_course(course_id):
         db.session.commit()
     except Exception as e:
         db.session.rollback()
-        return jsonify({"error": "Course deletion failed", "details": str(e)}), 500
+        return _internal_error("Course deletion failed", e)
 
     return jsonify({
         "status": "success",
@@ -763,7 +774,7 @@ def publish_path(path_id: int):
         db.session.commit()
     except Exception as e:
         db.session.rollback()
-        return jsonify({"msg": "Publishing path failed", "details": str(e)}), 500
+        return _internal_error("Publishing path failed", e)
 
     return jsonify({
         "status": "success",
@@ -793,7 +804,7 @@ def delete_path(path_id):
         db.session.commit()
     except Exception as e:
         db.session.rollback()
-        return jsonify({"error": "Path deletion failed", "details": str(e)}), 500
+        return _internal_error("Path deletion failed", e)
 
     return jsonify({
         "status": "success",
