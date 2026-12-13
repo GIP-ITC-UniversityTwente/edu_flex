@@ -18,9 +18,21 @@ psycopg2-binary==2.9.9
 # Vector type for course_embedding (Phase 2); the server needs the pgvector extension
 pgvector>=0.3,<0.5
 numpy~=1.26
-sentence-transformers~=2.7
+# Embedding stack (F27, pip-audit 2026-12-13): minimums exclude versions with known
+# advisories. 6.3 with transformers 5.27 gives bit-identical all-MiniLM-L6-v2 vectors
+# to 2.7 with 4.57 (checked on all snapshot courses, eval descriptions and skills);
+# Pillow is no longer pulled in. transformers, filelock come through sentence-transformers.
+sentence-transformers>=6.3,<7
+transformers>=5.10
+filelock>=4.3
+# torch comes through sentence-transformers and was unpinned. 2.13.0 and 2.15.0 give
+# bit-identical vectors (F27, 2026-12-13); raise the cap only after the same check.
+torch>=2.13,<2.16
 scikit-learn~=1.5
 requests~=2.32
+# Through requests; minimums exclude known advisories (F27, pip-audit 2026-12-13)
+urllib3>=2.8
+certifi>=2026.10.18
 pydantic>=2.7,<3
 opentelemetry-api>=1.27,<2
 opentelemetry-sdk>=1.27,<2
