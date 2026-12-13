@@ -2,7 +2,7 @@ services:
   api:
       build:
         context: .
-      container_name: ollama_api
+      container_name: eduflex_api
       env_file:
         - .env
       environment:
@@ -15,10 +15,9 @@ services:
       # container and bypassed .dockerignore. The code comes from the image,
       # so rebuild after a code change: docker compose up -d --build api
       depends_on:
-        - ollama
         - redis
       networks:
-        - ollama_net
+        - eduflex_net
   redis:
     # Rate-limit counters only; not published on the host, no persistence needed
     image: redis:7-alpine
@@ -26,38 +25,8 @@ services:
     restart: unless-stopped
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     networks:
-      - ollama_net
-  ollama:
-    image: ollama/ollama:latest
-    container_name: ollama
-    restart: unless-stopped
-    runtime: nvidia
-
-    ports:
-      - "11435:11434"
-
-    volumes:
-      - ollama_data:/root/.ollama
-
-    environment:
-      - NVIDIA_VISIBLE_DEVICES=all
-      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
-      - OLLAMA_NUM_GPU=10
-      - OLLAMA_HOST=0.0.0.0:11434
-      - OLLAMA_FLASH_ATTENTION=0
-
-    ulimits:
-      memlock:
-        soft: -1
-        hard: -1
-
-    networks:
-      - ollama_net
-
-volumes:
-  ollama_data:
-    driver: local
-
+      - eduflex_net
+  
 networks:
-  ollama_net:
+  eduflex_net:
     driver: bridge
