@@ -55,7 +55,6 @@ class Config:
         "JWT_REFRESH_TOKEN_EXPIRES", 60 * 60 * 24 * 30))
 
     JWT_TOKEN_LOCATION = ["cookies"]
-    JWT_COOKIE_SECURE = env_bool("JWT_COOKIE_SECURE", False)
     JWT_COOKIE_CSRF_PROTECT = env_bool("JWT_COOKIE_CSRF_PROTECT", True)
     JWT_CSRF_IN_COOKIES = env_bool("JWT_CSRF_IN_COOKIES", True)
     JWT_ACCESS_COOKIE_PATH = os.environ.get("JWT_ACCESS_COOKIE_PATH", "/")
@@ -64,15 +63,24 @@ class Config:
     JWT_ACCESS_CSRF_HEADER_NAME = "X-CSRF-Token"
     JWT_REFRESH_CSRF_HEADER_NAME = "X-CSRF-Token"
 
-    # Cookies
-    # In local dev, frontend (localhost:4200) and backend (localhost:5000)
-    # are different ports but the same registrable domain, so SameSite=Lax
-    # cookies are sent on cross-port fetches. In production, if the frontend
-    # and API live on different domains, set COOKIE_SAMESITE=None and
-    # COOKIE_SECURE=true (SameSite=None requires Secure).
-    COOKIE_SECURE = os.environ.get("COOKIE_SECURE", "false").lower() == "true"
+    # Cookies (applied to the login cookies and the session cookie since F28;
+    # before, these three were read but never used, so the cookies had no
+    # SameSite and no Secure attribute).
+    # In local dev, frontend (localhost:4200) and backend (localhost:5001)
+    # are different ports but the same site, so SameSite=Lax cookies are sent
+    # on cross-port fetches. In production, if the frontend and API are on
+    # different sites, set COOKIE_SAMESITE=None and COOKIE_SECURE=true
+    # (SameSite=None requires Secure; create_app refuses None without it).
+    COOKIE_SECURE = env_bool("COOKIE_SECURE", False)
     COOKIE_SAMESITE = os.environ.get("COOKIE_SAMESITE", "Lax")
     COOKIE_DOMAIN = os.environ.get("COOKIE_DOMAIN") or None
+    # JWT_COOKIE_SECURE still wins when set (the older name, F28)
+    JWT_COOKIE_SECURE = env_bool("JWT_COOKIE_SECURE", COOKIE_SECURE)
+    JWT_COOKIE_SAMESITE = COOKIE_SAMESITE
+    JWT_COOKIE_DOMAIN = COOKIE_DOMAIN
+    # Flask's session cookie carries the OAuth state between login and callback
+    SESSION_COOKIE_SECURE = JWT_COOKIE_SECURE
+    SESSION_COOKIE_SAMESITE = COOKIE_SAMESITE
 
     ACCESS_TOKEN_COOKIE_NAME = os.environ.get(
         "ACCESS_TOKEN_COOKIE_NAME", "access_token")

@@ -35,11 +35,30 @@ def check_signing_keys(config, random_if_missing=False):
             logging.warning("%s is shorter than %d bytes; use a longer random value", key, MIN_KEY_BYTES)
 
 
+SAMESITE_VALUES = {"lax": "Lax", "strict": "Strict", "none": "None"}
+
+
+def check_cookie_settings(config):
+    """SameSite must be Lax, Strict or None (any case), and None needs Secure:
+    browsers drop SameSite=None cookies without it, so login would silently fail (F28)."""
+    raw = config.get("COOKIE_SAMESITE") or "Lax"
+    samesite = SAMESITE_VALUES.get(str(raw).strip().lower())
+    if samesite is None:
+        raise ValueError(f"COOKIE_SAMESITE must be Lax, Strict or None, not {raw!r}")
+    if samesite == "None" and not config.get("JWT_COOKIE_SECURE"):
+        raise RuntimeError("COOKIE_SAMESITE=None needs COOKIE_SECURE=true (HTTPS)")
+    config["COOKIE_SAMESITE"] = config["JWT_COOKIE_SAMESITE"] = samesite
+    # The session cookie holds the OAuth state; the provider's redirect back is a
+    # cross-site navigation, which carries Lax cookies but not Strict ones
+    config["SESSION_COOKIE_SAMESITE"] = "None" if samesite == "None" else "Lax"
+
+
 def create_app(config_class=Config, random_keys_if_missing=False):
     """random_keys_if_missing is for tests only (see check_signing_keys)."""
     app = Flask(__name__)
     app.config.from_object(config_class)
     check_signing_keys(app.config, random_keys_if_missing)
+    check_cookie_settings(app.config)
 
     # Spans for /generate and LLM calls (F10); before the fork under --preload
     from src.tracing import init_tracing
