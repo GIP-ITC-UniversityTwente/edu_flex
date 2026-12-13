@@ -381,12 +381,13 @@
         </div>
 
         @if (selectedError()) {
-        <div role="alert"
-          class="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">{{ selectedError() }}</div>
+        <div role="alert" class="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-sm text-red-400">{{
+          selectedError() }}</div>
         }
         @if (selectedNotice()) {
         <div role="status"
-          class="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300">{{ selectedNotice() }}</div>
+          class="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-300">{{
+          selectedNotice() }}</div>
         }
       </div>
       }
