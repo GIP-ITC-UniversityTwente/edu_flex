@@ -172,3 +172,20 @@ export const getTotalDuration =(learningPath: LearningPath): string | undefined 
   // Otherwise, return in hours
   return `${totalHours} hours`;
 };
+
+/**
+ * The path with each course marked finished or not (D38), in the fields the
+ * library draws progress from: `completed`, and `progress` 0 or 100 (its
+ * header averages `progress`). A copy: the stored path is not changed.
+ */
+export function withProgress(path: EduflexLearningPath, completed: readonly string[]): EduflexLearningPath {
+  const done = new Set(completed);
+  return {
+    ...path,
+    courses: path.courses.map((course) => ({
+      ...course,
+      completed: done.has(course.label),
+      progress: done.has(course.label) ? 100 : 0,
+    })),
+  };
+}

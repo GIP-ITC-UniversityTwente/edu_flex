@@ -32,6 +32,8 @@ export interface CareerRoute {
   current_skills?: string[];
   skills_covered?: string[];
   target_skills?: string[];
+  /** Titles of the courses the owner finished (D38). The backend sends it only to the path's owner. */
+  completed_courses?: string[];
 }
 
 /**

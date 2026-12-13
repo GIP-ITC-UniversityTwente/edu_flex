@@ -170,6 +170,11 @@ export class ApiService {
     );
   }
 
+  /** Replace the courses the owner finished on a saved path (D38). */
+  setPathProgress(pathId: string, completed: string[]): Observable<{ completed_courses: string[] }> {
+    return this.put<{ completed_courses: string[] }>(`/paths/${pathId}/progress`, { completed_courses: completed });
+  }
+
   deletePath(pathId: string): Observable<any> {
     return this.delete<any>(`/paths/${pathId}`);
   }
