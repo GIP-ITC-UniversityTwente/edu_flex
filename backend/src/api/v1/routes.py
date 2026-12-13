@@ -63,6 +63,36 @@ def _generate_input(data):
     return description, None
 
 
+FORM_TITLE_MAX_CHARS = 300
+FORM_DIFFICULTY_MAX_CHARS = 50
+
+
+def _form_helper_input(data, what):
+    """((title, description, difficulty), None) for a valid skill-helper body, else
+    (None, (error, status)) (F31). The title comes from `label`; title and description
+    must be non-empty strings, the description at most GENERATE_MAX_CHARS characters
+    like /generate (D27); difficulty is optional."""
+    if not isinstance(data, dict):
+        return None, ("Request body must be a JSON object", 400)
+    fields = {}
+    for key, name, limit in (("label", "title", FORM_TITLE_MAX_CHARS),
+                             ("description", "description", GENERATE_MAX_CHARS),
+                             ("difficulty", "difficulty", FORM_DIFFICULTY_MAX_CHARS)):
+        value = data.get(key)
+        if value is None:
+            fields[name] = None
+            continue
+        if not isinstance(value, str):
+            return None, (f"'{key}' must be a string", 400)
+        value = value.strip()
+        if len(value) > limit:
+            return None, (f"'{key}' is longer than {limit} characters", 413)
+        fields[name] = value or None
+    if not fields["title"] or not fields["description"]:
+        return None, (f"Missing 'description' and 'title' of the {what}", 400)
+    return (fields["title"], fields["description"], fields["difficulty"]), None
+
+
 @routes_bp.route('/generate', methods=['POST'])
 @limiter.limit("20 per minute")
 @jwt_required(optional=True)
@@ -170,13 +200,10 @@ def generate_trajectory():
 @limiter.limit("20 per minute")
 def generate_skills():
     """Generate list of skills for a given course descrption"""
-    data = request.get_json() or {}
-    description = data.get('description')
-    title = data.get('label')
-    difficulty = data.get('difficulty')
-
-    if not description or not title:
-        return jsonify({"error": "Missing 'description' and 'title' of the course"}), 400
+    fields, problem = _form_helper_input(request.get_json(silent=True), "course")
+    if problem:
+        return jsonify({"error": problem[0]}), problem[1]
+    title, description, difficulty = fields
 
     # Not stored: a form helper, not a conversation (D30)
     try:
@@ -199,12 +226,10 @@ def generate_skills():
 @limiter.limit("20 per minute")
 def profile_generate_skills():
     """Generate list of skills for a given profile descrption"""
-    data = request.get_json() or {}
-    description = data.get('description')
-    title = data.get('label')
-
-    if not description or not title:
-        return jsonify({"error": "Missing 'description' and 'title' of the profile"}), 400
+    fields, problem = _form_helper_input(request.get_json(silent=True), "profile")
+    if problem:
+        return jsonify({"error": problem[0]}), problem[1]
+    title, description, _ = fields
 
     # Not stored: a form helper, not a conversation (D30)
     try:

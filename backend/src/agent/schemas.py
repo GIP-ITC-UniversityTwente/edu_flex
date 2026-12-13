@@ -49,6 +49,44 @@ class ProfileOutput(_Lenient):
         return None
 
 
+# Skill suggestions for the course and profile forms (F31). The prompts ask for
+# 3-8 skills and 0-5 prerequisites; these caps only stop runaway or injected output.
+MAX_SUGGESTED_SKILLS = 20
+MAX_SKILL_CHARS = 100
+
+
+def _tidy_suggestions(items):
+    """Strip, drop empty and over-long items, drop case-insensitive repeats, cap the count."""
+    seen, kept = set(), []
+    for item in items:
+        item = item.strip()
+        if not item or len(item) > MAX_SKILL_CHARS or item.lower() in seen:
+            continue
+        seen.add(item.lower())
+        kept.append(item)
+    return kept[:MAX_SUGGESTED_SKILLS]
+
+
+class ProfileSkillSuggestion(_Lenient):
+    """Output of PROFILE_PROMPT_SKILLS: {"skills": [...]}; other keys are dropped."""
+    skills: list[StrictStr]
+
+    @field_validator("skills")
+    @classmethod
+    def _tidy_skills(cls, skills):
+        return _tidy_suggestions(skills)
+
+
+class CourseSkillSuggestion(ProfileSkillSuggestion):
+    """Output of COURSE_PROMPT_PREREQUISITE_SKILLS; prerequisite_skills may be missing."""
+    prerequisite_skills: list[StrictStr] = []
+
+    @field_validator("prerequisite_skills")
+    @classmethod
+    def _tidy_prerequisites(cls, skills):
+        return _tidy_suggestions(skills)
+
+
 def format_validation_error(err: ValidationError) -> str:
     """Short, model-readable summary: one 'path: message' per problem."""
     parts = []
@@ -63,6 +101,14 @@ def parse_profile(text):
 
     Returns (ProfileOutput, None) on success or (None, error message) on failure.
     """
+    return parse_reply(text, ProfileOutput)
+
+
+def parse_reply(text, schema):
+    """Parse a model reply as one JSON object and validate it against `schema`.
+
+    Returns (instance, None) on success or (None, error message) on failure.
+    """
     if not text or not text.strip():
         return None, "empty reply"
     try:
@@ -72,6 +118,6 @@ def parse_profile(text):
     if not isinstance(data, dict):
         return None, f"expected a JSON object, got {type(data).__name__}"
     try:
-        return ProfileOutput.model_validate(data), None
+        return schema.model_validate(data), None
     except ValidationError as e:
         return None, format_validation_error(e)
