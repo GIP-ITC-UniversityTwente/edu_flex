@@ -11,10 +11,18 @@ import { apiErrorMessage, emptyPathMessage, routeFromResponse, withProgress } fr
 import { PathNotesComponent } from '../../../components/path-notes/path-notes';
 import { PathSummaryComponent } from '../../../components/path-summary/path-summary';
 import { PathProgressComponent } from '../../../components/path-progress/path-progress';
+import { PathFeedbackComponent } from '../../../components/path-feedback/path-feedback';
 
 @Component({
   selector: 'app-learning-path-detail-page',
-  imports: [CommonModule, LearningPathComponent, PathNotesComponent, PathSummaryComponent, PathProgressComponent],
+  imports: [
+    CommonModule,
+    LearningPathComponent,
+    PathNotesComponent,
+    PathSummaryComponent,
+    PathProgressComponent,
+    PathFeedbackComponent,
+  ],
   templateUrl: './learning-path-detail.html',
   styleUrl: './learning-path-detail.scss',
 })
@@ -39,6 +47,8 @@ export class LearningPathDetailPage implements OnInit {
   selectedLearningPath = signal<EduflexLearningPath | null>(null);
   /** The saved route around the path: its titles name a rebuilt path too. */
   private readonly selectedRoute = signal<CareerRoute | null>(null);
+  /** The shown route's id (feedback keys paths without a trace id by it). */
+  readonly routeId = computed(() => this.selectedRoute()?.id ?? null);
 
   readonly rebuilding = signal(false);
   readonly rebuildMessage = signal<string | null>(null);

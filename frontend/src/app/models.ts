@@ -58,6 +58,8 @@ export interface EduflexLearningPath extends LearningPath {
   /** What a corrected path is rebuilt from (D37); paths saved before have neither. */
   learner_text?: string;
   level?: string | null;
+  /** The trace of the call that made the path; feedback refers to it (D39). Older paths have none. */
+  trace_id?: string | null;
 }
 
 export interface PlotRequest {
@@ -105,6 +107,25 @@ export interface PlotResponse {
    * carry it; for /generate replies the app adds the text it sent.
    */
   learner_text?: string;
+  /** The OpenTelemetry trace of this call, or null when tracing is off (D39). */
+  trace_id?: string | null;
+}
+
+/** Feedback on a generated path (D39): what the browser sends to POST /feedback. */
+export interface PathFeedbackRequest {
+  rating: 1 | -1;
+  reason: string | null;
+  trace_id: string | null;
+  course_titles: string[];
+  target_title: string;
+  learner_text: string | null;
+}
+
+/** What this browser remembers about feedback it gave on a path. */
+export interface PathFeedbackRecord {
+  id: string;
+  rating: 1 | -1;
+  reason: string | null;
 }
 
 /** The learner's corrections to a path (D37). Courses are named by title. */

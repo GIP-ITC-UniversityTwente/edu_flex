@@ -98,6 +98,11 @@ describe('getPathFromLLMResponse', () => {
     expect(path.courses[0].assumed_background).toEqual(['computer experience']);
   });
 
+  it('keeps the trace id, so feedback can refer to the path (D39)', () => {
+    expect(getPathFromLLMResponse(reply({ trace_id: 'a'.repeat(32) })).trace_id).toBe('a'.repeat(32));
+    expect(getPathFromLLMResponse(reply()).trace_id).toBeNull();
+  });
+
   it('keeps the skills the model read, so saved paths have them', () => {
     const path = getPathFromLLMResponse(reply({ current_skills: ['Python'] }));
     expect(path.current_skills).toEqual(['Python']);

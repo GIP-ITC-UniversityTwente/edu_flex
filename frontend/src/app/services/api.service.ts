@@ -15,7 +15,7 @@ import {
   ChatSessionDetail,
   ChatSessionSummary,
   EduflexLearningPath,
-  PathCorrections,
+  PathCorrections, PathFeedbackRequest,
   ProfileSkillSuggestionRequest,
   ProfileSkillSuggestionResponse,
 } from '../models';
@@ -173,6 +173,16 @@ export class ApiService {
   /** Replace the courses the owner finished on a saved path (D38). */
   setPathProgress(pathId: string, completed: string[]): Observable<{ completed_courses: string[] }> {
     return this.put<{ completed_courses: string[] }>(`/paths/${pathId}/progress`, { completed_courses: completed });
+  }
+
+  /** Thumbs up or down on a generated path (D39); answers the feedback id. */
+  sendFeedback(feedback: PathFeedbackRequest): Observable<{ id: string }> {
+    return this.post<{ id: string }>('/feedback', feedback);
+  }
+
+  /** Change feedback this browser gave earlier, by its id. */
+  updateFeedback(id: string, rating: 1 | -1, reason: string | null): Observable<{ id: string }> {
+    return this.put<{ id: string }>(`/feedback/${id}`, { rating, reason });
   }
 
   deletePath(pathId: string): Observable<any> {
