@@ -1,0 +1,267 @@
+<!-- HERO -->
+<section id="plot" class="relative overflow-hidden bg-[#161B22] px-6 pt-16 md:px-14 md:pt-24 text-[#EDEAE0]">
+  <svg class="absolute inset-0 h-full w-full opacity-50 pointer-events-none" viewBox="0 0 1400 500"
+    preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-50,420 C 200,380 350,460 600,410 S 1000,340 1450,400" stroke="#2A3240" stroke-width="1" fill="none" />
+    <path d="M-50,460 C 220,430 380,490 620,450 S 1020,390 1450,440" stroke="#2A3240" stroke-width="1" fill="none" />
+    <path d="M-50,60 C 250,20 420,90 680,40 S 1080,-10 1450,50" stroke="#2A3240" stroke-width="1" fill="none" />
+    <path d="M-50,110 C 260,80 430,140 700,100 S 1090,50 1450,100" stroke="#2A3240" stroke-width="1" fill="none" />
+  </svg>
+
+  <div class="relative z-10 mx-auto max-w-5xl text-center">
+    <span
+      class="mb-5 inline-flex items-center justify-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#E6C878]">
+      <span class="h-1.25 w-1.25 rounded-full bg-[#C9992F]"></span>
+      Career Path Planning
+    </span>
+
+    <h1 class="font-display mx-auto max-w-3xl text-4xl leading-[1.08] md:text-5xl">
+      Chart your career path from where you are to
+      <em class="italic text-[#E6C878]">where you're headed</em>
+    </h1>
+
+    <p class="mx-auto mt-5 max-w-xl text-base text-[#8992A3]">
+      Tell us your current occupation profile and the one you want next. We'll survey the skills gap and lay
+      out a guided trail of courses and milestones to close it.
+    </p>
+
+    <!-- PLOTTER CARD -->
+    <div
+      class="mx-auto mt-11 max-w-4xl rounded-md bg-[#F3EEE1] px-7 py-7 text-left shadow-[0_30px_60px_-20px_rgba(0,0,0,0.45)]">
+      <div class="grid grid-cols-1 items-end gap-3.5 md:grid-cols-[1fr_44px_1fr]">
+        <div>
+          <label for="sourceRole" class="mb-2 block font-mono text-[11px] uppercase tracking-widest text-[#8A8371]">
+            Starting from
+          </label>
+          <app-select-component [options]="skills()" [multiple]="true" [formControl]="sourceProfileControl"
+            [allowCreate]="true" placeholder="Select or type your current profile or skills"
+            searchPlaceholder="Filter by profile or skill" (optionCreated)="onProfileCreated($event)"
+            [createOptionFactory]="makeTag"></app-select-component>
+          <!--<input id="sourceRole" type="text" placeholder="e.g. Data Analyst" [value]="sourceRole()"
+            (input)="onSourceInput($any($event.target).value)"
+            class="w-full border-0 border-b-2 border-[#D8CFB7] bg-transparent px-0.5 pb-2.5 pt-1.5 text-[17px] text-[#241C08] outline-none focus:border-[#C9992F] transition-colors" />-->
+        </div>
+
+        <button type="button" aria-label="Swap starting and target roles"
+          class="mb-1.5 flex h-8 w-8 items-center justify-center justify-self-center rounded-full bg-[#161B22] text-[#E6C878] rotate-90 md:rotate-0">
+          <svg class="w-6 h-6 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+            viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M19 12H5m14 0-4 4m4-4-4-4" />
+          </svg>
+        </button>
+
+        <div>
+          <label for="targetRole" class="mb-2 block font-mono text-[11px] uppercase tracking-widest text-[#8A8371]">
+            Heading to
+          </label>
+          <app-select-component [options]="skills()" [multiple]="false" [formControl]="targetProfileControl"
+            [allowCreate]="true" placeholder="Select or type the target profile"
+            searchPlaceholder="Filter by profile or skill" (optionCreated)="onProfileCreated($event)"
+            [createOptionFactory]="makeTag"></app-select-component>
+          <!--<input id="targetRole" type="text" placeholder="e.g. Machine Learning Engineer" [value]="targetRole()"
+            (input)="onTargetInput($any($event.target).value)"
+            class="w-full border-0 border-b-2 border-[#D8CFB7] bg-transparent px-0.5 pb-2.5 pt-1.5 text-[17px] text-[#241C08] outline-none focus:border-[#C9992F] transition-colors" />-->
+        </div>
+      </div>
+
+      <div class="mt-5 md:flex items-center justify-between border-t border-[#E1D8C0] pt-4">
+        <span class="text-[13px] text-[#8A8371]">
+          @switch (generationState()) {
+          @case ('generating') { Exploring the courses… }
+          @case ('error') { Something went wrong. Try again. }
+          @default { Takes about 30 seconds to generate }
+          }
+        </span>
+
+        @if (currentUser$ | async; as user) {
+        <button type="button" (click)="savePath()" [disabled]="!canPlot() || isGenerating()"
+          class="flex items-center gap-2 rounded bg-[#161B22] px-6 py-3 text-[14.5px] font-semibold text-[#EDEAE0] disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed"
+          [class.generating-pulse]="isGenerating()">
+          @switch (generationState()) {
+          @case ('generating') { <span>Generating your path…</span> }
+          @case ('success') { <span>Generated - view path</span> }
+          @case ('error') { <span>Retry</span> }
+          @default { <span>Generate my path</span><span aria-hidden="true">→</span> }
+          }
+        </button>
+        } @else {
+        <button type="button" (click)="plotPath()" [disabled]="!canPlot() || isGenerating()"
+          class="flex items-center gap-2 rounded bg-[#161B22] px-6 py-3 text-[14.5px] font-semibold text-[#EDEAE0] disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed"
+          [class.generating-pulse]="isGenerating()">
+          @switch (generationState()) {
+          @case ('generating') { <span>Generating your path…</span> }
+          @case ('success') { <span>Generated - view path</span> }
+          @case ('error') { <span>Retry</span> }
+          @default { <span>Generate my path</span><span aria-hidden="true">→</span> }
+          }
+        </button>
+        }
+      </div>
+    </div>
+
+    <!-- HERO TRAIL ILLUSTRATION -->
+    <div class="relative z-10 mx-auto mt-14 max-w-4xl">
+      <div
+        class="flex justify-between px-1.5 pb-2.5 font-mono text-[11.5px] uppercase tracking-[0.08em] text-[#8992A3]">
+        <span>Basecamp · {{ sourceRole() || 'Source role' }}</span>
+        <span>Summit · {{ targetRole() || 'Target role' }}</span>
+      </div>
+
+      <svg viewBox="0 0 980 190" class="block w-full" role="img"
+        aria-label="Illustrated trail from source role to target role with skill waypoints">
+        <path [attr.d]="trailPath()" fill="none" stroke="#C9992F" stroke-width="2.5" stroke-dasharray="1 10"
+          stroke-linecap="round" class="trail-line" />
+        <path [attr.d]="trailPath()" fill="none" stroke="#4A4030" stroke-width="1" opacity="0.5" />
+
+        <!-- basecamp -->
+        <circle [attr.cx]="basecamp().x" [attr.cy]="basecamp().y" r="7" fill="#161B22" stroke="#E6C878"
+          stroke-width="2" />
+        <text [attr.x]="basecamp().x" [attr.y]="basecamp().y + 28" text-anchor="middle" font-family="IBM Plex Mono"
+          font-size="10.5" fill="#8992A3">START</text>
+
+        <!-- waypoints, positioned dynamically along the trail curve -->
+        @for (wp of waypointPositions(); track wp.order) {
+        <circle [attr.cx]="wp.x" [attr.cy]="wp.y" r="5" fill="#2F6E66" />
+        <text [attr.x]="wp.x" [attr.y]="wp.y - 15" text-anchor="middle" font-family="IBM Plex Mono" font-size="10"
+          fill="#8992A3">{{ wp.skill }}</text>
+        }
+
+        <!-- summit -->
+        <line [attr.x1]="summit().x" [attr.y1]="summit().y" [attr.x2]="summit().x" [attr.y2]="summit().y - 26"
+          stroke="#E6C878" stroke-width="2" />
+        <path
+          [attr.d]="'M' + summit().x + ',' + (summit().y - 26) + ' L' + (summit().x + 24) + ',' + (summit().y - 18) + ' L' + summit().x + ',' + (summit().y - 10) + ' Z'"
+          fill="#E6C878" />
+        <text [attr.x]="summit().x" [attr.y]="summit().y + 28" text-anchor="middle" font-family="IBM Plex Mono"
+          font-size="10.5" fill="#8992A3">SUMMIT</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- STAT STRIP -->
+  <div
+    class="relative z-10 mt-16 flex flex-wrap justify-center gap-10 border-t border-white/10 bg-[#1F2630] px-6 py-6 md:gap-16 md:px-14">
+    <div class="text-center cursor-pointer" routerLink="/learning-paths">
+      <div class="font-display text-2xl text-[#E6C878]">{{career_routes().length}}+</div>
+      <div class="mt-0.5 text-xs text-[#8992A3]">routes plotted</div>
+    </div>
+    <div class="text-center hidden">
+      <div class="font-display text-2xl text-[#E6C878]">96%</div>
+      <div class="mt-0.5 text-xs text-[#8992A3]">completed first milestone</div>
+    </div>
+    <a class="text-center cursor-pointer" href="https://eo4geo-opt.web.app/" target="_blank">
+      <div class="font-display text-2xl text-[#E6C878]">{{profiles().length}}+</div>
+      <div class="mt-0.5 text-xs text-[#8992A3]">occupation profiles</div>
+    </a>
+    <div class="text-center cursor-pointer">
+      <div class="font-display text-2xl text-[#E6C878]">{{courses().length}}+</div>
+      <div class="mt-0.5 text-xs text-[#8992A3]">Courses</div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE ROUTES -->
+<section id="routes" class="mx-auto max-w-6xl px-6 py-20 md:px-14 md:py-24">
+  <div class="mb-11 flex flex-wrap items-end justify-between gap-6">
+    <h2 class="font-display max-w-lg text-3xl">Featured Career Paths</h2>
+    <p class="max-w-sm text-sm text-[#6B6455]">
+      <!-- Real transitions, mapped and walked by people before you. Use one as-is or as a starting
+      elevation for your own. -->
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+    @for (route of featuredRoutes(); track route.id) {
+    <article
+      class="rounded-md border border-[#E4DCC5] bg-[#FFFEFA] p-6 transition-transform hover:-translate-y-1 hover:shadow-[0_18px_34px_-18px_rgba(40,30,10,0.25)] group relative">
+      <span class="hidden mb-4 rounded text-[10.5px] font-mono uppercase tracking-[0.08em] px-2.5 py-1"
+        [ngClass]="difficultyClass[route.difficulty]">
+        {{ difficultyLabel[route.difficulty] }}
+      </span>
+
+      <h3 class="text-[19px]">{{ route.sourceTitle }} → {{ route.targetTitle }}</h3>
+      <p class="mb-4 mt-1 text-[13.5px] text-[#8A8371]">
+        {{ route.milestoneCount }} courses
+      </p>
+
+      @if (route.learningPath) {
+      <p class="my-1.5 line-clamp-3 text-sm text-slate-500">{{ route.learningPath.description }}</p>
+      }
+
+      <div class="flex justify-between border-t border-[#EEE7D5] pt-3.5 font-mono text-xs text-[#6B6455]">
+        <span><b class="font-medium text-[#2A2620]">{{ route.durationHours }} hrs</b> length</span>
+        <span><b class="font-medium text-[#2A2620]">{{ route.hoursPerWeek }} hrs</b>/wk</span>
+      </div>
+      <div class="flex justify-center">
+        <a type="button" routerLink="/learning-paths/{{route.id}}"
+          class="mt-5 w-40 text-center rounded bg-[#161B22] px-4 py-2.5 text-[14px] font-semibold text-[#EDEAE0] cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          View
+        </a>
+      </div>
+
+    </article>
+    }
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="bg-[#161B22] px-6 py-24 text-[#EDEAE0] md:px-14">
+  <div class="mx-auto max-w-6xl">
+    <div class="mb-8 flex flex-wrap items-end justify-between gap-6">
+      <h2 class="font-display max-w-lg text-3xl text-[#EDEAE0]">How it works</h2>
+      <p class="max-w-sm text-sm text-[#8992A3]">
+        Three passes, same as any route planner: know your starting point, read the terrain, mark the trail.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-8 border-t border-white/10 pt-8 md:grid-cols-3 md:gap-0">
+      <div class="pr-7 md:border-r md:border-white/10">
+        <span class="mb-4 block font-mono text-[13px] text-[#C9992F]">01 — BASECAMP</span>
+        <h3 class="mb-2.5 text-xl font-medium text-[#EDEAE0]">Set your coordinates</h3>
+        <p class="max-w-xs text-sm text-[#8992A3]">
+          Enter your current role, or choose from existing occupational profiles. We read your existing skills as your
+          starting elevation.
+        </p>
+      </div>
+      <div class="pr-7 md:border-r md:border-white/10">
+        <span class="mb-4 block font-mono text-[13px] text-[#C9992F]">02 — SURVEY</span>
+        <h3 class="mb-2.5 text-xl font-medium text-[#EDEAE0]">We scan the terrain</h3>
+        <p class="max-w-xs text-sm text-[#8992A3]">
+          Your target profile is broken into its real skill and competency map, then compared against where you stand.
+          This is done with the help of our LLM-powered engine, which maps the relationships between your profile
+          and courses across several organizations.
+        </p>
+      </div>
+      <div class="pr-7">
+        <span class="mb-4 block font-mono text-[13px] text-[#C9992F]">03 — TRAILHEAD</span>
+        <h3 class="mb-2.5 text-xl font-medium text-[#EDEAE0]">Follow marked waypoints</h3>
+        <p class="max-w-xs text-sm text-[#8992A3]">
+          Get an ordered trail of courses, and knowledge, paced to the hours you can give each week.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="border-y border-[#E1D8C0] bg-[#EAE3D2] px-6 py-20 text-center md:px-14">
+  <h2 class="font-display mx-auto max-w-2xl text-[34px]">Ready to start your next career journey?</h2>
+  <p class="mx-auto mt-4 max-w-md text-[15px] text-[#6B6455]">
+    Thirty seconds is all it takes to see the whole path.
+  </p>
+  <div class="flex justify-center">
+    <a type="button" href="#plot"
+      class="mt-7 rounded bg-[#161B22] px-8 py-3.5 text-[15px] font-semibold text-[#EDEAE0] cursor-pointer">
+      Plot my path →
+    </a>
+  </div>
+
+</section>
+
+<app-right-drawer-component [title]="'Build Your Learning Path'"
+  [description]="'Map the skills gap between where you are and where you want to be - then generate a concrete, step-by-step journey.'"
+  [isOpen]="drawerOpen()" width="620px" (closed)="closeDrawer()">
+  <app-create-learning-path-component (addLearningPathEvent)="onCreateLearningPath($event)" [modes]="modes"
+    [profiles]="profiles()" />
+</app-right-drawer-component>

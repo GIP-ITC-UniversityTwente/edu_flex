@@ -1,0 +1,150 @@
+/* ─── Shell ──────────────────────────────────────────────────────────────── */
+.lpc-shell {
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ─── Heading font ───────────────────────────────────────────────────────── */
+.lpc-heading {
+  font-family: 'Syne', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* ─── Mode buttons ───────────────────────────────────────────────────────── */
+.lpc-mode-btn {
+  background-color: #111827;
+  border-color: rgba(51, 65, 85, 0.6);
+  color: #94a3b8;
+}
+
+.lpc-mode-btn:hover {
+  border-color: rgba(71, 85, 105, 0.8);
+  color: #e2e8f0;
+}
+
+.lpc-mode-btn .lpc-mode-icon {
+  background-color: rgba(30, 41, 59, 0.8);
+  color: #64748b;
+}
+
+.lpc-mode-active {
+  border-color: rgba(251, 191, 36, 0.4) !important;
+  background-color: rgba(251, 191, 36, 0.05) !important;
+  color: #fbbf24 !important;
+}
+
+.lpc-mode-active .lpc-mode-icon {
+  background-color: rgba(251, 191, 36, 0.15) !important;
+  color: #fbbf24 !important;
+}
+
+/* ─── Main panel ─────────────────────────────────────────────────────────── */
+.lpc-panel {
+  background-color: #111827;
+}
+
+/* ─── Drop zone ──────────────────────────────────────────────────────────── */
+.lpc-dropzone {
+  border-color: rgba(51, 65, 85, 0.7);
+  background-color: rgba(15, 23, 42, 0.4);
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.lpc-dropzone:hover {
+  border-color: rgba(251, 191, 36, 0.4);
+  background-color: rgba(251, 191, 36, 0.03);
+}
+
+.lpc-dropzone-active {
+  border-color: rgba(251, 191, 36, 0.6) !important;
+  background-color: rgba(251, 191, 36, 0.05) !important;
+}
+
+.lpc-upload-icon {
+  background-color: rgba(30, 41, 59, 0.8);
+  color: #64748b;
+  transition: all 0.2s;
+}
+
+.lpc-dropzone:hover .lpc-upload-icon,
+.lpc-dropzone-active .lpc-upload-icon {
+  background-color: rgba(251, 191, 36, 0.15);
+  color: #fbbf24;
+}
+
+/* ─── Textareas ──────────────────────────────────────────────────────────── */
+.lpc-textarea {
+  background-color: #0f172a;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  color: #e2e8f0;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.lpc-textarea:focus {
+  border-color: rgba(251, 191, 36, 0.4);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.06);
+}
+
+/* ─── Search input ───────────────────────────────────────────────────────── */
+.lpc-search {
+  background-color: #0f172a;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  color: #e2e8f0;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.lpc-search:focus {
+  border-color: rgba(251, 191, 36, 0.4);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.06);
+}
+
+/* ─── Generate button ────────────────────────────────────────────────────── */
+.lpc-generate-btn {
+  background-color: #C9992F;
+  color: #241C08;
+  font-family: 'Syne', sans-serif;
+  cursor: pointer;
+}
+
+.lpc-generate-btn:hover:not(:disabled) {
+  background-color: #f59e0b;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(251, 191, 36, 0.3);
+}
+
+.lpc-generate-btn:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* ─── Profile cards ──────────────────────────────────────────────────────── */
+.lpc-profile-card {
+  background-color: #0f172a;
+  border-color: rgba(51, 65, 85, 0.5);
+  color: #94a3b8;
+}
+
+.lpc-profile-card:hover {
+  border-color: rgba(71, 85, 105, 0.8);
+  background-color: #131d2e;
+}
+
+.lpc-profile-source {
+  border-color: rgba(148, 163, 184, 0.5) !important;
+  background-color: rgba(148, 163, 184, 0.05) !important;
+}
+
+.lpc-profile-target {
+  border-color: rgba(251, 191, 36, 0.5) !important;
+  background-color: rgba(251, 191, 36, 0.05) !important;
+}
+
+/* ─── Result panel ───────────────────────────────────────────────────────── */
+.lpc-result-panel {
+  background-color: #111827;
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+

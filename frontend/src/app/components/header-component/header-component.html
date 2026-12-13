@@ -1,0 +1,125 @@
+<nav
+  class="sticky top-0 z-50 flex items-center justify-between px-6 py-5 md:px-14 bg-[#161B22] border-b border-white/10">
+  <div class="flex items-center gap-3 cursor-pointer" routerLink="/" (click)="closeUserMenu()">
+    <svg class="w-6 h-6 shrink-0" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+      <circle cx="13" cy="13" r="11.5" stroke="#C9992F" stroke-width="1.4" />
+      <path d="M13 5.5L15.4 11.2L21 13L15.4 14.8L13 20.5L10.6 14.8L5 13L10.6 11.2L13 5.5Z" fill="#C9992F" />
+    </svg>
+    <span class="font-display text-lg text-[#EDEAE0]">EDUFLEX</span>
+    <div
+      class="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400 text-xs font-semibold">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+      Lifelong Learning
+    </div>
+  </div>
+
+  <div class="hidden md:flex items-center gap-9">
+    <a routerLink="/learning-paths" (click)="closeUserMenu()"
+      routerLinkActive="bg-slate-700 md:text-amber-500 md:border-amber-500 py-1.5 px-3 rounded"
+      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
+      Learning Paths</a>
+    <a (click)="closeUserMenu()" routerLink="/courses"
+      routerLinkActive="bg-slate-700 md:text-amber-500 md:border-amber-500 py-1.5 px-3 rounded"
+      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
+      Courses</a>
+    <a (click)="closeUserMenu()" routerLink="/profiles"
+      routerLinkActive="bg-slate-700 md:text-amber-500 md:border-amber-500 py-1.5 px-3 rounded"
+      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
+      Occupational Profiles</a>
+
+    <a href="#how" (click)="closeUserMenu()"
+      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">How it works</a>
+  </div>
+  <div class="flex justify-end-safe gap-3">
+    <a href="#plot" (click)="closeUserMenu()"
+      class="rounded-[3px] bg-[#C9992F] px-2.5 py-1.5 text-sm font-semibold text-[#241C08]">
+      Navigate Your Career
+    </a>
+    @if (currentUser$ | async; as user) {
+    <div class="relative hidden md:block" #userMenu>
+      <button (click)="toggleUserMenu(); $event.stopPropagation()" class="flex items-center gap-2 px-3 py-2 rounded-sm
+                         border border-slate-200 dark:border-slate-700
+                         bg-slate-100      dark:bg-slate-800/60
+                         text-slate-600    dark:text-slate-300
+                         hover:border-cyan-400/60
+                         hover:text-slate-900 dark:hover:text-white
+                         transition-all duration-200 group" [attr.aria-expanded]="showUserMenu" aria-haspopup="true">
+
+        <!-- Avatar ring -->
+        <div class="relative w-6 h-6 shrink-0">
+          <div
+            class="w-6 h-6 rounded-full flex items-center justify-center text-2xs font-bold bg-[#C9992F]/20 border border-[#C9992F]/50 text-[#C9992F]">
+            {{getUserInitials(user.name)}}
+          </div>
+          <!-- Online dot -->
+          <span
+            class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 border-2 border-slate-100 dark:border-slate-800"></span>
+        </div>
+
+        <span class="hidden sm:block text-xs tracking-widest uppercase font-medium">Account</span>
+
+        <!-- Chevron — rotates when open -->
+        <svg class="w-3 h-3 shrink-0 transition-transform duration-200" [class.rotate-180]="showUserMenu" fill="none"
+          viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <!-- Dropdown Menu -->
+      @if (showUserMenu) {
+      <div class="absolute right-0 top-full mt-2 w-64 rounded-sm overflow-hidden border border-slate-700/80
+                        bg-slate-900
+                        shadow-xl shadow-slate-950/80
+                        z-50" style="animation: dropIn 0.15s ease-out both" role="menu">
+        <div class="px-4 py-3
+                          border-b border-slate-800
+                          bg-slate-800/40">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0
+                              bg-cyan-500/20 border border-cyan-400/50
+                              text-cyan-400">
+              {{getUserInitials(user.name)}}
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs font-bold tracking-wider uppercase truncate
+                                text-slate-100">{{ user.name }}</div>
+              <div class="text-2xs truncate text-slate-500">
+                {{ user.email }}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="py-1" role="none">
+
+          <button (click)="logout()"
+            class="w-full flex items-center gap-3 px-4 py-2.5 text-xs tracking-wider uppercase text-left
+                text-slate-300  hover:bg-slate-800/60  hover:text-[#C9992F] transition-colors duration-150 group cursor-pointer">
+            <div
+              class="w-7 h-7 shrink-0 flex items-center justify-center rounded-sm bg-slate-800 group-hover:bg-cyan-500/10 border border-slate-700 group-hover:border-cyan-500/40 transition-colors duration-150">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+              </svg>
+            </div>
+            <div class="flex-1 text-left">
+              <div class="font-bold">Logout</div>
+              <div class="text-2xs normal-case tracking-normal mt-0.5 text-slate-500 group-hover:text-[#C9992F]/60">
+                Close this session
+              </div>
+            </div>
+          </button>
+        </div>
+
+      </div>
+      }
+    </div>
+
+    }
+    @else{
+    <a routerLink="/login" routerLinkActive="bg-slate-700 md:text-amber-500 md:border-amber-500"
+      class="flex justify-center items-center text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors px-3 py-1.5 rounded-[3px] border-2 border-[#8992A3]">
+      Sign In
+    </a>
+
+    }
+  </div>
+</nav>

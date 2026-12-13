@@ -1,0 +1,64 @@
+@if (state().open && state().options; as opts) {
+<!-- Backdrop -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true"
+  [attr.aria-labelledby]="'dialog-title'" [attr.aria-describedby]="'dialog-message'">
+  <!-- Scrim -->
+  <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px] transition-opacity duration-300" (click)="cancel()">
+  </div>
+
+  <!-- Panel -->
+  <div
+    class="relative w-full max-w-md rounded-2xl shadow-2xl ring-1  transition-all duration-300 bg-zinc-900 ring-white/10">
+    <!-- Top accent bar -->
+    <div class="h-1 w-full rounded-t-2xl" [ngClass]="accentClass(opts.variant)"></div>
+
+    <div class="px-6 pb-6 pt-5">
+      <!-- Icon + Title -->
+      <div class="flex items-start gap-4">
+        <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+          [ngClass]="iconBgClass(opts.variant)">
+          <svg class="h-5 w-5" [ngClass]="iconColorClass(opts.variant)" fill="none" viewBox="0 0 24 24" stroke-width="2"
+            stroke="currentColor">
+            @switch (opts.variant) {
+            @case ('danger') {
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+            }
+            @case ('warning') {
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 9v3.75m9.303 3.376c.866 1.5-.217 3.374-1.948 3.374H4.645c-1.73 0-2.813-1.874-1.948-3.374l7.352-12.748c.866-1.5 3.032-1.5 3.898 0l7.351 12.748ZM12 15.75h.007v.008H12v-.008Z" />
+            }
+            @default {
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+            }
+            }
+          </svg>
+        </div>
+
+        <div class="flex-1 min-w-0">
+          <h2 id="dialog-title" class="text-base font-semibold leading-6 text-zinc-900 dark:text-zinc-50">
+            {{ opts.title ?? defaultTitle(opts.variant) }}
+          </h2>
+          <p id="dialog-message" class="mt-1.5 text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+            {{ opts.message }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button type="button" (click)="cancel()"
+          class="rounded-lg px-4 py-2 text-sm font-medium  ring-1 ring-inset  transition-colors  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400 text-zinc-300 ring-zinc-600 hover:bg-zinc-800 cursor-pointer">
+          {{ opts.cancelLabel ?? 'Cancel' }}
+        </button>
+
+        <button type="button" (click)="confirm()" [ngClass]="confirmButtonClass(opts.variant)"
+          class="rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 cursor-pointer">
+          {{ opts.confirmLabel ?? 'Confirm' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+}

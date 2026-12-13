@@ -1,0 +1,38 @@
+<div class="bg-[#0f172a] px-6 py-6 min-h-screen md:px-14 border-b border-[#2A3240]">
+
+  <div class="flex-1 overflow-y-auto">
+    <ng-container *ngIf="profile() as selectedProfile">
+      <div class="mt-2 p-2">
+        <article
+          class="group flex flex-col rounded-lg border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+
+
+          <h2 class="text-base font-semibold leading-snug text-[#12181B]">{{ selectedProfile.title }}</h2>
+
+          @if (selectedProfile.description) {
+          <p class="mt-1.5 text-slate-500 text-sm">{{ selectedProfile.description }}</p>
+          }
+
+          @if (selectedProfile.category) {
+          <h3 class="font-semibold text-sm text-slate-600 mt-2">
+            Category
+          </h3>
+          <p class="text-sm leading-relaxed line-clamp-3" style="color: var(--lp-text-secondary)">{{
+            selectedProfile.category
+            }}
+          </p>
+          }
+
+          @if (selectedProfile.skills?.length) {
+          <div class="mt-4 gap-1.5">
+            @for (skill of selectedProfile.skills!; track skill; let i = $index) {
+            <p class="rounded text-sm bg-[#1E3A5F]/5 px-2 py-1 mb-1 text-[#1E3A5F]">{{i + 1}}. {{ skill }}</p>
+            }
+          </div>
+          }
+
+        </article>
+      </div>
+    </ng-container>
+  </div>
+</div>

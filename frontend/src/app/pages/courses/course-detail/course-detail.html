@@ -1,0 +1,19 @@
+<div class="bg-[#0f172a] px-6 py-6 min-h-screen text-[#EDEAE0] md:px-14 border-b border-[#2A3240]">
+  <svg class="absolute inset-0 h-full w-full opacity-50 pointer-events-none" viewBox="0 0 1400 500"
+    preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-50,420 C 200,380 350,460 600,410 S 1000,340 1450,400" stroke="#2A3240" stroke-width="1" fill="none" />
+    <path d="M-50,460 C 220,430 380,490 620,450 S 1020,390 1450,440" stroke="#2A3240" stroke-width="1" fill="none" />
+    <path d="M-50,60 C 250,20 420,90 680,40 S 1080,-10 1450,50" stroke="#2A3240" stroke-width="1" fill="none" />
+    <path d="M-50,110 C 260,80 430,140 700,100 S 1090,50 1450,100" stroke="#2A3240" stroke-width="1" fill="none" />
+  </svg>
+  <div class="flex-1 overflow-y-auto">
+    <ng-container *ngIf="course() as selectedCourse">
+      <div class="mt-2 p-2">
+        <lp-course-detail-panel [course]="selectedCourse" [isClosable]="false"></lp-course-detail-panel>
+      </div>
+    </ng-container>
+    @if(!course()) {
+    <p class="text-slate-100">Course Not found!</p>
+    }
+  </div>
+</div>

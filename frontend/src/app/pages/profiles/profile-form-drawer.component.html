@@ -1,0 +1,266 @@
+@if (open()) {
+<div class="fixed inset-0 z-40 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]" (click)="close()"></div>
+
+  <aside class="relative z-50 flex h-full w-full max-w-md flex-col bg-white shadow-xl">
+    <header class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
+          {{ isEditMode() ? 'Editing' : 'New entry' }}
+        </p>
+        <h2 id="drawer-title" class="text-lg font-semibold text-[#12181B]">
+          {{ isEditMode() ? 'Edit profile' : 'Add a profile' }}
+        </h2>
+      </div>
+      <button type="button" (click)="close()" aria-label="Close"
+        class="rounded-md p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </header>
+    @if(!isEditMode()) {
+    <div class="flex justify-start bg-slate-700 p-0">
+      <button type="button" (click)="setSourceMode('form')" [class]="sourceModeClasses('form')"
+        [disabled]="isGenerating()" class="px-2.5 py-3 font-medium transition disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+        Form
+      </button>
+      <button type="button" (click)="setSourceMode('file')" [class]="sourceModeClasses('file')"
+        [disabled]="isGenerating()" class="px-2.5 py-3 font-medium transition disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+        Upload from File
+      </button>
+    </div>
+    }
+    @if(sourceMode() == "form") {
+    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-1 flex-col overflow-y-auto">
+      <div class="flex-1 space-y-5 px-6 py-5">
+        <div>
+          <label for="title" class="block font-semibold text-sm text-slate-700">
+            Title <span class="text-rose-500">*</span>
+          </label>
+          <input id="title" type="text" formControlName="title" placeholder="e.g. Data Scientist"
+            class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]" />
+          @if (title.invalid && title.touched) {
+          <p class="mt-1 text-xs text-rose-500">Give the profile a title (at least 2 characters).</p>
+          }
+        </div>
+
+        <div>
+          <label for="description" class="block text-sm font-semibold text-slate-700">Description <span
+              class="text-rose-500">*</span></label>
+          <textarea id="description" rows="7" formControlName="description"
+            placeholder="What is the description of this profile?"
+            class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]"></textarea>
+          @if (description.invalid && description.touched) {
+          <p class="mt-1 text-xs text-rose-500">Give the profile description (at least 20 characters).</p>
+          }
+        </div>
+
+        <label for="is_public"
+          class="flex cursor-pointer items-start gap-3 rounded-md border border-slate-200 px-3 py-2.5 transition hover:bg-slate-50">
+          <input id="is_public" type="checkbox" formControlName="is_public"
+            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F] focus:ring-offset-0" />
+          <span>
+            <span class="block text-sm font-semibold text-slate-700">Public profile</span>
+            <span class="block text-xs text-slate-400">Visible to everyone. Uncheck to hide from the
+              public.</span>
+          </span>
+        </label>
+
+
+        <div class="space-y-3 border-t border-slate-100 pt-4">
+          <div class="flex items-center justify-between">
+            <label for="skills" class="block text-sm font-semibold text-slate-700">Skills <span
+                class="text-rose-500">*</span></label>
+            <div class="inline-flex rounded-md border border-slate-200 p-0.5 text-xs" role="group">
+              <button type="button" (click)="setSkillsMode('manual')" [class]="skillsModeClasses('manual')"
+                [disabled]="isGenerating()" class="rounded px-2.5 py-1 font-medium transition disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+                Manual
+              </button>
+              <button type="button" (click)="setSkillsMode('ai')" [class]="skillsModeClasses('ai')"
+                [disabled]="isGenerating()" class="rounded px-2.5 py-1 font-medium transition disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+                Generate with AI
+              </button>
+            </div>
+          </div>
+
+          @if (skillsMode() === 'ai') {
+          <div class="rounded-md border border-dashed border-[#1E3A5F]/30 bg-[#1E3A5F]/5 p-3">
+            <p class="text-xs text-slate-500">
+              Suggests skills and prerequisites from the title and description above. You can still edit the
+              results before saving.
+            </p>
+            <button type="button" (click)="generateSuggestions()" [disabled]="isGenerating()"
+              class="mt-2 inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-xs font-medium text-[#1E3A5F] shadow-sm ring-1 ring-inset ring-[#1E3A5F]/30 transition hover:bg-[#1E3A5F]/10 disabled:cursor-not-allowed disabled:opacity-60">
+              @if (isGenerating()) {
+              <svg class="h-3.5 w-3.5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4Z"></path>
+              </svg>
+              Generating…
+              } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z" />
+              </svg>
+              Generate suggestions
+              }
+            </button>
+            @if (generationError()) {
+            <p class="mt-2 text-xs text-rose-500">{{ generationError() }}</p>
+            }
+          </div>
+          }
+          @if (!isGenerating()) {
+          <div>
+
+            <textarea id="skills" rows="5" formControlName="skills"
+              placeholder="Comma-separated, e.g. PostGIS, SQL, Spatial indexing"
+              class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]"></textarea>
+            @if (skills.invalid && skills.touched) {
+            <p class="mt-1 text-xs text-rose-500">Skills relevant to the profile is required (at least 1 skill).</p>
+            }
+          </div>
+          }
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-3 border-t border-slate-200 px-6 py-4">
+        <button type="button" (click)="close()" [disabled]="isGenerating()" class="rounded-md px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+          Cancel
+        </button>
+        <button type="submit" [disabled]="isGenerating() || form.invalid" class="rounded-md bg-[#1E3A5F] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#16304d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] focus-visible:ring-offset-2 disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+          {{ isEditMode() ? 'Save changes' : 'Save profile' }}
+        </button>
+      </footer>
+    </form>
+    }@else{
+    <div class="flex flex-1 flex-col overflow-y-auto">
+      <div class="flex-1 space-y-5 px-6">
+        <h2 class="text-lg font-semibold text-white mb-1">Import Learning Path</h2>
+        <p class="text-slate-800 text-sm mb-6">Upload a JSON file that follows the learning path schema.</p>
+
+        @if (!uploadedFile()) {
+        <!-- Drop zone -->
+        <div (dragover)="onDragOver($event)" (dragleave)="onDragLeave()" (drop)="onDrop($event)"
+          [class.lpc-dropzone-active]="isDragOver()"
+          class="lpc-dropzone relative flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-12 transition-all duration-200 cursor-pointer"
+          (click)="fileInput.click()">
+          <div class="lpc-upload-icon w-14 h-14 rounded-full flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+          </div>
+          <div class="text-center">
+            <p class="text-slate-700 font-medium">Drop your JSON file here</p>
+            <p class="text-slate-700 text-sm mt-1">or <span class="text-amber-400 underline cursor-pointer">browse to
+                upload</span></p>
+          </div>
+          <p class="text-xs text-slate-500">Accepts .json files only</p>
+          <input #fileInput type="file" accept=".json" class="hidden" (change)="onFileSelected($event)">
+        </div>
+
+        @if (uploadError()) {
+        <div
+          class="mt-4 flex items-start gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+          <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4m0 4h.01" />
+          </svg>
+          {{ uploadError() }}
+        </div>
+        }
+
+        <!-- JSON Schema hint -->
+        <details class="mt-6 group">
+          <summary
+            class="flex items-center gap-2 text-xs text-slate-800 cursor-pointer select-none hover:text-slate-300 transition-colors">
+            <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-90" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+            View expected JSON schema
+          </summary>
+          <pre
+            class="mt-3 p-4 rounded-lg bg-slate-900 text-slate-300 text-xs overflow-x-auto leading-relaxed border border-slate-700/60">{{ '[' }}
+  {{'{'}}
+    "id": "string",
+    "title": "string",
+    "description": "string",
+    "is_public": "string"
+  {{ '}' }}
+{{']'}}</pre>
+        </details>
+        } @else {
+        <!-- File uploaded successfully -->
+        <div class="flex items-center justify-between p-4 rounded-xl  border mb-4"
+          [style.background]="uploadWarnings().length > 0 ? 'var(--color-slate-100)' : 'color-mix(in oklab, var(--color-slate-500))'"
+          [style.border-color]="uploadWarnings().length > 0 ? 'var(--color-slate-300)' : 'color-mix(in oklab, var(--color-slate-500))'">
+          <div class="flex items-center gap-3">
+            @if(uploadWarnings().length > 0){
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center bg-orange-300 text-orange-800">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-orange-600 font-medium text-sm">{{ uploadedFile()?.name }}</p>
+              <p class="text-orange-800 text-xs">Invalid file</p>
+            </div>
+            }
+            @else {
+            <div class="w-9 h-9 rounded-lg flex items-center justify-center bg-emerald-500 text-emerald-800">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-emerald-800 font-medium text-sm">{{ uploadedFile()?.name }}</p>
+              <p class="text-emerald-800 text-xs">Checked Ok</p>
+            </div>
+            }
+          </div>
+          <button (click)="clearUpload()"
+            class="text-slate-400 hover:text-slate-900 transition-colors text-xs flex items-center gap-1 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Remove
+          </button>
+        </div>
+        @if (uploadWarnings().length > 0) {
+        <div class="alert alert-warning">
+          <p class="font-semibold text-sm text-orange-500">Validation Warnings</p>
+
+          @for (warning of uploadWarnings(); track warning; let i = $index) {
+          <p class="text-orange-400">{{ warning }}</p>
+          }
+        </div>
+        }
+        }
+      </div>
+      <footer class="flex items-center justify-end gap-3 border-t border-slate-200 px-6 py-4">
+        <button type="button" (click)="close()" [disabled]="isGenerating()" class="rounded-md px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+          Cancel
+        </button>
+        <button (click)="onUpload()" [disabled]="isGenerating() || !uploadedFile() || uploadWarnings().length > 0"
+          class="rounded-md bg-[#1E3A5F] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#16304d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] focus-visible:ring-offset-2 disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+          Save profile
+        </button>
+      </footer>
+    </div>
+    }
+  </aside>
+</div>
+}

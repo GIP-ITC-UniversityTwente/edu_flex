@@ -1,0 +1,99 @@
+<div class="relative w-full">
+  <!-- Trigger -->
+  <button type="button"
+    class="w-full min-h-11 flex items-center justify-between gap-2 bg-white border border-[#D8CFB7] rounded-lg px-2.5 py-1.5 text-left transition-shadow duration-150 focus:outline-none disabled:cursor-not-allowed"
+    [ngClass]="triggerClasses()" [disabled]="disabled()" (click)="toggleOpen()" [attr.aria-expanded]="isOpen()"
+    aria-haspopup="listbox">
+    <!-- Multi-select: show chips when there's more than one item worth showing -->
+    <ng-container *ngIf="multiple() && selected().length > 0; else plainLabel">
+      <div class="flex flex-wrap gap-1 flex-1 min-w-0">
+        <span
+          class="inline-flex items-center gap-1 bg-blue-50 text-[#241C08] rounded-md px-1.5 py-0.5 text-xs max-w-40 truncate"
+          *ngFor="let value of selected()">
+          {{ labelFor(value) }}
+          <span class="cursor-pointer text-sm leading-none opacity-70 hover:opacity-100"
+            (click)="removeChip(value, $event)" aria-label="Remove">&times;</span>
+        </span>
+      </div>
+    </ng-container>
+
+    <ng-template #plainLabel>
+      <span class="flex-1 truncate max-w-75" [class.text-gray-400]="!hasSelection()" title="{{triggerLabel()}}">{{
+        triggerLabel() }}</span>
+    </ng-template>
+
+    <span class="flex items-center gap-1.5 text-gray-400 shrink-0">
+      <span *ngIf="clearable() && hasSelection() && !disabled()"
+        class="text-base leading-none cursor-pointer rounded px-0.5 hover:bg-black/5 hover:text-gray-700"
+        (click)="clearAll($event)" aria-label="Clear selection">&times;</span>
+      <svg class="shrink-0 transition-transform duration-150" [class.rotate-180]="isOpen()" viewBox="0 0 20 20"
+        fill="none" width="16" height="16">
+        <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </span>
+  </button>
+
+  <!-- Dropdown panel -->
+  <div
+    class="absolute left-0 right-0 top-[calc(100%+6px)] z-50 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-lg shadow-gray-900/10"
+    *ngIf="isOpen()" role="listbox" [attr.aria-multiselectable]="multiple()">
+    <div class="flex items-center gap-1.5 border-b border-gray-200 px-2.5 py-2 text-gray-400" *ngIf="searchable()">
+      <svg class="shrink-0" viewBox="0 0 20 20" fill="none" width="14" height="14">
+        <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6" />
+        <path d="M14 14L17.5 17.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </svg>
+      <input type="text" data-select-search
+        class="flex-1 border-none outline-none bg-transparent text-sm text-gray-900 placeholder:text-gray-400"
+        [placeholder]="searchPlaceholder()" [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)"
+        (keydown)="onSearchKeydown($event)" autocomplete="off" />
+    </div>
+
+    <div class="overflow-y-auto p-1" [style.maxHeight.px]="panelMaxHeight()">
+      <div *ngFor="let option of filteredOptions(); let i = index; trackBy: trackByValue"
+        class="flex items-center gap-2 rounded-md px-2 py-1.5 cursor-pointer min-w-0"
+        [ngClass]="optionRowClasses(option, i)" [attr.data-highlighted]="i === highlightedIndex() ? 'true' : null"
+        role="option" [attr.aria-selected]="isSelected(option)" (mouseenter)="highlightedIndex.set(i)"
+        (click)="selectOption(option)">
+        <span *ngIf="multiple()">
+          <span class="w-4 h-4 rounded border flex items-center justify-center shrink-0 transition-colors"
+            [ngClass]="isSelected(option) ? 'bg-blue-600 border-blue-600' : 'border-gray-300'">
+            <svg *ngIf="isSelected(option)" viewBox="0 0 16 16" width="11" height="11" fill="none">
+              <path d="M3 8.5L6.2 11.5L13 4.5" stroke="white" stroke-width="1.8" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </span>
+        </span>
+
+        <span class="flex flex-col min-w-0 flex-1">
+          <span class="truncate">{{ option.label }}</span>
+          <span class="text-xs text-gray-400 truncate" *ngIf="option.description" title="{{option.description}}">{{
+            option.description }}</span>
+        </span>
+
+        <svg *ngIf="!multiple() && isSelected(option)" class="shrink-0 text-blue-600" viewBox="0 0 16 16" width="14"
+          height="14" fill="none">
+          <path d="M3 8.5L6.2 11.5L13 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="flex items-center gap-2 rounded-md px-2 py-1.5 cursor-pointer text-blue-600"
+        *ngIf="showCreateOption()" [class.bg-blue-50]="filteredOptions().length === highlightedIndex()"
+        [attr.data-highlighted]="filteredOptions().length === highlightedIndex() ? 'true' : null" role="option"
+        (mouseenter)="highlightedIndex.set(filteredOptions().length)" (click)="createAndSelectOption()">
+        <svg class="shrink-0" viewBox="0 0 16 16" width="14" height="14" fill="none">
+          <path d="M8 3V13M3 8H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+        </svg>
+        <span class="flex flex-col min-w-0 flex-1">
+          <span class="truncate">{{ createLabelText() }}</span>
+        </span>
+      </div>
+
+      <div class="px-2 py-3.5 text-center text-sm text-gray-400"
+        *ngIf="filteredOptions().length === 0 && !showCreateOption()">
+        {{ emptyText() }}
+      </div>
+    </div>
+  </div>
+</div>

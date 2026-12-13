@@ -1,0 +1,3790 @@
+[
+  {
+    "competences": [
+      {
+        "description": "Work confidently within a group with each doing their part in the service of the whole.",
+        "altLabels": [
+          "work in groups",
+          "working in teams",
+          "share information",
+          "work in squads",
+          "handle team dynamics",
+          "foster social networks",
+          "cooperate with colleagues",
+          "team-working",
+          "cooperate",
+          "collaborate on tasks"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+        "skillType": "skill/competence",
+        "reuseLevel": "transversal",
+        "preferredLabel": "work in teams"
+      },
+      {
+        "altLabels": [
+          "engage in dialogue with senior colleagues on problems or issues",
+          "communicate non-conformities to senior colleagues",
+          "give feedback to senior colleagues regarding problems or issues",
+          "communicate non-conformities",
+          "communicate issues to senior colleagues",
+          "speak to senior colleagues about problems or issues",
+          "communicate with senior colleagues",
+          "speak with senior colleagues"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/91be6910-bd67-4e1f-95b0-32513b399b24",
+        "description": "Communicate and give feedback to senior colleagues in the event of problems or non-conformities.",
+        "preferredLabel": "communicate problems to senior colleagues",
+        "skillType": "skill/competence",
+        "reuseLevel": "cross-sector"
+      },
+      {
+        "reuseLevel": "cross-sector",
+        "skillType": "skill/competence",
+        "preferredLabel": "communicate professionally with colleagues in other fields",
+        "description": "Communicate professionally and cooperate with members of the other professions in the health and social services sector.",
+        "uri": "http://data.europa.eu/esco/skill/574bf430-50a1-4734-9719-a823e7d80b10",
+        "altLabels": [
+          "communicate professionally with health and social care colleagues",
+          "professionally communicate with colleagues from other fields",
+          "cooperate professionally with colleagues in other fields"
+        ]
+      },
+      {
+        "skillType": "skill/competence",
+        "reuseLevel": "cross-sector",
+        "preferredLabel": "communicate with customers",
+        "description": "Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require.",
+        "altLabels": [
+          "talk with customers",
+          "communicate with clients",
+          "help customers",
+          "respond to customer requests",
+          "assist customers",
+          "interact with customers",
+          "respond to customers",
+          "provide customer service",
+          "interact with clients",
+          "engage with customers",
+          "supply customer service"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284",
+        "altLabels": [
+          "inform stakeholders of ideas and objectives",
+          "communicate to stakeholders",
+          "communicate with providers of business support services",
+          "communicating with stakeholders"
+        ],
+        "description": "Facilitate communication between organisations and interested third parties such as suppliers, distributors, shareholders and other stakeholders in order to inform them of the organisation and its objectives.",
+        "preferredLabel": "communicate with stakeholders",
+        "reuseLevel": "cross-sector",
+        "skillType": "skill/competence"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/7a8fb784-67fa-41e9-a75c-6b491d91f800",
+        "altLabels": [
+          "devise strategy",
+          "come up with strategy to solve problems",
+          "set goals",
+          "set targets",
+          "design strategy to solve problems",
+          "developing strategy to solve problems",
+          "identify goals",
+          "develop strategies to solve problems",
+          "develop strategy to solve problem",
+          "create implementation strategy",
+          "adapt implementation strategy",
+          "strategic thinking",
+          "create strategy to solve problems",
+          "devise action plan",
+          "develop objectives",
+          "develop problem solving strategy",
+          "identify tasks",
+          "decide priorities"
+        ],
+        "description": "Develop specific goals and plans to prioritise, organise, and accomplish work.",
+        "preferredLabel": "develop strategy to solve problems",
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a",
+        "altLabels": [],
+        "description": "Identify technical problems when operating devices and using digital environments, and solve them (from trouble-shooting to solving more complex problems).",
+        "preferredLabel": "solve technical problems",
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence"
+      },
+      {
+        "reuseLevel": "cross-sector",
+        "skillType": "skill/competence",
+        "preferredLabel": "solve ICT system problems",
+        "description": "Identify potential component malfunctions. Monitor, document and communicate about incidents. Deploy appropriate resources with minimal outage and deploy appropriate diagnostic tools.",
+        "uri": "http://data.europa.eu/esco/skill/9e06bac6-6b91-48ca-8b7d-c1f48cdecd7c",
+        "altLabels": ["diagnose system problems", "manage system problem", "troubleshoot system"]
+      }
+    ],
+    "createdAt": {
+      "seconds": 1585605600,
+      "nanoseconds": 483000000
+    },
+    "customCompetences": ["Communication skills"],
+    "customSkills": [],
+    "description": "Expert in the implementation of all the steps required by the INSPIRE Directive.",
+    "division": "",
+    "eqf": 6,
+    "fields": [
+      {
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "concatName": "Informatics (computer science) -> Information and Communication Technologies (ICTs)",
+        "code": "0613",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "parent": "Software and applications development and analysis",
+        "name": "Informatics (computer science)"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["GD12", "OI3b", "OI3", "DM2", "DM1", "WB1", "WB3", "WB7", "WB4", "WB2"],
+    "lastModified": "Tue Mar 31 2020",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[OI3b] Explain how clearing houses, metadata, and standards can help facilitate spatial data sharing",
+      "[OI3b] Explain how privacy and commoditization of data impact influences decisions regarding spatial data infrastructures"
+    ],
+    "title": "INSPIRE expert",
+    "updatedAt": {
+      "seconds": 1585605600,
+      "nanoseconds": 0
+    }
+  },
+  {
+    "competences": [],
+    "createdAt": {
+      "seconds": 1585605600,
+      "nanoseconds": 988000000
+    },
+    "customCompetences": [],
+    "customSkills": [
+      "Active Listening",
+      "Management of Personnel Resources",
+      "Judgment and Decision Making"
+    ],
+    "description": "Serve as a link between management and employees by handling questions, interpreting and administering contracts and helping resolve work-related problems.",
+    "division": "",
+    "eqf": 2,
+    "fields": [
+      {
+        "name": "Three dimensional design",
+        "parent": "Fashion, interior and industrial design",
+        "concatName": "Three dimensional design -> Arts",
+        "greatgrandparent": "Arts and humanities",
+        "grandparent": "Arts",
+        "code": "0212"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["GIST"],
+    "lastModified": "Mon Jan 19 2026",
+    "orgName": "EO4GEO",
+    "skills": [],
+    "title": "Human Resources Officer",
+    "updatedAt": {
+      "seconds": 1768811372,
+      "nanoseconds": 234000000
+    }
+  },
+  {
+    "competences": [],
+    "createdAt": {
+      "seconds": 1623354705,
+      "nanoseconds": 939000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "ITC-PGM Staff",
+    "division": "",
+    "eqf": 1,
+    "fields": [],
+    "isPublic": true,
+    "knowledge": ["TA13-5", "TA11-3", "TA12-6", "GS1", "OI5", "GS4"],
+    "lastModified": "Thu Jun 10 2021",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[TA13-5] Explain the application of EO information for monitoring urban sprawl",
+      "[TA13-5] Monitor changes in infrastructure",
+      "[TA13-5] Monitor transportation routes",
+      "[TA11-3] Assess environmental impact of human activities",
+      "[TA11-3] Monitor changes in infrastructure",
+      "[TA12-6] Assess environmental impact of human activities",
+      "[TA12-6] Monitor changes in infrastructure",
+      "[TA12-6] Monitor transportation routes",
+      "[GS1] Recognize the relevant legal issues in a particular case of geospatial data collection, use and/of sharing",
+      "[GS1] Suggest and prepare solutions for addressing particular legal issues related to the production, use and sharing of geospatial data",
+      "[GS1] Understand and explain the main legal issues related to the production, use and sharing of geospatial data and information",
+      "[OI5] List and describe the main categories of organizations in the GIS&T domain",
+      "[GS4] Discuss the role of public, private sector and citizens in facilitating geospatial information in environmental/sustainable issues.",
+      "[GS4] Explain the concept of geospatial citizenship"
+    ],
+    "title": "ITC-PGM Staff",
+    "updatedAt": {
+      "seconds": 1623354705,
+      "nanoseconds": 939000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "description": "Alter one's attitude or behaviour to accommodate modifications in the workplace.",
+        "altLabels": [
+          "adapting to change",
+          "adjust to change",
+          "assimilate to change",
+          "conform to change",
+          "adapt to changes"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/49de9958-2aa4-4eef-a89d-fe5d5bcd28c4",
+        "skillType": "skill/competence",
+        "reuseLevel": "transversal",
+        "preferredLabel": "adapt to change"
+      },
+      {
+        "preferredLabel": "apply quality standards",
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence",
+        "uri": "http://data.europa.eu/esco/skill/236526e2-d5a8-436b-91d1-47e5d431e7ea",
+        "altLabels": [
+          "apply quality control",
+          "apply quality standard",
+          "employ quality standards",
+          "apply quality management",
+          "utilize quality standards",
+          "applying quality standards",
+          "apply standards for quality",
+          "implement quality standards"
+        ],
+        "description": "Follow procedures which prevent errors in creation and delivery of a product, a solution or a service to customers."
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/1a4cc54f-1e53-442b-a6d2-1682dc8ef8f9",
+        "altLabels": [],
+        "description": "Use digital tools and technologies to create knowledge and to innovate processes and products. Engage individually and collectively in cognitive processing to understand and resolve conceptual problems and problem situations in digital environments.",
+        "preferredLabel": "creatively use digital technologies",
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence"
+      },
+      {
+        "preferredLabel": "deal with uncertainty",
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence",
+        "uri": "http://data.europa.eu/esco/skill/5cd1930c-278d-4929-b413-27352f5b3687",
+        "altLabels": [
+          "cope with uncertainty",
+          "deal with uncertainties",
+          "dealing with uncertainty",
+          "handle ambiguity",
+          "manage uncertainty",
+          "handle uncertainty"
+        ],
+        "description": "Tolerate and work constructively within unexpected and unpredictable situations."
+      },
+      {
+        "preferredLabel": "develop strategy to solve problems",
+        "skillType": "skill/competence",
+        "reuseLevel": "transversal",
+        "altLabels": [
+          "devise strategy",
+          "come up with strategy to solve problems",
+          "set goals",
+          "set targets",
+          "design strategy to solve problems",
+          "developing strategy to solve problems",
+          "identify goals",
+          "develop strategies to solve problems",
+          "develop strategy to solve problem",
+          "create implementation strategy",
+          "adapt implementation strategy",
+          "strategic thinking",
+          "create strategy to solve problems",
+          "devise action plan",
+          "develop objectives",
+          "develop problem solving strategy",
+          "identify tasks",
+          "decide priorities"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/7a8fb784-67fa-41e9-a75c-6b491d91f800",
+        "description": "Develop specific goals and plans to prioritise, organise, and accomplish work."
+      },
+      {
+        "preferredLabel": "interact with others",
+        "skillType": "skill/competence",
+        "reuseLevel": "transversal",
+        "altLabels": [
+          "communicate with others",
+          "interact with colleagues",
+          "interact with customers",
+          "socialise with others",
+          "interact",
+          "interacting with others",
+          "engage with others",
+          "interact with clients"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/09e28145-e205-4b7a-8b3b-5c4876396069",
+        "description": "Engage with others face-to-face in a wide range of situations, using strategies appropriate to context and purpose."
+      },
+      {
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence",
+        "preferredLabel": "make decisions",
+        "description": "Make a choice from several alternative possibilities.",
+        "uri": "http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47",
+        "altLabels": [
+          "take decisions",
+          "choose",
+          "make decision",
+          "making decisions",
+          "decide",
+          "make choices"
+        ]
+      },
+      {
+        "description": "Organise, store and retrieve data, information and content in digital environments. Organise and process them in a structured environment.",
+        "uri": "http://data.europa.eu/esco/skill/4d97e3c3-f335-47cc-a4ee-0d779fd42222",
+        "altLabels": [],
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence",
+        "preferredLabel": "manage data, information and digital content"
+      },
+      {
+        "preferredLabel": "report facts",
+        "skillType": "skill/competence",
+        "reuseLevel": "transversal",
+        "altLabels": [
+          "detail the facts",
+          "write minutes",
+          "give an account of the facts",
+          "communicate facts",
+          "reporting facts"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/be6ab363-3de1-427f-a8ef-85d5b0250822",
+        "description": "Relay information or recount events orally."
+      },
+      {
+        "altLabels": [
+          "visualise completed work",
+          "find new ideas",
+          "innovate",
+          "visualise completed project",
+          "brainstorming",
+          "use imagination",
+          "think in a creative way",
+          "creative thinking",
+          "thinking creatively",
+          "innovative thinking",
+          "show originality",
+          "design",
+          "experiment",
+          "anticipate needs",
+          "seek out questions"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/c624c6a3-b0ba-4a31-a296-0d433fe47e41",
+        "description": "Generate new ideas or combine existing ones to develop innovative, novel solutions.",
+        "preferredLabel": "think creatively",
+        "skillType": "skill/competence",
+        "reuseLevel": "transversal"
+      },
+      {
+        "description": "Use software tools for managing and organising data in a structured environment which consists of attributes, tables and relationships in order to query and modify the stored data.",
+        "altLabels": [
+          "able to use using databases",
+          "utilise databases",
+          "use database software",
+          "apply databases",
+          "use data bases",
+          "make use of databases",
+          "use database",
+          "use Dbs",
+          "use database management systems"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/4463a721-69f3-413d-8321-43e3af13a4f1",
+        "skillType": "skill/competence",
+        "reuseLevel": "transversal",
+        "preferredLabel": "use databases"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1655717329,
+      "nanoseconds": 713000000
+    },
+    "customCompetences": [],
+    "customSkills": [
+      "produce thematic map of water quality",
+      "highlighting and visualizing flooded areas",
+      "producing and analysing vegetation indices"
+    ],
+    "description": "This is an academic course for students at the master and bachelor level with a basic knowledge on remote sensing with an emphasis on monitoring and managing water bodies. The course is entirely devoted to the study of remote sensing methods for observing and analyzing the water bodies of the Earth. It includes the integration of remote sensing imagery and water bodies for geoscience interpretation and map generation. Students will be shown and explained the processes of remote sensing to monitor changes in water bodies (floods, droughts), classification of water surfaces (for their separation from other facilities, monitoring the quality of water within them), analyzing the bottom of water bodies. Based on the acquired knowledge, they will also perform practical tasks. The course includes a section dealing with the theory of the electromagnetic spectrum and its interaction with the atmosphere and the earth's surface, especially with water. The course is primarily intended for agronomists, but is applicable to all professions dealing with the monitoring or management of water bodies.",
+    "division": "",
+    "eqf": 6,
+    "fields": [
+      {
+        "parent": "Crop and livestock production",
+        "code": "0811",
+        "grandparent": "Agriculture",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "concatName": "Agronomy and crop science -> Agriculture",
+        "name": "Agronomy and crop science"
+      },
+      {
+        "name": "Agricultural business/agribusiness operations",
+        "code": "0811",
+        "grandparent": "Agriculture",
+        "concatName": "Agricultural business/agribusiness operations -> Agriculture",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "parent": "Crop and livestock production"
+      },
+      {
+        "name": "Agriculture",
+        "code": "0811",
+        "grandparent": "Agriculture",
+        "concatName": "Agriculture -> Agriculture",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "parent": "Crop and livestock production"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": [
+      "PP1-1",
+      "PP1-3",
+      "PP1-6",
+      "PP1-5",
+      "PP1-4",
+      "PP1-6-9",
+      "PP1-6-5",
+      "PP1-6-10",
+      "PP1-3-4"
+    ],
+    "lastModified": "Mon Jun 20 2022",
+    "orgName": "Faculty of Geodesy University of Zagreb",
+    "skills": [
+      "[PP1-1] Illustrate the nature of electromagnetic radiation",
+      "[PP1-6-9] Discuss the processes that describe the hydrologic cycle",
+      "[PP1-6-9] Illustrate the transferring of Energy within the Earth-Atmosphere System",
+      "[PP1-6-5] Illustrate the interaction of e.m. radiation in the thermal infrared with the atmosphere understanding specifc characteristics of radiative transfer in this specific spectral region.",
+      "[PP1-6-10] Describe the process of water vapour cloud formation",
+      "[PP1-3-4] Illustrate basic features of spectral signatures of vegetation, water and bare soil",
+      "[PP1-3-4] Illustrate the spectral response curves for basic environmental features (e.g., vegetation, concrete, bare soil)"
+    ],
+    "title": "Water Management",
+    "updatedAt": {
+      "seconds": 1655717329,
+      "nanoseconds": 713000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "uri": "http://data.europa.eu/esco/skill/7a147904-22b3-498a-b4d9-7bceeb86b45d",
+        "preferredLabel": "cope with stress",
+        "reuseLevel": "transversal"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/e2d44a9b-f28c-489e-9861-b654b5ded507",
+        "preferredLabel": "motivate others",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "attend to detail",
+        "uri": "http://data.europa.eu/esco/skill/83e6510b-ffeb-4aec-959c-4265fd0ff7b7"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "https://ec.europa.eu/esco/portal/skill",
+        "preferredLabel": "Digital competencies"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/09e28145-e205-4b7a-8b3b-5c4876396069",
+        "preferredLabel": "interact with others"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/d9013e0e-e937-43d5-ab71-0e917ee882b8",
+        "preferredLabel": "manage time"
+      },
+      {
+        "preferredLabel": "work in an international environment",
+        "uri": "http://data.europa.eu/esco/skill/07ba491f-2fd4-4bab-bf52-32934c6f0b9f",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "report facts",
+        "uri": "http://data.europa.eu/esco/skill/be6ab363-3de1-427f-a8ef-85d5b0250822"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1714677180,
+      "nanoseconds": 589000000
+    },
+    "customCompetences": ["Active Listening", "Complex Problem Solving", "Reading Comprehension"],
+    "customSkills": ["Climate change", "CO2 monitoring"],
+    "description": "Occupational profile test for an Earth Observation expert developed by Climate-KIC. [test]",
+    "division": "",
+    "eqf": 1,
+    "fields": [
+      {
+        "name": "Climate engineering",
+        "concatName": "Climate engineering -> Engineering and engineering trades",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "code": "0713",
+        "grandparent": "Engineering and engineering trades",
+        "parent": "Electricity and energy"
+      },
+      {
+        "parent": "Crop and livestock production",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "concatName": "Agricultural sciences -> Agriculture",
+        "code": "0811",
+        "grandparent": "Agriculture",
+        "name": "Agricultural sciences"
+      },
+      {
+        "grandparent": "Agriculture",
+        "code": "0811",
+        "concatName": "Farming -> Agriculture",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "parent": "Crop and livestock production",
+        "name": "Farming"
+      },
+      {
+        "grandparent": "Agriculture",
+        "code": "0811",
+        "concatName": "Soil science -> Agriculture",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "parent": "Crop and livestock production",
+        "name": "Soil science"
+      },
+      {
+        "name": "Building construction",
+        "code": "0732",
+        "grandparent": "Architecture and construction",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Building construction -> Architecture and construction",
+        "parent": "Building and civil engineering"
+      },
+      {
+        "name": "Land surveying",
+        "grandparent": "Architecture and construction",
+        "code": "0731",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Land surveying -> Architecture and construction",
+        "parent": "Architecture and town planning"
+      },
+      {
+        "name": "Urban planning",
+        "parent": "Architecture and town planning",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Urban planning -> Architecture and construction",
+        "grandparent": "Architecture and construction",
+        "code": "0731"
+      },
+      {
+        "grandparent": "Environment",
+        "code": "0521",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Environmental science -> Environment",
+        "parent": "Environmental sciences",
+        "name": "Environmental science"
+      },
+      {
+        "parent": "Transport services",
+        "code": "1041",
+        "grandparent": "Transport services",
+        "greatgrandparent": "Services",
+        "concatName": "Shipping -> Transport services",
+        "name": "Shipping"
+      },
+      {
+        "name": "Architectural urban design and planning",
+        "parent": "Architecture and town planning",
+        "code": "0731",
+        "grandparent": "Architecture and construction",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Architectural urban design and planning -> Architecture and construction"
+      },
+      {
+        "parent": "Architecture and town planning",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Cartography -> Architecture and construction",
+        "grandparent": "Architecture and construction",
+        "code": "0731",
+        "name": "Cartography"
+      },
+      {
+        "name": "Urban studies",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Urban studies -> Architecture and construction",
+        "grandparent": "Architecture and construction",
+        "code": "0731",
+        "parent": "Architecture and town planning"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": [
+      "CV4-2",
+      "CV",
+      "CV3",
+      "CV3-5",
+      "GIST",
+      "GC3-4",
+      "GC3-5",
+      "WB1-1",
+      "GS3-4",
+      "PP2-1-6",
+      "PP2-1-5",
+      "PP2-2-7-3",
+      "IP3-4-7-2",
+      "IP3-4-2-2",
+      "IP3-4-4",
+      "IP3-11-1",
+      "IP3-2-1",
+      "IP3-10",
+      "AM10-2",
+      "AM10-1",
+      "AM4-1",
+      "AM3-5",
+      "AM5-3",
+      "TA14-6-1",
+      "TA14-6-3"
+    ],
+    "lastModified": "Sun Oct 19 2025",
+    "orgName": "University of Salzburg (PLUS)",
+    "skills": [
+      "[CV4-2] Create a map that displays related variables using different mapping methods (e.g., choropleth and proportional symbol, choropleth and cartogram)",
+      "[CV4-2] Create a map that displays related variables using the same mapping method (e.g., bivariate choropleth map, bivariate dot map)",
+      "[CV4-2] Design a map series to show the change in a geographic pattern over time",
+      "[CV4-2] Design a single map symbol that can be used to symbolize a set of related variables",
+      "[CV4-2] Detect a multivariate outlier using a combination of maps and graphs",
+      "[CV4-2] Differentiate the interpretation of a series of three maps and a single multivariate map, each representing the same three related variables",
+      "[CV4-2] Explain the relationship among several variables in a parallel coordinate plot",
+      "[CV] Compare and contrast cartographic developments in various countries and world regions such as Switzerland, France, China, the Middle East, and Greece",
+      "[CV] Describe how compilation, production, and distribution methods used in map making have evolved",
+      "[CV] Describe how symbolization methods used in map making have evolved",
+      "[CV] Describe the contributions by Robinson, Jenks, Raisz, and others to US academic cartography",
+      "[CV] Discuss the influence of some cartographers of the 16th and 17th centuries (Mercator, Ortelius, Jansson, Homann and others)",
+      "[CV] Discuss the perspectives of Brian Harley and others on the political motivation for the development of certain kinds of maps",
+      "[CV] Discuss the relationship between the history of exploration and the development of a more accurate map of the world",
+      "[CV] Discuss the Swiss influence on map design and production, highlighting Imhofs contributions",
+      "[CV] Explain how Bertin has influenced trends in cartographic symbolization",
+      "[CV] Explain how technological changes have affected cartographic design and production",
+      "[CV] Explain the impact of advances in visualization methods in the evolution of cartography",
+      "[CV] Outline the development of some of the major map projections (e.g., Mercator, Gnomonic, Robinson)",
+      "[CV3] Choose suitable mapping methods for each attribute of a given type of feature in a GIS (e.g., roads with various attributes such as surface type, traffic flow, number of lanes, direction such as one-way, etc.)",
+      "[CV3] Create maps using each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Create well-designed legends using the appropriate conventions for the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Describe the design considerations for each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Evaluate the strengths and limitations of each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Explain why choropleth maps should (almost) never be used for mapping count data and suggest alternative methods for mapping count data",
+      "[CV3] Select base information suited to providing a frame of reference for thematic map symbols (e.g., network of major roads and state boundaries underlying national population map)",
+      "[GIST] Classify the main knowledge domains of GI Science and Earth observation.",
+      "[GIST] Discuss the synergy between processes in geo-information systems and earth observation systems.",
+      "[WB7-2] Identify main components and functionality of Leaflet library, describe its main functions and how they are employed",
+      "[WB7-2] Identify main components and functionality of Openlayers library, describe its main functions and how they are employed",
+      "[WB7-2] Identify main elements and functionality Google maps, describe some of its most popular API operations and how they are employed",
+      "[WB7-2] Identify main elements and functionality Mapbox, describe some of its most popular API operations and how they are employed",
+      "[WB7-2] Indicate an overview of OpenStreetMap and define its general functionality, comment its usage by Web APIs",
+      "[WB1-1] Define Service Oriented Architecture (SOA) and identify main elements of it",
+      "[WB1-1] Define the characteristics of web services and present some examples",
+      "[WB1-1] Define Web services transport over the Web",
+      "[WB1-1] Describe generally the hypertext transfer protocol and its main operations like POST and GET",
+      "[WB1-1] Discuss consensus based interoperability and its relation to geospatial data interchange. Define what a Web Service (WS) is and present characteristic scenarios. Data serving and Data Processing WSs",
+      "[WB1-4] Define and practice the usage, in a given use case, of StyledLayerDescriptor (SLD) and Symbology Encoding (SE). Practice their usage in a given use case",
+      "[WB1-4] Define Web Coverage Service (WCS). Describe GetCapabilities, GetCoverageInfo, and GetCoverage operations in detail. Practice its usage in a given use case",
+      "[WB1-4] Define Web Feature Service (WFS). Describe GetCapabilities, DescribeFeaturetype, and GetFeature, and GetFeatureInfo operations in detail. Practice its usage in a given use case",
+      "[WB1-4] Define Web Map Service (WMS). Describe GetCapabilities, GetMap, and GetFeatureInfo operations in detail. Practice its usage in a given use case",
+      "[WB1-4] Define Web Map Tile Service (WMTS). Describe GetCapabilities, GetTile, and GetFeatureInfo operations in detail. Practice its usage in a given use case",
+      "[WB1-4] Define Web Processing Service (WPS). Describe GetCapabilities, DescribeProcess, and Execute operations in detail. Practice its usage in a given use case",
+      "[GS3-4] Discuss legal aspects of access to environmental data, global change/warming or sustainable development (regional, national, global) in conjunction to society.",
+      "[GS3-4] Discuss the role of public, private sector and citizens in facilitating geospatial information in environmental/sustainable issues.",
+      "[PP2-1-6] Discuss how to use phase information in remote sensing",
+      "[PP2-1-6] Explain and apply phase unwrapping",
+      "[PP2-1-6] Explain what the mathematical description of the phase is",
+      "[PP2-1-6] Explain what the phase in remote sensing means and in what units is expressed",
+      "[PP2-1-5] Explain what coherent means in radar remote sensing",
+      "[PP2-2-7-3] Apply covariance and coherence matrix",
+      "[PP2-2-7-3] Explain covariance and coherence matrix",
+      "[IP3-4-7-2] Explain an application example where SVM is used for EO image classification",
+      "[IP3-4-7-2] Explain the sensitivity of SVM to hyper-parameters",
+      "[IP3-4-2-2] Explain why multimodal distributions in training samples should be avoided when using the maximum likelihood classifier",
+      "[IP3-4-4] Apply k-Means clustering to an image to extract spectrally homogeneous clusters",
+      "[IP3-11-1] Categorize different types of changes that can be identified from multitemporal images",
+      "[IP3-11-1] Explain the advantages of satellite image time series for change detection",
+      "[IP3-11-1] Understand the role of multi-temporal satellite images for identifying not only when a change occurred but also the changing drivers",
+      "[IP3-2-1] Identify different options where Artificial Intelligence can be integrated in the image processing and analysis workflow",
+      "[IP3-10] Discuss cloud masks as early steps towards semantic enrichment for EO images",
+      "[AM10-2] Compare and contrast the primary types of data mining: summarization/characterization, clustering/categorization, feature extraction, and rule/relationships extraction",
+      "[AM10-2] Demonstrate how cluster analysis can be used as a data mining tool",
+      "[AM10-2] Describe how data mining can be used for geospatial intelligence",
+      "[AM10-2] Differentiate between data mining approaches used for spatial and non-spatial applications",
+      "[AM10-2] Explain how spatial statistics techniques are used in spatial data mining",
+      "[AM10-2] Explain how the analytical reasoning techniques, visual representations, and interaction techniques that make up the domain of visual analytics have a strong spatial component",
+      "[AM10-2] Interpret patterns in space and time using Dorling and Openshaws Geographical Analysis Machine GAM demonstration of disease incidence diffusion",
+      "[AM10-1] Describe difficulties in dealing with large spatial databases, especially those arising from spatial heterogeneity",
+      "[AM10-1] Describe emerging geographical analysis techniques in geocomputation derived from artificial intelligence e.g., expert systems, artificial neural networks, genetic algorithms, and software agents",
+      "[AM10-1] Explain how to recognize contaminated data in large datasets",
+      "[AM10-1] Explain what is meant by the term contaminated data, suggesting how it can arise",
+      "[AM10-1] Outline the implications of complexity for the application of statistical ideas in geography",
+      "[AM4-1] Explain how reclassification can be used for data simplification and measurement scale change",
+      "[AM3-5] Describe real world applications where distance decay is an appropriate representation of the strength of spatial relationships (e.g., shopping behavior, property values)",
+      "[AM3-5] Describe real world applications where distance decay would not be an appropriate representation of the strength of spatial relationships (e.g., distance education, commuting, telecommunications)",
+      "[AM3-5] Explain how a semi-variogram describes the distance decay in dependence between data values",
+      "[AM3-5] Explain the rationale for using different forms of distance decay functions",
+      "[AM3-5] Outline the geometry implicit in classical gravity models of distance decay",
+      "[AM3-5] Plot typical forms for distance decay functions",
+      "[AM3-5] Write a program to create a matrix of pair-wise distances among a set of points",
+      "[AM3-5] Write typical forms for distance decay functions",
+      "[AM5-3] Demonstrate the extension of spatial clustering to deal with clustering in space-time using the Know and Mantel tests",
+      "[AM5-3] Discuss the characteristics of the various cluster detection techniques",
+      "[AM5-3] Identify a clustering method which does not require the number of clusters as input",
+      "[AM5-3] Identify several cluster detection techniques and discuss their limitations",
+      "[AM5-3] Illustrate the main use of spatial clustering in earth observation",
+      "[AM5-3] Perform a cluster detection analysis to detect hot spots in a point pattern",
+      "[TA14-6-2] Illustrate the information of EO data",
+      "[TA14-6-2] Interpret the content of EO data"
+    ],
+    "title": "Earth Observation expert",
+    "updatedAt": {
+      "seconds": 1760901827,
+      "nanoseconds": 282000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "reuseLevel": "transversal",
+        "uri": "https://ec.europa.eu/esco/portal/skill",
+        "preferredLabel": "Digital competencies"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/d9013e0e-e937-43d5-ab71-0e917ee882b8",
+        "preferredLabel": "Manage time",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Interact with others",
+        "uri": "http://data.europa.eu/esco/skill/09e28145-e205-4b7a-8b3b-5c4876396069"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Attend to detail",
+        "uri": "http://data.europa.eu/esco/skill/83e6510b-ffeb-4aec-959c-4265fd0ff7b7"
+      },
+      {
+        "preferredLabel": "assess reliability of data",
+        "skillType": "skill/competence",
+        "reuseLevel": "cross-sector",
+        "altLabels": [
+          "evaluate reliability of data",
+          "determine reliability of data",
+          "assess data reliability",
+          "assessing reliability of data",
+          "estimate reliability of data"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/b74fd765-e1ae-4f56-a188-45cd782bca01",
+        "description": "Implement procedures and techniques that could help determine the level of reliability of the information in the sense of reducing risks and increasing infallibility in the decision making."
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/ba2c6181-b036-40b4-8f6d-51499463ccbb",
+        "preferredLabel": "Develop company strategies"
+      },
+      {
+        "preferredLabel": "Make decisions",
+        "uri": "http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47",
+        "reuseLevel": "transversal"
+      },
+      {
+        "uri": "https://ec.europa.eu/esco/portal/skill",
+        "preferredLabel": "Show enterpreneurial spirit",
+        "reuseLevel": "transversal"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1603792891,
+      "nanoseconds": 782000000
+    },
+    "customCompetences": [],
+    "customSkills": [
+      "Designed and coordinated the development of integrated Geographic Information Systems spatial and non-spatial databases.",
+      "Familiarize yourself with a programming or scripting language, as it is often used to build workflows or custom solutions to problems. "
+    ],
+    "description": "An EO/GI data manager is able to receive and integrate data in database, search for data, select and download geodata and EO data and maintains geodatabases.",
+    "division": "",
+    "eqf": 7,
+    "fields": [
+      {
+        "name": "Geographic information systems (GIS)",
+        "parent": "Earth sciences",
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "concatName": "Geographic information systems (GIS) -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["DA2-3", "DA4", "GD", "OI3b", "DA3-2", "GD2-2", "DM1-4", "DM1-5"],
+    "lastModified": "Tue Oct 27 2020",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[DA2-3] Identify potential sources of data (free or commercial) needed for a particular application or enterprise",
+      "[DA2-3] Estimate the cost to collect needed data from primary sources (e.g., remote sensing, GPS)",
+      "[DA2-3] Judge the relative merits of obtaining free data, purchasing data, outsourcing data creation, or producing and managing data in-house for a particular application or enterprise",
+      "[OI3b] Explain how clearing houses, metadata, and standards can help facilitate spatial data sharing"
+    ],
+    "title": "EO/GI data manager",
+    "updatedAt": {
+      "seconds": 1603792891,
+      "nanoseconds": 782000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "uri": "http://data.europa.eu/esco/skill/83e6510b-ffeb-4aec-959c-4265fd0ff7b7",
+        "preferredLabel": "Attend to detail",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/ba2c6181-b036-40b4-8f6d-51499463ccbb",
+        "preferredLabel": "Develop company strategies"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/d9013e0e-e937-43d5-ab71-0e917ee882b8",
+        "preferredLabel": "Manage time",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/7a93e22f-54d8-4bf0-9213-d711f6601b49",
+        "preferredLabel": "Work efficiently"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Work in an international environment",
+        "uri": "https://ec.europa.eu/esco/portal/skill"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Develop strategy to solve problems",
+        "uri": "http://data.europa.eu/esco/skill/7a8fb784-67fa-41e9-a75c-6b491d91f800"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/c624c6a3-b0ba-4a31-a296-0d433fe47e41",
+        "preferredLabel": "Think creatively",
+        "reuseLevel": "transversal"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1760965534,
+      "nanoseconds": 238000000
+    },
+    "customCompetences": [],
+    "customSkills": [
+      "reading comprehension",
+      "active listening",
+      "critical thinking",
+      "complex problem solving",
+      "mathematics",
+      "social perceptiveness",
+      "time management"
+    ],
+    "description": "Research, design, develop and test operating systems-level software, compilers and network distribution software for aerospace, business, scientific and general computing applications. Set operational specifications, formulate and analyze software requirements. Apply principles and techniques of computer science, engineering and mathematical analysis.",
+    "division": "",
+    "eqf": 1,
+    "fields": [
+      {
+        "concatName": "Geographic information systems (GIS) -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "parent": "Earth sciences",
+        "name": "Geographic information systems (GIS)"
+      },
+      {
+        "parent": "Earth sciences",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "concatName": "Geomatics -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "name": "Geomatics"
+      },
+      {
+        "name": "Geoscience",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "concatName": "Geoscience -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "parent": "Earth sciences"
+      },
+      {
+        "name": "Optics",
+        "code": "0533",
+        "grandparent": "Physical sciences",
+        "concatName": "Optics -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "parent": "Physics"
+      },
+      {
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "concatName": "Geospatial technology -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "parent": "Earth sciences",
+        "name": "Geospatial technology"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["IP3-2", "DA1-5", "CF1b", "CV2-3", "CV3"],
+    "lastModified": "Mon Oct 20 2025",
+    "orgName": "University of Salzburg (PLUS)",
+    "skills": [
+      "[CF1b] Compare and contrast the symbolic and connectionist theories of human cognition and memory and their ability to model various cases",
+      "[CF1b] Compare and contrast theories of spatial knowledge acquisition (e.g., Marr on vision, Piaget on childhood, Golledge on wayfinding)",
+      "[CF1b] Describe the differences between real phenomena, conceptual models, and GIS data representations thereof",
+      "[CF1b] Explain the role of metaphors and image schema in our understanding of geographic phenomena and geographic tasks",
+      "[CF1b] Explore the contribution of linguistics to the study of spatial cognition and the role of natural language in the conceptualization of geographic phenomena",
+      "[CV3] Choose suitable mapping methods for each attribute of a given type of feature in a GIS (e.g., roads with various attributes such as surface type, traffic flow, number of lanes, direction such as one-way, etc.)",
+      "[CV3] Create maps using each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Create well-designed legends using the appropriate conventions for the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Describe the design considerations for each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Evaluate the strengths and limitations of each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Explain why choropleth maps should (almost) never be used for mapping count data and suggest alternative methods for mapping count data",
+      "[CV3] Select base information suited to providing a frame of reference for thematic map symbols (e.g., network of major roads and state boundaries underlying national population map)"
+    ],
+    "title": "Software Developer",
+    "updatedAt": {
+      "seconds": 1760965534,
+      "nanoseconds": 238000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence",
+        "preferredLabel": "work in teams",
+        "description": "Work confidently within a group with each doing their part in the service of the whole.",
+        "uri": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+        "altLabels": [
+          "work in groups",
+          "working in teams",
+          "share information",
+          "work in squads",
+          "handle team dynamics",
+          "foster social networks",
+          "cooperate with colleagues",
+          "team-working",
+          "cooperate",
+          "collaborate on tasks"
+        ]
+      },
+      {
+        "altLabels": [
+          "engage in dialogue with senior colleagues on problems or issues",
+          "communicate non-conformities to senior colleagues",
+          "give feedback to senior colleagues regarding problems or issues",
+          "communicate non-conformities",
+          "communicate issues to senior colleagues",
+          "speak to senior colleagues about problems or issues",
+          "communicate with senior colleagues",
+          "speak with senior colleagues"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/91be6910-bd67-4e1f-95b0-32513b399b24",
+        "description": "Communicate and give feedback to senior colleagues in the event of problems or non-conformities.",
+        "preferredLabel": "communicate problems to senior colleagues",
+        "skillType": "skill/competence",
+        "reuseLevel": "cross-sector"
+      },
+      {
+        "reuseLevel": "cross-sector",
+        "skillType": "skill/competence",
+        "preferredLabel": "communicate professionally with colleagues in other fields",
+        "description": "Communicate professionally and cooperate with members of the other professions in the health and social services sector.",
+        "uri": "http://data.europa.eu/esco/skill/574bf430-50a1-4734-9719-a823e7d80b10",
+        "altLabels": [
+          "communicate professionally with health and social care colleagues",
+          "professionally communicate with colleagues from other fields",
+          "cooperate professionally with colleagues in other fields"
+        ]
+      },
+      {
+        "preferredLabel": "communicate with customers",
+        "skillType": "skill/competence",
+        "reuseLevel": "cross-sector",
+        "altLabels": [
+          "talk with customers",
+          "communicate with clients",
+          "help customers",
+          "respond to customer requests",
+          "assist customers",
+          "interact with customers",
+          "respond to customers",
+          "provide customer service",
+          "interact with clients",
+          "engage with customers",
+          "supply customer service"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+        "description": "Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require."
+      },
+      {
+        "skillType": "skill/competence",
+        "reuseLevel": "cross-sector",
+        "preferredLabel": "communicate with stakeholders",
+        "description": "Facilitate communication between organisations and interested third parties such as suppliers, distributors, shareholders and other stakeholders in order to inform them of the organisation and its objectives.",
+        "altLabels": [
+          "inform stakeholders of ideas and objectives",
+          "communicate to stakeholders",
+          "communicate with providers of business support services",
+          "communicating with stakeholders"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284"
+      },
+      {
+        "skillType": "skill/competence",
+        "reuseLevel": "transversal",
+        "preferredLabel": "develop strategy to solve problems",
+        "description": "Develop specific goals and plans to prioritise, organise, and accomplish work.",
+        "altLabels": [
+          "devise strategy",
+          "come up with strategy to solve problems",
+          "set goals",
+          "set targets",
+          "design strategy to solve problems",
+          "developing strategy to solve problems",
+          "identify goals",
+          "develop strategies to solve problems",
+          "develop strategy to solve problem",
+          "create implementation strategy",
+          "adapt implementation strategy",
+          "strategic thinking",
+          "create strategy to solve problems",
+          "devise action plan",
+          "develop objectives",
+          "develop problem solving strategy",
+          "identify tasks",
+          "decide priorities"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/7a8fb784-67fa-41e9-a75c-6b491d91f800"
+      },
+      {
+        "description": "Identify technical problems when operating devices and using digital environments, and solve them (from trouble-shooting to solving more complex problems).",
+        "uri": "http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a",
+        "altLabels": [],
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence",
+        "preferredLabel": "solve technical problems"
+      },
+      {
+        "skillType": "skill/competence",
+        "reuseLevel": "cross-sector",
+        "preferredLabel": "solve ICT system problems",
+        "description": "Identify potential component malfunctions. Monitor, document and communicate about incidents. Deploy appropriate resources with minimal outage and deploy appropriate diagnostic tools.",
+        "altLabels": ["diagnose system problems", "manage system problem", "troubleshoot system"],
+        "uri": "http://data.europa.eu/esco/skill/9e06bac6-6b91-48ca-8b7d-c1f48cdecd7c"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1619434191,
+      "nanoseconds": 988000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "The expert is familiar with the Copernicus data and services, as well as with the tools to access and retrieve the data of the different Copernicus sensors from the different on-line repositories.  Moreover, (s)he is familiar with the application of AI-based techniques (e.g. machine learning, big data analytics, deep learning, neural networks) to extract information from the Copernicus data. ",
+    "division": "",
+    "eqf": 7,
+    "fields": [
+      {
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "code": "0619",
+        "concatName": "Artificial intelligence -> Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "parent": "Information and Communication Technologies (ICTs) not elsewhere classified",
+        "name": "Artificial intelligence"
+      },
+      {
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "concatName": "Computer science -> Information and Communication Technologies (ICTs)",
+        "code": "0613",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "parent": "Software and applications development and analysis",
+        "name": "Computer science"
+      },
+      {
+        "name": "Software for data processing, use of",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "code": "0611",
+        "concatName": "Software for data processing, use of -> Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "parent": "Computer use"
+      },
+      {
+        "name": "Geomatics",
+        "parent": "Earth sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Geomatics -> Physical sciences",
+        "code": "0532",
+        "grandparent": "Physical sciences"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": [
+      "IP5",
+      "AM10",
+      "TA13-1",
+      "TA13-2",
+      "TA13-3",
+      "TA13-4",
+      "TA13-5",
+      "TA13-6",
+      "IP6",
+      "IP3-2-1"
+    ],
+    "lastModified": "Mon Apr 26 2021",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[IP5] Describe the role of infrastructures for sharing remote sensing data products",
+      "[IP5] Explain the importance of FAIR data principles for accessing remote sensing data and derived products",
+      "[AM10] Describe how data mining can be used for geospatial intelligence",
+      "[TA13-1] Analyse atmospheric EO measurements",
+      "[TA13-1] Use EO products to conduct forecasts and projections",
+      "[TA13-3] Assess EO measurements of affected area",
+      "[TA13-3] Explain how a specific EO technology supports the assessments of disasters and geohazards",
+      "[TA13-3] Use EO products to assess the risk of a disaster",
+      "[TA13-3] Use EO products to measure impact and/or recovery",
+      "[TA13-3] Use EO products to monitor disaster prone areas",
+      "[TA13-4] Use EO products to assess land areas, its ecosystems, and its evolution",
+      "[TA13-4] Use EO products to plan land areas, its ecosystems, and its evolution",
+      "[TA13-5] Explain the application of EO information for monitoring urban sprawl",
+      "[TA13-6] Identify sea-ice or icebergs using EO data",
+      "[TA13-6] Identify wake trailing to detect ships using EO data",
+      "[IP6] Explain how the acquisition, storing, and processing of EO images and derived products is distributed over a chain of stakeholders",
+      "[IP3-2-1] Identify different options where Artificial Intelligence can be integrated in the image processing and analysis workflow"
+    ],
+    "title": "Expert on information extraction from Copernicus space data",
+    "updatedAt": {
+      "seconds": 1619434191,
+      "nanoseconds": 837000000
+    }
+  },
+  {
+    "competences": [],
+    "createdAt": {
+      "seconds": 1620285556,
+      "nanoseconds": 146000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "ITC-GIP Staff",
+    "division": "",
+    "eqf": 1,
+    "fields": [],
+    "isPublic": true,
+    "knowledge": [
+      "WB4-2",
+      "IP3-10",
+      "DA1-4",
+      "DA1",
+      "IP4-1-6",
+      "GC2-7",
+      "GS4-3b",
+      "GD2-3",
+      "GC3",
+      "AM5-8",
+      "GC4",
+      "CV",
+      "IP2-3",
+      "DA3-4",
+      "IP3-4-7",
+      "GC3-8-2"
+    ],
+    "lastModified": "Fri May 19 2023",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[WB4-2] Identify main issues in Semantic discovery",
+      "[WB4-2] Identify the main concepts of reasoning and architectural components of Reasoners",
+      "[WB4-2] Indicate some examples of semantic discovery; Semantic search engines, highlighting projects and practice concerning GI related applications in the area",
+      "[WB4-2] Semantic Discovery and its main components. Identify the areas of its use for GI related applications",
+      "[IP3-10] Discuss cloud masks as early steps towards semantic enrichment for EO images",
+      "[DA1-4] Describe how spatial data and GIS&T can be integrated into a workflow process",
+      "[DA1-4] Document existing and potential tasks in terms of workflow and information flow",
+      "[DA1] Analyse suitability of a network",
+      "[DA1] Demonstrate why the system design is important in any GIS implementation",
+      "[DA1] Identify data center platform tier configuration and identify platform selection for each tier",
+      "[DA1] Identify platform assignment for each workflow software component peak transaction processing load",
+      "[DA1] Identify user locations, network connectivity, and data center server locations",
+      "[DA1] Interpret business needs and translate them to IT needs",
+      "[DA1] Interpret user needs as an input for the design process",
+      "[DA1] Model project workflows",
+      "[IP4-1-6] Apply a series of practices (steps and tasks) for reproducible research in different phases of a project",
+      "[IP4-1-6] Plan a reproducibility project independently",
+      "[IP4-1-6] Recognize the importance of reproducible research as a fundamental pillar of modern science",
+      "[IP4-1-6] Understand the problems associated with the lack of reproducibility",
+      "[IP4-1-6] Use software tools to automate the practice of reproducible research in daily work",
+      "[GC2-7] Assess agent-based models for simulating spatio-temporal systems",
+      "[GC2-7] Explain what an agent-based model is and what its key components are",
+      "[GC2-7] Identify agent-based modelling principles and methodologies",
+      "[GS4-3b] Apply domains and roles regarding geoinformation use in society: \"spatial information systems manager\", \"spatial analyst\", \"spatial citizen\"",
+      "[GS4-3b] Define and discuss enabling technologies: geotag, georeferencing, GPS and more",
+      "[GS4-3b] Define and discuss volunteered geographic information",
+      "[GS4-3b] Define and discussing impact of Crowdsourcing on Geospatial Society",
+      "[GS4-3b] Discuss positive and negative aspects of the term \"humans as sensors\"",
+      "[GD2-3] Provide examples of cases in which crouwdsourcing is the most effective data collection method",
+      "[AM5-8] Describe a simple process model that would generate a given set of spatial patterns",
+      "[AM5-8] Differentiate between deterministic and stochastic spatial process models",
+      "[AM5-8] Discuss the relationship between spatial processes and spatial patterns",
+      "[GC4] Compare the different cultures of Open Science",
+      "[GC4] Explain the main features and elements of Open Science",
+      "[CV] Choose from different options to create a map",
+      "[CV] Explain the importance of visualisation of cartographic materials over time",
+      "[CV] Relate the science and technology of graphical representation of geographic data",
+      "[IP2-3] Create an integrated population distribution map from census data and EO-based land use classification",
+      "[DA3-4] Define the characteristics of web services and present some examples",
+      "[IP3-4-7] Describe the role of machine learning classifiers to find patterns in the available data"
+    ],
+    "title": "ITC-GIP Staff",
+    "updatedAt": {
+      "seconds": 1684482115,
+      "nanoseconds": 786000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/09e28145-e205-4b7a-8b3b-5c4876396069",
+        "preferredLabel": "Interact with others"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "https://ec.europa.eu/esco/portal/skill",
+        "preferredLabel": "Work in an international environment"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Work independently",
+        "uri": "http://data.europa.eu/esco/skill/c29aa9d2-4da8-4bdd-831c-8d4a2fb51730"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Team building",
+        "uri": "http://data.europa.eu/esco/skill/045df803-cbab-40a9-9ac0-3c4a81ab4b2c"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/7a147904-22b3-498a-b4d9-7bceeb86b45d",
+        "preferredLabel": "Cope with pressure",
+        "reuseLevel": "transversal"
+      },
+      {
+        "preferredLabel": "Manage time",
+        "uri": "http://data.europa.eu/esco/skill/d9013e0e-e937-43d5-ab71-0e917ee882b8",
+        "reuseLevel": "transversal"
+      },
+      {
+        "preferredLabel": "Develop strategy to solve problems",
+        "uri": "http://data.europa.eu/esco/skill/7a8fb784-67fa-41e9-a75c-6b491d91f800",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "https://ec.europa.eu/esco/portal/skill",
+        "preferredLabel": "Digital competencies"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1649416111,
+      "nanoseconds": 6000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "The expert on Geographic Information (Technology) is able to analyses and apply geographical data and implement ICT related developments; \nCapable to implement and manage Geographic Information data and databases/data modelling  and keen to learn and test new environments and new methods;\nThe expert have experience building web services and programming of small applications, and  should demonstrate knowledge and skills in GIS Desktop Software for mapping, spatial analysis and data processing. Is able to  perform UML modelling and the use of ETL tools;\nUnderstands INSPIRE Directive and its Implementing Rules and technical guidelines.",
+    "division": "SADL",
+    "eqf": 5,
+    "fields": [
+      {
+        "name": "Geographic information systems (GIS)",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "concatName": "Geographic information systems (GIS) -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "parent": "Earth sciences"
+      },
+      {
+        "parent": "Earth sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Geoinformatics -> Physical sciences",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "name": "Geoinformatics"
+      },
+      {
+        "concatName": "Geoscience -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "parent": "Earth sciences",
+        "name": "Geoscience"
+      },
+      {
+        "name": "Earth science",
+        "parent": "Earth sciences",
+        "concatName": "Earth science -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Physical sciences",
+        "code": "0532"
+      },
+      {
+        "name": "Digital technology",
+        "parent": "Electronics and automation",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Digital technology -> Engineering and engineering trades",
+        "code": "0714",
+        "grandparent": "Engineering and engineering trades"
+      },
+      {
+        "concatName": "Data analysis (mathematics) -> Mathematics and statistics",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "code": "0541",
+        "grandparent": "Mathematics and statistics",
+        "parent": "Mathematics",
+        "name": "Data analysis (mathematics)"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["GD", "WB", "WB7", "GIST"],
+    "lastModified": "Fri May 13 2022",
+    "orgName": "KU Leuven",
+    "skills": [
+      "[GD] Explain the differences between geospatial data and other types of data",
+      "[WB] Develop Web-GIS solutions to replace each of the functions of a traditional GIS",
+      "[WB] Explain the differences between traditional GIS and Web-GIS",
+      "[WB7] compare different development components and their advantages and disadvantages",
+      "[WB7] select the development elements best suited for your application",
+      "[GIST] Classify the main knowledge domains of GI Science and Earth observation.",
+      "[GIST] Discuss the synergy between processes in geo-information systems and earth observation systems."
+    ],
+    "title": "Junior GI data expert",
+    "updatedAt": {
+      "seconds": 1652449118,
+      "nanoseconds": 792000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "uri": "http://data.europa.eu/esco/skill/7a147904-22b3-498a-b4d9-7bceeb86b45d",
+        "preferredLabel": "cope with stress",
+        "reuseLevel": "transversal"
+      },
+      {
+        "preferredLabel": "motivate others",
+        "uri": "http://data.europa.eu/esco/skill/e2d44a9b-f28c-489e-9861-b654b5ded507",
+        "reuseLevel": "transversal"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/83e6510b-ffeb-4aec-959c-4265fd0ff7b7",
+        "preferredLabel": "attend to detail",
+        "reuseLevel": "transversal"
+      },
+      {
+        "preferredLabel": "Digital competencies",
+        "uri": "https://ec.europa.eu/esco/portal/skill",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "interact with others",
+        "uri": "http://data.europa.eu/esco/skill/09e28145-e205-4b7a-8b3b-5c4876396069"
+      },
+      {
+        "preferredLabel": "manage time",
+        "uri": "http://data.europa.eu/esco/skill/d9013e0e-e937-43d5-ab71-0e917ee882b8",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "work in an international environment",
+        "uri": "http://data.europa.eu/esco/skill/07ba491f-2fd4-4bab-bf52-32934c6f0b9f"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/be6ab363-3de1-427f-a8ef-85d5b0250822",
+        "preferredLabel": "report facts",
+        "reuseLevel": "transversal"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1593904161,
+      "nanoseconds": 161000000
+    },
+    "customCompetences": ["Active Listening", "Complex Problem Solving", "Reading Comprehension"],
+    "customSkills": ["Climate change", "CO2 monitoring"],
+    "description": "Occupational profile test for an Earth Observation expert developed by Climate-KIC. ",
+    "division": "",
+    "eqf": 1,
+    "fields": [
+      {
+        "grandparent": "Engineering and engineering trades",
+        "code": "0713",
+        "concatName": "Climate engineering -> Engineering and engineering trades",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "parent": "Electricity and energy",
+        "name": "Climate engineering"
+      },
+      {
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "concatName": "Agricultural sciences -> Agriculture",
+        "code": "0811",
+        "grandparent": "Agriculture",
+        "parent": "Crop and livestock production",
+        "name": "Agricultural sciences"
+      },
+      {
+        "parent": "Crop and livestock production",
+        "concatName": "Farming -> Agriculture",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "grandparent": "Agriculture",
+        "code": "0811",
+        "name": "Farming"
+      },
+      {
+        "parent": "Crop and livestock production",
+        "concatName": "Soil science -> Agriculture",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "grandparent": "Agriculture",
+        "code": "0811",
+        "name": "Soil science"
+      },
+      {
+        "code": "0732",
+        "grandparent": "Architecture and construction",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Building construction -> Architecture and construction",
+        "parent": "Building and civil engineering",
+        "name": "Building construction"
+      },
+      {
+        "parent": "Architecture and town planning",
+        "concatName": "Land surveying -> Architecture and construction",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "grandparent": "Architecture and construction",
+        "code": "0731",
+        "name": "Land surveying"
+      },
+      {
+        "parent": "Architecture and town planning",
+        "code": "0731",
+        "grandparent": "Architecture and construction",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Urban planning -> Architecture and construction",
+        "name": "Urban planning"
+      },
+      {
+        "grandparent": "Environment",
+        "code": "0521",
+        "concatName": "Environmental science -> Environment",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "parent": "Environmental sciences",
+        "name": "Environmental science"
+      },
+      {
+        "name": "Shipping",
+        "parent": "Transport services",
+        "grandparent": "Transport services",
+        "code": "1041",
+        "concatName": "Shipping -> Transport services",
+        "greatgrandparent": "Services"
+      },
+      {
+        "name": "Architectural urban design and planning",
+        "parent": "Architecture and town planning",
+        "code": "0731",
+        "grandparent": "Architecture and construction",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Architectural urban design and planning -> Architecture and construction"
+      },
+      {
+        "name": "Cartography",
+        "concatName": "Cartography -> Architecture and construction",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "grandparent": "Architecture and construction",
+        "code": "0731",
+        "parent": "Architecture and town planning"
+      },
+      {
+        "name": "Urban studies",
+        "parent": "Architecture and town planning",
+        "concatName": "Urban studies -> Architecture and construction",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "grandparent": "Architecture and construction",
+        "code": "0731"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": [
+      "CV4-2",
+      "CV",
+      "CV3",
+      "CV3-5",
+      "GIST",
+      "GC3-4",
+      "GC3-5",
+      "WB7-2",
+      "WB1-1",
+      "WB1-4",
+      "GS3-4",
+      "PP2-1-6",
+      "PP2-1-5",
+      "PP2-2-7-3",
+      "PP2-2-7-7",
+      "IP3-4-7-2",
+      "IP3-4-2-2",
+      "IP3-4-4",
+      "IP3-11-1",
+      "IP3-2-1",
+      "IP3-10",
+      "PP1-4-9",
+      "AM10-2",
+      "AM10-1",
+      "AM4-1",
+      "AM3-5",
+      "AM5-3",
+      "TA14-6-1",
+      "TA14-6-5",
+      "TA14-6-4",
+      "TA14-6-2",
+      "TA14-6-3",
+      "TA14-3"
+    ],
+    "lastModified": "Wed Nov 25 2020",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[CV4-2] Create a map that displays related variables using different mapping methods (e.g., choropleth and proportional symbol, choropleth and cartogram)",
+      "[CV4-2] Create a map that displays related variables using the same mapping method (e.g., bivariate choropleth map, bivariate dot map)",
+      "[CV4-2] Design a map series to show the change in a geographic pattern over time",
+      "[CV4-2] Design a single map symbol that can be used to symbolize a set of related variables",
+      "[CV4-2] Detect a multivariate outlier using a combination of maps and graphs",
+      "[CV4-2] Differentiate the interpretation of a series of three maps and a single multivariate map, each representing the same three related variables",
+      "[CV4-2] Explain the relationship among several variables in a parallel coordinate plot",
+      "[CV] Compare and contrast cartographic developments in various countries and world regions such as Switzerland, France, China, the Middle East, and Greece",
+      "[CV] Describe how compilation, production, and distribution methods used in map making have evolved",
+      "[CV] Describe how symbolization methods used in map making have evolved",
+      "[CV] Describe the contributions by Robinson, Jenks, Raisz, and others to US academic cartography",
+      "[CV] Discuss the influence of some cartographers of the 16th and 17th centuries (Mercator, Ortelius, Jansson, Homann and others)",
+      "[CV] Discuss the perspectives of Brian Harley and others on the political motivation for the development of certain kinds of maps",
+      "[CV] Discuss the relationship between the history of exploration and the development of a more accurate map of the world",
+      "[CV] Discuss the Swiss influence on map design and production, highlighting Imhofs contributions",
+      "[CV] Explain how Bertin has influenced trends in cartographic symbolization",
+      "[CV] Explain how technological changes have affected cartographic design and production",
+      "[CV] Explain the impact of advances in visualization methods in the evolution of cartography",
+      "[CV] Outline the development of some of the major map projections (e.g., Mercator, Gnomonic, Robinson)",
+      "[CV3] Choose suitable mapping methods for each attribute of a given type of feature in a GIS (e.g., roads with various attributes such as surface type, traffic flow, number of lanes, direction such as one-way, etc.)",
+      "[CV3] Create maps using each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Create well-designed legends using the appropriate conventions for the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Describe the design considerations for each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Evaluate the strengths and limitations of each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Explain why choropleth maps should (almost) never be used for mapping count data and suggest alternative methods for mapping count data",
+      "[CV3] Select base information suited to providing a frame of reference for thematic map symbols (e.g., network of major roads and state boundaries underlying national population map)",
+      "[GIST] Classify the main knowledge domains of GI Science and Earth observation.",
+      "[GIST] Discuss the synergy between processes in geo-information systems and earth observation systems.",
+      "[WB7-2] Identify main components and functionality of Leaflet library, describe its main functions and how they are employed",
+      "[WB7-2] Identify main components and functionality of Openlayers library, describe its main functions and how they are employed",
+      "[WB7-2] Identify main elements and functionality Google maps, describe some of its most popular API operations and how they are employed",
+      "[WB7-2] Identify main elements and functionality Mapbox, describe some of its most popular API operations and how they are employed",
+      "[WB7-2] Indicate an overview of OpenStreetMap and define its general functionality, comment its usage by Web APIs",
+      "[WB1-1] Define Service Oriented Architecture (SOA) and identify main elements of it",
+      "[WB1-1] Define the characteristics of web services and present some examples",
+      "[WB1-1] Define Web services transport over the Web",
+      "[WB1-1] Describe generally the hypertext transfer protocol and its main operations like POST and GET",
+      "[WB1-1] Discuss consensus based interoperability and its relation to geospatial data interchange. Define what a Web Service (WS) is and present characteristic scenarios. Data serving and Data Processing WSs",
+      "[WB1-4] Define and practice the usage, in a given use case, of StyledLayerDescriptor (SLD) and Symbology Encoding (SE). Practice their usage in a given use case",
+      "[WB1-4] Define Web Coverage Service (WCS). Describe GetCapabilities, GetCoverageInfo, and GetCoverage operations in detail. Practice its usage in a given use case",
+      "[WB1-4] Define Web Feature Service (WFS). Describe GetCapabilities, DescribeFeaturetype, and GetFeature, and GetFeatureInfo operations in detail. Practice its usage in a given use case",
+      "[WB1-4] Define Web Map Service (WMS). Describe GetCapabilities, GetMap, and GetFeatureInfo operations in detail. Practice its usage in a given use case",
+      "[WB1-4] Define Web Map Tile Service (WMTS). Describe GetCapabilities, GetTile, and GetFeatureInfo operations in detail. Practice its usage in a given use case",
+      "[WB1-4] Define Web Processing Service (WPS). Describe GetCapabilities, DescribeProcess, and Execute operations in detail. Practice its usage in a given use case",
+      "[GS3-4] Discuss legal aspects of access to environmental data, global change/warming or sustainable development (regional, national, global) in conjunction to society.",
+      "[GS3-4] Discuss the role of public, private sector and citizens in facilitating geospatial information in environmental/sustainable issues.",
+      "[PP2-1-6] Discuss how to use phase information in remote sensing",
+      "[PP2-1-6] Explain and apply phase unwrapping",
+      "[PP2-1-6] Explain what the mathematical description of the phase is",
+      "[PP2-1-6] Explain what the phase in remote sensing means and in what units is expressed",
+      "[PP2-1-5] Explain what coherent means in radar remote sensing",
+      "[PP2-2-7-3] Apply covariance and coherence matrix",
+      "[PP2-2-7-3] Explain covariance and coherence matrix",
+      "[PP2-2-7-7] Apply Jones vector formalism",
+      "[PP2-2-7-7] Explain polarisation ellipse",
+      "[IP3-4-7-2] Explain an application example where SVM is used for EO image classification",
+      "[IP3-4-7-2] Explain the sensitivity of SVM to hyper-parameters",
+      "[IP3-4-2-2] Explain why multimodal distributions in training samples should be avoided when using the maximum likelihood classifier",
+      "[IP3-4-4] Apply k-Means clustering to an image to extract spectrally homogeneous clusters",
+      "[IP3-11-1] Categorize different types of changes that can be identified from multitemporal images",
+      "[IP3-11-1] Explain the advantages of satellite image time series for change detection",
+      "[IP3-11-1] Understand the role of multi-temporal satellite images for identifying not only when a change occurred but also the changing drivers",
+      "[IP3-2-1] Identify different options where Artificial Intelligence can be integrated in the image processing and analysis workflow",
+      "[IP3-10] Discuss cloud masks as early steps towards semantic enrichment for EO images",
+      "[PP1-4-9] Estimate the meteorological and the cloud optical properties by LBRTM and validate against high accuracy spectral measurements",
+      "[PP1-4-9] Produce the processes of spectral calculations of radiometric quantities by the line by line radiative transfer models",
+      "[AM10-2] Compare and contrast the primary types of data mining: summarization/characterization, clustering/categorization, feature extraction, and rule/relationships extraction",
+      "[AM10-2] Demonstrate how cluster analysis can be used as a data mining tool",
+      "[AM10-2] Describe how data mining can be used for geospatial intelligence",
+      "[AM10-2] Differentiate between data mining approaches used for spatial and non-spatial applications",
+      "[AM10-2] Explain how spatial statistics techniques are used in spatial data mining",
+      "[AM10-2] Explain how the analytical reasoning techniques, visual representations, and interaction techniques that make up the domain of visual analytics have a strong spatial component",
+      "[AM10-2] Interpret patterns in space and time using Dorling and Openshaws Geographical Analysis Machine GAM demonstration of disease incidence diffusion",
+      "[AM10-1] Describe difficulties in dealing with large spatial databases, especially those arising from spatial heterogeneity",
+      "[AM10-1] Describe emerging geographical analysis techniques in geocomputation derived from artificial intelligence e.g., expert systems, artificial neural networks, genetic algorithms, and software agents",
+      "[AM10-1] Explain how to recognize contaminated data in large datasets",
+      "[AM10-1] Explain what is meant by the term contaminated data, suggesting how it can arise",
+      "[AM10-1] Outline the implications of complexity for the application of statistical ideas in geography",
+      "[AM4-1] Explain how reclassification can be used for data simplification and measurement scale change",
+      "[AM3-5] Describe real world applications where distance decay is an appropriate representation of the strength of spatial relationships (e.g., shopping behavior, property values)",
+      "[AM3-5] Describe real world applications where distance decay would not be an appropriate representation of the strength of spatial relationships (e.g., distance education, commuting, telecommunications)",
+      "[AM3-5] Explain how a semi-variogram describes the distance decay in dependence between data values",
+      "[AM3-5] Explain the rationale for using different forms of distance decay functions",
+      "[AM3-5] Outline the geometry implicit in classical gravity models of distance decay",
+      "[AM3-5] Plot typical forms for distance decay functions",
+      "[AM3-5] Write a program to create a matrix of pair-wise distances among a set of points",
+      "[AM3-5] Write typical forms for distance decay functions",
+      "[AM5-3] Demonstrate the extension of spatial clustering to deal with clustering in space-time using the Know and Mantel tests",
+      "[AM5-3] Discuss the characteristics of the various cluster detection techniques",
+      "[AM5-3] Identify a clustering method which does not require the number of clusters as input",
+      "[AM5-3] Identify several cluster detection techniques and discuss their limitations",
+      "[AM5-3] Illustrate the main use of spatial clustering in earth observation",
+      "[AM5-3] Perform a cluster detection analysis to detect hot spots in a point pattern",
+      "[TA14-6-2] Illustrate the information of EO data",
+      "[TA14-6-2] Interpret the content of EO data"
+    ],
+    "title": "Earth Observation expert",
+    "updatedAt": {
+      "seconds": 1606322384,
+      "nanoseconds": 96000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Attend to detail",
+        "uri": "http://data.europa.eu/esco/skill/83e6510b-ffeb-4aec-959c-4265fd0ff7b7"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/ba2c6181-b036-40b4-8f6d-51499463ccbb",
+        "preferredLabel": "Develop company strategies",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Manage time",
+        "uri": "http://data.europa.eu/esco/skill/d9013e0e-e937-43d5-ab71-0e917ee882b8"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Work efficiently",
+        "uri": "http://data.europa.eu/esco/skill/7a93e22f-54d8-4bf0-9213-d711f6601b49"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Work in an international environment",
+        "uri": "https://ec.europa.eu/esco/portal/skill"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Develop strategy to solve problems",
+        "uri": "http://data.europa.eu/esco/skill/7a8fb784-67fa-41e9-a75c-6b491d91f800"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/c624c6a3-b0ba-4a31-a296-0d433fe47e41",
+        "preferredLabel": "Think creatively"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1615542533,
+      "nanoseconds": 354000000
+    },
+    "customCompetences": [],
+    "customSkills": [
+      "reading comprehension",
+      "active listening",
+      "critical thinking",
+      "complex problem solving",
+      "mathematics",
+      "social perceptiveness",
+      "time management"
+    ],
+    "description": "Research, design, develop and test operating systems-level software, compilers and network distribution software for aerospace, business, scientific and general computing applications. Set operational specifications, formulate and analyze software requirements. Apply principles and techniques of computer science, engineering and mathematical analysis.",
+    "division": "",
+    "eqf": 1,
+    "fields": [
+      {
+        "name": "Geographic information systems (GIS)",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Geographic information systems (GIS) -> Physical sciences",
+        "parent": "Earth sciences"
+      },
+      {
+        "name": "Geomatics",
+        "parent": "Earth sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Geomatics -> Physical sciences",
+        "code": "0532",
+        "grandparent": "Physical sciences"
+      },
+      {
+        "name": "Geoscience",
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "concatName": "Geoscience -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "parent": "Earth sciences"
+      },
+      {
+        "code": "0533",
+        "grandparent": "Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Optics -> Physical sciences",
+        "parent": "Physics",
+        "name": "Optics"
+      },
+      {
+        "name": "Geospatial technology",
+        "parent": "Earth sciences",
+        "concatName": "Geospatial technology -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Physical sciences",
+        "code": "0532"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["IP3-2", "DA1-5", "CF1b", "CV2-3", "CV3"],
+    "lastModified": "Fri Mar 12 2021",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[CF1b] Compare and contrast the symbolic and connectionist theories of human cognition and memory and their ability to model various cases",
+      "[CF1b] Compare and contrast theories of spatial knowledge acquisition (e.g., Marr on vision, Piaget on childhood, Golledge on wayfinding)",
+      "[CF1b] Describe the differences between real phenomena, conceptual models, and GIS data representations thereof",
+      "[CF1b] Explain the role of metaphors and image schema in our understanding of geographic phenomena and geographic tasks",
+      "[CF1b] Explore the contribution of linguistics to the study of spatial cognition and the role of natural language in the conceptualization of geographic phenomena",
+      "[CV3] Choose suitable mapping methods for each attribute of a given type of feature in a GIS (e.g., roads with various attributes such as surface type, traffic flow, number of lanes, direction such as one-way, etc.)",
+      "[CV3] Create maps using each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Create well-designed legends using the appropriate conventions for the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Describe the design considerations for each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Evaluate the strengths and limitations of each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV3] Explain why choropleth maps should (almost) never be used for mapping count data and suggest alternative methods for mapping count data",
+      "[CV3] Select base information suited to providing a frame of reference for thematic map symbols (e.g., network of major roads and state boundaries underlying national population map)"
+    ],
+    "title": "Software Developer",
+    "updatedAt": {
+      "seconds": 1615542533,
+      "nanoseconds": 633000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "preferredLabel": "Adapt to change",
+        "uri": "http://data.europa.eu/esco/skill/49de9958-2aa4-4eef-a89d-fe5d5bcd28c4",
+        "reuseLevel": "transversal"
+      },
+      {
+        "preferredLabel": "Customer relationship management",
+        "uri": "http://data.europa.eu/esco/skill/9889b795-d755-41b2-8afd-2e3c87a65a38",
+        "reuseLevel": "transversal"
+      },
+      {
+        "preferredLabel": "Develop strategy to solve problems",
+        "uri": "http://data.europa.eu/esco/skill/7a8fb784-67fa-41e9-a75c-6b491d91f800",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "https://ec.europa.eu/esco/portal/skill",
+        "preferredLabel": "Digital competencies"
+      },
+      {
+        "preferredLabel": "Make decisions",
+        "uri": "http://data.europa.eu/esco/skill/d62d2b4c-a6f8-439e-8a1b-4f29ab5f2c47",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/a17286c5-238d-4f0b-bc24-29e9121345de",
+        "preferredLabel": "Listen actively"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Report facts",
+        "uri": "http://data.europa.eu/esco/skill/be6ab363-3de1-427f-a8ef-85d5b0250822"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1761138445,
+      "nanoseconds": 874000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "My occupation can provide services in nearly all types of jobs. I want to focus more on the production departments, particularly on providing models for the most attractive areas for new industries, such as agricultural fields.",
+    "division": "",
+    "eqf": 7,
+    "fields": [
+      {
+        "name": "Agriculture",
+        "grandparent": "Agriculture",
+        "code": "0811",
+        "concatName": "Agriculture -> Agriculture",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "parent": "Crop and livestock production"
+      },
+      {
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Cartography -> Architecture and construction",
+        "code": "0731",
+        "grandparent": "Architecture and construction",
+        "parent": "Architecture and town planning",
+        "name": "Cartography"
+      },
+      {
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "concatName": "Geographic information systems (GIS) -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "parent": "Earth sciences",
+        "name": "Geographic information systems (GIS)"
+      },
+      {
+        "parent": "Transport services",
+        "grandparent": "Transport services",
+        "code": "1041",
+        "concatName": "Air crew (flying and navigation) -> Transport services",
+        "greatgrandparent": "Services",
+        "name": "Air crew (flying and navigation)"
+      },
+      {
+        "name": "Flying and navigation",
+        "concatName": "Flying and navigation -> Transport services",
+        "greatgrandparent": "Services",
+        "grandparent": "Transport services",
+        "code": "1041",
+        "parent": "Transport services"
+      },
+      {
+        "parent": "Transport services",
+        "greatgrandparent": "Services",
+        "concatName": "Navigation technologies -> Transport services",
+        "code": "1041",
+        "grandparent": "Transport services",
+        "name": "Navigation technologies"
+      },
+      {
+        "name": "Economics, business",
+        "concatName": "Economics, business -> Social and behavioural sciences",
+        "greatgrandparent": "Social sciences, journalism and information",
+        "grandparent": "Social and behavioural sciences",
+        "code": "0311",
+        "parent": "Economics"
+      },
+      {
+        "name": "International economics",
+        "parent": "Economics",
+        "concatName": "International economics -> Social and behavioural sciences",
+        "greatgrandparent": "Social sciences, journalism and information",
+        "grandparent": "Social and behavioural sciences",
+        "code": "0311"
+      },
+      {
+        "name": "Market research",
+        "concatName": "Market research -> Business and administration",
+        "greatgrandparent": "Business, administration and law",
+        "grandparent": "Business and administration",
+        "code": "0414",
+        "parent": "Marketing and advertising"
+      },
+      {
+        "name": "Marketing",
+        "code": "0414",
+        "grandparent": "Business and administration",
+        "greatgrandparent": "Business, administration and law",
+        "concatName": "Marketing -> Business and administration",
+        "parent": "Marketing and advertising"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": [
+      "AM7-1",
+      "AM7-3",
+      "IP3-4-9-5",
+      "GD1-4",
+      "GD1-2",
+      "GD2",
+      "CV6-6",
+      "CV6-3",
+      "CV6-2",
+      "CV6-8",
+      "CV5-2",
+      "CV4-9",
+      "CV4-1",
+      "CV4-6",
+      "CV4-7",
+      "CV4-5",
+      "CV4-8",
+      "IP4-1-4",
+      "IP4-1-5",
+      "IP4-2-3-3",
+      "IP4-2-3-1"
+    ],
+    "lastModified": "Wed Oct 22 2025",
+    "orgName": "University of Salzburg (PLUS)",
+    "skills": [
+      "[AM7-1] Select the appropriate statistical methods for the analysis of given spatial datasets by first exploring them using graphic methods",
+      "[AM7-3] Ability to define elements and requirements of the spatial weight matrix",
+      "[AM7-3] Compare the different types of spatial weight matrices",
+      "[AM7-3] Construct a spatial weights matrix for lattice, point, and area patterns",
+      "[AM7-3] Discuss the appropriateness of different types of spatial weights matrices for various problems",
+      "[AM7-3] Explain how different types of spatial weights matrices are defined and calculated",
+      "[AM7-3] Explain the rationale used for each type of spatial weights matrix",
+      "[AM7-3] Identify the different methods for constructing spatial weigh matrix",
+      "[GD2] Determine the most appropriate data collection method for collecting particular data",
+      "[CV6-6] Arrange previously observed objects in a place",
+      "[CV6-6] Recognize spatial schemes like patterns and shapes",
+      "[CV6-6] Represent an object or a scene from different viewpoints",
+      "[CV6-3] Assess the effective use of a web map by a set of users",
+      "[CV6-3] Evaluate the usability of a hard-copy map",
+      "[CV6-3] Evaluate the usability of a web map",
+      "[CV6-3] Outline a process for acquiring feedback from target users throughout design and development",
+      "[CV6-2] Apply spatial thinking to transform a graphical world into a real-world space",
+      "[CV6-2] Assess the effective understanding of a map by a set of users",
+      "[CV6-2] Understand how map scale is used to provide the relationship of size of object on a map and its real-world size",
+      "[CV5-2] Design an interactive web map",
+      "[CV5-3] Describe print quality characteristics and price differences for limited-run color map distribution",
+      "[CV4-1] Choose suitable mapping methods for each attribute of a given type of feature in a GIS (e.g., roads with various attributes such as surface type, traffic flow, number of lanes, direction such as one-way, etc.)",
+      "[CV4-1] Create maps using each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV4-1] Create well-designed legends using the appropriate conventions for the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV4-1] Evaluate the strengths and limitations of different thematic mapping methods",
+      "[CV4-1] Explain the design considerations for different thematic maps",
+      "[CV4-1] Propose thematic mapping methods for mapping numerical data",
+      "[CV4-6] Critique the user interface for existing Internet mapping services",
+      "[CV4-6] Edit the symbology, labeling, and page layout for a map originally designed for hard copy printing so that it can be seen and used on the Web",
+      "[CV4-7] Illustrate the use of virtual environments",
+      "[CV4-7] List software and hardware environments supporting immersive visualization",
+      "[CV4-5] Build an animated map for a specified purpose",
+      "[CV4-5] Build an interactive map suitable for a given audience",
+      "[CV4-5] Construct a Web page that includes an interactive map",
+      "[CV4-5] Critique the interactive elements of an online map",
+      "[CV4-5] Describe a mapping goal in which the use of each of the following would be appropriate: brushing, linking, multiple displays",
+      "[CV4-5] Develop a useful interactive interface and legend",
+      "[CV4-5] Discuss the uses of the map as a user interface element in interactive presentations of geographic information",
+      "[CV4-5] Explain how interactivity influences map use",
+      "[CV4-5] Identify examples of static, animated, and interactive web maps",
+      "[CV4-8] Describe an example where the use of an augmented environment could be of help",
+      "[IP4-1-4] Evaluate the conformity of an EO imagery product to ISO 19129",
+      "[IP4-1-5] Explain how OGC standards can be used for sharing spatial data (including Earth Observation data) across different communities and computing infrastructures",
+      "[IP4-2-3-3] Identify critical design decisions that make an EO-derived map readable",
+      "[IP4-2-3-1] Understand how limited temporal completness affects the usefulness of a time series analysis"
+    ],
+    "title": "GIS  market consultant",
+    "updatedAt": {
+      "seconds": 1761140239,
+      "nanoseconds": 863000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "uri": "http://data.europa.eu/esco/skill/045df803-cbab-40a9-9ac0-3c4a81ab4b2c",
+        "preferredLabel": "Team building",
+        "reuseLevel": "transversal"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/1f1d2ff8-c4c1-45cc-9812-6a7ee84a73cb",
+        "altLabels": [
+          "supervise a group of people",
+          "direct a team",
+          "lead teams",
+          "leading a team"
+        ],
+        "description": "Lead, supervise and motivate a group of people, in order to meet the expected results within a given timeline and with the foreseen resources in mind.",
+        "preferredLabel": "lead a team",
+        "reuseLevel": "cross-sector",
+        "skillType": "skill/competence"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1623253654,
+      "nanoseconds": 577000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "My description",
+    "division": "",
+    "eqf": 7,
+    "fields": [
+      {
+        "parent": "Secretarial and office work",
+        "grandparent": "Business and administration",
+        "code": "0415",
+        "concatName": "Information processing/data entry -> Business and administration",
+        "greatgrandparent": "Business, administration and law",
+        "name": "Information processing/data entry"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["GS2", "GS4"],
+    "lastModified": "Wed Jun 09 2021",
+    "orgName": "EARSEL",
+    "skills": [
+      "[GS2] Explain the relevant economic aspects related to the access to and use of geographic information",
+      "[GS4] Explain the concept of geospatial citizenship"
+    ],
+    "title": "Data expert",
+    "updatedAt": {
+      "seconds": 1623253672,
+      "nanoseconds": 208000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "preferredLabel": "Attend to detail"
+      },
+      {
+        "preferredLabel": "Customer relationship management"
+      },
+      {
+        "preferredLabel": "Demonstrate willingness to learn"
+      },
+      {
+        "preferredLabel": "Develop company strategies"
+      },
+      {
+        "preferredLabel": "Listen actively"
+      },
+      {
+        "preferredLabel": "Show enterpreneurial spirit"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1590477745,
+      "nanoseconds": 723000000
+    },
+    "customCompetences": [],
+    "customSkills": [
+      "Social Perceptiveness",
+      "Critical Thinking",
+      "Active Listening",
+      "Judgment and Decision Making - Thinking about the pros and cons of different options and picking the best one.",
+      "Time Management - Managing your time and the time of other people.",
+      "Persuasion - Talking people into changing their minds or their behavior.",
+      "Negotiation - Bringing people together to solve differences.",
+      "Management of Personnel Resources - Selecting and managing the best workers for a job.",
+      "Coordination - Changing what is done based on other people's actions.",
+      "Monitoring - Keeping track of how well people and/or groups are doing in order to make improvements."
+    ],
+    "description": "Plan, direct, or coordinate the activities of buyers, purchasing officers, and related workers involved in purchasing materials, products and services. Includes wholesale or retail trade merchandising managers and procurement managers.",
+    "division": "",
+    "eqf": 1,
+    "fields": [
+      {
+        "parent": "Architecture and town planning",
+        "code": "0731",
+        "grandparent": "Architecture and construction",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "City planning -> Architecture and construction",
+        "name": "City planning"
+      },
+      {
+        "parent": "Motor vehicles, ships and aircraft",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Aerospace engineering -> Engineering and engineering trades",
+        "code": "0716",
+        "grandparent": "Engineering and engineering trades",
+        "name": "Aerospace engineering"
+      },
+      {
+        "concatName": "Computer engineering -> Engineering and engineering trades",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "grandparent": "Engineering and engineering trades",
+        "code": "0714",
+        "parent": "Electronics and automation",
+        "name": "Computer engineering"
+      },
+      {
+        "name": "Digital technology",
+        "parent": "Electronics and automation",
+        "grandparent": "Engineering and engineering trades",
+        "code": "0714",
+        "concatName": "Digital technology -> Engineering and engineering trades",
+        "greatgrandparent": "Engineering, manufacturing and construction"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["DA2-4", "DA2-1", "DM1-3"],
+    "lastModified": "Tue May 26 2020",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[DA2-4] Collaborate effectively with various units in an institution to develop efficient hardware and space solutions",
+      "[DA2-4] Compare and contrast the relative merits of housing GI systems within IT (information technology) and MIS (management information system) facilities versus keeping them separate",
+      "[DA2-4] Hypothesize the ways in which capital needs for GIS may change in the future",
+      "[DA2-4] Identify the hardware and space that will be needed for a GIS implementation"
+    ],
+    "title": "Purchase officer",
+    "updatedAt": {
+      "seconds": 1590477745,
+      "nanoseconds": 568000000
+    }
+  },
+  {
+    "competences": [],
+    "createdAt": {
+      "seconds": 1714671366,
+      "nanoseconds": 160000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "[Occupational profile test for an EO expert in Copernicus ] The expert is familiar with the Copernicus data and services, as well as with the tools to access and retrieve the data of the different Copernicus sensors from the different on-line repositories. Moreover, (s)he has an experience of GIS and Remote Sensing applications in different domains.",
+    "division": "",
+    "eqf": 6,
+    "fields": [
+      {
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Geoinformatics -> Physical sciences",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "parent": "Earth sciences",
+        "name": "Geoinformatics"
+      },
+      {
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Geospatial technology -> Physical sciences",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "parent": "Earth sciences",
+        "name": "Geospatial technology"
+      },
+      {
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Geographic information systems (GIS) -> Physical sciences",
+        "parent": "Earth sciences",
+        "name": "Geographic information systems (GIS)"
+      },
+      {
+        "concatName": "Geography (nature) -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "parent": "Earth sciences",
+        "name": "Geography (nature)"
+      },
+      {
+        "name": "Environmental science",
+        "parent": "Environmental sciences",
+        "grandparent": "Environment",
+        "code": "0521",
+        "concatName": "Environmental science -> Environment",
+        "greatgrandparent": "Natural sciences, mathematics and statistics"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": [],
+    "lastModified": "Thu May 02 2024",
+    "orgName": "University of Salzburg (PLUS)",
+    "skills": [],
+    "title": "Copernicus Space Data and Services Specialist",
+    "updatedAt": {
+      "seconds": 1714676759,
+      "nanoseconds": 86000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Digital competencies",
+        "uri": "https://ec.europa.eu/esco/portal/skill"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/c29aa9d2-4da8-4bdd-831c-8d4a2fb51730",
+        "preferredLabel": "Work independently"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Interact with others",
+        "uri": "http://data.europa.eu/esco/skill/09e28145-e205-4b7a-8b3b-5c4876396069"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91",
+        "preferredLabel": "Meet commitments",
+        "reuseLevel": "transversal"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1656582266,
+      "nanoseconds": 800000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "Full stack developer with skills within the field of GIS and Earth observation. Main tasks are programming front- and backend solutions for different geographical web applications. Preferred skills are also experience of GIS - and remote sensing applications. ",
+    "division": "",
+    "eqf": 7,
+    "fields": [
+      {
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Environmental science -> Environment",
+        "code": "0521",
+        "grandparent": "Environment",
+        "parent": "Environmental sciences",
+        "name": "Environmental science"
+      },
+      {
+        "grandparent": "Engineering and engineering trades",
+        "code": "0714",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Digital technology -> Engineering and engineering trades",
+        "parent": "Electronics and automation",
+        "name": "Digital technology"
+      },
+      {
+        "parent": "Environmental protection technology",
+        "concatName": "Environmental engineering -> Engineering and engineering trades",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "code": "0712",
+        "grandparent": "Engineering and engineering trades",
+        "name": "Environmental engineering"
+      },
+      {
+        "parent": "Software and applications development and analysis",
+        "code": "0613",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "concatName": "Software programming -> Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "name": "Software programming"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["IP", "WB7", "DA4", "DA3-4", "IP3-4-7"],
+    "lastModified": "Thu Jun 30 2022",
+    "orgName": "Geografiska Informationsbyran",
+    "skills": [
+      "[IP] Explain how image processing and analysis methods are used to derive geospatial information from Earth observation imagery",
+      "[WB7] compare different development components and their advantages and disadvantages",
+      "[WB7] select the development elements best suited for your application",
+      "[DA4] Outline a database with its main functionalities",
+      "[DA3-4] Define the characteristics of web services and present some examples",
+      "[IP3-4-7] Describe the role of machine learning classifiers to find patterns in the available data"
+    ],
+    "title": "Developer with remote sensing and GIS experience",
+    "updatedAt": {
+      "seconds": 1656590325,
+      "nanoseconds": 78000000
+    }
+  },
+  {
+    "competences": [],
+    "createdAt": {
+      "seconds": 1622151893,
+      "nanoseconds": 861000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "ITC-WRS Staff",
+    "division": "",
+    "eqf": 1,
+    "fields": [],
+    "isPublic": true,
+    "knowledge": ["PP1-6-9", "PP1-6-10", "TA12-9", "TA12-1"],
+    "lastModified": "Thu May 27 2021",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[PP1-6-9] Discuss the processes that describe the hydrologic cycle",
+      "[PP1-6-9] Illustrate the transferring of Energy within the Earth-Atmosphere System",
+      "[PP1-6-10] Describe the process of water vapour cloud formation",
+      "[TA12-9] Monitor pollution in rivers and lakes",
+      "[TA12-1] Assess changes in the carbon balance",
+      "[TA12-1] Assess environmental impact of human activities",
+      "[TA12-1] Monitor and assess natural hazards",
+      "[TA12-1] Monitor land pollution",
+      "[TA12-1] Monitor pollution in rivers and lakes"
+    ],
+    "title": "ITC-WRS Staff",
+    "updatedAt": {
+      "seconds": 1622151893,
+      "nanoseconds": 861000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/045df803-cbab-40a9-9ac0-3c4a81ab4b2c",
+        "preferredLabel": "Team building"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/c29aa9d2-4da8-4bdd-831c-8d4a2fb51730",
+        "preferredLabel": "Work independently",
+        "reuseLevel": "transversal"
+      },
+      {
+        "uri": "https://ec.europa.eu/esco/portal/skill",
+        "preferredLabel": "Digital competencies",
+        "reuseLevel": "transversal"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/9bf266a6-188b-4d17-a22f-2f266d76832b",
+        "preferredLabel": "Demonstrate willingness to learn",
+        "reuseLevel": "transversal"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/83e6510b-ffeb-4aec-959c-4265fd0ff7b7",
+        "preferredLabel": "Attend to detail",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Cope with pressure",
+        "uri": "http://data.europa.eu/esco/skill/7a147904-22b3-498a-b4d9-7bceeb86b45d"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/a17286c5-238d-4f0b-bc24-29e9121345de",
+        "preferredLabel": "Listen actively",
+        "reuseLevel": "transversal"
+      },
+      {
+        "preferredLabel": "Work in an international environment",
+        "uri": "https://ec.europa.eu/esco/portal/skill",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "custom",
+        "preferredLabel": "Communication Skills"
+      },
+      {
+        "description": "Prepare and distribute documentation to ensure all people involved in the production receive relevant and up-to-date information.",
+        "uri": "http://data.europa.eu/esco/skill/2636b3d3-843e-46a9-8b4c-a9d6ca3f5a2d",
+        "altLabels": [
+          "prepare and distribute documentation",
+          "provide documents",
+          "provide the documents",
+          "compile and hand out documentatio"
+        ],
+        "reuseLevel": "cross-sector",
+        "skillType": "skill/competence",
+        "preferredLabel": "provide documentation"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1760982243,
+      "nanoseconds": 885000000
+    },
+    "customCompetences": ["Communication Skills"],
+    "customSkills": [],
+    "description": "Design and develop interactive web mapping applications that visualize and analyze geospatial data, combining GIS expertise with modern frontend technologies to deliver intuitive, scalable, and user-focused solutions.",
+    "division": "",
+    "eqf": 4,
+    "fields": [
+      {
+        "parent": "Natural environments and wildlife",
+        "concatName": "Conservation and land management -> Environment",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Environment",
+        "code": "0522",
+        "name": "Conservation and land management"
+      },
+      {
+        "name": "Logistic management",
+        "parent": "Management and administration",
+        "greatgrandparent": "Business, administration and law",
+        "concatName": "Logistic management -> Business and administration",
+        "code": "0413",
+        "grandparent": "Business and administration"
+      },
+      {
+        "parent": "Software and applications development and analysis",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "concatName": "Software development -> Information and Communication Technologies (ICTs)",
+        "code": "0613",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "name": "Software development"
+      },
+      {
+        "name": "Web design (Internet)",
+        "concatName": "Web design (Internet) -> Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "code": "0612",
+        "parent": "Database and network design and administration"
+      },
+      {
+        "name": "Software programming",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "concatName": "Software programming -> Information and Communication Technologies (ICTs)",
+        "code": "0613",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "parent": "Software and applications development and analysis"
+      },
+      {
+        "name": "Telecommunication technology",
+        "parent": "Electronics and automation",
+        "concatName": "Telecommunication technology -> Engineering and engineering trades",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "grandparent": "Engineering and engineering trades",
+        "code": "0714"
+      },
+      {
+        "name": "Digital technology",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Digital technology -> Engineering and engineering trades",
+        "code": "0714",
+        "grandparent": "Engineering and engineering trades",
+        "parent": "Electronics and automation"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": [
+      "CV",
+      "GD2-1",
+      "WB5",
+      "WB",
+      "WB1",
+      "WB2",
+      "DA",
+      "GD4",
+      "GD3",
+      "TA13",
+      "DM",
+      "TA11-5",
+      "TA11-4",
+      "TA11-3-4",
+      "TA11-3-3"
+    ],
+    "lastModified": "Mon Oct 20 2025",
+    "orgName": "University of Salzburg (PLUS)",
+    "skills": [
+      "[CV] Choose from different options to create a map",
+      "[CV] Explain the importance of visualisation of cartographic materials over time",
+      "[CV] Relate the science and technology of graphical representation of geographic data",
+      "[GD2-1] Explain in which cases land surveying and field data collection are effective data collection methods",
+      "[WB5] Identify the different barriers for the integration of datasets",
+      "[WB] Develop Web-GIS solutions to replace each of the functions of a traditional GIS",
+      "[WB] Explain the differences between traditional GIS and Web-GIS",
+      "[WB1] identify the web services needed for a particular use case",
+      "[WB1] perform the connection to existing web services to use the resources exposed by the service",
+      "[WB1] select the web services best fit to expose your own resources",
+      "[WB1] understand how different web services complement each other",
+      "[WB2] Explain what the Resource Description Framework (RDF) is and what it can be used for",
+      "[DA] Design databases for spatial data management",
+      "[DA] Design workflows, procedures, and customized software tools for using geospatial technologies and methods",
+      "[DA] Develop effective mathematical and other models of spatial situations and processes",
+      "[DA] Understand spatial data models and structures",
+      "[GD4] Explain why metadata are important for assessing and ensuring the quality of geospatial data",
+      "[GD3] Prepare and implement an effective geospatial data transaction management approach",
+      "[TA13] designing the description of a service for the need of a particular user of EO information",
+      "[TA13] Having in-depth knowledge of two of the three Copernicus-relevant topics: Land monitoring, Emergency response including Humanitarian action, and Climate change",
+      "[DM] Model geospatial data",
+      "[TA11-5] Assess changes to urban and rural areas",
+      "[TA11-5] Monitor building development",
+      "[TA11-4] Assess changes to urban and rural areas",
+      "[TA11-4] Monitor and assess natural hazards",
+      "[TA11-3-4] Monitor transportation routes",
+      "[TA11-3-3] Assess changes to urban and rural areas",
+      "[TA11-3-3] Map line of sight visibility (terrain height, land cover)",
+      "[TA11-3-3] Monitor building development"
+    ],
+    "title": "Geospatial Frontend Specialist",
+    "updatedAt": {
+      "seconds": 1760987747,
+      "nanoseconds": 711000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "uri": "http://data.europa.eu/esco/skill/09e28145-e205-4b7a-8b3b-5c4876396069",
+        "preferredLabel": "Interact with others",
+        "reuseLevel": "transversal"
+      },
+      {
+        "preferredLabel": "Think proactively",
+        "uri": "http://data.europa.eu/esco/skill/e186976a-64f0-4052-a25b-297d19e1d0ec",
+        "reuseLevel": "transversal"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/7a8fb784-67fa-41e9-a75c-6b491d91f800",
+        "preferredLabel": "Develop strategy to solve problems",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "uri": "http://data.europa.eu/esco/skill/be6ab363-3de1-427f-a8ef-85d5b0250822",
+        "preferredLabel": "Report facts"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/7a93e22f-54d8-4bf0-9213-d711f6601b49",
+        "preferredLabel": "Work efficiently",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "custom",
+        "preferredLabel": "Ethical and Legal Awareness"
+      },
+      {
+        "preferredLabel": "English Academic Writing",
+        "reuseLevel": "custom"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1759954350,
+      "nanoseconds": 748000000
+    },
+    "customCompetences": ["Ethical and Legal Awareness", "English Academic Writing"],
+    "customSkills": [
+      "方法",
+      "Design and execute integrated analysis frameworks that combine social, environmental, and spatial data.",
+      "Interpret emotional dynamics and spatial trends within broader socio-ecological and risk management contexts.",
+      "Interpret emotional dynamics and spatial trends within broader socio-ecological and risk management contexts",
+      "Interpret emotional dynamics and spatial trends within broader socio-ecological and risk management contexts",
+      "Implement machine learning and deep learning models to analyze large-scale social media and environmental data",
+      "Develop spatial decision support tools and dashboards for urban managers and public health authorities",
+      "Design and execute integrated analysis frameworks that combine social, environmental, and spatial data",
+      "Evaluate model performance and conduct uncertainty analysis to ensure methodological robustness",
+      "Manage complex research or operational projects, including data acquisition, processing, analysis, and dissemination",
+      "Interpret emotional dynamics and spatial trends within broader socio-ecological and risk management contexts"
+    ],
+    "description": "I integrate spatial data, emotional intelligence analytics, and risk assessment to support decision-making in the context of public health events and natural disasters. They apply GIS, spatial statistics, and DL to analyze how human emotions evolve under different risk scenarios, providing valuable insights for urban management, and emergency response.",
+    "division": "",
+    "eqf": 6,
+    "fields": [
+      {
+        "name": "Health administration",
+        "parent": "Management and administration",
+        "grandparent": "Business and administration",
+        "code": "0413",
+        "greatgrandparent": "Business, administration and law",
+        "concatName": "Health administration -> Business and administration"
+      },
+      {
+        "name": "Mental health services",
+        "parent": "Therapy and rehabilitation",
+        "greatgrandparent": "Health and welfare",
+        "concatName": "Mental health services -> Health",
+        "grandparent": "Health",
+        "code": "0915"
+      },
+      {
+        "name": "Public security",
+        "parent": "Protection of persons and property",
+        "greatgrandparent": "Services",
+        "concatName": "Public security -> Security services",
+        "code": "1032",
+        "grandparent": "Security services"
+      },
+      {
+        "name": "Preventive and social medicine",
+        "code": "0912",
+        "grandparent": "Health",
+        "greatgrandparent": "Health and welfare",
+        "concatName": "Preventive and social medicine -> Health",
+        "parent": "Medicine"
+      },
+      {
+        "name": "Social policy",
+        "parent": "Social work and counselling",
+        "greatgrandparent": "Health and welfare",
+        "concatName": "Social policy -> Welfare",
+        "code": "0923",
+        "grandparent": "Welfare"
+      },
+      {
+        "greatgrandparent": "Social sciences, journalism and information",
+        "concatName": "Human geography -> Social and behavioural sciences",
+        "code": "0314",
+        "grandparent": "Social and behavioural sciences",
+        "parent": "Sociology and cultural studies",
+        "name": "Human geography"
+      },
+      {
+        "greatgrandparent": "Health and welfare",
+        "concatName": "Epidemiology -> Health",
+        "code": "0912",
+        "grandparent": "Health",
+        "parent": "Medicine",
+        "name": "Epidemiology"
+      },
+      {
+        "parent": "Medical diagnostic and treatment technology",
+        "concatName": "Emergency para-medical technologies -> Health",
+        "greatgrandparent": "Health and welfare",
+        "grandparent": "Health",
+        "code": "0914",
+        "name": "Emergency para-medical technologies"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["TA12-8", "CF1-2", "GS1-3", "GC2-5", "GD", "GC2"],
+    "lastModified": "Mon Oct 20 2025",
+    "orgName": "University of Salzburg (PLUS)",
+    "skills": [
+      "[TA12-8] Identify high risk areas produced naturally or by humans",
+      "[CF1-2] Compare and contrast the ability of various theories to explain different situations",
+      "[CF1-2] Justify the epistemological frameworks with which you agree",
+      "[CF1-2] Recognize the influences of epistemology on GIS practices",
+      "[GS1-3] Explain the difference between data privacy and data security",
+      "[GS1-3] Explain the main challenges in dealing with data privacy and data security issues",
+      "[GS1-3] Propose and design solutions for dealing with particular data privacy and data security issues",
+      "[GC2-5] Compare different options of combining space-time dynamics approaches in spatial modelling",
+      "[GD] Explain the differences between geospatial data and other types of data",
+      "[GC2] Discuss different ways of simulating space and visualizing model behaviour",
+      "[GC2] Explain how spatial simulation models can be used to advance scientific knowledge in different geographic scenarios (e.g. transportation, health geography, urban and regional analysis)"
+    ],
+    "title": "Health-Emotional Geospatial Analyst",
+    "updatedAt": {
+      "seconds": 1760896965,
+      "nanoseconds": 775000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "preferredLabel": "Interact with others",
+        "uri": "http://data.europa.eu/esco/skill/09e28145-e205-4b7a-8b3b-5c4876396069",
+        "reuseLevel": "transversal"
+      },
+      {
+        "preferredLabel": "Work efficiently",
+        "uri": "http://data.europa.eu/esco/skill/7a93e22f-54d8-4bf0-9213-d711f6601b49",
+        "reuseLevel": "transversal"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/83e6510b-ffeb-4aec-959c-4265fd0ff7b7",
+        "preferredLabel": "Attend to detail",
+        "reuseLevel": "transversal"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/9bf266a6-188b-4d17-a22f-2f266d76832b",
+        "preferredLabel": "Demonstrate willingness to learn",
+        "reuseLevel": "transversal"
+      },
+      {
+        "preferredLabel": "Digital competencies",
+        "uri": "https://ec.europa.eu/esco/portal/skill",
+        "reuseLevel": "transversal"
+      },
+      {
+        "reuseLevel": "transversal",
+        "preferredLabel": "Meet commitments",
+        "uri": "http://data.europa.eu/esco/skill/113b4428-0a31-4199-8496-070af7854b91"
+      },
+      {
+        "preferredLabel": "Active Listening ",
+        "reuseLevel": "custom"
+      },
+      {
+        "preferredLabel": "Complex Problem Solving ",
+        "reuseLevel": "custom"
+      },
+      {
+        "preferredLabel": "Reading Comprehension ",
+        "reuseLevel": "custom"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1593685049,
+      "nanoseconds": 486000000
+    },
+    "customCompetences": [
+      "Active Listening. Giving full attention to what other people are saying, taking time to understand the points being made, asking questions as appropr",
+      "Active Listening ",
+      "Complex Problem Solving ",
+      "Reading Comprehension "
+    ],
+    "customSkills": ["Create a project plan for a map, from planning to closing"],
+    "description": "Assist scientists, technologists, or related professionals in building, maintaining, modifying, or using geographic information systems (GIS) databases. May also perform some custom application development or provide user support.\nSimilar job titles : Geographic Information System Analyst (GIS Analyst), Geographic Information Systems Administrator (GIS Administrator), Geographic Information Systems Analyst (GIS Analyst), Geographic Information Systems Coordinator (GIS Coordinator),GIS Specialist (Geographic Information Systems Specialist).",
+    "division": "",
+    "eqf": 3,
+    "fields": [
+      {
+        "name": "Environmental engineering",
+        "parent": "Environmental protection technology",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Environmental engineering -> Engineering and engineering trades",
+        "code": "0712",
+        "grandparent": "Engineering and engineering trades"
+      },
+      {
+        "code": "0712",
+        "grandparent": "Engineering and engineering trades",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Environmental protection technology -> Engineering and engineering trades",
+        "parent": "Environmental protection technology",
+        "name": "Environmental protection technology"
+      },
+      {
+        "code": "0522",
+        "grandparent": "Environment",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Conservation and land management -> Environment",
+        "parent": "Natural environments and wildlife",
+        "name": "Conservation and land management"
+      },
+      {
+        "parent": "Natural environments and wildlife",
+        "code": "0522",
+        "grandparent": "Environment",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "National parks and wildlife management -> Environment",
+        "name": "National parks and wildlife management"
+      },
+      {
+        "parent": "Forestry",
+        "code": "0821",
+        "grandparent": "Forestry",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "concatName": "Forestry -> Forestry",
+        "name": "Forestry"
+      },
+      {
+        "parent": "Community sanitation",
+        "code": "1021",
+        "grandparent": "Hygiene and occupational health services",
+        "greatgrandparent": "Services",
+        "concatName": "Waste management -> Hygiene and occupational health services",
+        "name": "Waste management"
+      },
+      {
+        "name": "Statistics",
+        "parent": "Statistics",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Statistics -> Mathematics and statistics",
+        "code": "0542",
+        "grandparent": "Mathematics and statistics"
+      },
+      {
+        "parent": "Earth sciences",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Geographic information systems (GIS) -> Physical sciences",
+        "name": "Geographic information systems (GIS)"
+      },
+      {
+        "name": "Geography (physical)",
+        "parent": "Earth sciences",
+        "concatName": "Geography (physical) -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Physical sciences",
+        "code": "0532"
+      },
+      {
+        "name": "Geology",
+        "concatName": "Geology -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "parent": "Earth sciences"
+      },
+      {
+        "parent": "Earth sciences",
+        "concatName": "Geomatics -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "name": "Geomatics"
+      },
+      {
+        "name": "Hydrology",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Hydrology -> Physical sciences",
+        "parent": "Earth sciences"
+      },
+      {
+        "name": "Meteorology",
+        "parent": "Earth sciences",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Meteorology -> Physical sciences"
+      },
+      {
+        "name": "Demography/population studies",
+        "parent": "Sociology and cultural studies",
+        "concatName": "Demography/population studies -> Social and behavioural sciences",
+        "greatgrandparent": "Social sciences, journalism and information",
+        "grandparent": "Social and behavioural sciences",
+        "code": "0314"
+      },
+      {
+        "name": "Human geography",
+        "parent": "Sociology and cultural studies",
+        "greatgrandparent": "Social sciences, journalism and information",
+        "concatName": "Human geography -> Social and behavioural sciences",
+        "code": "0314",
+        "grandparent": "Social and behavioural sciences"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": [
+      "CV5",
+      "WB1",
+      "DA4",
+      "GD2",
+      "WB",
+      "WB2-2",
+      "WB7-2",
+      "WB7-1",
+      "GD8-3",
+      "DN3-1",
+      "DN3-2",
+      "DN3-4",
+      "GS4-1",
+      "GS4-2b",
+      "GS4-3b",
+      "CV6-2",
+      "CV6-6",
+      "CV5-2",
+      "CV5-4",
+      "CV5-1",
+      "CV4-6",
+      "CV4-4",
+      "CV1-5",
+      "CV4-1"
+    ],
+    "lastModified": "Thu Nov 26 2020",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[WB2-2] Compare different Geospatial object and geometry definitions included under this topic",
+      "[WB2-2] Define GeoJSON definition of Geospatial objects and describe the structure of a GeoJSON document and identify advantages and disadvantages of representing the same geospatial data in GML and in GeoJSON",
+      "[WB2-2] Define OGC Simple Features Access Schema. Well-Known Text (WKT) and Well-Known Binary (WKB) representations of Geometry",
+      "[WB2-2] Define spatial extensions that GeoSPARQL brings over SPARQL. Identify the difference between qualitative spatial reasoning and quantitative spatial computations",
+      "[WB2-2] interpret GML data model and GML definition of geometry. GML application schemas and GML documents",
+      "[WB7-2] Identify main components and functionality of Leaflet library, describe its main functions and how they are employed",
+      "[WB7-2] Identify main components and functionality of Openlayers library, describe its main functions and how they are employed",
+      "[WB7-2] Identify main elements and functionality Google maps, describe some of its most popular API operations and how they are employed",
+      "[WB7-2] Identify main elements and functionality Mapbox, describe some of its most popular API operations and how they are employed",
+      "[WB7-2] Indicate an overview of OpenStreetMap and define its general functionality, comment its usage by Web APIs",
+      "[WB7-1] Create a sample HTML5 Web page",
+      "[WB7-1] Develop a Javascript function that handles a GeoJSON file",
+      "[WB7-1] Examine the Document Object Model (DOM) in HTML documents",
+      "[WB7-1] Identify building blocks of Javascript programming language",
+      "[WB7-1] Identify the extensions HTML5 brings over older HTML versions",
+      "[WB7-1] Indicate main elements of HTML5",
+      "[WB7-1] Outline the use Scalable Vector Graphics (SVG) for client-side graphic processing",
+      "[WB7-1] Transform HTML documents thorugh the Document Object Model (DOM)",
+      "[WB7-1] Understand the importance of Cascading Style Sheets (CSS) to separate content from style in HMTL documents",
+      "[GD8-3] Outline the process of scanning and vectorizing features depicted on a printed map sheet using a given GIS software product, emphasizing issues that require manual intervention",
+      "[DN3-1] Demonstrate the importance of a clean, relatively error-free database (together with an appropriate geodetic framework) with the use of GIS software",
+      "[DN3-1] Discuss the implication of long transactions on database integrity",
+      "[DN3-1] Exemplify scenarios in which one would need to perform a number of periodic changes in a real GIS database",
+      "[DN3-1] Explain how one would establish the criteria for monitoring the periodic changes in a real GIS database",
+      "[DN3-1] Modify spatial and attribute data while ensuring consistency within the database",
+      "[DN3-2] Define a set of rules for modeling changes in spatial databases",
+      "[DN3-2] Describe techniques for handling version control in spatial databases",
+      "[DN3-2] Describe techniques for managing long transactions in a multi-user environment",
+      "[DN3-2] Explain why logging and rollback techniques are adequate for managing short transactions",
+      "[DN3-4] Demonstrate how both the time criticality and the data security might determine whether one performs change detection on-line or off-line in a given scenario",
+      "[DN3-4] Describe an application in which it is crucial to maintain previous versions of the database",
+      "[DN3-4] Describe existing algorithms designed for performing dynamic queries",
+      "[DN3-4] Exemplify how the lack of a data librarian to manage data can have disastrous consequences on the resulting dataset",
+      "[DN3-4] Produce viable queries for change scenarios using GIS or database management tools",
+      "[GS4-1] Compare the advantages and disadvantages of group participation and individual participation",
+      "[GS4-1] Define and understand citizenship, democracy, maturity, and negotiation related to geo information use and participation in society /community development (at local, regional, national level)",
+      "[GS4-1] Differentiate among universal/deliberative, pluralist/representative, and participatory models of citizen participation",
+      "[GS4-1] Explain how community organizations represent the interests of citizens, politicians, and specialists",
+      "[GS4-1] Illustrate an example of \"local knowledge\" that is unlikely to be represented in the geospatial data maintained routinely by government agencies",
+      "[GS4-2b] Differentiate between consumption, analysis, presumption and production of geoinformation within digital geo media",
+      "[GS4-2b] Discuss the impact of geospatial information for the development of social media (Facebook, Twitter, Wikimapia, Flickr etc.) becoming increasingly location-based",
+      "[GS4-2b] Discuss the role and value of \"place\" and \"space\" for geo media based social networking",
+      "[GS4-3b] Apply domains and roles regarding geoinformation use in society: \"spatial information systems manager\", \"spatial analyst\", \"spatial citizen\"",
+      "[GS4-3b] Define and discuss enabling technologies: geotag, georeferencing, GPS and more",
+      "[GS4-3b] Define and discuss volunteered geographic information",
+      "[GS4-3b] Define and discussing impact of Crowdsourcing on Geospatial Society",
+      "[GS4-3b] Discuss positive and negative aspects of the term \"humans as sensors\"",
+      "[CV6-2] Assess the effective understanding of a map by a set of users",
+      "[CV6-2] Understand how graphic representations can be interpreted distinctively by culturally different audiences",
+      "[CV5-4] Compare and contrast the quality of product evaluation that can be made from process proofs and color laser prints",
+      "[CV5-4] Describe print quality characteristics and price differences for limited-run color map distribution",
+      "[CV5-4] Describe production concerns that might be discussed with a publisher who will print a map product",
+      "[CV5-4] Outline the stages in lithographic offset printing",
+      "[CV5-4] Prepare a color map for black-and-white photocopy distribution",
+      "[CV5-4] Specify a print job for publication, including paper, ink, lpi, proof needs, press check and other contract decisions",
+      "[CV4-6] Critique the user interface for existing Internet mapping services",
+      "[CV4-6] Describe considerations for using maps on the Web as a method for downloading data",
+      "[CV4-6] Discuss the influence of the user interface on maps and visualizations on the Web",
+      "[CV4-6] Edit the symbology, labeling, and page layout for a map originally designed for hard copy printing so that it can be seen and used on the Web",
+      "[CV4-4] Create a temporal sequence representing a dynamic geospatial process",
+      "[CV4-4] Demonstrate how the adding time-series data reveals (or not) patterns not evident in a cross-sectional data",
+      "[CV1-5] Convert historical maps in digital format",
+      "[CV1-5] Demonstrate how to georeference an historical map",
+      "[CV1-5] Estimate the potential value of a historical map",
+      "[CV4-1] Choose suitable mapping methods for each attribute of a given type of feature in a GIS (e.g., roads with various attributes such as surface type, traffic flow, number of lanes, direction such as one-way, etc.)",
+      "[CV4-1] Create maps using each of the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV4-1] Create well-designed legends using the appropriate conventions for the following methods: choropleth, dasymetric, proportioned symbol, graduated symbol, isoline, dot, cartogram, and flow map",
+      "[CV4-1] Evaluate the strengths and limitations of different thematic mapping methods",
+      "[CV4-1] Explain the design considerations for different thematic maps",
+      "[CV4-1] Propose thematic mapping methods for mapping numerical data",
+      "[CV4-1] Select base information suited to providing a frame of reference for thematic map symbols (e.g., network of major roads and state boundaries underlying national population map)"
+    ],
+    "title": "Geographic Information Systems Technician ",
+    "updatedAt": {
+      "seconds": 1606371011,
+      "nanoseconds": 431000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "preferredLabel": "Attend to detail"
+      },
+      {
+        "preferredLabel": "Develop company strategies"
+      },
+      {
+        "preferredLabel": "Digital competencies"
+      },
+      {
+        "preferredLabel": "Think creatively"
+      },
+      {
+        "preferredLabel": "Work efficiently"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1590477735,
+      "nanoseconds": 385000000
+    },
+    "customCompetences": [],
+    "customSkills": [
+      "judgement and decision making",
+      "system analysis",
+      "critical thinking",
+      "reading comprehension",
+      "systems evaluation",
+      "active listening",
+      "monitoring",
+      "programming"
+    ],
+    "description": "Install, configure and support an organizations's local area network (LAN), wide area network (WAN) and Internet systems or a segment of a network system. Monitor network to ensure network availability to all system users and may perform necessary maintenance to support network availability.  May monitor and test Web site performance to ensure web site operate correctly and without interruption. May assist in network modeling, analysis, planning and coordination between network and data communications hardware and software. May supervise computer user support specialists and computer network support specialists. May administer network security measures.",
+    "division": "",
+    "eqf": 1,
+    "fields": [
+      {
+        "name": "Geospatial technology",
+        "parent": "Earth sciences",
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "concatName": "Geospatial technology -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics"
+      },
+      {
+        "concatName": "Geoinformatics -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "parent": "Earth sciences",
+        "name": "Geoinformatics"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["GIST", "IP3-4-7", "OI3", "DA1-5", "AM12"],
+    "lastModified": "Tue May 26 2020",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[AM12] Compare and contrast the impacts of different conversion approaches, including the effect on spatial components",
+      "[AM12] Create a flowchart showing the sequence of transformations on a data set (e.g., geometric and radiometric correction and mosaicking of remotely sensed data)",
+      "[AM12] Prioritize a set of algorithms designed to perform transformations based on the need to maintain data integrity [e.g., converting a digital elevation model (DEM) into a TIN]"
+    ],
+    "title": "IT administrator ",
+    "updatedAt": {
+      "seconds": 1590477735,
+      "nanoseconds": 91000000
+    }
+  },
+  {
+    "competences": [],
+    "createdAt": {
+      "seconds": 1620247477,
+      "nanoseconds": 543000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "ITC-EOS Staff",
+    "division": "",
+    "eqf": 1,
+    "fields": [],
+    "isPublic": true,
+    "knowledge": [
+      "IP3-4",
+      "IP3-11-1",
+      "IP3-4-7",
+      "IP3-4-6",
+      "IP3-2",
+      "TA14-2-2-1",
+      "GD4-1",
+      "GC4",
+      "IP1"
+    ],
+    "lastModified": "Thu May 27 2021",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[IP3-4] Explain the advantages of object-based classification approaches over pixel-based approaches",
+      "[IP3-11-1] Categorize different types of changes that can be identified from multitemporal images",
+      "[IP3-11-1] Explain the advantages of satellite image time series for change detection",
+      "[IP3-11-1] Understand the role of multi-temporal satellite images for identifying not only when a change occurred but also the changing drivers",
+      "[IP3-4-7] Describe the role of machine learning classifiers to find patterns in the available data",
+      "[IP3-4-6] Compare different deep learning approaches in EO image classification",
+      "[IP3-2] Explain how computer vision imitates the human visual system when interpreting EO images",
+      "[TA14-2-2-1] Apply methods that assign labels to objects or locations in a field",
+      "[GD4-1] Explain which elements determine the quality of geospatial data",
+      "[GC4] Compare the different cultures of Open Science",
+      "[GC4] Explain the main features and elements of Open Science",
+      "[IP1] Describe the scattering and atmospheric absorption factors",
+      "[IP1] Explain the purpose of image pre-processing",
+      "[IP1] Understand the main factors generating geometric distortions of the remotely sensed images"
+    ],
+    "title": "ITC-EOS Staff",
+    "updatedAt": {
+      "seconds": 1622146818,
+      "nanoseconds": 850000000
+    }
+  },
+  {
+    "competences": [],
+    "createdAt": {
+      "seconds": 1618925790,
+      "nanoseconds": 98000000
+    },
+    "customCompetences": [],
+    "customSkills": [
+      "Active Listening",
+      "Management of Personnel Resources",
+      "Judgment and Decision Making"
+    ],
+    "description": "Serve as a link between management and employees by handling questions, interpreting and administering contracts and helping resolve work-related problems.",
+    "division": "",
+    "eqf": 1,
+    "fields": [
+      {
+        "grandparent": "Arts",
+        "code": "0212",
+        "concatName": "Three dimensional design -> Arts",
+        "greatgrandparent": "Arts and humanities",
+        "parent": "Fashion, interior and industrial design",
+        "name": "Three dimensional design"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["GIST"],
+    "lastModified": "Tue Apr 20 2021",
+    "orgName": "AEROCAMPUS AQUITAINE ",
+    "skills": [],
+    "title": "Human Resources Officer",
+    "updatedAt": {
+      "seconds": 1618925790,
+      "nanoseconds": 98000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence",
+        "preferredLabel": "work in teams",
+        "description": "Work confidently within a group with each doing their part in the service of the whole.",
+        "uri": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0",
+        "altLabels": [
+          "work in groups",
+          "working in teams",
+          "share information",
+          "work in squads",
+          "handle team dynamics",
+          "foster social networks",
+          "cooperate with colleagues",
+          "team-working",
+          "cooperate",
+          "collaborate on tasks"
+        ]
+      },
+      {
+        "preferredLabel": "communicate problems to senior colleagues",
+        "skillType": "skill/competence",
+        "reuseLevel": "cross-sector",
+        "altLabels": [
+          "engage in dialogue with senior colleagues on problems or issues",
+          "communicate non-conformities to senior colleagues",
+          "give feedback to senior colleagues regarding problems or issues",
+          "communicate non-conformities",
+          "communicate issues to senior colleagues",
+          "speak to senior colleagues about problems or issues",
+          "communicate with senior colleagues",
+          "speak with senior colleagues"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/91be6910-bd67-4e1f-95b0-32513b399b24",
+        "description": "Communicate and give feedback to senior colleagues in the event of problems or non-conformities."
+      },
+      {
+        "preferredLabel": "communicate professionally with colleagues in other fields",
+        "reuseLevel": "cross-sector",
+        "skillType": "skill/competence",
+        "uri": "http://data.europa.eu/esco/skill/574bf430-50a1-4734-9719-a823e7d80b10",
+        "altLabels": [
+          "communicate professionally with health and social care colleagues",
+          "professionally communicate with colleagues from other fields",
+          "cooperate professionally with colleagues in other fields"
+        ],
+        "description": "Communicate professionally and cooperate with members of the other professions in the health and social services sector."
+      },
+      {
+        "preferredLabel": "communicate with customers",
+        "skillType": "skill/competence",
+        "reuseLevel": "cross-sector",
+        "altLabels": [
+          "talk with customers",
+          "communicate with clients",
+          "help customers",
+          "respond to customer requests",
+          "assist customers",
+          "interact with customers",
+          "respond to customers",
+          "provide customer service",
+          "interact with clients",
+          "engage with customers",
+          "supply customer service"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/0da516ee-e70e-4384-be13-f5ff80be8127",
+        "description": "Respond to and communicate with customers in the most efficient and appropriate manner to enable them to access the desired products or services, or any other help they may require."
+      },
+      {
+        "preferredLabel": "communicate with stakeholders",
+        "skillType": "skill/competence",
+        "reuseLevel": "cross-sector",
+        "altLabels": [
+          "inform stakeholders of ideas and objectives",
+          "communicate to stakeholders",
+          "communicate with providers of business support services",
+          "communicating with stakeholders"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/477173ca-5fc2-406b-9122-95d92811f284",
+        "description": "Facilitate communication between organisations and interested third parties such as suppliers, distributors, shareholders and other stakeholders in order to inform them of the organisation and its objectives."
+      },
+      {
+        "skillType": "skill/competence",
+        "reuseLevel": "transversal",
+        "preferredLabel": "develop strategy to solve problems",
+        "description": "Develop specific goals and plans to prioritise, organise, and accomplish work.",
+        "altLabels": [
+          "devise strategy",
+          "come up with strategy to solve problems",
+          "set goals",
+          "set targets",
+          "design strategy to solve problems",
+          "developing strategy to solve problems",
+          "identify goals",
+          "develop strategies to solve problems",
+          "develop strategy to solve problem",
+          "create implementation strategy",
+          "adapt implementation strategy",
+          "strategic thinking",
+          "create strategy to solve problems",
+          "devise action plan",
+          "develop objectives",
+          "develop problem solving strategy",
+          "identify tasks",
+          "decide priorities"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/7a8fb784-67fa-41e9-a75c-6b491d91f800"
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a",
+        "altLabels": [],
+        "description": "Identify technical problems when operating devices and using digital environments, and solve them (from trouble-shooting to solving more complex problems).",
+        "preferredLabel": "solve technical problems",
+        "reuseLevel": "transversal",
+        "skillType": "skill/competence"
+      },
+      {
+        "reuseLevel": "cross-sector",
+        "skillType": "skill/competence",
+        "preferredLabel": "solve ICT system problems",
+        "description": "Identify potential component malfunctions. Monitor, document and communicate about incidents. Deploy appropriate resources with minimal outage and deploy appropriate diagnostic tools.",
+        "uri": "http://data.europa.eu/esco/skill/9e06bac6-6b91-48ca-8b7d-c1f48cdecd7c",
+        "altLabels": ["diagnose system problems", "manage system problem", "troubleshoot system"]
+      }
+    ],
+    "createdAt": {
+      "seconds": 1619436338,
+      "nanoseconds": 834000000
+    },
+    "customCompetences": [],
+    "customSkills": [],
+    "description": "The expert is familiar with the Copernicus data and services, as well as with the tools to access and retrieve the data of the different Copernicus sensors from the different on-line repositories.  Moreover, (s)he is familiar with the integration of Copernicus data (and related information extracted) in Spatial Data Infrastructures. ",
+    "division": "",
+    "eqf": 6,
+    "fields": [
+      {
+        "parent": "Information and Communication Technologies (ICTs) not elsewhere classified",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "concatName": "Artificial intelligence -> Information and Communication Technologies (ICTs)",
+        "code": "0619",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "name": "Artificial intelligence"
+      },
+      {
+        "name": "Computer science",
+        "code": "0613",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "concatName": "Computer science -> Information and Communication Technologies (ICTs)",
+        "parent": "Software and applications development and analysis"
+      },
+      {
+        "name": "Software for data processing, use of",
+        "code": "0611",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "concatName": "Software for data processing, use of -> Information and Communication Technologies (ICTs)",
+        "parent": "Computer use"
+      },
+      {
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "concatName": "Geomatics -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "parent": "Earth sciences",
+        "name": "Geomatics"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": [
+      "TA13-1",
+      "TA13-2",
+      "TA13-3",
+      "TA13-4",
+      "TA13-5",
+      "TA13-6",
+      "IP6",
+      "IP5",
+      "WB",
+      "DA",
+      "OI3b",
+      "OI3"
+    ],
+    "lastModified": "Mon Apr 26 2021",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[TA13-1] Analyse atmospheric EO measurements",
+      "[TA13-1] Use EO products to conduct forecasts and projections",
+      "[TA13-3] Assess EO measurements of affected area",
+      "[TA13-3] Explain how a specific EO technology supports the assessments of disasters and geohazards",
+      "[TA13-3] Use EO products to assess the risk of a disaster",
+      "[TA13-3] Use EO products to measure impact and/or recovery",
+      "[TA13-3] Use EO products to monitor disaster prone areas",
+      "[TA13-4] Use EO products to assess land areas, its ecosystems, and its evolution",
+      "[TA13-4] Use EO products to plan land areas, its ecosystems, and its evolution",
+      "[TA13-5] Explain the application of EO information for monitoring urban sprawl",
+      "[TA13-6] Identify sea-ice or icebergs using EO data",
+      "[TA13-6] Identify wake trailing to detect ships using EO data",
+      "[IP6] Explain how the acquisition, storing, and processing of EO images and derived products is distributed over a chain of stakeholders",
+      "[IP5] Describe the role of infrastructures for sharing remote sensing data products",
+      "[IP5] Explain the importance of FAIR data principles for accessing remote sensing data and derived products",
+      "[WB] Develop Web-GIS solutions to replace each of the functions of a traditional GIS",
+      "[WB] Explain the differences between traditional GIS and Web-GIS",
+      "[DA] Design databases for spatial data management",
+      "[DA] Design workflows, procedures, and customized software tools for using geospatial technologies and methods",
+      "[DA] Develop effective mathematical and other models of spatial situations and processes",
+      "[DA] Understand spatial data models and structures",
+      "[OI3b] Explain the main objectives of an SDI",
+      "[OI3b] Explain the relevant legal and organizational issues around development and implementation of Spatial Data Infrastructures (SDI)",
+      "[OI3b] Explain the relevant technological issues around development and implementation of Spatial Data Infrastructures (SDI)",
+      "[OI3b] Identify and discuss the different components of an SDI",
+      "[OI3b] Use the models of ‘SDI generations’ and ‘SDI components’ to describe the main elements of an existing SDI initiative",
+      "[OI3] Explain the benefits of geospatial data sharing as a data acquisition approach"
+    ],
+    "title": "Expert on integration of Copernicus space data into SDIs",
+    "updatedAt": {
+      "seconds": 1619436338,
+      "nanoseconds": 328000000
+    }
+  },
+  {
+    "competences": [
+      {
+        "preferredLabel": "Report facts"
+      },
+      {
+        "preferredLabel": "analytical thinking"
+      },
+      {
+        "preferredLabel": "Attend to detail"
+      },
+      {
+        "preferredLabel": "interpersonal skills "
+      },
+      {
+        "preferredLabel": "Motivate others"
+      },
+      {
+        "preferredLabel": "Willingness to travel"
+      },
+      {
+        "preferredLabel": "Ability to perform autonomously desk researches and interviews with industry participants"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1590357600,
+      "nanoseconds": 28000000
+    },
+    "customCompetences": [
+      "Analytical thinking",
+      "analytical thinking",
+      "interpersonal skills ",
+      "Willingness to travel",
+      "Ability to perform autonomously desk researches and interviews with industry participants"
+    ],
+    "customSkills": [
+      "Good understanding of EO technology and Copernicus applications ",
+      "Basic understanding of GNSS technology and Galileo/ EGNOS applications",
+      "Fluency in English"
+    ],
+    "description": "Consult performs market analyses and forecasts, competitive environment assessments, business plans, costs benefits analysis (CBA) as well as go to market strategy, road map definition and project management activities to support implementation for European institutions and large aerospace conglomerates.",
+    "division": "",
+    "eqf": 7,
+    "fields": [
+      {
+        "name": "Market research",
+        "code": "0414",
+        "grandparent": "Business and administration",
+        "greatgrandparent": "Business, administration and law",
+        "concatName": "Market research -> Business and administration",
+        "parent": "Marketing and advertising"
+      },
+      {
+        "parent": "Law",
+        "concatName": "Legal studies -> Law",
+        "greatgrandparent": "Business, administration and law",
+        "grandparent": "Law",
+        "code": "0421",
+        "name": "Legal studies"
+      },
+      {
+        "name": "Earth science",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "concatName": "Earth science -> Physical sciences",
+        "code": "0532",
+        "grandparent": "Physical sciences",
+        "parent": "Earth sciences"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["GS", "GS1", "GS1-5", "GS2"],
+    "lastModified": "Mon May 25 2020",
+    "orgName": "EARSC",
+    "skills": [],
+    "title": "Consultant in Earth Observation",
+    "updatedAt": {
+      "seconds": 1590357600,
+      "nanoseconds": 0
+    }
+  },
+  {
+    "competences": [
+      {
+        "preferredLabel": "Interact with others"
+      },
+      {
+        "preferredLabel": "Meet commitments"
+      },
+      {
+        "preferredLabel": "Team building"
+      },
+      {
+        "preferredLabel": "Think creatively"
+      },
+      {
+        "preferredLabel": "Work in an international environment"
+      },
+      {
+        "preferredLabel": "Think proactively"
+      },
+      {
+        "preferredLabel": "Attend to detail"
+      },
+      {
+        "preferredLabel": "Demonstrate willingness to learn"
+      },
+      {
+        "preferredLabel": "Develop strategy to solve problems"
+      },
+      {
+        "preferredLabel": "Work efficiently"
+      },
+      {
+        "preferredLabel": "Manage time"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1590357600,
+      "nanoseconds": 525000000
+    },
+    "customCompetences": [],
+    "customSkills": [
+      "interacting with computers",
+      "analyzing data or information ",
+      "getting information ",
+      "making decisions and solving problems",
+      "processing information",
+      "critical thinking",
+      "judgement and decision making",
+      "complex problem solving",
+      "system analysis",
+      "programming",
+      "social perceptiveness"
+    ],
+    "description": "Design strategies for enterprise database systems and set standards for operations, programming, and security. Design and construct large relational databases. Integrate new systems with existing warehouse structure and refine system performance and functionality.",
+    "division": "",
+    "eqf": 1,
+    "fields": [
+      {
+        "concatName": "Information technology administration -> Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "code": "0612",
+        "parent": "Database and network design and administration",
+        "name": "Information technology administration"
+      },
+      {
+        "concatName": "Information technology security -> Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "code": "0612",
+        "parent": "Database and network design and administration",
+        "name": "Information technology security"
+      },
+      {
+        "name": "Programming (computer)",
+        "parent": "Software and applications development and analysis",
+        "concatName": "Programming (computer) -> Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "code": "0613"
+      },
+      {
+        "parent": "Software and applications development and analysis",
+        "concatName": "Software development -> Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "code": "0613",
+        "name": "Software development"
+      },
+      {
+        "code": "0413",
+        "grandparent": "Business and administration",
+        "greatgrandparent": "Business, administration and law",
+        "concatName": "Logistic management -> Business and administration",
+        "parent": "Management and administration",
+        "name": "Logistic management"
+      },
+      {
+        "parent": "Earth sciences",
+        "concatName": "Geographic information systems (GIS) -> Physical sciences",
+        "greatgrandparent": "Natural sciences, mathematics and statistics",
+        "grandparent": "Physical sciences",
+        "code": "0532",
+        "name": "Geographic information systems (GIS)"
+      },
+      {
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "code": "0613",
+        "concatName": "Computer systems analysis   -> Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "parent": "Software and applications development and analysis",
+        "name": "Computer systems analysis  "
+      },
+      {
+        "concatName": "Database administrator studies -> Information and Communication Technologies (ICTs)",
+        "greatgrandparent": "Information and Communication Technologies (ICTs)",
+        "grandparent": "Information and Communication Technologies (ICTs)",
+        "code": "0612",
+        "parent": "Database and network design and administration",
+        "name": "Database administrator studies"
+      },
+      {
+        "parent": "Electronics and automation",
+        "greatgrandparent": "Engineering, manufacturing and construction",
+        "concatName": "Electronic data processing -> Engineering and engineering trades",
+        "code": "0714",
+        "grandparent": "Engineering and engineering trades",
+        "name": "Electronic data processing"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["GIST", "IP3-4-7", "OI3", "DA1-7", "CF1-2b"],
+    "lastModified": "Mon May 25 2020",
+    "orgName": "EO4GEO",
+    "skills": [
+      "[CF1-2b] Compare and contrast the kinds of questions various philosophies ask, the methodologies they use, the answers they offer, and their applicability to different phenomena",
+      "[CF1-2b] Defend or refute the statement, All data are theory-laden",
+      "[CF1-2b] Define common philosophical theories that have influenced geography and science, such as logical positivism, Marxism, phenomenology, feminism, and critical theory",
+      "[CF1-2b] Describe a brief history of major philosophical movements relating to the nature of space, time, geographic phenomena and human interaction with it",
+      "[CF1-2b] Evaluate the influences of ones own philosophical views and assumptions on GIS AND T practices",
+      "[CF1-2b] Identify the philosophical views and assumptions underlying the work of colleagues"
+    ],
+    "title": "Database architect",
+    "updatedAt": {
+      "seconds": 1590357600,
+      "nanoseconds": 0
+    }
+  },
+  {
+    "competences": [
+      {
+        "preferredLabel": "commercialization of information products"
+      },
+      {
+        "preferredLabel": "Customer relationship management"
+      },
+      {
+        "preferredLabel": "Develop strategy to solve problems"
+      },
+      {
+        "preferredLabel": "Make decisions"
+      },
+      {
+        "preferredLabel": "Work independently"
+      },
+      {
+        "preferredLabel": "Show enterpreneurial spirit"
+      },
+      {
+        "preferredLabel": "Manage time"
+      },
+      {
+        "preferredLabel": "Team building"
+      },
+      {
+        "preferredLabel": "Willingness to travel"
+      }
+    ],
+    "createdAt": {
+      "seconds": 1590357600,
+      "nanoseconds": 166000000
+    },
+    "customCompetences": [" commercialization  of  information  products"],
+    "customSkills": ["socio-economic benefits integrating EO data in value chains"],
+    "description": "Develop and grow our position in public markets, with focus on demands by institutions of the European Commission as well as by the international development, external aid and environmental sectors globally.  Emphasis  will  be  on  information  solutions  required  by  the  agricultural,  water  management  and  public  infrastructure  domains.",
+    "division": "",
+    "eqf": 7,
+    "fields": [
+      {
+        "greatgrandparent": "Business, administration and law",
+        "concatName": "Business administration -> Business and administration",
+        "code": "0413",
+        "grandparent": "Business and administration",
+        "parent": "Management and administration",
+        "name": "Business administration"
+      },
+      {
+        "concatName": "Legal studies -> Law",
+        "greatgrandparent": "Business, administration and law",
+        "grandparent": "Law",
+        "code": "0421",
+        "parent": "Law",
+        "name": "Legal studies"
+      },
+      {
+        "name": "Business finance",
+        "grandparent": "Business and administration",
+        "code": "0412",
+        "concatName": "Business finance -> Business and administration",
+        "greatgrandparent": "Business, administration and law",
+        "parent": "Finance, banking and insurance"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": ["GS", "GS1", "GS1-3", "GS2-3"],
+    "lastModified": "Mon May 25 2020",
+    "orgName": "EARSC",
+    "skills": [],
+    "title": "Comercial manager",
+    "updatedAt": {
+      "seconds": 1590357600,
+      "nanoseconds": 0
+    }
+  },
+  {
+    "competences": [
+      {
+        "altLabels": [
+          "processing qualitative information",
+          "processing quantitative information",
+          "analysing and interpreting information",
+          "processing of information"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/fff1d675-c36a-4c12-9cd4-407f21ccd06a",
+        "description": "Evaluate, input, record, transcribe and update data using electronic or manual information systems. ",
+        "preferredLabel": "processing information, ideas and concepts",
+        "skillType": "",
+        "reuseLevel": ""
+      },
+      {
+        "description": "Identify technical problems when operating devices and using digital environments, and solve them (from trouble-shooting to solving more complex problems).",
+        "altLabels": [],
+        "uri": "http://data.europa.eu/esco/skill/14832d87-2f2f-4895-b290-e4760ebae42a",
+        "skillType": "skill",
+        "reuseLevel": "cross-sector skills and competences",
+        "preferredLabel": "solve technical problems"
+      },
+      {
+        "skillType": "skill",
+        "reuseLevel": "transversal skills and competences",
+        "preferredLabel": "work in teams",
+        "description": "Work confidently within a group with each doing their part in the service of the whole.",
+        "altLabels": [
+          "working in teams",
+          "foster social networks",
+          "work in groups",
+          "support colleagues",
+          "cooperate",
+          "cooperate with colleagues",
+          "work in squads",
+          "team-working",
+          "handle team dynamics",
+          "collaborate on tasks"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/60c78287-22eb-4103-9c8c-28deaa460da0"
+      },
+      {
+        "preferredLabel": "working with digital devices and applications",
+        "skillType": "",
+        "reuseLevel": "",
+        "altLabels": [
+          "digital competencies",
+          "digital and technology-based competences",
+          "working with computers",
+          "computer literacy"
+        ],
+        "uri": "http://data.europa.eu/esco/skill/3399045f-8078-4066-8b46-475b49b260ab",
+        "description": "Carry out simple digital tasks like operating already configured hardware, finding information via web searches, using standard software for communicating or collaborating with others or for creating and editing simple content and choosing between standard measures for protecting devices, personal data and privacy in digital environments."
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/edc72cfe-78a8-4531-b00f-92992a0bb8cb",
+        "altLabels": [
+          "numeracy and mathematics",
+          "ability to understand and work with numbers",
+          "carrying out measurements"
+        ],
+        "description": "Apply numerical and mathematical content, information, ideas and processes to meet basic demands of learning and work. This includes an understanding of numbers, patterns, shape and space, the mathematical language, symbols and procedures, and ways of thinking used to achieve concrete goals.",
+        "preferredLabel": "working with numbers and measures",
+        "reuseLevel": "",
+        "skillType": ""
+      },
+      {
+        "uri": "http://data.europa.eu/esco/skill/80cf002a-6586-4db7-9c9a-88325a9a5e1b",
+        "altLabels": ["adopting environmentally-friendly practices"],
+        "description": "Reflect on the short and long-term impact of individual behaviours on the physical and social environment and adopt a sustainable work and lifestyle. Recognize the individual and collective responsibility for the protection and restoration of the local and global environment and inspire others. ",
+        "preferredLabel": "applying environmental skills and competences",
+        "reuseLevel": "",
+        "skillType": ""
+      }
+    ],
+    "createdAt": {
+      "seconds": 1757542711,
+      "nanoseconds": 790000000
+    },
+    "customCompetences": [],
+    "customSkills": [
+      "Understand the basic principles and technologies of EO/GNSS/SatCom.",
+      "Understand the basic principles and technologies of AI.",
+      "Understand the basic principles and technologies of GIS.",
+      "Understand the basics of EO technology applied to precision agriculture.",
+      "Understand the basics of GNSS technology applied to precision agriculture.",
+      "Understand the basics of SatCom technology applied to precision agriculture.",
+      "Understand basic soil information.",
+      "Understand the basics of  vegetation monitoring.",
+      "Apply GIS operations useful for digital agriculture applications.",
+      "Apply EO/GNSS/SatCom technologies to soil.",
+      "Apply AI technologies to EO/GNSS/SatCom data related to soil.",
+      "Use GIS technologies in soil applications.",
+      "Apply EO/GNSS/SatCom technologies to map crop vigour and vegetation health.",
+      "Understand and interpret vegetation indices derived from EO data (e.g., NDVI, NDRE).",
+      "Fuse satellite and UAV data for enhanced spatial and temporal monitoring of crop conditions.",
+      "Integrate AI methods to analyse vegetation health data for precision management (e.g., early disease detection).",
+      "Use GNSS for accurate positioning during vegetation monitoring and management.",
+      "Apply SatCom for real-time vegetation monitoring and management in remote or poorly connected agricultural regions.",
+      "Integrate of EO, GNSS, SatCom, and AI for precision vegetation management.",
+      "Understand the benefits and the limitations of space downstream technologies and solutions implemented in the DA domain.",
+      "Understand how EO/GNSS/SatCom, GIS and AI can support CAP and other European policies & frameworks for sustainable and digital agriculture.",
+      "Recognize the current developments in the agriculture sector and the implementation/usage of new products.",
+      "Describe the IRIDE products for agriculture and their implementation.",
+      "Understand the function of Copernicus Satellites and knowing the usage of data."
+    ],
+    "description": "The Digital Agriculture expert has basic knowledge and skills of space downstream technologies (Earth Observation, Geographic Information, Positioning Navigation & Timing, Satellite Communications) and their application to soil and vegetation. He/she is also familiar with practical implementations of such technologies in agriculture, such as the integration of IoT-based systems in farming decision processes. Furthermore, the expert understands how the use of these technologies can support the compliance to the EU regulatory framework in agriculture.\nThe expert should not necessarily have knowledge and skills on agriculture nor in the development of new technologies, since he/she will collaborate with other experts, e.g.  agronomists and technology developers.\nUltimately, the expert supports farmers in tackling challenges causing a reduced competitiveness of their products, e.g. climate change, changes of requirements contained in the policy landscape in agriculture, partial awareness of the support that can be provided by the rapidly evolving technologies. ",
+    "division": "",
+    "eqf": 5,
+    "fields": [
+      {
+        "name": "Agriculture",
+        "parent": "Crop and livestock production",
+        "greatgrandparent": "Agriculture, forestry, fisheries and veterinary",
+        "concatName": "Agriculture -> Agriculture",
+        "code": "0811",
+        "grandparent": "Agriculture"
+      }
+    ],
+    "isPublic": true,
+    "knowledge": [
+      "PP1-3-4",
+      "TA12-5",
+      "TA13-4-1",
+      "TA11-1-1",
+      "IP3-1-2",
+      "TA13",
+      "PP",
+      "PS",
+      "GN1",
+      "GN2",
+      "GN2-1",
+      "GN2-2",
+      "GN2-2-1",
+      "GN2-2-2",
+      "IP3-11",
+      "GD2-2",
+      "PS3-4",
+      "IP3-1-2-3",
+      "IP2-1",
+      "IP2-3",
+      "SC6",
+      "TA11-1",
+      "GC3",
+      "GC3-3",
+      "GC3-13-2",
+      "PP2-2-7",
+      "PP2-3-11"
+    ],
+    "lastModified": "Fri Apr 17 2026",
+    "orgName": "SpaceSuite",
+    "skills": [],
+    "title": "Digital Agriculture expert",
+    "updatedAt": {
+      "seconds": 1776422818,
+      "nanoseconds": 538000000
+    }
+  }
+]

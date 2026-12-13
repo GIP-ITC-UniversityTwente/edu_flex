@@ -1,0 +1,72 @@
+<section class="min-h-screen bg-[#F7F8FA] px-4 py-8 sm:px-8 lg:px-12">
+
+  <!-- Header -->
+  <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <div>
+      <h1 class="mt-1 text-2xl font-semibold tracking-tight text-[#12181B] sm:text-3xl">Learning Paths</h1>
+    </div>
+  </header>
+
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
+    @for (route of featuredRoutes(); track route.sourceTitle + route.targetTitle) {
+    <article
+      class="rounded-md border border-[#E4DCC5] bg-[#FFFEFA] p-6 transition-transform hover:-translate-y-1 hover:shadow-[0_18px_34px_-18px_rgba(40,30,10,0.25)] group relative">
+      <span class="mb-4 hidden rounded text-[10.5px] font-mono uppercase tracking-[0.08em] px-2.5 py-1"
+        [ngClass]="difficultyClass[route.difficulty]">
+        {{ difficultyLabel[route.difficulty] }}
+      </span>
+
+      <h3 class="text-[19px]">{{ route.sourceTitle }} → {{ route.targetTitle }}</h3>
+      <p class="mb-4 mt-1 text-[13.5px] text-[#8A8371]">
+        {{ route.milestoneCount }} courses
+      </p>
+
+      @if (route.learningPath) {
+      <p class="my-1.5 line-clamp-6 text-sm text-slate-500">{{ route.learningPath.description }}</p>
+      }
+
+      <div class="flex justify-between border-t border-[#EEE7D5] pt-3.5 font-mono text-xs text-[#6B6455]">
+        <span><b class="font-medium text-[#2A2620]">{{ route.durationHours }} hrs</b> length</span>
+        <span><b class="font-medium text-[#2A2620]">{{ route.hoursPerWeek }} hrs</b>/wk</span>
+      </div>
+
+      <div class="flex justify-end gap-6 items-center">
+        <a routerLink="/learning-paths/{{route.id}}"
+          class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-[#1E3A5F] hover:underline">
+          View
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="lucide lucide-external-link ml-2 size-4">
+            <path d="M15 3h6v6"></path>
+            <path d="M10 14 21 3"></path>
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          </svg>
+        </a>
+
+        @if (currentUser$ | async; as user) {
+        @if (route.author_id == user.id) {
+        <label class="inline-flex items-center cursor-pointer mt-4">
+          <input type="checkbox" [checked]="route.is_public" class="sr-only peer" (change)="publish(route)">
+          <div
+            class="relative w-9 h-4.5 bg-neutral-quaternary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-brand-soft dark:peer-focus:ring-brand-soft rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-buffer after:content-[''] after:absolute after:top-0.5 after:inset-s-0.5 after:bg-white after:rounded-full after:h-3.5 after:w-4 after:transition-all peer-checked:bg-amber-500">
+          </div>
+          <span class="select-none ms-3 text-sm font-medium text-heading">Publish {{route.is_public}}</span>
+        </label>
+        <button type="button" (click)="delete(route)"
+          class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-red-400 cursor-pointer">
+          Delete
+          <svg class="w-4 h-4 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+            viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M5 7h14m-9 3v8m4-8v8M10 3h4a1 1 0 0 1 1 1v3H9V4a1 1 0 0 1 1-1ZM6 7h12v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7Z" />
+          </svg>
+
+        </button>
+        }
+        }
+      </div>
+
+    </article>
+    }
+  </div>
+</section>

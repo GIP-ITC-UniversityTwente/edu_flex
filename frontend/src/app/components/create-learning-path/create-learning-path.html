@@ -1,0 +1,350 @@
+<div class="lpc-shell flex items-start justify-center px-4 py-8">
+  <div class="w-full max-w-4xl">
+    <!-- ── Mode Selector ──────────────────────────────────────────────── -->
+    <div class="grid grid-cols-3 gap-3 mb-8">
+      @for (mode of modes; track mode.id) {
+      <button (click)="activeMode.set(mode.id)" [class.lpc-mode-active]="activeMode() === mode.id"
+        class="lpc-mode-btn group relative flex flex-col items-center gap-2 p-4 rounded-xl border transition-all duration-300 text-center cursor-pointer">
+        <span class="lpc-mode-icon w-10 h-10 rounded-lg flex items-center justify-center transition-all duration-300">
+          @if (mode.icon === 'upload') {
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          }
+          @if (mode.icon === 'sparkles') {
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          }
+          @if (mode.icon === 'grid') {
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+          }
+        </span>
+        <div>
+          <p class="font-semibold text-sm">{{ mode.label }}</p>
+          <p class="text-xs text-slate-500 leading-tight mt-0.5">{{ mode.description }}</p>
+        </div>
+      </button>
+      }
+    </div>
+
+    <!-- ── Panel ──────────────────────────────────────────────────────── -->
+    <div class="lpc-panel rounded-2xl border border-slate-700/60 overflow-hidden">
+
+      <!-- ══ UPLOAD MODE ══════════════════════════════════════════════════ -->
+      @if (activeMode() === 'upload') {
+      <div class="p-6 md:p-8">
+        <h2 class="text-lg font-semibold text-white mb-1">Import Learning Path</h2>
+        <p class="text-slate-400 text-sm mb-6">Upload a JSON file that follows the learning path schema.</p>
+
+        @if (!uploadedFile()) {
+        <!-- Drop zone -->
+        <div (dragover)="onDragOver($event)" (dragleave)="onDragLeave()" (drop)="onDrop($event)"
+          [class.lpc-dropzone-active]="isDragOver()"
+          class="lpc-dropzone relative flex flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed p-12 transition-all duration-200 cursor-pointer"
+          (click)="fileInput.click()">
+          <div class="lpc-upload-icon w-14 h-14 rounded-full flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m6.75 12l-3-3m0 0l-3 3m3-3v6m-1.5-15H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+          </div>
+          <div class="text-center">
+            <p class="text-white font-medium">Drop your JSON file here</p>
+            <p class="text-slate-400 text-sm mt-1">or <span class="text-amber-400 underline cursor-pointer">browse to
+                upload</span></p>
+          </div>
+          <p class="text-xs text-slate-500">Accepts .json files only</p>
+          <input #fileInput type="file" accept=".json" class="hidden" (change)="onFileSelected($event)">
+        </div>
+
+        @if (uploadError()) {
+        <div
+          class="mt-4 flex items-start gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+          <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4m0 4h.01" />
+          </svg>
+          {{ uploadError() }}
+        </div>
+        }
+
+        <!-- JSON Schema hint -->
+        <details class="mt-6 group">
+          <summary
+            class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer select-none hover:text-slate-300 transition-colors">
+            <svg class="w-3.5 h-3.5 transition-transform group-open:rotate-90" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+            View expected JSON schema
+          </summary>
+          <pre
+            class="mt-3 p-4 rounded-lg bg-slate-900 text-slate-300 text-xs overflow-x-auto leading-relaxed border border-slate-700/60">{{ '{' }}
+  "id": "string",
+  "label": "string",
+  "description": "string",
+  "duration": "string",
+  "concepts": [
+    {{ '{' }}
+      "id": "string",
+      "uri": "string",
+      "label": "string",
+      "description": "string"
+    {{ '}' }}
+  ],
+  "courses": [
+    {{ '{' }}
+      "id": "string",
+      "uri": "string",
+      "label": "string",
+      "description": "string",
+      "duration": "string",
+      "difficulty": "beginner | intermediate | advanced",
+      "learning_objectives": [
+        {{'{'}}
+          "id": "string",
+          "uri": "string",
+          "label": "string",
+          "description": "string",
+          "bloom_level": "number",
+          "bloom_level_label": "string",
+          "conceptIds": ["string"]
+        {{ '}' }}
+      ]
+    {{ '}' }}
+  ]
+{{ '}' }}</pre>
+        </details>
+        } @else {
+        <!-- File uploaded successfully -->
+        <div
+          class="flex items-center justify-between p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-emerald-300 font-medium text-sm">{{ uploadedFile()?.name }}</p>
+              <p class="text-emerald-500 text-xs">Uploaded successfully</p>
+            </div>
+          </div>
+          <button (click)="clearUpload()"
+            class="text-slate-400 hover:text-white transition-colors text-xs flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            Remove
+          </button>
+        </div>
+        }
+      </div>
+      }
+
+      <!-- ══ GENERATE MODE ════════════════════════════════════════════════ -->
+      @if (activeMode() === 'generate') {
+      <div class="p-6 md:p-8">
+        <h2 class="text-lg font-semibold text-white mb-1">Describe Your Profile</h2>
+        <p class="text-slate-400 text-sm mb-6">Tell us about your current position and your dream profile — the AI will
+          map
+          the gap.</p>
+
+        <div class="grid md:grid-cols-2 gap-4">
+          <!-- Current Profile -->
+          <div class="lpc-textarea-group">
+            <label class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+              <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+              Current Profile
+            </label>
+            <textarea [(ngModel)]="currentJobDescription" [ngModel]="currentJobDescription()"
+              (ngModelChange)="currentJobDescription.set($event)"
+              placeholder="e.g. I'm a junior frontend developer with 2 years of experience in React and CSS. I work on internal dashboards and have basic TypeScript skills..."
+              rows="6"
+              class="lpc-textarea w-full rounded-xl p-4 text-sm text-slate-200 placeholder:text-slate-600 resize-none focus:outline-none transition-all duration-200"></textarea>
+            <p class="text-xs text-slate-500 mt-1.5 text-right">{{ currentJobDescription().length }} chars</p>
+          </div>
+
+          <!-- Target role -->
+          <div class="lpc-textarea-group">
+            <label class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              Target Profile
+            </label>
+            <textarea [ngModel]="targetJobDescription()" (ngModelChange)="targetJobDescription.set($event)"
+              placeholder="e.g. I want to become a senior full-stack engineer, comfortable with Node.js, PostgreSQL, system design, and leading small teams on product features..."
+              rows="6"
+              class="lpc-textarea w-full rounded-xl p-4 text-sm text-slate-200 placeholder:text-slate-600 resize-none focus:outline-none transition-all duration-200"></textarea>
+            <p class="text-xs text-slate-500 mt-1.5 text-right">{{ targetJobDescription().length }} chars</p>
+          </div>
+        </div>
+
+        <div class="mt-5 flex items-center justify-between">
+          <p class="text-xs text-slate-500">{{ canGenerate() ? 'Ready to generate your learning path' : 'Add at least 10
+            characters to each field' }}</p>
+          <button (click)="generatePath()" [disabled]="!canGenerate() || isGenerating()"
+            class="lpc-generate-btn flex items-center gap-2 px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed">
+            @if (isGenerating()) {
+            <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            Generating…
+            } @else {
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+            Generate Path
+            }
+          </button>
+        </div>
+
+        @if (generationError()) {
+        <div
+          class="mt-4 flex items-start gap-3 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm">
+          <svg class="w-4 h-4 mt-0.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4m0 4h.01" />
+          </svg>
+          {{ generationError() }}
+        </div>
+        }
+      </div>
+      }
+
+      <!-- ══ SELECT MODE ══════════════════════════════════════════════════ -->
+      @if (activeMode() === 'select') {
+      <div class="p-6 md:p-8">
+        <h2 class="text-lg font-semibold text-white mb-1">Browse Occupational Profiles</h2>
+        <p class="text-slate-400 text-sm mb-4">Select your current profile, then your target profile to generate a path.
+        </p>
+
+        <!-- Filter -->
+        <div class="relative mb-5">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input [ngModel]="profileFilter()" (ngModelChange)="profileFilter.set($event)" type="text"
+            placeholder="Filter by profile, category, or skill…"
+            class="lpc-search w-full pl-9 pr-4 py-2.5 rounded-xl text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none transition-all duration-200">
+        </div>
+
+        <!-- Selection summary -->
+        @if (selectedSource() || selectedTarget()) {
+        <div class="flex items-center gap-2 p-3 rounded-xl bg-slate-800/60 border border-slate-700/60 mb-4 text-sm">
+          <div class="flex-1 flex items-center gap-2">
+            <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold">From</span>
+            @if (selectedSource()) {
+            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-700 text-white text-xs font-medium">
+              {{ selectedSource()!.title }}
+              <button (click)="selectedSource.set(null)" class="text-slate-400 hover:text-white ml-1">×</button>
+            </span>
+            } @else {
+            <span class="text-slate-500 text-xs italic">not selected</span>
+            }
+          </div>
+          <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+          <div class="flex-1 flex items-center gap-2 justify-end">
+            <span class="text-xs text-slate-500 uppercase tracking-wider font-semibold">To</span>
+            @if (selectedTarget()) {
+            <span
+              class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-medium border border-amber-500/30">
+              {{ selectedTarget()!.title }}
+              <button (click)="selectedTarget.set(null)" class="text-amber-400 hover:text-white ml-1">×</button>
+            </span>
+            } @else {
+            <span class="text-slate-500 text-xs italic">not selected</span>
+            }
+          </div>
+        </div>
+        }
+
+        <!-- Profile grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mb-5">
+          @for (profile of filteredProfiles(); track profile.id) {
+          <button (click)="selectedSource()?.id !== profile.id ? selectSource(profile) : null"
+            class="lpc-profile-card group relative flex flex-col items-start gap-2 p-3.5 rounded-xl border transition-all duration-200 text-left cursor-pointer"
+            [class.lpc-profile-source]="selectedSource()?.id === profile.id"
+            [class.lpc-profile-target]="selectedTarget()?.id === profile.id">
+            <div>
+              <p class="font-semibold text-sm text-white">{{ profile.title }}</p>
+              <p class="text-xs text-slate-500 mt-0.5 leading-tight line-clamp-3">{{ profile.description }}</p>
+            </div>
+            <div class="flex flex-wrap gap-1 mt-1">
+              @for (skill of profile.skills?.slice(0, 2); track skill) {
+              <span class="text-xs px-1.5 py-0.5 rounded-md bg-slate-800/80 text-slate-400">{{ skill }}</span>
+              }
+              @if (profile.skills && profile.skills.length > 2) {
+              <span class="text-xs px-1.5 py-0.5 rounded-md bg-slate-800/80 text-slate-500">+{{ profile.skills.length -
+                2 }}</span>
+              }
+            </div>
+
+            <!-- Select as Target button (visible on hover if source is already set) -->
+            @if (selectedSource() && selectedSource()?.id !== profile.id && selectedTarget()?.id !== profile.id) {
+            <button (click)="$event.stopPropagation(); selectTarget(profile)"
+              class="absolute inset-0 rounded-xl bg-amber-500/0 hover:bg-amber-500/10 border-amber-500/0 hover:border-amber-500/40 transition-all duration-200 flex items-end justify-center pb-2 opacity-0 group-hover:opacity-100">
+              <span class="text-xs text-amber-400 font-semibold bg-slate-900/80 px-2 py-0.5 rounded-lg">Set as Target
+                →</span>
+            </button>
+            }
+
+            @if (selectedSource()?.id === profile.id) {
+            <span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-slate-400 flex items-center justify-center">
+              <svg class="w-3 h-3 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            }
+            @if (selectedTarget()?.id === profile.id) {
+            <span class="absolute top-2 right-2 w-5 h-5 rounded-full bg-amber-400 flex items-center justify-center">
+              <svg class="w-3 h-3 text-slate-900" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </span>
+            }
+          </button>
+          }
+        </div>
+
+        <div class="flex items-center justify-between">
+          <p class="text-xs text-slate-500">
+            @if (!selectedSource()) { Click a card to set it as your current profile }
+            @else if (!selectedTarget()) { Now hover a card and click "Set as Target →" }
+            @else { You're all set — generate your path! }
+          </p>
+          <button (click)="generateFromSelected()" [disabled]="!canSelectGenerate() || isLoadingSelected()"
+            class="lpc-generate-btn flex items-center gap-2 px-6 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed">
+            @if (isLoadingSelected()) {
+            <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+            </svg>
+            Generating…
+            } @else {
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            Generate Path
+            }
+          </button>
+        </div>
+      </div>
+      }
+    </div>
+
+  </div>
+</div>

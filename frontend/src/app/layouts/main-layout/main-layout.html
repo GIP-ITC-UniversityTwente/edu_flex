@@ -1,0 +1,19 @@
+<!-- Full viewport, no scroll on body -->
+<div class="transition-colors duration-500 bg-[#F3EEE1] text-[#2A2620]">
+
+  <!-- Header: fixed height, never scrolls -->
+  <app-header (eventToggleNav)="toggleNav()" [navExpanded]="navExpanded()"></app-header>
+  <main>
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- FOOTER -->
+  <footer
+    class="flex flex-col items-center gap-3.5 bg-[#161B22] px-6 py-8 text-center text-[13px] text-[#8992A3] md:flex-row md:justify-between md:px-14 md:text-left">
+    <span>Flexible education with individual learning paths (EDUFLEX)</span>
+    <div class="flex gap-6">
+      <a href="#" class="hover:text-[#EDEAE0] hidden">Partners</a>
+      <a href="https://www.utwente.nl/nl/eduflex/" class="hover:text-[#EDEAE0]" target="_blank">About</a>
+    </div>
+  </footer>
+</div>

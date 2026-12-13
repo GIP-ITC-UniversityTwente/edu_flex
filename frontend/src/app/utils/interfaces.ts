@@ -1,36 +1,18 @@
-export interface LearningPath {
-  type: string;
-  title: string;
-  abstract: string;
-};
-
-export interface Course {
-  type: string;
-  title: string;
-  course_title?: string;
-  abstract: string;
-  deliveryModes?: string[];
-  softwareUsed?: string[];
-  programme?: string;
-  specialisations?: string;
-  prerequisite?: string;
-  numberOfECs?: number;
-  startDate?: Date;
-  endDate?: Date;
-  durationInWeeks?: number;
-  topics?: string[];
-  link?: string;
-};
-
+export type CreationMode = 'upload' | 'generate' | 'select';
 export interface OccupationalProfile {
-  type: string;
+  id?: string;
   title: string;
-  abstract: string;
-};
+  description?: string;
+  category?: string;
+  skills?: string[];
+  icon?: string;
+  is_public?: boolean;
+  author_id?: string;
+}
 
 export interface Content {
   type: string;
-  title: string,
+  title: string;
   abstract: string;
   graph?: any;
   selectedElement?: any;

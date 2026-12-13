@@ -1,0 +1,181 @@
+@if (open()) {
+<div class="fixed inset-0 z-40 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+  <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]" (click)="close()"></div>
+
+  <aside class="relative z-50 flex h-full w-full max-w-md flex-col bg-white shadow-xl">
+    <header class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+      <div>
+        <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-slate-400">
+          {{ isEditMode() ? 'Editing' : 'New entry' }}
+        </p>
+        <h2 id="drawer-title" class="text-lg font-semibold text-[#12181B]">
+          {{ isEditMode() ? 'Edit course' : 'Add a course' }}
+        </h2>
+      </div>
+      <button type="button" (click)="close()" aria-label="Close"
+        class="rounded-md p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F]">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-1 flex-col overflow-y-auto">
+      <div class="flex-1 space-y-5 px-6 py-5">
+        <div>
+          <label for="label" class="block text-sm font-medium text-slate-700">
+            Title <span class="text-rose-500">*</span>
+          </label>
+          <input id="label" type="text" formControlName="label"
+            placeholder="e.g. Introduction to Scientific Geo-Computing"
+            class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]" />
+          @if (label.invalid && label.touched) {
+          <p class="mt-1 text-xs text-rose-500">Give the course a title (at least 2 characters).</p>
+          }
+        </div>
+
+        <div>
+          <label for="description" class="block text-sm font-medium text-slate-700">Description <span
+              class="text-rose-500">*</span></label>
+          <textarea id="description" rows="4" formControlName="description"
+            placeholder="What will learners be able to do after this course?"
+            class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]"></textarea>
+          @if (description.invalid && description.touched) {
+          <p class="mt-1 text-xs text-rose-500">Give the course description (at least 20 characters).</p>
+          }
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="duration" class="block text-sm font-medium text-slate-700">Duration (EC)<span
+                class="text-rose-500">*</span></label>
+            <input id="duration" type="number" step="0.5" formControlName="duration" placeholder="e.g. 2.5"
+              class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]" />
+          </div>
+
+          <div>
+            <label for="difficulty" class="block text-sm font-medium text-slate-700">Difficulty</label>
+            <select id="difficulty" formControlName="difficulty"
+              class="mt-1 w-full rounded-md border border-slate-200 bg-white px-3 py-2 text-sm capitalize text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]">
+              @for (d of difficulties; track d) {
+              <option [value]="d" class="capitalize">{{ d }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <label for="is_public"
+          class="flex cursor-pointer items-start gap-3 rounded-md border border-slate-200 px-3 py-2.5 transition hover:bg-slate-50">
+          <input id="is_public" type="checkbox" formControlName="is_public"
+            class="mt-0.5 h-4 w-4 rounded border-slate-300 text-[#1E3A5F] focus:ring-1 focus:ring-[#1E3A5F] focus:ring-offset-0" />
+          <span>
+            <span class="block text-sm font-medium text-slate-700">Public course</span>
+            <span class="block text-xs text-slate-400">Visible to everyone. Uncheck to hide from the
+              public.</span>
+          </span>
+        </label>
+
+        <div>
+          <label for="uri" class="block text-sm font-medium text-slate-700">Link <span
+              class="text-rose-500">*</span></label>
+          <input id="uri" type="url" formControlName="uri" placeholder="https://"
+            class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]" />
+          @if (uri.invalid && uri.touched) {
+          <p class="mt-1 text-xs text-rose-500">Give a valid link to the course.</p>
+          }
+        </div>
+
+        <div>
+          <label for="organization" class="block text-sm font-medium text-slate-700">Organization <span
+              class="text-rose-500">*</span></label>
+          <input id="organization" type="text" formControlName="organization" placeholder="e.g. University of Twente"
+            class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]" />
+          @if (organization.invalid && organization.touched) {
+          <p class="mt-1 text-xs text-rose-500">Organization providing the course is required.</p>
+          }
+        </div>
+
+        <div class="space-y-3 border-t border-slate-100 pt-4">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium text-slate-700">Skills & prerequisites</span>
+            <div class="inline-flex rounded-md border border-slate-200 p-0.5 text-xs" role="group">
+              <button type="button" (click)="setSkillsMode('manual')" [class]="skillsModeClasses('manual')"
+                [disabled]="isGenerating()" class="rounded px-2.5 py-1 font-medium transition disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+                Manual
+              </button>
+              <button type="button" (click)="setSkillsMode('ai')" [class]="skillsModeClasses('ai')"
+                [disabled]="isGenerating()" class="rounded px-2.5 py-1 font-medium transition disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+                Generate with AI
+              </button>
+            </div>
+          </div>
+
+          @if (skillsMode() === 'ai') {
+          <div class="rounded-md border border-dashed border-[#1E3A5F]/30 bg-[#1E3A5F]/5 p-3">
+            <p class="text-xs text-slate-500">
+              Suggests skills and prerequisites from the title and description above. You can still edit the
+              results before saving.
+            </p>
+            <button type="button" (click)="generateSuggestions()" [disabled]="isGenerating()"
+              class="mt-2 inline-flex items-center gap-1.5 rounded-md bg-white px-3 py-1.5 text-xs font-medium text-[#1E3A5F] shadow-sm ring-1 ring-inset ring-[#1E3A5F]/30 transition hover:bg-[#1E3A5F]/10 disabled:cursor-not-allowed disabled:opacity-60">
+              @if (isGenerating()) {
+              <svg class="h-3.5 w-3.5 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4Z"></path>
+              </svg>
+              Generating…
+              } @else {
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09Z" />
+              </svg>
+              Generate suggestions
+              }
+            </button>
+            @if (generationError()) {
+            <p class="mt-2 text-xs text-rose-500">{{ generationError() }}</p>
+            }
+          </div>
+          }
+          @if (!isGenerating()) {
+          <div>
+            <label for="skills" class="block text-sm font-medium text-slate-700">Skills taught <span
+                class="text-rose-500">*</span></label>
+            <textarea id="skills" rows="2" formControlName="skills"
+              placeholder="Comma-separated, e.g. PostGIS, SQL, Spatial indexing"
+              class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]"></textarea>
+            @if (skills.invalid && skills.touched) {
+            <p class="mt-1 text-xs text-rose-500">Skills taught in the course is required (at least 1 skill).</p>
+            }
+          </div>
+
+          <div>
+            <label for="prerequisite_skills" class="block text-sm font-medium text-slate-700">Prerequisite
+              skills</label>
+            <textarea id="prerequisite_skills" rows="2" formControlName="prerequisite_skills"
+              placeholder="Comma-separated, e.g. SQL basics"
+              class="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-[#1E3A5F] focus:outline-none focus:ring-1 focus:ring-[#1E3A5F]"></textarea>
+
+          </div>
+          }
+        </div>
+      </div>
+
+      <footer class="flex items-center justify-end gap-3 border-t border-slate-200 px-6 py-4">
+        <button type="button" (click)="close()" [disabled]="isGenerating()" class="rounded-md px-4 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+          Cancel
+        </button>
+        <button type="submit" [disabled]="isGenerating() || form.invalid" class="rounded-md bg-[#1E3A5F] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#16304d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] focus-visible:ring-offset-2 disabled:opacity-60
+              cursor-pointer disabled:cursor-not-allowed">
+          {{ isEditMode() ? 'Save changes' : 'Save course' }}
+        </button>
+      </footer>
+    </form>
+  </aside>
+</div>
+}
