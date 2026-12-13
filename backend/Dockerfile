@@ -8,9 +8,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python dependencies into a local directory
+# Install Python dependencies into a local directory.
+# CPU-only torch first, from PyTorch's CPU wheel index, with the same range as
+# requirements.txt: the server has no GPU, and torch from PyPI is the CUDA build
+# on Linux (15 nvidia packages). pip then keeps it when sentence-transformers
+# asks for torch. CI installs torch the same way.
 COPY requirements.txt .
-RUN pip install --no-cache-dir --user -r requirements.txt
+RUN pip install --no-cache-dir --user "torch>=2.13,<2.16" --index-url https://download.pytorch.org/whl/cpu \
+    && pip install --no-cache-dir --user -r requirements.txt
 
 
 # --- Stage 2: Final lightweight runtime ---
