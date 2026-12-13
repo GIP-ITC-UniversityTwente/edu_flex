@@ -68,7 +68,7 @@
       <div class="mt-5 md:flex items-center justify-between border-t border-[#E1D8C0] pt-4">
         <span class="text-[13px] text-[#8A8371]">
           @switch (generationState()) {
-          @case ('generating') { Exploring the courses… }
+          @case ('generating') { <app-generation-progress /> }
           @case ('error') { {{ canRetry() ? 'The model is busy or slow. Try again in a moment.' : 'Something went wrong.' }} }
           @default { Takes about 30 seconds to generate }
           }

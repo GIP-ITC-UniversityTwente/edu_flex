@@ -1,0 +1,13 @@
+<span>
+  @if (current() >= 0) {
+  Step {{ current() + 1 }} of {{ stages.length }}: {{ stages[current()].label }}…
+  } @else {
+  Starting…
+  }
+</span>
+<span class="flex gap-1" aria-hidden="true">
+  @for (s of stages; track s.stage; let i = $index) {
+  <span class="h-1 w-8 rounded-full bg-current transition-opacity duration-300"
+    [class]="i < current() ? 'opacity-90' : i === current() ? 'opacity-90 animate-pulse' : 'opacity-20'"></span>
+  }
+</span>

@@ -1,7 +1,7 @@
 import json
 import logging
 import re
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, Response, request, jsonify, stream_with_context
 from flask_jwt_extended import (
     jwt_required,
     get_jwt_identity,
@@ -25,6 +25,7 @@ from src.api.auth.limiter import limiter
 from src.tracing import content_enabled, get_tracer, set_attrs, set_content
 from src.agent.course_vectors import refresh_course_embedding
 from src.agent.course_levels import set_author_level, course_difficulties
+from opentelemetry import trace
 from opentelemetry.trace import Status, StatusCode
 
 routes_bp = Blueprint('routes_bp', __name__)
@@ -108,55 +109,121 @@ def generate_trajectory():
     session starts; the response carries `session_id`. Anonymous requests are
     not stored (`session_id` null) and a `session_id` they send is ignored.
     Traced as one `generate` span with a child per step (see src/tracing.py).
+    `/generate/stream` does the same work and also reports each stage.
     """
-    tracer = get_tracer()
-    with tracer.start_as_current_span("generate") as span:
+    with get_tracer().start_as_current_span("generate") as span:
         data = request.get_json(silent=True)
-        user_description, problem = _generate_input(data)
-        if problem:
-            error, status = problem
-            set_attrs(span, **{"eduflex.outcome": "bad_request", "eduflex.bad_request": error})
-            return jsonify({"error": error}), status
-
-        set_attrs(span, **{"eduflex.input_chars": len(user_description)})
-        set_content(span, "eduflex.input", user_description)
-
-        # 1. The learner's chat session: checked before the model is called
         user_id = get_jwt_identity()
-        session = None
-        session_id = data.get("session_id")
-        if user_id and session_id is not None:
-            session = chat_store.find_session(user_id, session_id)
-            if session is None:
-                set_attrs(span, **{"eduflex.outcome": "session_not_found"})
-                return jsonify({"error": "Chat session not found", "reason": "session_not_found"}), 404
+        prepared, problem = _generate_prepare(span, data, user_id)
+        if problem:
+            return jsonify(problem[0]), problem[1]
+        body, status = _drain(_generate_steps(span, user_id, *prepared))
+        return jsonify(body), status
 
-        # 2. Run Agent Executor
+
+@routes_bp.route('/generate/stream', methods=['POST'])
+@limiter.limit("20 per minute")
+@jwt_required(optional=True)
+def generate_trajectory_stream():
+    """/generate that reports its progress (D40, frontend backlog item 27).
+
+    Same body and checks as /generate. A bad request or an unknown session
+    is answered at once, as a normal JSON error. Otherwise the answer is
+    NDJSON (one JSON object per line), sent as the work goes: a line
+    {"type": "stage", "stage": ...} as each stage starts (reading,
+    searching, checking, building), then one line {"type": "result",
+    "status": <HTTP status /generate would give>, "body": <its body>}.
+    """
+    data = request.get_json(silent=True)
+    user_id = get_jwt_identity()
+    # Started by hand so the span lasts while the answer streams
+    span = get_tracer().start_span("generate", attributes={"eduflex.stream": True})
+    with trace.use_span(span, end_on_exit=False):
+        prepared, problem = _generate_prepare(span, data, user_id)
+    if problem:
+        span.end()
+        return jsonify(problem[0]), problem[1]
+
+    def lines():
+        with trace.use_span(span, end_on_exit=True):
+            steps = _generate_steps(span, user_id, *prepared)
+            while True:
+                try:
+                    stage = next(steps)
+                except StopIteration as done:
+                    body, status = done.value
+                    break
+                yield _ndjson({"type": "stage", "stage": stage})
+            yield _ndjson({"type": "result", "status": status, "body": body})
+
+    return Response(stream_with_context(lines()), mimetype="application/x-ndjson",
+                    headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
+
+
+def _ndjson(event: dict) -> str:
+    return json.dumps(event) + "\n"
+
+
+def _drain(steps):
+    """Run a step generator to its end; return what it returns."""
+    while True:
         try:
-            # Fixed workflow over the path tools (D25, src/agent/tools/path_tools.py)
-            pipeline = ProfilePipeline(get_llm_client())
-            profile = extract_profile(user_description, pipeline.llm, pipeline=pipeline)
-            if profile:
-                agent_response = _path_reply(profile, user_description, user_id)
-            else:
-                status, reason, message = PROFILE_FAILURES.get(
-                    pipeline.last_failure, PROFILE_FAILURES["invalid"])
-                set_attrs(span, **{"eduflex.outcome": "profile_failed", "eduflex.failure": reason})
-                span.set_status(Status(StatusCode.ERROR, "profile extraction failed"))
-                return jsonify({"error": message, "reason": reason}), status
+            next(steps)
+        except StopIteration as done:
+            return done.value
 
-        except Exception as e:
-            logging.exception("Path generation failed: %s", e)
-            db.session.rollback()
-            set_attrs(span, **{"eduflex.outcome": "error"})
-            span.record_exception(e)
-            span.set_status(Status(StatusCode.ERROR, type(e).__name__))
-            return jsonify({"error": "Path generation failed. Please try again.",
-                            "reason": "internal_error"}), 500
 
-        # 3. Keep the turn in the learner's history (logged in only)
-        return _reply_with_history(span, user_id, session, user_description, profile.title,
-                                   user_description, agent_response)
+def _generate_prepare(span, data, user_id):
+    """Check the /generate body and the learner's chat session before any work.
+
+    Returns ((description, session), None), or (None, (error body, status)).
+    """
+    user_description, problem = _generate_input(data)
+    if problem:
+        error, status = problem
+        set_attrs(span, **{"eduflex.outcome": "bad_request", "eduflex.bad_request": error})
+        return None, ({"error": error}, status)
+
+    set_attrs(span, **{"eduflex.input_chars": len(user_description)})
+    set_content(span, "eduflex.input", user_description)
+
+    # The learner's chat session: checked before the model is called
+    session = None
+    session_id = data.get("session_id")
+    if user_id and session_id is not None:
+        session = chat_store.find_session(user_id, session_id)
+        if session is None:
+            set_attrs(span, **{"eduflex.outcome": "session_not_found"})
+            return None, ({"error": "Chat session not found", "reason": "session_not_found"}, 404)
+    return (user_description, session), None
+
+
+def _generate_steps(span, user_id, user_description, session):
+    """The /generate work. Yields each stage's name as it starts; returns
+    (body, HTTP status)."""
+    yield "reading"
+    try:
+        # Fixed workflow over the path tools (D25, src/agent/tools/path_tools.py)
+        pipeline = ProfilePipeline(get_llm_client())
+        profile = extract_profile(user_description, pipeline.llm, pipeline=pipeline)
+        if not profile:
+            status, reason, message = PROFILE_FAILURES.get(
+                pipeline.last_failure, PROFILE_FAILURES["invalid"])
+            set_attrs(span, **{"eduflex.outcome": "profile_failed", "eduflex.failure": reason})
+            span.set_status(Status(StatusCode.ERROR, "profile extraction failed"))
+            return {"error": message, "reason": reason}, status
+        agent_response = yield from _path_steps(profile, user_description, user_id)
+    except Exception as e:
+        logging.exception("Path generation failed: %s", e)
+        db.session.rollback()
+        set_attrs(span, **{"eduflex.outcome": "error"})
+        span.record_exception(e)
+        span.set_status(Status(StatusCode.ERROR, type(e).__name__))
+        return {"error": "Path generation failed. Please try again.", "reason": "internal_error"}, 500
+
+    # Keep the turn in the learner's history (logged in only)
+    return _history_reply(span, user_id, session, user_description, profile.title,
+                          user_description, agent_response), 200
 
 
 def _path_reply(profile, learner_text: str, user_id, corrections: dict | None = None) -> dict:
@@ -165,15 +232,23 @@ def _path_reply(profile, learner_text: str, user_id, corrections: dict | None = 
     With corrections (D37, /generate/refine) the learner's corrections are
     applied to the current skills and the courses before the path is built.
     """
+    return _drain(_path_steps(profile, learner_text, user_id, corrections))
+
+
+def _path_steps(profile, learner_text: str, user_id, corrections: dict | None = None):
+    """_path_reply as steps: yields each stage's name as it starts (D40)."""
+    yield "searching"
     # Public courses, plus the learner's own private ones (F22)
     catalog = DatabaseCatalog(user_id=user_id)
     courses = search_courses(profile.target_skills, profile.level, catalog, learner_text=learner_text)
     # Empty path when the request lies outside the catalogue (F24); judged on
     # every course, so leaving courses out does not change it
+    yield "checking"
     fit = catalogue_fit(profile.target_skills, courses, catalog, learner_text)
     current = profile.current_skills
     if corrections:
         current, courses = apply_corrections(current, courses, **corrections)
+    yield "building"
     path = build_path(current, profile.target_skills, courses, fit=fit)
     status = path_status(profile, path)
     return {
@@ -198,7 +273,14 @@ def _trace_id(span):
 
 def _reply_with_history(span, user_id, session, turn_text: str, profile_title: str,
                         learner_text: str, agent_response: dict):
-    """Store the turn for a logged-in learner, then answer with the path and session id.
+    """_history_reply as a 200 JSON answer."""
+    return jsonify(_history_reply(span, user_id, session, turn_text, profile_title,
+                                  learner_text, agent_response)), 200
+
+
+def _history_reply(span, user_id, session, turn_text: str, profile_title: str,
+                   learner_text: str, agent_response: dict) -> dict:
+    """Store the turn for a logged-in learner; return the path with the session id.
 
     turn_text is what the history shows as the learner's message; the session
     title comes from the profile title, else the learner's text.
@@ -226,7 +308,7 @@ def _reply_with_history(span, user_id, session, turn_text: str, profile_title: s
         "eduflex.path_status": agent_response["status"],
     })
     set_content(span, "eduflex.output", json.dumps(agent_response))
-    return jsonify(agent_response), 200
+    return agent_response
 
 
 # Bounds for /generate/refine lists: far above a real path (at most a few

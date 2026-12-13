@@ -1,6 +1,6 @@
 import { Inject, inject, Injectable, PLATFORM_ID } from '@angular/core';
-import { EMPTY, Observable, catchError, map, tap, throwError } from 'rxjs';
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { EMPTY, Observable, catchError, filter, finalize, map, tap, throwError } from 'rxjs';
+import { HttpClient, HttpErrorResponse, HttpEventType, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { OccupationalProfile } from '../utils/interfaces';
 import { Concept, Course, LearningPath } from 'spacesuite-learning-path-vis-lib';
 import {
@@ -21,6 +21,8 @@ import {
 } from '../models';
 import { isPlatformBrowser } from '@angular/common';
 import { ChatSessionService } from './chat-session.service';
+import { GenerationProgressService, GenerationStage } from './generation-progress.service';
+import { parseGenerateStream } from '../utils/utils';
 
 @Injectable({
   providedIn: 'root',
@@ -29,6 +31,7 @@ export class ApiService {
   private readonly isBrowser: boolean;
   readonly http = inject(HttpClient);
   private readonly chatSession = inject(ChatSessionService);
+  private readonly progress = inject(GenerationProgressService);
 
   // readonly baseUrl = 'https://gip.itc.utwente.nl/ollama/api';
 
@@ -244,12 +247,60 @@ export class ApiService {
    * backend stores turns only for logged-in learners and ignores the id for
    * anonymous ones. A deleted session (404 session_not_found) is dropped and
    * the request sent once more without it, which starts a new session.
+   * Sent to /generate/stream, which reports each stage (D40).
    */
   private generate(description: string): Observable<PlotResponse> {
     // The reply does not repeat the learner's text; keep it for corrections (D37)
-    return this.inSession('/generate', { description }, this.chatSession.currentId()).pipe(
-      map((response) => ({ ...response, learner_text: response.learner_text ?? description })),
-    );
+    return this.inSession('/generate/stream', { description }, this.chatSession.currentId(), (url, body) =>
+      this.postStream(url, body),
+    ).pipe(map((response) => ({ ...response, learner_text: response.learner_text ?? description })));
+  }
+
+  /**
+   * POST to /generate/stream (D40). Each stage it reports goes to
+   * GenerationProgressService while the request runs. Answers like a
+   * /generate call: the reply when the result's status is 200, otherwise an
+   * HttpErrorResponse with the status and body /generate would have given,
+   * so callers handle errors (Retry on 503/504, 404 session_not_found) as
+   * before.
+   */
+  private postStream(endpoint: string, body: object): Observable<PlotResponse> {
+    const url = `${this.baseUrl}${endpoint}`;
+    return this.ssrSafe(() => {
+      this.progress.stage.set(null);
+      return this.http
+        .post(url, body, {
+          headers: this.headers,
+          withCredentials: true,
+          observe: 'events',
+          reportProgress: true,
+          responseType: 'text',
+        })
+        .pipe(
+          tap((event) => {
+            if (event.type !== HttpEventType.DownloadProgress) return;
+            const stage = parseGenerateStream(event.partialText ?? '').stage;
+            if (stage) this.progress.stage.set(stage as GenerationStage);
+          }),
+          filter((event): event is HttpResponse<string> => event.type === HttpEventType.Response),
+          map((response) => {
+            const { result } = parseGenerateStream(`${response.body ?? ''}\n`);
+            if (!result) {
+              throw new HttpErrorResponse({
+                status: 502, statusText: 'Bad Gateway', url,
+                error: { error: 'The answer was cut off. Please try again.' },
+              });
+            }
+            if (result.status !== 200) {
+              throw new HttpErrorResponse({ status: result.status, url, error: result.body });
+            }
+            return result.body as PlotResponse;
+          }),
+          // Errors sent before the stream started (400, 404, 429) have a JSON text body
+          catchError((err) => throwError(() => withJsonBody(err))),
+          finalize(() => this.progress.stage.set(null)),
+        );
+    });
   }
 
   /**
@@ -279,9 +330,13 @@ export class ApiService {
   }
 
   /** A /generate-style request in a chat session; see generate() for the 404 retry. */
-  private inSession(url: string, body: object, sessionId: string | null): Observable<PlotResponse> {
-    const send = (id: string | null) =>
-      this.post<PlotResponse>(url, id ? { ...body, session_id: id } : body);
+  private inSession(
+    url: string,
+    body: object,
+    sessionId: string | null,
+    post: (url: string, body: object) => Observable<PlotResponse> = (u, b) => this.post<PlotResponse>(u, b),
+  ): Observable<PlotResponse> {
+    const send = (id: string | null) => post(url, id ? { ...body, session_id: id } : body);
     return send(sessionId).pipe(
       catchError((err) => {
         if (
@@ -330,5 +385,18 @@ export class ApiService {
       sourceTitles + (sourceSkills.length ? ` with skills: ${sourceSkills.join(', ')}` : ''),
       target.title + (target.skills?.length ? ` with skills: ${target.skills.join(', ')}` : ''),
     );
+  }
+}
+
+/** An HttpErrorResponse whose text body is JSON, with the body parsed (as with JSON requests). */
+function withJsonBody(err: unknown): unknown {
+  if (!(err instanceof HttpErrorResponse) || typeof err.error !== 'string') return err;
+  try {
+    return new HttpErrorResponse({
+      error: JSON.parse(err.error), headers: err.headers, status: err.status,
+      statusText: err.statusText, url: err.url ?? undefined,
+    });
+  } catch {
+    return err;
   }
 }
