@@ -72,7 +72,8 @@ export const getPathFromLLMResponse = (response: PlotResponse): EduflexLearningP
       id: uuid.v4(),
       label: course.title,
       description: course.description,
-      duration: `${course.duration} hours`,
+      // Unknown hours (no credits listed) stay empty, so the course card shows none.
+      duration: course.duration == null ? undefined : `${course.duration} hours`,
       difficulty: 'unknown',
       uri: course.url,
       conceptIds: conceptIds,

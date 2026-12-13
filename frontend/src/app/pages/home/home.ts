@@ -217,11 +217,9 @@ export class HomePage implements OnInit {
     targetTitle = this.targetProfileControl.value!.title,
   ): CareerRoute {
     const learningPath: LearningPath = getPathFromLLMResponse(response);
-    const duration = response.trajectory.reduce(
-      (sum: number, seg: { duration: number }) => sum + seg.duration,
-      0,
-    );
-    const sparklines = response.trajectory.map((r) => r.duration / duration);
+    // A course without listed credits has no hours (null, F33); it adds nothing to the total.
+    const duration = response.trajectory.reduce((sum, seg) => sum + (seg.duration ?? 0), 0);
+    const sparklines = response.trajectory.map((r) => (duration ? (r.duration ?? 0) / duration : 0));
     const hoursPerWeek = 8;
     const route: CareerRoute = {
       id: learningPath.id ?? uuid.v4(),

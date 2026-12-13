@@ -109,6 +109,13 @@ describe('getPathFromLLMResponse', () => {
     none.trajectory[0].credits = null;
     expect(getPathFromLLMResponse(none).courses[0].credits).toBe('');
   });
+
+  it('shows hours, and leaves them empty when no credits are listed (F33)', () => {
+    expect(getPathFromLLMResponse(reply()).courses[0].duration).toBe('140 hours');
+    const unknown = reply();
+    unknown.trajectory[0].duration = null;
+    expect(getPathFromLLMResponse(unknown).courses[0].duration).toBeUndefined();
+  });
 });
 
 describe('parseCredits', () => {
