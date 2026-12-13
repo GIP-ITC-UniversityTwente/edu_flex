@@ -23,7 +23,7 @@ export interface CareerRoute {
   milestoneCount: number;
   hoursPerWeek: number;
   sparkline: number[];
-  learningPath?: LearningPath;
+  learningPath?: EduflexLearningPath;
 
   author_id?: string;
   created_at?: Date;
@@ -32,6 +32,22 @@ export interface CareerRoute {
   current_skills?: string[];
   skills_covered?: string[];
   target_skills?: string[];
+}
+
+/**
+ * A learning path as the visualisation library draws it, plus the two
+ * backend facts it has no field for. Kept inside `learningPath` because the
+ * backend stores that object as JSON, so saved paths keep them too.
+ */
+export interface EduflexCourse extends LPCourse {
+  /** Prerequisite items no offered course teaches; the path assumes the learner has them (D33). */
+  assumed_background?: string[];
+}
+
+export interface EduflexLearningPath extends LearningPath {
+  courses: EduflexCourse[];
+  /** Target skills no course on the path teaches. */
+  skills_missing?: string[];
 }
 
 export interface PlotRequest {
@@ -48,7 +64,15 @@ export interface CourseTrajectory {
   credits: string[];
   duration: number;
   url: string;
+  assumed_background?: string[];
 }
+
+/**
+ * ok: a path was built. no_learning_goal: no target skills were found
+ * (off-topic or too vague text). no_matching_courses: a learning goal, but no
+ * course teaches it.
+ */
+export type GenerateStatus = 'ok' | 'no_learning_goal' | 'no_matching_courses';
 
 export interface PlotResponse {
   title: string;
@@ -58,7 +82,32 @@ export interface PlotResponse {
   skills_missing: string[];
   target_skills: string[];
   trajectory: CourseTrajectory[];
+  status?: GenerateStatus;
+  /** A question for the learner when the status is no_learning_goal, else null. */
+  clarification?: string | null;
+  session_id?: string | null;
 }
+
+/** One of the learner's chat sessions, as `GET /chat/sessions` lists it (D30). */
+export interface ChatSessionSummary {
+  id: string;
+  title: string;
+  created_at: string;
+  updated_at: string;
+  turns: number;
+}
+
+/** A stored message: the learner's text, or the `/generate` reply it got. */
+export type ChatMessage =
+  | { role: 'user'; content: string; created_at: string }
+  | { role: 'assistant'; content: PlotResponse; created_at: string };
+
+export interface ChatSessionDetail extends Omit<ChatSessionSummary, 'turns'> {
+  messages: ChatMessage[];
+}
+
+/** Longest description `POST /generate` accepts, in characters (D27). */
+export const MAX_DESCRIPTION_LENGTH = 24000;
 
 export interface SkillSuggestionRequest {
   label: string;
@@ -129,6 +178,8 @@ export interface User {
   email: string;
   name: string;
   avatar_url?: string;
+  /** True if the user may create, edit and delete courses (D34). */
+  is_admin?: boolean;
 }
 
 export interface LoginRequest {

@@ -1,0 +1,98 @@
+import { HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { PlotResponse } from '../models';
+import {
+  apiErrorMessage,
+  emptyPathMessage,
+  getPathFromLLMResponse,
+  isRetryableError,
+} from './utils';
+
+const reply = (overrides: Partial<PlotResponse> = {}): PlotResponse => ({
+  title: 'Path',
+  description: 'A path',
+  current_skills: [],
+  skills_covered: ['GIS'],
+  skills_missing: ['Remote sensing'],
+  target_skills: ['GIS', 'Remote sensing'],
+  trajectory: [
+    {
+      title: 'Intro to GIS',
+      description: 'd',
+      aim: 'a',
+      skills_gained: ['GIS'],
+      covered_skills: ['GIS'],
+      credits: ['5'],
+      duration: 140,
+      url: 'https://example.org',
+      assumed_background: ['computer experience'],
+    },
+  ],
+  status: 'ok',
+  clarification: null,
+  ...overrides,
+});
+
+describe('apiErrorMessage', () => {
+  it('reads the {error} body the backend sends', () => {
+    const err = new HttpErrorResponse({
+      status: 503,
+      error: { error: 'The model is unavailable.', reason: 'model_unavailable' },
+    });
+    expect(apiErrorMessage(err, 'fallback')).toBe('The model is unavailable.');
+  });
+
+  it('falls back to the older {msg} body', () => {
+    const err = new HttpErrorResponse({ status: 401, error: { msg: 'Bad credentials' } });
+    expect(apiErrorMessage(err, 'fallback')).toBe('Bad credentials');
+  });
+
+  it('says how long to wait on 429', () => {
+    const err = new HttpErrorResponse({
+      status: 429,
+      headers: new HttpHeaders({ 'Retry-After': '42' }),
+      error: { error: 'Too many requests', reason: 'rate_limited' },
+    });
+    expect(apiErrorMessage(err, 'fallback')).toContain('42 seconds');
+  });
+
+  it('uses the fallback for a body without text, and for non-HTTP errors', () => {
+    expect(apiErrorMessage(new HttpErrorResponse({ status: 500, error: '<html>' }), 'fb')).toBe('fb');
+    expect(apiErrorMessage(new Error('x'), 'fb')).toBe('fb');
+  });
+});
+
+describe('isRetryableError', () => {
+  it('is true only for 503 and 504', () => {
+    expect(isRetryableError(new HttpErrorResponse({ status: 503 }))).toBeTrue();
+    expect(isRetryableError(new HttpErrorResponse({ status: 504 }))).toBeTrue();
+    expect(isRetryableError(new HttpErrorResponse({ status: 502 }))).toBeFalse();
+    expect(isRetryableError(new HttpErrorResponse({ status: 400 }))).toBeFalse();
+  });
+});
+
+describe('emptyPathMessage', () => {
+  it('is null when there is a path', () => {
+    expect(emptyPathMessage(reply())).toBeNull();
+  });
+
+  it('explains each empty status', () => {
+    expect(emptyPathMessage(reply({ status: 'no_learning_goal', trajectory: [] }))).toContain(
+      'learning goal',
+    );
+    expect(emptyPathMessage(reply({ status: 'no_matching_courses', trajectory: [] }))).toContain(
+      'None of our courses',
+    );
+  });
+
+  it('treats an empty trajectory without status as no path', () => {
+    expect(emptyPathMessage(reply({ status: undefined, trajectory: [] }))).not.toBeNull();
+  });
+});
+
+describe('getPathFromLLMResponse', () => {
+  it('keeps skills_missing and each step’s assumed_background', () => {
+    const path = getPathFromLLMResponse(reply());
+    expect(path.skills_missing).toEqual(['Remote sensing']);
+    expect(path.courses[0].assumed_background).toEqual(['computer experience']);
+  });
+});

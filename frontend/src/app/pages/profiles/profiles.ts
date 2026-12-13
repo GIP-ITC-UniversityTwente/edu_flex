@@ -9,6 +9,7 @@ import { AuthService } from '../../services/auth.service';
 import { ConfirmDialogService } from '../../components/confirm-dialog/confirm-dialog.service';
 import { OccupationalProfile } from '../../utils/interfaces';
 import { ProfileUploadRequest } from '../../models';
+import { apiErrorMessage } from '../../utils/utils';
 import { ProfileFormDrawerComponent } from './profile-form-drawer.component';
 
 @Component({
@@ -132,8 +133,8 @@ export class ProfilesPage implements OnInit {
               this.toast.success('Occupational profile deleted.');
               this.loadProfiles();
             },
-            error: () => {
-              this.toast.error('Failed to delete profile');
+            error: (error) => {
+              this.toast.error(apiErrorMessage(error, 'Failed to delete profile.'));
             },
           });
         }
@@ -152,7 +153,7 @@ export class ProfilesPage implements OnInit {
         this.currentPage.set(1);
       },
       error: (err) => {
-        this.toast.error(err.error?.msg || 'An error occurred during upload.');
+        this.toast.error(apiErrorMessage(err, 'An error occurred during upload.'));
       },
     });
   }
@@ -172,7 +173,7 @@ export class ProfilesPage implements OnInit {
           console.log('Edited profile: ', addedProfile);
         },
         error: (error: any) => {
-          this.toast.error('There was an error when updating the profile.');
+          this.toast.error(apiErrorMessage(error, 'There was an error when updating the profile.'));
           console.log(error);
         },
       });
@@ -185,7 +186,7 @@ export class ProfilesPage implements OnInit {
           this.toast.success('Occupational profile added successfully.');
         },
         error: (error) => {
-          this.toast.error('There was an error when adding the new course.');
+          this.toast.error(apiErrorMessage(error, 'There was an error when adding the new profile.'));
           console.log(error);
         },
       });
@@ -206,7 +207,7 @@ export class ProfilesPage implements OnInit {
         this.profiles.set(fetchedProfiles);
       },
       error: (response) => {
-        this.toast.error('Failed to load occupational profiles: ' + (response.error?.msg ?? ''));
+        this.toast.error(apiErrorMessage(response, 'Failed to load occupational profiles.'));
         this.profiles.set([]);
       },
     });

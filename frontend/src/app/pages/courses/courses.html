@@ -8,7 +8,7 @@
         <p class="mt-1 text-sm text-slate-500">{{ resultCountLabel() }} · page {{ currentPage() }} of {{ totalPages() }}
         </p>
       </div>
-      @if (currentUser$ | async; as user) {
+      @if ((currentUser$ | async)?.is_admin) {
       <button type="button" (click)="openAddDrawer()"
         class="inline-flex items-center gap-2 rounded-md bg-[#1E3A5F] px-4 py-2.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#16304d] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A5F] focus-visible:ring-offset-2 cursor-pointer">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"
@@ -108,8 +108,8 @@
             </svg>
           </a>
 
-          @if (currentUser$ | async; as user) {
-          @if (course.author_id == user.id) {
+          <!-- Course writes are admin-only (D34); the backend answers 403 for anyone else. -->
+          @if ((currentUser$ | async)?.is_admin) {
           <button (click)="openEditDrawer(course)"
             class="mt-4 inline-flex items-center gap-1 text-xs font-medium text-green-700 cursor-pointer">
             Edit
@@ -130,7 +130,6 @@
             </svg>
 
           </button>
-          }
           }
         </div>
       </article>

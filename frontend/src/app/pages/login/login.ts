@@ -12,6 +12,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { AuthProvider, AuthService } from '../../services/auth.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastService } from '../../components/toast/toast.service';
+import { apiErrorMessage } from '../../utils/utils';
 
 interface ProviderConfig {
   id: AuthProvider;
@@ -105,9 +106,8 @@ export class LoginComponent implements OnInit {
         },
         error: (error) => {
           console.log(error);
-          this.toast.error(
-            error.error?.msg || error.error?.message || 'Login failed. Please try again.',
-          );
+          // 429 (5 per minute, 50 per hour per IP) says how long to wait.
+          this.toast.error(apiErrorMessage(error, 'Login failed. Please try again.'));
           this.isAuthenticating.set(false);
         },
       });

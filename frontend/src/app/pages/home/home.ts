@@ -5,7 +5,10 @@ import * as uuid from 'uuid';
 import { Course, LearningPath, ThemeService } from 'spacesuite-learning-path-vis-lib';
 import { RightDrawerComponent } from '../../components/right-drawer-component/right-drawer-component';
 import { FormsModule } from '@angular/forms';
-import { CreateLearningPathComponent } from '../../components/create-learning-path/create-learning-path';
+import {
+  CreateLearningPathComponent,
+  GeneratedPath,
+} from '../../components/create-learning-path/create-learning-path';
 import { CreationMode, OccupationalProfile } from '../../utils/interfaces';
 import {
   CareerRoute,
@@ -20,11 +23,16 @@ import {
   SearchableSelectComponent,
   SelectOption,
 } from '../../components/select-component/select-component';
-import { getPathFromLLMResponse, getTotalDuration } from '../../utils/utils';
+import {
+  apiErrorMessage,
+  emptyPathMessage,
+  getPathFromLLMResponse,
+  isRetryableError,
+} from '../../utils/utils';
 import { StorageService } from '../../services/storage.service';
 import { Router, RouterModule } from '@angular/router';
-import { ToastService } from '../../components/toast/toast.service';
 import { AuthService } from '../../services/auth.service';
+import { ChatSessionService } from '../../services/chat-session.service';
 import { Subscription } from 'rxjs';
 
 interface Point {
@@ -53,11 +61,11 @@ export class HomePage implements OnInit {
   readonly themeService = inject(ThemeService);
   readonly storageService = inject(StorageService);
   readonly router = inject(Router);
-  readonly toast = inject(ToastService);
 
   protected readonly title = signal('EduFlex Application');
 
   readonly authService = inject(AuthService);
+  readonly chatSession = inject(ChatSessionService);
 
   currentUser$ = this.authService.currentUser$;
 
@@ -91,6 +99,13 @@ export class HomePage implements OnInit {
   sourceRole = signal('Data Analyst');
   targetRole = signal('ML Engineer');
   generationState = signal<GenerationState>('idle');
+
+  /** Why the last request gave no path, or failed; shown under the plotter card. */
+  generationMessage = signal<string | null>(null);
+  /** Follow-up question from the backend when it found no learning goal. */
+  clarification = signal<string | null>(null);
+  /** True when the last failure may go away on retry (model busy or slow). */
+  canRetry = signal(false);
 
   readonly isGenerating = computed(() => this.generationState() === 'generating');
   canPlot = () =>
@@ -196,8 +211,11 @@ export class HomePage implements OnInit {
     return { x: Math.round(x), y: Math.round(y) };
   }
 
-  getRoute(response: PlotResponse): CareerRoute {
-    const sourceTitles = this.sourceProfileControl.value!.map((prof) => prof.title).join(', ');
+  getRoute(
+    response: PlotResponse,
+    sourceTitles = this.sourceProfileControl.value!.map((prof) => prof.title).join(', '),
+    targetTitle = this.targetProfileControl.value!.title,
+  ): CareerRoute {
     const learningPath: LearningPath = getPathFromLLMResponse(response);
     const duration = response.trajectory.reduce(
       (sum: number, seg: { duration: number }) => sum + seg.duration,
@@ -208,7 +226,7 @@ export class HomePage implements OnInit {
     const route: CareerRoute = {
       id: learningPath.id ?? uuid.v4(),
       sourceTitle: sourceTitles,
-      targetTitle: this.targetProfileControl.value!.title,
+      targetTitle: targetTitle,
       difficulty: 'moderate',
       durationHours: duration,
       hoursPerWeek: hoursPerWeek,
@@ -222,58 +240,85 @@ export class HomePage implements OnInit {
     return route;
   }
 
-  plotPath(): void {
+  private startGeneration(): void {
+    this.generationState.set('generating');
+    this.generationMessage.set(null);
+    this.clarification.set(null);
+    this.canRetry.set(false);
+  }
+
+  /** Shows why there is no path and returns true, or returns false when the reply has a path. */
+  private handleEmptyPath(response: PlotResponse): boolean {
+    const message = emptyPathMessage(response);
+    if (message === null) return false;
+    this.generationState.set('idle');
+    this.generationMessage.set(message);
+    this.clarification.set(response.clarification ?? null);
+    return true;
+  }
+
+  private handleError(error: unknown, fallback: string): void {
+    this.generationState.set('error');
+    this.canRetry.set(isRetryableError(error));
+    // Shown in the plotter card only; a toast would repeat it.
+    this.generationMessage.set(apiErrorMessage(error, fallback));
+    console.error(error);
+  }
+
+  /**
+   * Opens a generated route: saved through POST /paths when logged in,
+   * kept in local storage when anonymous.
+   */
+  private keepAndOpen(route: CareerRoute, save: boolean): void {
+    if (!save) {
+      this.career_routes.set([...this.career_routes(), route]);
+      this.storageService.setRoutesData(this.career_routes());
+      this.generationState.set('success');
+      this.router.navigate(['/learning-paths/' + route.id]);
+      return;
+    }
+    this.apiService.addPath(route).subscribe({
+      next: (savedPath) => {
+        this.career_routes.set([...this.career_routes(), savedPath]);
+        this.generationState.set('success');
+        this.router.navigate(['/learning-paths/' + savedPath.id]);
+      },
+      error: (error) => this.handleError(error, 'The path was generated but could not be saved.'),
+    });
+  }
+
+  private generate(save: boolean): void {
     if (!this.canPlot() || this.isGenerating()) return;
 
-    this.generationState.set('generating');
+    this.startGeneration();
 
     this.apiService
       .generateFromProfiles(this.sourceProfileControl.value!, this.targetProfileControl.value!)
       .subscribe({
         next: (response) => {
-          const route = this.getRoute(response);
-          this.career_routes.set([...this.career_routes(), route]);
-          this.storageService.setRoutesData(this.career_routes());
-          this.generationState.set('success');
-          this.router.navigate(['/learning-paths/' + route.id]);
+          if (this.handleEmptyPath(response)) return;
+          this.keepAndOpen(this.getRoute(response), save);
         },
-        error: (error) => {
-          this.generationState.set('error');
-          this.toast.error('There was an error submitting request.');
-          console.log(error);
-        },
+        error: (error) => this.handleError(error, 'Generating the path failed. Please try again.'),
       });
   }
 
+  /** Anonymous: generate and keep the path in local storage. */
+  plotPath(): void {
+    this.generate(false);
+  }
+
+  /** Logged in: generate and save the path; an empty path is not saved. */
   savePath(): void {
-    if (!this.canPlot() || this.isGenerating()) return;
+    this.generate(true);
+  }
 
-    this.generationState.set('generating');
-
-    this.apiService
-      .generateFromProfiles(this.sourceProfileControl.value!, this.targetProfileControl.value!)
-      .subscribe({
-        next: (response) => {
-          const route = this.getRoute(response);
-          this.apiService.addPath(route).subscribe({
-            next: (savedPath) => {
-              this.career_routes.set([...this.career_routes(), savedPath]);
-              this.generationState.set('success');
-              this.router.navigate(['/learning-paths/' + savedPath.id]);
-            },
-            error: (error) => {
-              this.generationState.set('error');
-              this.toast.error('There was an error submitting request.');
-              console.log(error);
-            },
-          });
-        },
-        error: (error) => {
-          this.generationState.set('error');
-          this.toast.error('There was an error submitting request.');
-          console.log(error);
-        },
-      });
+  /** The drawer form produced a path: close it and open the path like the plotter does. */
+  onDrawerPathGenerated(event: GeneratedPath): void {
+    this.closeDrawer();
+    this.startGeneration();
+    const route = this.getRoute(event.response, event.sourceTitle, event.targetTitle);
+    this.keepAndOpen(route, this.authService.isLoggedInSnapshot());
   }
 
   sparklinePath(points: number[]): string {

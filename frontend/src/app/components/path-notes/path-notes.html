@@ -1,0 +1,31 @@
+@if (missingSkills().length || assumedBackground().length) {
+<div class="grid gap-4 md:grid-cols-2">
+  @if (missingSkills().length) {
+  <section class="rounded-md border border-[#2A3240] bg-[#161B22] p-5">
+    <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Not covered by this path</h2>
+    <p class="mt-1.5 text-sm text-[#8992A3]">No course in our catalogue teaches these target skills yet. Look for
+      them elsewhere.</p>
+    <ul class="mt-3 flex flex-wrap gap-2">
+      @for (skill of missingSkills(); track skill) {
+      <li class="rounded border border-[#4A4030] px-2.5 py-1 text-xs text-[#EDEAE0]">{{ skill }}</li>
+      }
+    </ul>
+  </section>
+  }
+  @if (assumedBackground().length) {
+  <section class="rounded-md border border-[#2A3240] bg-[#161B22] p-5">
+    <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Assumed background</h2>
+    <p class="mt-1.5 text-sm text-[#8992A3]">These courses expect knowledge no course on offer teaches. The path
+      assumes you already have it.</p>
+    <ul class="mt-3 space-y-2.5">
+      @for (course of assumedBackground(); track course.label) {
+      <li class="text-sm">
+        <span class="text-[#EDEAE0]">{{ course.label }}</span>
+        <span class="text-[#8992A3]"> assumes you know: {{ course.items.join(', ') }}</span>
+      </li>
+      }
+    </ul>
+  </section>
+  }
+</div>
+}

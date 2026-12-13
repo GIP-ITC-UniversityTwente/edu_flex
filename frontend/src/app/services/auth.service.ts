@@ -21,11 +21,12 @@ export type AuthProvider = 'google' | 'linkedin' | 'github';
 /**
  * Handles redirect based SSO against a Flask backend.
  *
- * Expected Flask endpoints:
+ * Flask endpoints used:
  *   GET  /api/auth/<provider>/login     -> redirects the browser to the provider's OAuth consent screen
- *   GET  /api/auth/<provider>/callback  -> provider redirects here after consent, Flask then redirects
- *                                          the browser back to {frontendUrl}/auth/callback?code=<one_time_code>
- *   POST /api/auth/token                -> exchanges the one time code for { access_token, refresh_token, user }
+ *   GET  /api/auth/<provider>/callback  -> provider redirects here after consent; Flask sets the session
+ *                                          cookies and redirects the browser back to {frontendUrl}/auth/callback
+ *   GET  /api/auth/profile              -> the logged-in user (with is_admin)
+ *   POST /api/auth/refresh              -> rotates the session cookies
  */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
