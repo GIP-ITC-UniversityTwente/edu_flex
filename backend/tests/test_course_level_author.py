@@ -75,7 +75,7 @@ class CourseRouteLevelTests(unittest.TestCase):
         from src import tracing
         # _initialised: create_app() must not install a trace provider (test_tracing sets its own)
         with patch("src.agent.embeddings.warm_up"), patch.object(tracing, "_initialised", True):
-            cls.app = create_app()
+            cls.app = create_app(random_keys_if_missing=True)
         cls.app.config["JWT_TOKEN_LOCATION"] = ["headers"]  # the app uses cookies + CSRF
         cls.limiter = limiter
         with cls.app.app_context():

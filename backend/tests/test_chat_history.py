@@ -113,7 +113,7 @@ class RouteTests(unittest.TestCase):
         from src import create_app
         from src.api.auth.limiter import limiter
         with patch.object(tracing, "_initialised", True), patch("src.agent.embeddings.warm_up"):
-            cls.app = create_app()
+            cls.app = create_app(random_keys_if_missing=True)
         cls.app.config["JWT_TOKEN_LOCATION"] = ["headers"]  # the app uses cookies + CSRF
         cls.limiter = limiter
         with cls.app.app_context():

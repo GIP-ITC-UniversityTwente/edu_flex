@@ -52,7 +52,7 @@ class GenerateRouteInputTests(unittest.TestCase):
     def setUpClass(cls):
         from src import create_app
         with patch.object(tracing, "_initialised", True), patch("src.agent.embeddings.warm_up"):
-            cls.app = create_app()
+            cls.app = create_app(random_keys_if_missing=True)
 
     def post(self, **kwargs):
         llm = MagicMock()

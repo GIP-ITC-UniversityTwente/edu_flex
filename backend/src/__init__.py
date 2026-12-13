@@ -1,4 +1,6 @@
+import logging
 import os
+import secrets
 from flask import Flask, jsonify
 from flask_cors import CORS
 from flask_sqlalchemy import SQLAlchemy
@@ -10,9 +12,34 @@ db = SQLAlchemy()
 migrate = Migrate()
 
 
-def create_app(config_class=Config):
+# Signing keys (F28): Flask's SECRET_KEY signs the session (OAuth state);
+# JWT_SECRET_KEY signs login tokens. Without it Flask-JWT-Extended falls back to
+# SECRET_KEY, and the old default for that was public, so anyone could forge a login.
+SIGNING_KEYS = ("SECRET_KEY", "JWT_SECRET_KEY")
+PUBLIC_DEFAULT_KEYS = {"dev-secret-key"}
+MIN_KEY_BYTES = 32
+
+
+def check_signing_keys(config, random_if_missing=False):
+    """Refuse to start without both signing keys, or with a known public one.
+    random_if_missing (tests only): use a fresh random key instead, so tokens
+    from one process are never valid in another."""
+    bad = [k for k in SIGNING_KEYS if not config.get(k) or config[k] in PUBLIC_DEFAULT_KEYS]
+    if bad and not random_if_missing:
+        raise RuntimeError(f"Set {' and '.join(bad)} in the environment to long random values "
+                           "(for example: python -c \"import secrets; print(secrets.token_hex(32))\")")
+    for key in bad:
+        config[key] = secrets.token_hex(32)
+    for key in SIGNING_KEYS:
+        if len(config[key].encode()) < MIN_KEY_BYTES:
+            logging.warning("%s is shorter than %d bytes; use a longer random value", key, MIN_KEY_BYTES)
+
+
+def create_app(config_class=Config, random_keys_if_missing=False):
+    """random_keys_if_missing is for tests only (see check_signing_keys)."""
     app = Flask(__name__)
     app.config.from_object(config_class)
+    check_signing_keys(app.config, random_keys_if_missing)
 
     # Spans for /generate and LLM calls (F10); before the fork under --preload
     from src.tracing import init_tracing

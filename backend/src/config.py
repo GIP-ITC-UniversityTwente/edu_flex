@@ -1,8 +1,26 @@
 import os
 
+TRUE_WORDS = {"1", "true", "yes", "on"}
+FALSE_WORDS = {"0", "false", "no", "off"}
+
+
+def env_bool(name: str, default: bool) -> bool:
+    """A true/false setting from the environment (F28): unset or empty gives the
+    default; anything other than 1/0, true/false, yes/no, on/off stops the app,
+    so a typo cannot silently turn a protection on or off."""
+    raw = os.environ.get(name, "").strip().lower()
+    if not raw:
+        return default
+    if raw in TRUE_WORDS:
+        return True
+    if raw in FALSE_WORDS:
+        return False
+    raise ValueError(f"{name} must be true or false, not {raw!r}")
+
 
 class Config:
-    SECRET_KEY = os.environ.get('SECRET_KEY', 'dev-secret-key')
+    # Required outside tests; create_app refuses to start without them (F28)
+    SECRET_KEY = os.environ.get('SECRET_KEY')
 
     # Handle SQLAlchemy PostgreSQL Dialect modification if necessary
     db_url = os.environ.get('DATABASE_URL', 'postgresql://localhost/agent_db')
@@ -37,9 +55,9 @@ class Config:
         "JWT_REFRESH_TOKEN_EXPIRES", 60 * 60 * 24 * 30))
 
     JWT_TOKEN_LOCATION = ["cookies"]
-    JWT_COOKIE_SECURE = os.environ.get("JWT_COOKIE_SECURE", False)
-    JWT_COOKIE_CSRF_PROTECT = os.environ.get("JWT_COOKIE_CSRF_PROTECT", True)
-    JWT_CSRF_IN_COOKIES = os.environ.get("JWT_CSRF_IN_COOKIES", True)
+    JWT_COOKIE_SECURE = env_bool("JWT_COOKIE_SECURE", False)
+    JWT_COOKIE_CSRF_PROTECT = env_bool("JWT_COOKIE_CSRF_PROTECT", True)
+    JWT_CSRF_IN_COOKIES = env_bool("JWT_CSRF_IN_COOKIES", True)
     JWT_ACCESS_COOKIE_PATH = os.environ.get("JWT_ACCESS_COOKIE_PATH", "/")
     JWT_REFRESH_COOKIE_PATH = os.environ.get(
         "JWT_REFRESH_COOKIE_PATH", "/")

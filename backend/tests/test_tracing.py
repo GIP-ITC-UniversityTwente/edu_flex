@@ -129,7 +129,7 @@ class GenerateRouteSpanTests(unittest.TestCase):
     def setUpClass(cls):
         from src import create_app
         with patch("src.agent.embeddings.warm_up"):
-            cls.app = create_app()
+            cls.app = create_app(random_keys_if_missing=True)
 
     def setUp(self):
         EXPORTER.clear()
