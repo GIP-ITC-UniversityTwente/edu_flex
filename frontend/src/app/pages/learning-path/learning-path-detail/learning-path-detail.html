@@ -12,6 +12,7 @@
         <spacesuite-learning-path [learningPath]="selectedLearningPath"></spacesuite-learning-path>
       </div>
 
+      <app-path-summary class="relative z-10 block mx-2 mt-4" [path]="selectedLearningPath" />
       <app-path-notes class="relative z-10 block mx-2 mt-4" [path]="selectedLearningPath" />
     </ng-container>
     @if(!selectedLearningPath()) {

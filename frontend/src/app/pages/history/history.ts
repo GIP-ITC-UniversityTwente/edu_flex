@@ -8,6 +8,7 @@ import { ChatSessionService } from '../../services/chat-session.service';
 import { ConfirmDialogService } from '../../components/confirm-dialog/confirm-dialog.service';
 import { ToastService } from '../../components/toast/toast.service';
 import { PathNotesComponent } from '../../components/path-notes/path-notes';
+import { PathSummaryComponent } from '../../components/path-summary/path-summary';
 import { ChatSessionDetail, ChatSessionSummary, EduflexLearningPath, PlotResponse } from '../../models';
 import { apiErrorMessage, emptyPathMessage, getPathFromLLMResponse } from '../../utils/utils';
 
@@ -27,7 +28,7 @@ interface Turn {
  */
 @Component({
   selector: 'app-history-page',
-  imports: [CommonModule, RouterModule, LearningPathComponent, PathNotesComponent],
+  imports: [CommonModule, RouterModule, LearningPathComponent, PathNotesComponent, PathSummaryComponent],
   templateUrl: './history.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

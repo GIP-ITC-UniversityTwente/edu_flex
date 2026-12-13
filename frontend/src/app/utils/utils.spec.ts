@@ -95,4 +95,10 @@ describe('getPathFromLLMResponse', () => {
     expect(path.skills_missing).toEqual(['Remote sensing']);
     expect(path.courses[0].assumed_background).toEqual(['computer experience']);
   });
+
+  it('keeps the skills the model read, so saved paths have them', () => {
+    const path = getPathFromLLMResponse(reply({ current_skills: ['Python'] }));
+    expect(path.current_skills).toEqual(['Python']);
+    expect(path.target_skills).toEqual(['GIS', 'Remote sensing']);
+  });
 });

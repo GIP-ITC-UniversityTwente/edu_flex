@@ -48,6 +48,9 @@ export interface EduflexLearningPath extends LearningPath {
   courses: EduflexCourse[];
   /** Target skills no course on the path teaches. */
   skills_missing?: string[];
+  /** Skills the model read from the learner's text: what they have and what they aim for. */
+  current_skills?: string[];
+  target_skills?: string[];
 }
 
 export interface PlotRequest {
