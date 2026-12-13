@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from src.agent.tools.trajectory_builder import build_trajectory, is_programme_reference
+from src.agent.tools.trajectory_builder import build_trajectory, credit_hours, is_programme_reference
 
 INTRO = {"title": "Intro Programming", "skills_gained": ["Python programming"], "prerequisite_skills": [], "credits": "5 EC"}
 RADAR = {"title": "Radar", "skills_gained": ["SAR interferometry"],
@@ -75,6 +75,33 @@ class TrajectoryBuilderTests(unittest.TestCase):
         target = ["Flood modelling", "Python programming"]
         self.assertEqual(titles(["Excel"], target, [narrow, broad, INTRO], chain_prereqs=False), ["Narrow", "Broad"])
         self.assertEqual(titles(["Excel"], target, [narrow, broad, INTRO], chain_prereqs=False, pick="max-cover"), ["Broad"])
+
+
+class CreditHoursTests(unittest.TestCase):
+    """F33: hours from the catalogue's credits text, 28 hours per EC."""
+
+    def test_whole_credits(self):
+        self.assertEqual(credit_hours("5 EC"), 140)
+        self.assertEqual(credit_hours("15 EC"), 420)
+
+    def test_decimal_comma_and_point(self):
+        self.assertEqual(credit_hours("2,5 EC"), 70)
+        self.assertEqual(credit_hours("1.5 EC"), 42)
+
+    def test_zero_credits_listed_is_zero_hours(self):
+        self.assertEqual(credit_hours("0 EC"), 0)
+
+    def test_no_credits_listed_is_unknown(self):
+        self.assertIsNone(credit_hours(""))
+        self.assertIsNone(credit_hours(None))
+        self.assertIsNone(credit_hours("EC"))
+
+    def test_path_step_carries_the_hours(self):
+        half = {"title": "Half", "skills_gained": ["Flood modelling"], "prerequisite_skills": [], "credits": "2,5 EC"}
+        none = {"title": "None", "skills_gained": ["SAR interferometry"], "prerequisite_skills": [], "credits": ""}
+        steps = build_trajectory(["Excel"], ["Flood modelling", "SAR interferometry"], [half, none],
+                                 chain_prereqs=False)[0]
+        self.assertEqual([(s["title"], s["duration"]) for s in steps], [("Half", 70), ("None", None)])
 
 
 if __name__ == "__main__":

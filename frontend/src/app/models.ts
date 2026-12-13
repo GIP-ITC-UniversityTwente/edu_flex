@@ -68,7 +68,8 @@ export interface CourseTrajectory {
   covered_skills: string[];
   /** The catalogue's text, e.g. "5 EC", "2,5 EC" or "". */
   credits: string | null;
-  duration: number;
+  /** Study hours from the credits (28 per EC); null when no credits are listed (F33). */
+  duration: number | null;
   url: string;
   assumed_background?: string[];
 }

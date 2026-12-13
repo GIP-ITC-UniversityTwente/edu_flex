@@ -24,11 +24,19 @@ def clean_for_embedding(skill: str) -> str:
     return re.sub(r'\s*\(.*?\)', '', skill).strip()
 
 
-def extract_numeric(text: str) -> int:
-    integers = [int(n) for n in re.findall(r"\d+", text)]
-    if len(integers) > 0:
-        return integers[0]
-    return 0
+HOURS_PER_EC = 28
+
+
+def credit_hours(credits: str | None) -> int | None:
+    """
+    Study hours from a catalogue credits text, at 28 hours per EC (F33).
+    Reads the decimal comma ("2,5 EC" -> 70); None when no credits are listed
+    ("" or None), so a missing value is not shown as 0 hours.
+    """
+    match = re.search(r"\d+(?:[.,]\d+)?", credits or "")
+    if match is None:
+        return None
+    return round(float(match.group().replace(",", ".")) * HOURS_PER_EC)
 
 
 def prereq_satisfied_check(prereq_group, user_skills, user_emb, threshold, course_titles=None,
@@ -214,7 +222,7 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
             "skills_gained": course.get("skills_gained", []),
             "covered_skills": covered_missing_skills,
             "credits": course.get("credits"),
-            "duration": extract_numeric(course.get('credits')) * 28,
+            "duration": credit_hours(course.get('credits')),
             "url": course.get("url", f"https://utwente.osiris-student.nl/onderwijscatalogus/extern/cursus?cursuscode={course.get('course_code')}&collegejaar={academic_year}")
         }
         if soft_untaught:
