@@ -98,10 +98,22 @@
               @if (reply.skills_missing.length) {
               <p class="mt-1 text-xs text-[#8A8371]">Not covered: {{ reply.skills_missing.join(', ') }}</p>
               }
-              <button type="button" (click)="togglePath(i)" [attr.aria-expanded]="openTurn() === i"
-                class="mt-3 text-xs font-semibold text-[#1E3A5F] hover:underline cursor-pointer">
-                {{ openTurn() === i ? 'Hide path' : 'Show path' }}
-              </button>
+              <div class="mt-3 flex flex-wrap items-center gap-4 text-xs">
+                <button type="button" (click)="togglePath(i)" [attr.aria-expanded]="openTurn() === i"
+                  class="font-semibold text-[#1E3A5F] hover:underline cursor-pointer">
+                  {{ openTurn() === i ? 'Hide path' : 'Show path' }}
+                </button>
+                @if (savedPathId(turn); as pathId) {
+                <span class="text-[#2F6E66]">Saved ·
+                  <a [routerLink]="['/learning-paths', pathId]" class="font-semibold hover:underline">Open in Learning Paths</a>
+                </span>
+                } @else {
+                <button type="button" (click)="savePath(turn, i)" [disabled]="savingTurn() !== null"
+                  class="font-semibold text-[#1E3A5F] hover:underline cursor-pointer disabled:cursor-not-allowed disabled:opacity-60">
+                  {{ savingTurn() === i ? 'Saving…' : 'Save path' }}
+                </button>
+                }
+              </div>
               }
             </div>
             @if (openTurn() === i && turn.path) {
@@ -116,6 +128,29 @@
           </li>
           }
         </ol>
+
+        <!-- Follow-up (D43): the next message in this conversation; the planner reads the earlier ones with it -->
+        <form class="mt-8 rounded-md border border-[#E4DCC5] bg-white p-4" (submit)="$event.preventDefault(); sendFollowUp()">
+          <label for="follow-up" class="block text-sm font-medium text-[#12181B]">Follow up</label>
+          <p class="mt-0.5 text-xs text-slate-500">Builds on what you said earlier in this conversation, for example
+            "only the radar part", "leave out programming" or "I already know Python".</p>
+          <textarea id="follow-up" rows="3" [maxLength]="maxFollowUpLength" [value]="followUpText()"
+            (input)="onFollowUpInput($any($event.target).value)" (keydown.control.enter)="sendFollowUp()"
+            [disabled]="sendingFollowUp()" placeholder="Write your next message…"
+            class="mt-3 w-full resize-y rounded border border-[#E4DCC5] bg-[#FFFEFA] px-3 py-2 text-sm text-[#2A2620] outline-none focus:border-[#C9992F] disabled:opacity-60"></textarea>
+          @if (followUpError(); as error) {
+          <p role="alert" class="mt-2 text-sm text-red-700">{{ error }}</p>
+          }
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-500">
+              @if (sendingFollowUp()) { <app-generation-progress /> } @else { Ctrl+Enter to send }
+            </span>
+            <button type="submit" [disabled]="sendingFollowUp() || !followUpText().trim()"
+              class="rounded bg-[#161B22] px-4 py-2 text-sm font-semibold text-[#EDEAE0] cursor-pointer disabled:cursor-not-allowed disabled:opacity-60">
+              {{ sendingFollowUp() ? 'Sending…' : 'Send' }}
+            </button>
+          </div>
+        </form>
         } @else if (sessions().length) {
         <p class="rounded-md border border-dashed border-[#E4DCC5] p-8 text-center text-sm text-slate-500">Pick a
           conversation to see its paths.</p>
