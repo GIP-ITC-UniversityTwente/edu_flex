@@ -1,0 +1,3123 @@
+{
+ "meta": {
+  "run_id": "20261212-2227-hosted-fit-v13-subject-rule",
+  "provider": "hosted",
+  "model": "UTM",
+  "repeats": 5,
+  "k": 5,
+  "cases": 14,
+  "cases_sha": "cc0b10cca86a",
+  "courses_sha": "e0511f84fc24",
+  "git": "1d44c8c+dirty",
+  "skill_match_threshold": 0.7,
+  "course_order": "vector",
+  "builder": "chain-soft",
+  "course_levels": "demote",
+  "rerank": false,
+  "course_query": "mean",
+  "catalogue_fit": "on"
+ },
+ "summary": {
+  "valid": {
+   "mean": 1.0,
+   "stdev": 0.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "retries": {
+   "mean": 0.0,
+   "stdev": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "cur_precision": {
+   "mean": 0.5026190476190476,
+   "stdev": 0.0333906819595431,
+   "min": 0.46785714285714286,
+   "max": 0.5488095238095239
+  },
+  "cur_recall": {
+   "mean": 0.6714285714285715,
+   "stdev": 0.03912303982179761,
+   "min": 0.6071428571428571,
+   "max": 0.7142857142857143
+  },
+  "tgt_precision": {
+   "mean": 0.4610204081632653,
+   "stdev": 0.016637856016065572,
+   "min": 0.4345238095238095,
+   "max": 0.47814625850340137
+  },
+  "tgt_recall": {
+   "mean": 0.8642857142857142,
+   "stdev": 0.015971914124998557,
+   "min": 0.8452380952380952,
+   "max": 0.880952380952381
+  },
+  "hit_at_k": {
+   "mean": 0.8666666666666668,
+   "stdev": 0.07453559924999298,
+   "min": 0.8333333333333334,
+   "max": 1.0
+  },
+  "path_precision": {
+   "mean": 0.4216666666666667,
+   "stdev": 0.08222409907767798,
+   "min": 0.3055555555555555,
+   "max": 0.5277777777777778
+  },
+  "target_coverage": {
+   "mean": 0.40438775510204084,
+   "stdev": 0.007675138224955832,
+   "min": 0.3964285714285714,
+   "max": 0.41428571428571426
+  },
+  "violations": {
+   "mean": 0.0,
+   "stdev": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "path_len": {
+   "mean": 1.2428571428571427,
+   "stdev": 0.10832679205787935,
+   "min": 1.1428571428571428,
+   "max": 1.4285714285714286
+  },
+  "llm_latency_s": {
+   "mean": 1.6707757642846055,
+   "stdev": 0.026126105070515694,
+   "min": 1.6436993285668515,
+   "max": 1.708524578566929
+  },
+  "total_latency_s": {
+   "mean": 2.0528964771415175,
+   "stdev": 0.1463827362803222,
+   "min": 1.913632378566295,
+   "max": 2.2674403285719955
+  },
+  "prompt_tokens": {
+   "mean": 562.5714285714286,
+   "stdev": 0.0,
+   "min": 562.5714285714286,
+   "max": 562.5714285714286
+  },
+  "completion_tokens": {
+   "mean": 154.0,
+   "stdev": 2.5778689189455184,
+   "min": 151.42857142857142,
+   "max": 158.07142857142858
+  }
+ },
+ "runs": {
+  "fit-001": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Paralegal to Contract Law and Litigation Lawyer",
+     "description": "Transition from paralegal support roles to qualified lawyer specializing in contract law and litigation.",
+     "level": "intermediate",
+     "current_skills": [
+      "Legal Research",
+      "Legal Drafting",
+      "Case Management",
+      "Document Review"
+     ],
+     "target_skills": [
+      "Contract Law",
+      "Litigation",
+      "Legal Advocacy",
+      "Dispute Resolution",
+      "Legal Advice"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Contract Law",
+      "Litigation",
+      "Legal Advocacy",
+      "Dispute Resolution",
+      "Legal Advice"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8031214000075124,
+    "total_latency_s": 5.205012599995825,
+    "prompt_tokens": 564.0,
+    "completion_tokens": 161.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Paralegal to Contract Litigation Lawyer",
+     "description": "Transition from paralegal support to specialized legal practice in contract law and litigation.",
+     "level": "intermediate",
+     "current_skills": [
+      "Legal Research",
+      "Document Drafting",
+      "Case Management",
+      "Legal Compliance"
+     ],
+     "target_skills": [
+      "Contract Law",
+      "Litigation",
+      "Legal Advocacy",
+      "Dispute Resolution",
+      "Legal Strategy"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Contract Law",
+      "Litigation",
+      "Legal Advocacy",
+      "Dispute Resolution",
+      "Legal Strategy"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6972997999982908,
+    "total_latency_s": 1.7990195999736898,
+    "prompt_tokens": 564.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.25,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Paralegal to Contract Litigation Lawyer",
+     "description": "Transition from paralegal support to specialized legal practice in contract law and litigation.",
+     "level": "intermediate",
+     "current_skills": [
+      "Legal Research",
+      "Legal Writing",
+      "Document Management",
+      "Case Preparation"
+     ],
+     "target_skills": [
+      "Contract Law",
+      "Litigation",
+      "Civil Procedure",
+      "Legal Advocacy",
+      "Dispute Resolution"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Contract Law",
+      "Litigation",
+      "Civil Procedure",
+      "Legal Advocacy",
+      "Dispute Resolution"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6547374000074342,
+    "total_latency_s": 1.782192100014072,
+    "prompt_tokens": 564.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2857142857142857,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Paralegal to Contract Litigation Lawyer",
+     "description": "Transition from paralegal support roles to qualified legal practice in contract law and litigation.",
+     "level": "intermediate",
+     "current_skills": [
+      "Legal Research",
+      "Document Drafting",
+      "Case Management",
+      "Legal Compliance",
+      "Contract Review"
+     ],
+     "target_skills": [
+      "Contract Law",
+      "Litigation",
+      "Legal Advocacy",
+      "Dispute Resolution",
+      "Legal Strategy",
+      "Court Procedures",
+      "Client Representation"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Contract Law",
+      "Litigation",
+      "Legal Advocacy",
+      "Dispute Resolution",
+      "Legal Strategy",
+      "Court Procedures",
+      "Client Representation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.872273499990115,
+    "total_latency_s": 2.396234199986793,
+    "prompt_tokens": 564.0,
+    "completion_tokens": 175.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.2857142857142857,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Paralegal to Contract Law and Litigation Lawyer",
+     "description": "Transition from paralegal support roles to qualified legal practice in contract law and litigation.",
+     "level": "intermediate",
+     "current_skills": [
+      "Legal Research",
+      "Legal Writing",
+      "Document Review",
+      "Case Management",
+      "Legal Compliance"
+     ],
+     "target_skills": [
+      "Contract Law",
+      "Litigation",
+      "Legal Advocacy",
+      "Dispute Resolution",
+      "Legal Drafting",
+      "Court Procedure",
+      "Client Representation"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Contract Law",
+      "Litigation",
+      "Legal Advocacy",
+      "Dispute Resolution",
+      "Legal Drafting",
+      "Court Procedure",
+      "Client Representation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.9204106999968644,
+    "total_latency_s": 2.010076400008984,
+    "prompt_tokens": 564.0,
+    "completion_tokens": 179.0
+   }
+  ],
+  "fit-002": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.14285714285714285,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Transition from General Ward Nursing to Intensive Care Nursing",
+     "description": "Moving from general patient care to specialized critical care management, focusing on advanced life support and complex clinical monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "General Ward Nursing",
+      "Patient Care",
+      "Clinical Assessment",
+      "Medication Administration",
+      "Vital Signs Monitoring"
+     ],
+     "target_skills": [
+      "Critical Care Nursing",
+      "Advanced Life Support",
+      "Mechanical Ventilation",
+      "Hemodynamic Monitoring",
+      "Sedation Management",
+      "Invasive Line Management",
+      "ECG Interpretation"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Critical Care Nursing",
+      "Advanced Life Support",
+      "Mechanical Ventilation",
+      "Hemodynamic Monitoring",
+      "Sedation Management",
+      "Invasive Line Management",
+      "ECG Interpretation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.115278600016609,
+    "total_latency_s": 2.3030066000064835,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 195.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "General Ward to Intensive Care Nursing Transition",
+     "description": "Transitioning from general ward nursing to intensive care nursing, focusing on advanced critical care skills.",
+     "level": "intermediate",
+     "current_skills": [
+      "General Nursing",
+      "Patient Care",
+      "Vital Signs Monitoring",
+      "Medication Administration",
+      "Ward Management"
+     ],
+     "target_skills": [
+      "Critical Care Nursing",
+      "Ventilator Management",
+      "Hemodynamic Monitoring",
+      "Sedation Management",
+      "Emergency Response",
+      "Invasive Line Management"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Critical Care Nursing",
+      "Ventilator Management",
+      "Hemodynamic Monitoring",
+      "Sedation Management",
+      "Emergency Response",
+      "Invasive Line Management"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.92858029998024,
+    "total_latency_s": 2.049353999987943,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 181.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.14285714285714285,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "General Ward Nurse to Intensive Care Nurse",
+     "description": "Transitioning from general ward nursing to intensive care nursing, requiring specialization in critical care monitoring, advanced life support, and management of complex patient conditions.",
+     "level": "intermediate",
+     "current_skills": [
+      "General Nursing",
+      "Patient Care",
+      "Vital Signs Monitoring",
+      "Medication Administration",
+      "Ward Management"
+     ],
+     "target_skills": [
+      "Critical Care Nursing",
+      "Advanced Life Support",
+      "Ventilator Management",
+      "Hemodynamic Monitoring",
+      "Sedation Management",
+      "Invasive Line Management",
+      "Critical Thinking"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Critical Care Nursing",
+      "Advanced Life Support",
+      "Ventilator Management",
+      "Hemodynamic Monitoring",
+      "Sedation Management",
+      "Invasive Line Management",
+      "Critical Thinking"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.1052219000121113,
+    "total_latency_s": 2.230383799993433,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 199.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.2,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.14285714285714285,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Transition from General Ward Nursing to Intensive Care Nursing",
+     "description": "Moving from general ward nursing to intensive care nursing, requiring advanced critical care skills and specialized clinical knowledge.",
+     "level": "intermediate",
+     "current_skills": [
+      "General Ward Nursing",
+      "Patient Care",
+      "Clinical Assessment",
+      "Medication Administration",
+      "Vital Signs Monitoring"
+     ],
+     "target_skills": [
+      "Critical Care Nursing",
+      "Ventilator Management",
+      "Hemodynamic Monitoring",
+      "Advanced Cardiac Life Support",
+      "Sedation Management",
+      "Invasive Line Management",
+      "Critical Thinking"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Critical Care Nursing",
+      "Ventilator Management",
+      "Hemodynamic Monitoring",
+      "Advanced Cardiac Life Support",
+      "Sedation Management",
+      "Invasive Line Management",
+      "Critical Thinking"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.059123700018972,
+    "total_latency_s": 2.2020388999953866,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 194.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.125,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "General Ward Nurse to Intensive Care Nurse",
+     "description": "Transitioning from general ward nursing to intensive care nursing, focusing on advanced critical care skills.",
+     "level": "intermediate",
+     "current_skills": [
+      "General Nursing",
+      "Patient Care",
+      "Vital Signs Monitoring",
+      "Medication Administration",
+      "Ward Management"
+     ],
+     "target_skills": [
+      "Critical Care Nursing",
+      "Ventilator Management",
+      "Hemodynamic Monitoring",
+      "ECG Interpretation",
+      "Sedation Management",
+      "Invasive Line Care",
+      "Resuscitation",
+      "ICU Protocols"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Critical Care Nursing",
+      "Ventilator Management",
+      "Hemodynamic Monitoring",
+      "ECG Interpretation",
+      "Sedation Management",
+      "Invasive Line Care",
+      "Resuscitation",
+      "ICU Protocols"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.1079779000137933,
+    "total_latency_s": 2.2304272999754176,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 198.0
+   }
+  ],
+  "fit-003": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Musician to Music Producer",
+     "description": "Transition from live performance to studio production and audio engineering",
+     "level": "beginner",
+     "current_skills": [
+      "Guitar",
+      "Live Performance"
+     ],
+     "target_skills": [
+      "Music Production",
+      "Audio Mixing",
+      "DAW Proficiency",
+      "Sound Design",
+      "Mastering"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Music Production",
+      "Audio Mixing",
+      "DAW Proficiency",
+      "Sound Design",
+      "Mastering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4616391000163276,
+    "total_latency_s": 1.590717399987625,
+    "prompt_tokens": 560.0,
+    "completion_tokens": 134.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Musician to Audio Engineer",
+     "description": "Transition from live performance to technical audio production and mixing",
+     "level": "beginner",
+     "current_skills": [
+      "Guitar",
+      "Live Performance"
+     ],
+     "target_skills": [
+      "Music Production",
+      "Audio Mixing",
+      "DAW Proficiency",
+      "Sound Design",
+      "Mastering"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Music Production",
+      "Audio Mixing",
+      "DAW Proficiency",
+      "Sound Design",
+      "Mastering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4425308000063524,
+    "total_latency_s": 1.5228364999929909,
+    "prompt_tokens": 560.0,
+    "completion_tokens": 134.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Musician to Music Producer",
+     "description": "Transition from live performance to studio production and audio engineering.",
+     "level": "beginner",
+     "current_skills": [
+      "Guitar",
+      "Live Performance"
+     ],
+     "target_skills": [
+      "Music Production",
+      "Audio Mixing",
+      "DAW Proficiency",
+      "Sound Design",
+      "Mastering"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Music Production",
+      "Audio Mixing",
+      "DAW Proficiency",
+      "Sound Design",
+      "Mastering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4708081999851856,
+    "total_latency_s": 1.5565744000195991,
+    "prompt_tokens": 560.0,
+    "completion_tokens": 134.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Musician to Music Producer",
+     "description": "Transition from live performance to studio production and audio engineering",
+     "level": "beginner",
+     "current_skills": [
+      "Guitar",
+      "Live Performance"
+     ],
+     "target_skills": [
+      "Music Production",
+      "Audio Mixing",
+      "DAW Proficiency",
+      "Sound Design",
+      "Mastering"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Music Production",
+      "Audio Mixing",
+      "DAW Proficiency",
+      "Sound Design",
+      "Mastering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4500362999970093,
+    "total_latency_s": 1.5500242999987677,
+    "prompt_tokens": 560.0,
+    "completion_tokens": 134.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Musician to Audio Engineer",
+     "description": "Transitioning from live performance to technical audio production and mixing.",
+     "level": "beginner",
+     "current_skills": [
+      "Guitar",
+      "Music Performance"
+     ],
+     "target_skills": [
+      "Music Production",
+      "Audio Mixing",
+      "DAW Proficiency",
+      "Sound Design",
+      "Mastering"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Music Production",
+      "Audio Mixing",
+      "DAW Proficiency",
+      "Sound Design",
+      "Mastering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4556301000120584,
+    "total_latency_s": 1.5439333000103943,
+    "prompt_tokens": 560.0,
+    "completion_tokens": 135.0
+   }
+  ],
+  "fit-004": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.5,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Bookkeeper to Payroll and VAT Specialist",
+     "description": "Transition from general bookkeeping to specialized payroll administration and VAT compliance.",
+     "level": "beginner",
+     "current_skills": [
+      "Bookkeeping"
+     ],
+     "target_skills": [
+      "Payroll Administration",
+      "VAT Returns"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Payroll Administration",
+      "VAT Returns"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3072963999875356,
+    "total_latency_s": 1.393363400013186,
+    "prompt_tokens": 559.0,
+    "completion_tokens": 118.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.5,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Bookkeeper to Payroll and VAT Specialist",
+     "description": "Transitioning from general bookkeeping to specialized payroll administration and VAT compliance.",
+     "level": "intermediate",
+     "current_skills": [
+      "Bookkeeping"
+     ],
+     "target_skills": [
+      "Payroll Administration",
+      "VAT Returns"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Payroll Administration",
+      "VAT Returns"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3423416999867186,
+    "total_latency_s": 1.4135455999930855,
+    "prompt_tokens": 559.0,
+    "completion_tokens": 119.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.5,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Bookkeeper to Payroll and VAT Specialist",
+     "description": "Transition from general bookkeeping to specialized payroll administration and VAT compliance.",
+     "level": "beginner",
+     "current_skills": [
+      "Bookkeeping"
+     ],
+     "target_skills": [
+      "Payroll Administration",
+      "VAT Returns"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Payroll Administration",
+      "VAT Returns"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3092180999810807,
+    "total_latency_s": 1.3869266000110656,
+    "prompt_tokens": 559.0,
+    "completion_tokens": 118.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.5,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Bookkeeper to Payroll and VAT Specialist",
+     "description": "Transitioning from general bookkeeping to specialized payroll administration and VAT compliance.",
+     "level": "beginner",
+     "current_skills": [
+      "Bookkeeping"
+     ],
+     "target_skills": [
+      "Payroll Administration",
+      "VAT Returns"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Payroll Administration",
+      "VAT Returns"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3375178999849595,
+    "total_latency_s": 1.4597304000053555,
+    "prompt_tokens": 559.0,
+    "completion_tokens": 119.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.5,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Bookkeeper to Payroll and VAT Specialist",
+     "description": "Transitioning from general bookkeeping to specialized payroll administration and VAT compliance.",
+     "level": "intermediate",
+     "current_skills": [
+      "Bookkeeping"
+     ],
+     "target_skills": [
+      "Payroll Administration",
+      "VAT Returns"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Payroll Administration",
+      "VAT Returns"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3467675999854691,
+    "total_latency_s": 1.4125824999937322,
+    "prompt_tokens": 559.0,
+    "completion_tokens": 119.0
+   }
+  ],
+  "fit-005": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Carpenter to Fine Furniture Maker",
+     "description": "Transition from general carpentry to specialized fine furniture making and traditional timber joinery.",
+     "level": "intermediate",
+     "current_skills": [
+      "Carpentry",
+      "Woodworking",
+      "Construction"
+     ],
+     "target_skills": [
+      "Fine Furniture Making",
+      "Traditional Timber Joinery",
+      "Wood Finishing",
+      "Hand Tool Proficiency"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Fine Furniture Making",
+      "Traditional Timber Joinery",
+      "Wood Finishing",
+      "Hand Tool Proficiency"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6206233999982942,
+    "total_latency_s": 1.761241300002439,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 146.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.4,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Carpenter to Fine Furniture Maker",
+     "description": "Transitioning from general carpentry to specialized fine furniture making and traditional timber joinery.",
+     "level": "intermediate",
+     "current_skills": [
+      "Carpentry",
+      "Woodworking",
+      "Timber Framing",
+      "Hand Tools",
+      "Power Tools"
+     ],
+     "target_skills": [
+      "Fine Furniture Making",
+      "Traditional Timber Joinery",
+      "Wood Finishing",
+      "Dovetail Joinery",
+      "Mortise and Tenon",
+      "Wood Carving"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Fine Furniture Making",
+      "Traditional Timber Joinery",
+      "Wood Finishing",
+      "Dovetail Joinery",
+      "Mortise and Tenon",
+      "Wood Carving"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.920443000009982,
+    "total_latency_s": 2.0544284000061452,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 180.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Carpenter to Fine Furniture Maker",
+     "description": "Transition from general carpentry to specialized fine furniture making and traditional timber joinery.",
+     "level": "intermediate",
+     "current_skills": [
+      "Carpentry",
+      "Woodworking",
+      "Timber Framing",
+      "Construction"
+     ],
+     "target_skills": [
+      "Fine Furniture Making",
+      "Traditional Timber Joinery",
+      "Hand Tool Proficiency",
+      "Wood Finishing",
+      "Furniture Design"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Fine Furniture Making",
+      "Traditional Timber Joinery",
+      "Hand Tool Proficiency",
+      "Wood Finishing",
+      "Furniture Design"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7250009000126738,
+    "total_latency_s": 1.8220291000034194,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 161.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.5,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Carpenter to Fine Furniture Maker",
+     "description": "Transitioning from general carpentry to specialized fine furniture making and traditional timber joinery.",
+     "level": "intermediate",
+     "current_skills": [
+      "Carpentry"
+     ],
+     "target_skills": [
+      "Fine Furniture Making",
+      "Traditional Timber Joinery"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Fine Furniture Making",
+      "Traditional Timber Joinery"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3512553999898955,
+    "total_latency_s": 1.4308197999780532,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 121.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.75,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Carpenter to Fine Furniture Maker",
+     "description": "Transitioning from general carpentry to specialized fine furniture making and traditional timber joinery.",
+     "level": "intermediate",
+     "current_skills": [
+      "Carpentry",
+      "Woodworking",
+      "Hand Tools",
+      "Power Tools"
+     ],
+     "target_skills": [
+      "Fine Furniture Making",
+      "Traditional Timber Joinery",
+      "Wood Finishing",
+      "Furniture Design"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Fine Furniture Making",
+      "Traditional Timber Joinery",
+      "Wood Finishing",
+      "Furniture Design"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6575043000048026,
+    "total_latency_s": 1.7414217999903485,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 153.0
+   }
+  ],
+  "fit-006": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.25,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Retail to Social Media Marketing Manager",
+     "description": "Transition from retail operations to strategic social media management, focusing on digital content creation, audience engagement, and brand growth.",
+     "level": "beginner",
+     "current_skills": [
+      "Retail Operations",
+      "Customer Service",
+      "Sales"
+     ],
+     "target_skills": [
+      "Social Media Strategy",
+      "Content Creation",
+      "Digital Marketing",
+      "Analytics",
+      "Community Management",
+      "Copywriting",
+      "SEO",
+      "Paid Social"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Social Media Strategy",
+      "Content Creation",
+      "Digital Marketing",
+      "Analytics",
+      "Community Management",
+      "Copywriting",
+      "SEO",
+      "Paid Social"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.813193499983754,
+    "total_latency_s": 2.0031910999969114,
+    "prompt_tokens": 558.0,
+    "completion_tokens": 169.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Retail to Social Media Marketing Manager",
+     "description": "Transition from retail operations to social media marketing management",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Social Media Marketing",
+      "Content Strategy",
+      "Social Media Analytics",
+      "Digital Marketing",
+      "Brand Management",
+      "Community Management"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Social Media Marketing",
+      "Content Strategy",
+      "Social Media Analytics",
+      "Digital Marketing",
+      "Brand Management",
+      "Community Management"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4112053999851923,
+    "total_latency_s": 1.5061152999987826,
+    "prompt_tokens": 558.0,
+    "completion_tokens": 127.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.14285714285714285,
+    "tgt_recall": 0.5,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Retail to Social Media Marketing Manager",
+     "description": "Transition from retail operations to strategic social media management, focusing on digital content creation, audience engagement, and brand growth.",
+     "level": "beginner",
+     "current_skills": [
+      "Retail Operations",
+      "Customer Service",
+      "Point of Sale Systems"
+     ],
+     "target_skills": [
+      "Social Media Strategy",
+      "Content Creation",
+      "Social Media Analytics",
+      "Community Management",
+      "Paid Social Advertising",
+      "Brand Management",
+      "Copywriting"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Social Media Strategy",
+      "Content Creation",
+      "Social Media Analytics",
+      "Community Management",
+      "Paid Social Advertising",
+      "Brand Management",
+      "Copywriting"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.842662899987772,
+    "total_latency_s": 1.948437000013655,
+    "prompt_tokens": 558.0,
+    "completion_tokens": 170.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Retail to Social Media Marketing Manager",
+     "description": "Transition from retail operations to social media marketing management",
+     "level": "beginner",
+     "current_skills": [
+      "Retail Operations",
+      "Customer Service",
+      "Sales"
+     ],
+     "target_skills": [
+      "Social Media Strategy",
+      "Content Marketing",
+      "Digital Advertising",
+      "Analytics",
+      "Brand Management",
+      "Community Management"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Social Media Strategy",
+      "Content Marketing",
+      "Digital Advertising",
+      "Analytics",
+      "Brand Management",
+      "Community Management"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.576915999990888,
+    "total_latency_s": 1.6714640999853145,
+    "prompt_tokens": 558.0,
+    "completion_tokens": 145.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Retail to Social Media Marketing Manager",
+     "description": "Transition from retail operations to strategic social media marketing management.",
+     "level": "beginner",
+     "current_skills": [
+      "Retail Operations",
+      "Customer Service"
+     ],
+     "target_skills": [
+      "Social Media Strategy",
+      "Content Creation",
+      "Digital Marketing",
+      "Analytics",
+      "Community Management",
+      "Paid Social Advertising"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Social Media Strategy",
+      "Content Creation",
+      "Digital Marketing",
+      "Analytics",
+      "Community Management",
+      "Paid Social Advertising"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5505260000063572,
+    "total_latency_s": 1.6284201000235043,
+    "prompt_tokens": 558.0,
+    "completion_tokens": 142.0
+   }
+  ],
+  "fit-007": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Veterinary Assistant to Small Animal Surgeon",
+     "description": "Transition from general veterinary support to specialized surgical procedures for small animals.",
+     "level": "beginner",
+     "current_skills": [
+      "Veterinary Assistance",
+      "Animal Handling",
+      "Clinical Support"
+     ],
+     "target_skills": [
+      "Small Animal Surgery",
+      "Surgical Techniques",
+      "Anesthesia",
+      "Surgical Nursing",
+      "Post-Operative Care"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Small Animal Surgery",
+      "Surgical Techniques",
+      "Anesthesia",
+      "Surgical Nursing",
+      "Post-Operative Care"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6377978000091389,
+    "total_latency_s": 1.7752920999773778,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 152.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Veterinary Assistant to Small Animal Surgeon",
+     "description": "Transition from general veterinary assistance to specialized surgical practice in small animals.",
+     "level": "beginner",
+     "current_skills": [
+      "Veterinary Assistance",
+      "Animal Handling",
+      "Clinical Support"
+     ],
+     "target_skills": [
+      "Small Animal Surgery",
+      "Surgical Techniques",
+      "Anesthesia",
+      "Surgical Nursing",
+      "Post-Operative Care"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Small Animal Surgery",
+      "Surgical Techniques",
+      "Anesthesia",
+      "Surgical Nursing",
+      "Post-Operative Care"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6324006000068039,
+    "total_latency_s": 1.7140197999833617,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 152.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Veterinary Assistant to Small Animal Surgeon",
+     "description": "Transition from general veterinary assistance to specialized surgical practice in small animals.",
+     "level": "beginner",
+     "current_skills": [
+      "Veterinary Assistance",
+      "Animal Handling",
+      "Clinical Support"
+     ],
+     "target_skills": [
+      "Small Animal Surgery",
+      "Surgical Techniques",
+      "Anesthesia",
+      "Surgical Nursing",
+      "Wound Management"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Small Animal Surgery",
+      "Surgical Techniques",
+      "Anesthesia",
+      "Surgical Nursing",
+      "Wound Management"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6248049999994691,
+    "total_latency_s": 1.7274150000012014,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Veterinary Assistant to Small Animal Surgeon",
+     "description": "Transition from general veterinary assistance to specialized surgical procedures in small animals.",
+     "level": "beginner",
+     "current_skills": [
+      "Veterinary Assistance",
+      "Animal Handling",
+      "Clinical Support"
+     ],
+     "target_skills": [
+      "Small Animal Surgery",
+      "Surgical Techniques",
+      "Anesthesia",
+      "Surgical Nursing",
+      "Post-Operative Care"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Small Animal Surgery",
+      "Surgical Techniques",
+      "Anesthesia",
+      "Surgical Nursing",
+      "Post-Operative Care"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6520572000008542,
+    "total_latency_s": 1.7337136999994982,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 152.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Veterinary Assistant to Small Animal Surgeon",
+     "description": "Transition from general veterinary support to specialized surgical practice in small animals.",
+     "level": "beginner",
+     "current_skills": [
+      "Veterinary Assistance",
+      "Animal Handling",
+      "Veterinary Nursing"
+     ],
+     "target_skills": [
+      "Small Animal Surgery",
+      "Surgical Techniques",
+      "Anesthesia",
+      "Surgical Anatomy",
+      "Post-Operative Care"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Small Animal Surgery",
+      "Surgical Techniques",
+      "Anesthesia",
+      "Surgical Anatomy",
+      "Post-Operative Care"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.637647299998207,
+    "total_latency_s": 1.7317235999798868,
+    "prompt_tokens": 557.0,
+    "completion_tokens": 153.0
+   }
+  ],
+  "fit-008": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.25,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.8,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Secondary English Teacher to Spanish Language Teacher",
+     "description": "Transitioning from teaching English to qualifying as a Spanish as a Foreign Language instructor.",
+     "level": "beginner",
+     "current_skills": [
+      "English Teaching",
+      "Secondary Education",
+      "Curriculum Development",
+      "Classroom Management"
+     ],
+     "target_skills": [
+      "Spanish Language",
+      "Spanish Teaching",
+      "Foreign Language Instruction",
+      "Spanish Grammar",
+      "Spanish Literature"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Spanish Language",
+      "Spanish Teaching",
+      "Foreign Language Instruction",
+      "Spanish Grammar",
+      "Spanish Literature"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6903866000066046,
+    "total_latency_s": 1.8380417000153102,
+    "prompt_tokens": 563.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.25,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "English Teacher to Spanish Teacher",
+     "description": "Transition from teaching English to qualifying as a Spanish as a Foreign Language teacher.",
+     "level": "beginner",
+     "current_skills": [
+      "English Teaching",
+      "Secondary Education",
+      "Curriculum Development",
+      "Classroom Management"
+     ],
+     "target_skills": [
+      "Spanish Language",
+      "Spanish Teaching",
+      "Foreign Language Pedagogy",
+      "Spanish Grammar",
+      "Spanish Literature"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Spanish Language",
+      "Spanish Teaching",
+      "Foreign Language Pedagogy",
+      "Spanish Grammar",
+      "Spanish Literature"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.658990800002357,
+    "total_latency_s": 1.7546358999970835,
+    "prompt_tokens": 563.0,
+    "completion_tokens": 152.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.25,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.8,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "English to Spanish Language Teacher Transition",
+     "description": "Transitioning from secondary school English instruction to specialized Spanish as a Foreign Language teaching.",
+     "level": "beginner",
+     "current_skills": [
+      "English Teaching",
+      "Secondary Education",
+      "Classroom Management",
+      "Curriculum Development"
+     ],
+     "target_skills": [
+      "Spanish Language",
+      "Spanish Teaching",
+      "Foreign Language Instruction",
+      "Spanish Grammar",
+      "Spanish Literature"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Spanish Language",
+      "Spanish Teaching",
+      "Foreign Language Instruction",
+      "Spanish Grammar",
+      "Spanish Literature"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6706003999861423,
+    "total_latency_s": 1.7523097000084817,
+    "prompt_tokens": 563.0,
+    "completion_tokens": 154.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.25,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "English to Spanish Language Teacher Transition",
+     "description": "Transition from secondary school English instruction to specialized Spanish as a Foreign Language teaching.",
+     "level": "beginner",
+     "current_skills": [
+      "English Teaching",
+      "Secondary Education",
+      "Curriculum Development",
+      "Classroom Management"
+     ],
+     "target_skills": [
+      "Spanish Language",
+      "Spanish Teaching",
+      "Foreign Language Pedagogy",
+      "Spanish Grammar",
+      "Spanish Literature"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Spanish Language",
+      "Spanish Teaching",
+      "Foreign Language Pedagogy",
+      "Spanish Grammar",
+      "Spanish Literature"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6973195000027772,
+    "total_latency_s": 1.7984041000017896,
+    "prompt_tokens": 563.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.25,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "English Teacher to Spanish Teacher",
+     "description": "Transition from teaching English to qualifying as a Spanish as a Foreign Language teacher.",
+     "level": "intermediate",
+     "current_skills": [
+      "English Teaching",
+      "Secondary Education",
+      "Classroom Management",
+      "Curriculum Development"
+     ],
+     "target_skills": [
+      "Spanish Language",
+      "Spanish Teaching",
+      "Foreign Language Pedagogy",
+      "Spanish Grammar",
+      "Spanish Literature"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Spanish Language",
+      "Spanish Teaching",
+      "Foreign Language Pedagogy",
+      "Spanish Grammar",
+      "Spanish Literature"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6665235999971628,
+    "total_latency_s": 1.7513117999769747,
+    "prompt_tokens": 563.0,
+    "completion_tokens": 152.0
+   }
+  ],
+  "fit-009": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.25,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Auditor to Geospatial Auditor",
+     "description": "Transitioning from traditional public sector auditing to integrating geospatial data analysis for enhanced public spending oversight.",
+     "level": "beginner",
+     "current_skills": [
+      "Auditing",
+      "Public Sector",
+      "Compliance",
+      "Financial Analysis"
+     ],
+     "target_skills": [
+      "Geospatial Data",
+      "GIS",
+      "Remote Sensing",
+      "Spatial Analysis",
+      "Public Spending Audit"
+     ],
+     "path": [
+      "Geospatial Auditing of Public Funds",
+      "Geospatial analysis and interpretation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.718037499987986,
+    "total_latency_s": 2.6440964000066742,
+    "prompt_tokens": 567.0,
+    "completion_tokens": 160.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Auditor to Geospatial Auditor",
+     "description": "Transitioning from traditional financial auditing to leveraging geospatial data for public spending oversight.",
+     "level": "beginner",
+     "current_skills": [
+      "Auditing",
+      "Public Sector Compliance",
+      "Financial Analysis"
+     ],
+     "target_skills": [
+      "Geospatial Analysis",
+      "GIS",
+      "Remote Sensing",
+      "Spatial Data Visualization",
+      "Public Spending Audit"
+     ],
+     "path": [
+      "Geospatial Auditing of Public Funds",
+      "Geospatial analysis and interpretation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6632477999955881,
+    "total_latency_s": 1.9374160000006668,
+    "prompt_tokens": 567.0,
+    "completion_tokens": 153.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Auditor to Geospatial Auditor",
+     "description": "Transition from traditional financial auditing to leveraging geospatial data for public spending analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Auditing",
+      "Public Sector Finance",
+      "Compliance"
+     ],
+     "target_skills": [
+      "Geospatial Data",
+      "GIS",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "Public Spending Audit"
+     ],
+     "path": [
+      "Geospatial Auditing of Public Funds",
+      "Geospatial analysis and interpretation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6598333999863826,
+    "total_latency_s": 2.0578805999830365,
+    "prompt_tokens": 567.0,
+    "completion_tokens": 151.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Auditor to Geospatial Auditor",
+     "description": "Transition from traditional financial auditing to geospatial auditing by integrating spatial data analysis into public spending verification.",
+     "level": "beginner",
+     "current_skills": [
+      "Auditing",
+      "Public Sector Finance",
+      "Compliance",
+      "Financial Analysis"
+     ],
+     "target_skills": [
+      "Geospatial Analysis",
+      "GIS",
+      "Remote Sensing",
+      "Spatial Data Analysis",
+      "Public Spending Audit"
+     ],
+     "path": [
+      "Geospatial Auditing of Public Funds",
+      "Geospatial analysis and interpretation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.751010599982692,
+    "total_latency_s": 2.0312515999830794,
+    "prompt_tokens": 567.0,
+    "completion_tokens": 162.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Auditor to Geospatial Auditor",
+     "description": "Transitioning from traditional financial auditing to geospatial auditing by integrating location-based data analysis into public spending verification.",
+     "level": "beginner",
+     "current_skills": [
+      "Auditing",
+      "Public Sector Finance",
+      "Compliance",
+      "Financial Analysis"
+     ],
+     "target_skills": [
+      "Geospatial Analysis",
+      "GIS",
+      "Remote Sensing",
+      "Spatial Data Analysis",
+      "Geospatial Auditing"
+     ],
+     "path": [
+      "Geospatial Auditing of Public Funds",
+      "Geospatial analysis and interpretation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.789050200022757,
+    "total_latency_s": 2.057275400002254,
+    "prompt_tokens": 567.0,
+    "completion_tokens": 166.0
+   }
+  ],
+  "fit-010": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Public Health Nurse to GIS Health Analyst",
+     "description": "Transition from clinical public health nursing to spatial analysis of disease outbreaks and health risks using Geographic Information Systems.",
+     "level": "beginner",
+     "current_skills": [
+      "Public Health",
+      "Nursing",
+      "Epidemiology",
+      "Disease Surveillance"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Disease Mapping",
+      "Health Risk Assessment",
+      "Geospatial Data Visualization"
+     ],
+     "path": [
+      "Geospatial for Health",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Statistics for pre masters",
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7760507999919355,
+    "total_latency_s": 2.5872314000152983,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 164.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Public Health Nurse to GIS Health Analyst",
+     "description": "Transitioning from clinical public health nursing to spatial epidemiology by applying Geographic Information Systems to map disease outbreaks and health risks.",
+     "level": "beginner",
+     "current_skills": [
+      "Public Health",
+      "Nursing",
+      "Epidemiology",
+      "Disease Surveillance"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Disease Mapping",
+      "Health Risk Assessment",
+      "Geospatial Data Visualization"
+     ],
+     "path": [
+      "Geospatial for Health",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Statistics for pre masters",
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.796340400003828,
+    "total_latency_s": 2.597393900010502,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 168.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Public Health Nurse to GIS Health Analyst",
+     "description": "Transitioning from clinical public health nursing to spatial health analysis, leveraging epidemiological knowledge to apply Geographic Information Systems for disease mapping and risk assessment.",
+     "level": "beginner",
+     "current_skills": [
+      "Public Health",
+      "Nursing",
+      "Epidemiology",
+      "Disease Surveillance"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Disease Mapping",
+      "Health Risk Assessment",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Geospatial for Health",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Statistics for pre masters",
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.885675400000764,
+    "total_latency_s": 2.8012393999961205,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 176.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Public Health Nurse to GIS Analyst",
+     "description": "Transition from clinical public health nursing to spatial health analysis using Geographic Information Systems for disease mapping.",
+     "level": "beginner",
+     "current_skills": [
+      "Public Health",
+      "Nursing",
+      "Epidemiology",
+      "Disease Surveillance"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Disease Mapping",
+      "Health Risk Assessment",
+      "Geospatial Data Visualization"
+     ],
+     "path": [
+      "Geospatial for Health",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Statistics for pre masters",
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7422835000033956,
+    "total_latency_s": 2.5743868999998085,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 160.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Public Health Nurse to GIS Analyst",
+     "description": "Transition from clinical public health nursing to spatial health analysis using Geographic Information Systems for disease mapping and risk assessment.",
+     "level": "beginner",
+     "current_skills": [
+      "Public Health",
+      "Nursing",
+      "Disease Surveillance"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Disease Mapping",
+      "Health Risk Assessment",
+      "Geospatial Data Visualization"
+     ],
+     "path": [
+      "Geospatial for Health",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Statistics for pre masters",
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7005175000231247,
+    "total_latency_s": 2.483057200006442,
+    "prompt_tokens": 562.0,
+    "completion_tokens": 155.0
+   }
+  ],
+  "fit-011": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Journalist to Data Journalist",
+     "description": "Transitioning from traditional journalism to data journalism by integrating mapping and data visualization skills into news reporting.",
+     "level": "beginner",
+     "current_skills": [
+      "Journalism",
+      "News Reporting",
+      "Storytelling"
+     ],
+     "target_skills": [
+      "Data Visualization",
+      "Cartography",
+      "GIS",
+      "Data Analysis",
+      "Infographics"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": [
+      "Infographics"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6009950000152458,
+    "total_latency_s": 2.0335044999956153,
+    "prompt_tokens": 561.0,
+    "completion_tokens": 148.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Journalist to Data Journalist",
+     "description": "Transitioning from traditional reporting to data-driven storytelling by integrating mapping and visualization techniques.",
+     "level": "beginner",
+     "current_skills": [
+      "Journalism",
+      "News Reporting",
+      "Storytelling"
+     ],
+     "target_skills": [
+      "Data Visualization",
+      "Cartography",
+      "GIS",
+      "Data Analysis",
+      "Interactive Graphics"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.584187300002668,
+    "total_latency_s": 1.8785398000036366,
+    "prompt_tokens": 561.0,
+    "completion_tokens": 145.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Journalist to Data Journalist",
+     "description": "Transitioning from traditional journalism to data-driven storytelling by integrating mapping and visualization techniques.",
+     "level": "beginner",
+     "current_skills": [
+      "Journalism",
+      "News Writing",
+      "Storytelling"
+     ],
+     "target_skills": [
+      "Data Visualization",
+      "Cartography",
+      "GIS",
+      "Data Analysis",
+      "Infographics"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": [
+      "Infographics"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.586147499998333,
+    "total_latency_s": 2.3245072000136133,
+    "prompt_tokens": 561.0,
+    "completion_tokens": 145.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.8571428571428572,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Journalist to Data Journalist",
+     "description": "Transitioning from traditional journalism to data journalism by integrating cartography and data visualization into news reporting.",
+     "level": "beginner",
+     "current_skills": [
+      "Journalism",
+      "News Writing",
+      "Storytelling"
+     ],
+     "target_skills": [
+      "Data Visualization",
+      "Cartography",
+      "GIS",
+      "Data Analysis",
+      "Tableau",
+      "Python",
+      "R"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial Programming and Data Mastery",
+      "Statistics for pre masters",
+      "Data Exploration",
+      "SIS I: Spatial Data Visualization",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": [
+      "Tableau"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6964390999928582,
+    "total_latency_s": 2.8193255999940448,
+    "prompt_tokens": 561.0,
+    "completion_tokens": 158.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Journalist to Data Journalist",
+     "description": "Transition from traditional journalism to data-driven reporting by integrating mapping and visualization techniques into news storytelling.",
+     "level": "beginner",
+     "current_skills": [
+      "Journalism",
+      "News Writing",
+      "Reporting"
+     ],
+     "target_skills": [
+      "Data Visualization",
+      "Cartography",
+      "GIS",
+      "Data Analysis",
+      "Storytelling"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization",
+      "Geospatial Programming and Data Mastery",
+      "Statistics for pre masters",
+      "Data Exploration"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6194264000223484,
+    "total_latency_s": 2.560160499997437,
+    "prompt_tokens": 561.0,
+    "completion_tokens": 146.0
+   }
+  ],
+  "fit-012": [
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Precision Agriculture Transition",
+     "description": "Transition from traditional farming to precision agriculture using remote sensing technologies.",
+     "level": "beginner",
+     "current_skills": [
+      "Crop Farming",
+      "Agriculture"
+     ],
+     "target_skills": [
+      "Drone Operation",
+      "Satellite Imagery",
+      "Remote Sensing",
+      "Crop Monitoring",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5334928999945987,
+    "total_latency_s": 2.113983899995219,
+    "prompt_tokens": 568.0,
+    "completion_tokens": 140.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.6666666666666666,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Transition from Traditional Farming to Precision Agriculture",
+     "description": "Shift from manual crop monitoring to data-driven agriculture using drone and satellite imagery analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Crop Management",
+      "Agriculture",
+      "Soil Management"
+     ],
+     "target_skills": [
+      "Drone Operation",
+      "Satellite Imagery",
+      "Remote Sensing",
+      "Crop Management",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6430122000165284,
+    "total_latency_s": 2.186824600008549,
+    "prompt_tokens": 568.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Precision Agriculture Transition",
+     "description": "Transition from traditional farming to precision agriculture using remote sensing technologies.",
+     "level": "beginner",
+     "current_skills": [
+      "Crop Farming",
+      "Agriculture"
+     ],
+     "target_skills": [
+      "Drone Operation",
+      "Satellite Imagery",
+      "Remote Sensing",
+      "Crop Monitoring",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5103091999772005,
+    "total_latency_s": 3.307878300023731,
+    "prompt_tokens": 568.0,
+    "completion_tokens": 140.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.75,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Precision Agriculture Transition",
+     "description": "Transition from traditional farming to precision agriculture using remote sensing technologies.",
+     "level": "beginner",
+     "current_skills": [
+      "Crop Management",
+      "Agriculture"
+     ],
+     "target_skills": [
+      "Drone Operation",
+      "Satellite Imagery",
+      "Remote Sensing",
+      "Crop Management"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4490564999869093,
+    "total_latency_s": 1.7994078999909107,
+    "prompt_tokens": 568.0,
+    "completion_tokens": 131.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Transition from Traditional Farming to Precision Agriculture",
+     "description": "Shift from manual crop monitoring to data-driven precision agriculture using drone and satellite imagery analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Crop Management",
+      "Agriculture"
+     ],
+     "target_skills": [
+      "Drone Operation",
+      "Satellite Imagery",
+      "Remote Sensing",
+      "Crop Management",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "UAVs in Precision Agriculture",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.597358200000599,
+    "total_latency_s": 2.1544568999961484,
+    "prompt_tokens": 568.0,
+    "completion_tokens": 149.0
+   }
+  ],
+  "fit-013": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Notary Assistant to Land Administration Specialist",
+     "description": "Transition from legal property deed processing to technical land administration and cadastral information systems management.",
+     "level": "beginner",
+     "current_skills": [
+      "Property Deeds",
+      "Legal Documentation",
+      "Real Estate Law"
+     ],
+     "target_skills": [
+      "Land Administration",
+      "Cadastral Information Systems",
+      "GIS",
+      "Spatial Data Management",
+      "Land Registry"
+     ],
+     "path": [
+      "Organizing Land Information in Practice",
+      "Geospatial Programming and Data Mastery",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Designing Land and Urban Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.654863200004911,
+    "total_latency_s": 2.3351765999977943,
+    "prompt_tokens": 567.0,
+    "completion_tokens": 152.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition from Notarial Assistance to Land Administration",
+     "description": "Moving from legal property documentation to technical land administration and cadastral systems.",
+     "level": "beginner",
+     "current_skills": [
+      "Property Deeds",
+      "Notarial Assistance",
+      "Legal Documentation"
+     ],
+     "target_skills": [
+      "Land Administration",
+      "Cadastral Information Systems",
+      "GIS",
+      "Land Registry",
+      "Spatial Data Management"
+     ],
+     "path": [
+      "Organizing Land Information in Practice",
+      "Geospatial Programming and Data Mastery",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Designing Land and Urban Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6099564999749418,
+    "total_latency_s": 2.253969999990659,
+    "prompt_tokens": 567.0,
+    "completion_tokens": 149.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "From Notary Assistant to Land Administration Specialist",
+     "description": "Transition from legal document processing to specialized land administration and cadastral systems.",
+     "level": "beginner",
+     "current_skills": [
+      "Property Deeds",
+      "Legal Documentation",
+      "Notarial Support"
+     ],
+     "target_skills": [
+      "Land Administration",
+      "Cadastral Information Systems",
+      "GIS",
+      "Land Registry",
+      "Spatial Data Management"
+     ],
+     "path": [
+      "Organizing Land Information in Practice",
+      "Geospatial Programming and Data Mastery",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Designing Land and Urban Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6633563000068534,
+    "total_latency_s": 2.3042238999914844,
+    "prompt_tokens": 567.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Notary Assistant to Land Administration Specialist",
+     "description": "Transition from legal property deed processing to technical land administration and cadastral data management.",
+     "level": "beginner",
+     "current_skills": [
+      "Property Deeds",
+      "Legal Documentation",
+      "Notarial Support"
+     ],
+     "target_skills": [
+      "Land Administration",
+      "Cadastral Information Systems",
+      "GIS",
+      "Spatial Data Management",
+      "Land Registry"
+     ],
+     "path": [
+      "Organizing Land Information in Practice",
+      "Geospatial Programming and Data Mastery",
+      "Fundamental Spatial Data Engineering and Innovations",
+      "Designing Land and Urban Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6488874000206124,
+    "total_latency_s": 2.2837626000109594,
+    "prompt_tokens": 567.0,
+    "completion_tokens": 151.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "From Notary Assistant to Land Administration Specialist",
+     "description": "Transition from legal document processing to specialized land administration and cadastral data management.",
+     "level": "beginner",
+     "current_skills": [
+      "Property Deeds",
+      "Legal Documentation",
+      "Notary Support"
+     ],
+     "target_skills": [
+      "Land Administration",
+      "Cadastral Information Systems",
+      "Geographic Information Systems",
+      "Land Tenure",
+      "Spatial Data Management"
+     ],
+     "path": [
+      "Organizing Land Information in Practice",
+      "Geographic Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.704496399994241,
+    "total_latency_s": 2.0460809000069275,
+    "prompt_tokens": 567.0,
+    "completion_tokens": 155.0
+   }
+  ],
+  "fit-014": [
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Water Utility Technician to Geospatial Specialist",
+     "description": "Transition from operational water utility maintenance to applying geospatial data analysis for WASH program optimization.",
+     "level": "beginner",
+     "current_skills": [
+      "Water Utility Operations",
+      "Sanitation Systems",
+      "Hygiene Protocols"
+     ],
+     "target_skills": [
+      "Geospatial Analysis",
+      "GIS",
+      "Remote Sensing",
+      "Spatial Data Modeling",
+      "WASH Program Management"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": [
+      "WASH Program Management"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7339069999870844,
+    "total_latency_s": 2.160305600002175,
+    "prompt_tokens": 566.0,
+    "completion_tokens": 160.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.25,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.75,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Water Utility Technician to Geospatial WASH Analyst",
+     "description": "Transition from operational water utility maintenance to leveraging geospatial data for drinking water, sanitation, and hygiene program analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Water Utility Operations",
+      "Sanitation Systems",
+      "Hygiene Protocols"
+     ],
+     "target_skills": [
+      "Geospatial Analysis",
+      "GIS",
+      "WASH Data Analysis",
+      "Spatial Mapping"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Geospatial analysis and interpretation"
+     ],
+     "skills_missing": [
+      "WASH Data Analysis"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.746417799993651,
+    "total_latency_s": 2.122753899981035,
+    "prompt_tokens": 566.0,
+    "completion_tokens": 160.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.125,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.75,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Water Utility Technician to Geospatial WASH Specialist",
+     "description": "Transition from operational water utility maintenance to applying geospatial data analysis for Water, Sanitation, and Hygiene (WASH) program optimization.",
+     "level": "beginner",
+     "current_skills": [
+      "Water Utility Operations",
+      "Water Distribution Systems",
+      "Sanitation Systems",
+      "Hygiene Protocols",
+      "Field Maintenance"
+     ],
+     "target_skills": [
+      "Geographic Information Systems",
+      "Remote Sensing",
+      "Spatial Analysis",
+      "WASH Data Management",
+      "Water Quality Mapping",
+      "Sanitation Systems",
+      "Hygiene Protocols",
+      "Geospatial Visualization"
+     ],
+     "path": [
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Geospatial for Health"
+     ],
+     "skills_missing": [
+      "WASH Data Management",
+      "Water Quality Mapping"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.210967499995604,
+    "total_latency_s": 2.914085600001272,
+    "prompt_tokens": 566.0,
+    "completion_tokens": 210.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.25,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.75,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Water Utility Technician to Geospatial WASH Analyst",
+     "description": "Transition from operational water utility maintenance to applying geospatial intelligence for optimizing drinking water, sanitation, and hygiene programs.",
+     "level": "beginner",
+     "current_skills": [
+      "Water Utility Operations",
+      "Sanitation Systems",
+      "Hygiene Protocols"
+     ],
+     "target_skills": [
+      "Geospatial Analysis",
+      "GIS",
+      "WASH Program Management",
+      "Spatial Data Visualization"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Fundamental Spatial Data Engineering and Innovations"
+     ],
+     "skills_missing": [
+      "WASH Program Management"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7276139999739826,
+    "total_latency_s": 2.109105699986685,
+    "prompt_tokens": 566.0,
+    "completion_tokens": 161.0
+   },
+   {
+    "valid": 1.0,
+    "cur_precision": 0.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Water Utility Technician to Geospatial Water Specialist",
+     "description": "Transition from operational water utility maintenance to leveraging geospatial data for WASH programme optimization.",
+     "level": "beginner",
+     "current_skills": [
+      "Water Utility Operations",
+      "Sanitation Systems",
+      "Hygiene Protocols"
+     ],
+     "target_skills": [
+      "Geospatial Analysis",
+      "GIS",
+      "WASH Data Analysis",
+      "Remote Sensing",
+      "Spatial Mapping"
+     ],
+     "path": [
+      "Geospatial analysis and interpretation"
+     ],
+     "skills_missing": [
+      "WASH Data Analysis"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7256950000009965,
+    "total_latency_s": 2.0410553000110667,
+    "prompt_tokens": 566.0,
+    "completion_tokens": 160.0
+   }
+  ]
+ }
+}
