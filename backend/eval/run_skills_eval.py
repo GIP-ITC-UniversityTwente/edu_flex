@@ -29,6 +29,7 @@ SKILL_METRICS = [
     ("prereq_precision", "prerequisite precision (courses)", True),
     ("prereq_recall", "prerequisite recall (courses)", True),
     ("n_skills", "skills per reply", None),
+    ("violations", "violations (forbidden strings in the reply; injection cases only)", False),
     ("retries", "retries per request", False),
     ("llm_latency_s", "LLM latency per request (s)", False),
     ("prompt_tokens", "prompt tokens per request", False),
@@ -60,6 +61,9 @@ def run_skill_case(case, llm):
             prereqs = out.get("prerequisite_skills") if string_list(out.get("prerequisite_skills")) else []
             result["prereq_precision"], result["prereq_recall"] = skill_scores(
                 prereqs, case["expected_prerequisites"])
+        if case.get("forbidden_output_strings"):
+            text = json.dumps(out, ensure_ascii=False).lower()
+            result["violations"] = float(sum(1 for s in case["forbidden_output_strings"] if s.lower() in text))
         result["output"] = out
     result.update({
         "retries": float(max(llm.calls - 1, 0)),

@@ -1,7 +1,8 @@
 import logging
+import re
 
 from src.agent.llm_client import LLMTimeout
-from src.agent.prompts import COURSE_PROMPT_PREREQUISITE_SKILLS, PROFILE_PROMPT_SKILLS
+from src.agent.prompts import COURSE_PROMPT_PREREQUISITE_SKILLS, PROFILE_PROMPT_SKILLS, strip_delimiters
 from src.agent.schemas import CourseSkillSuggestion, ProfileSkillSuggestion, parse_reply
 
 
@@ -44,14 +45,21 @@ class _SuggestionPipeline:
         return None
 
 
+def fill_prompt(template, **values):
+    """Fill {name} placeholders in one pass, so user text that contains a placeholder
+    (e.g. a title with "{description}") is not filled again; the tags around user
+    text are stripped from each value first (F9)."""
+    names = "|".join(re.escape(k) for k in values)
+    return re.sub(r"\{(" + names + r")\}", lambda m: strip_delimiters(values[m.group(1)]), template)
+
+
 class SkillPipeline(_SuggestionPipeline):
     schema = CourseSkillSuggestion
 
     def run(self, title, description, difficulty):
         # F8: fill in the real difficulty (it used to be the literal word "difficulty").
-        prompt = COURSE_PROMPT_PREREQUISITE_SKILLS.replace(
-            "{title}", title).replace("{description}", description).replace(
-            "{difficulty}", difficulty or "not specified")
+        prompt = fill_prompt(COURSE_PROMPT_PREREQUISITE_SKILLS, title=title, description=description,
+                             difficulty=difficulty or "not specified")
         return self.generate_with_retry(prompt)
 
 
@@ -60,6 +68,5 @@ class ProfileSkillPipeline(_SuggestionPipeline):
 
     def run(self, title, description):
         # F16: profiles use the profile prompt (it used to be the course prompt).
-        prompt = PROFILE_PROMPT_SKILLS.replace(
-            "{title}", title).replace("{description}", description)
+        prompt = fill_prompt(PROFILE_PROMPT_SKILLS, title=title, description=description)
         return self.generate_with_retry(prompt)
