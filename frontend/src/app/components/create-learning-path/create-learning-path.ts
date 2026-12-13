@@ -16,6 +16,7 @@ import { CreationMode, OccupationalProfile } from '../../utils/interfaces';
 import { OccupationalProfile_DATA } from '../../static/data';
 import { ApiService } from '../../services/api.service';
 import { MAX_DESCRIPTION_LENGTH, PlotResponse } from '../../models';
+import { DESCRIPTION_EXAMPLES, DescriptionExample } from './description-examples';
 import {
   apiErrorMessage,
   emptyPathMessage,
@@ -86,6 +87,20 @@ export class CreateLearningPathComponent {
       this.targetJobDescription().length,
   );
   descriptionTooLong = computed(() => this.descriptionLength() > MAX_DESCRIPTION_LENGTH);
+
+  /**
+   * Example descriptions that fill both fields. Each was checked against the
+   * catalogue on 2026-12-13: all give a path that covers every target skill.
+   */
+  readonly examples = DESCRIPTION_EXAMPLES;
+
+  useExample(example: DescriptionExample): void {
+    this.currentJobDescription.set(example.current);
+    this.targetJobDescription.set(example.target);
+    this.generationError.set(null);
+    this.generationNotice.set(null);
+    this.clarification.set(null);
+  }
 
   // ── Select mode ───────────────────────────────────────────────────────────
   // profiles: OccupationalProfile[] = OccupationalProfile_DATA;

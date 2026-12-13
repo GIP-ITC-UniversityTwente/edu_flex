@@ -40,4 +40,21 @@ describe('CreateLearningPathComponent', () => {
     expect(component.descriptionTooLong()).toBeTrue();
     expect(component.canGenerate()).toBeFalse();
   });
+
+  it('fills both fields from an example, ready to generate', () => {
+    component.clarification.set('Which job?');
+    const example = component.examples[0];
+    component.useExample(example);
+    expect(component.currentJobDescription()).toBe(example.current);
+    expect(component.targetJobDescription()).toBe(example.target);
+    expect(component.clarification()).toBeNull();
+    expect(component.canGenerate()).toBeTrue();
+  });
+
+  it('offers each example as a button', () => {
+    component.activeMode.set('generate');
+    fixture.detectChanges();
+    const labels = [...(fixture.nativeElement as HTMLElement).querySelectorAll('button')].map((b) => b.textContent?.trim());
+    for (const example of component.examples) expect(labels).toContain(example.label);
+  });
 });

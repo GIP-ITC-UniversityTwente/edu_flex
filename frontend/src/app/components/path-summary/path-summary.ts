@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { EduflexLearningPath } from '../../models';
+import { parseCredits } from '../../utils/utils';
 
 export type TargetState = 'have' | 'covered' | 'missing';
 
@@ -72,12 +73,34 @@ export class PathSummaryComponent {
     return total ? Math.round(((have + covered) / total) * 100) : 0;
   });
 
-  /** Per course, the target skills it adds. Empty for a course taken to meet a later course's prerequisites. */
+  /**
+   * Per course, the target skills it adds (empty for a course taken to meet a
+   * later course's prerequisites) and its credits: a number, null when the
+   * catalogue lists none, undefined on paths saved before credits were kept.
+   */
   readonly courseReasons = computed(() => {
     const labels = new Map((this.path()?.concepts ?? []).map((c) => [c.id, c.label]));
     return (this.path()?.courses ?? []).map((course) => ({
       label: course.label,
       skills: (course.conceptIds ?? []).map((id) => labels.get(id)).filter((l): l is string => !!l),
+      credits: course.credits === undefined ? undefined : parseCredits(course.credits),
     }));
   });
+
+  /** Total credits of the path, or null on paths saved before credits were kept. */
+  readonly totals = computed(() => {
+    const courses = this.courseReasons();
+    if (!courses.length || courses.every((c) => c.credits === undefined)) return null;
+    const listed = courses.filter((c) => typeof c.credits === 'number');
+    return {
+      credits: formatCredits(listed.reduce((sum, c) => sum + (c.credits as number), 0)),
+      unlisted: courses.length - listed.length,
+    };
+  });
+
+  readonly formatCredits = formatCredits;
 }
+
+/** 2.5 -> "2.5", 20 -> "20". */
+export const formatCredits = (credits: number): string =>
+  credits.toLocaleString('en', { maximumFractionDigits: 1 });

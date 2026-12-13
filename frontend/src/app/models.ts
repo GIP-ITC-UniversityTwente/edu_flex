@@ -42,6 +42,8 @@ export interface CareerRoute {
 export interface EduflexCourse extends LPCourse {
   /** Prerequisite items no offered course teaches; the path assumes the learner has them (D33). */
   assumed_background?: string[];
+  /** The course's credits as the catalogue lists them, e.g. "5 EC", "2,5 EC" or "" (none listed). */
+  credits?: string;
 }
 
 export interface EduflexLearningPath extends LearningPath {
@@ -64,7 +66,8 @@ export interface CourseTrajectory {
   aim: string;
   skills_gained: string[];
   covered_skills: string[];
-  credits: string[];
+  /** The catalogue's text, e.g. "5 EC", "2,5 EC" or "". */
+  credits: string | null;
   duration: number;
   url: string;
   assumed_background?: string[];

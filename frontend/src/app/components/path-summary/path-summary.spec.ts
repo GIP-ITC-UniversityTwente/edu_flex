@@ -11,8 +11,8 @@ const path = (overrides: Partial<EduflexLearningPath> = {}): EduflexLearningPath
     { id: 'c2', label: 'Python' },
   ],
   courses: [
-    { label: 'Programming basics', difficulty: 'unknown', conceptIds: [] },
-    { label: 'Intro to GIS', difficulty: 'unknown', conceptIds: ['c1', 'c2'] },
+    { label: 'Programming basics', difficulty: 'unknown', conceptIds: [], credits: '' },
+    { label: 'Intro to GIS', difficulty: 'unknown', conceptIds: ['c1', 'c2'], credits: '2,5 EC' },
   ],
   skills_missing: ['Radar'],
   current_skills: ['Statistics'],
@@ -60,8 +60,13 @@ describe('PathSummaryComponent', () => {
     expect(text).toContain('3 of 4');
     expect(text).toContain('What we read from your description');
     expect(text).toContain('Statistics');
-    expect(text).toContain('Intro to GIS teaches GIS, Python');
-    expect(text).toContain('Programming basics prepares you for a later course');
+    const steps = [...(fixture.nativeElement as HTMLElement).querySelectorAll('ol li')].map((li) => li.textContent ?? '');
+    expect(steps[0]).toContain('Programming basics');
+    expect(steps[0]).toContain('no EC listed');
+    expect(steps[0]).toContain('prepares you for a later course');
+    expect(steps[1]).toContain('Intro to GIS');
+    expect(steps[1]).toContain('2.5 EC');
+    expect(steps[1]).toContain('teaches GIS, Python');
   });
 
   it('works for older saved paths without extracted skills', () => {
@@ -69,6 +74,20 @@ describe('PathSummaryComponent', () => {
     expect(component.targets().map((t) => t.state)).toEqual(['covered', 'covered', 'missing']);
     expect(text).toContain('2 of 3');
     expect(text).not.toContain('What we read from your description');
+  });
+
+  it('totals the credits and counts courses without any', () => {
+    const text = (render(path()).textContent ?? '').replace(/\s+/g, ' ');
+    expect(component.totals()).toEqual({ credits: '2.5', unlisted: 1 });
+    expect(text).toContain('2.5 EC in total (1 course lists no credits)');
+  });
+
+  it('leaves credits out on paths saved before they were kept', () => {
+    const old = path();
+    old.courses.forEach((c) => delete c.credits);
+    const text = render(old).textContent ?? '';
+    expect(component.totals()).toBeNull();
+    expect(text).not.toContain('EC');
   });
 
   it('says so when no current skills were found', () => {
