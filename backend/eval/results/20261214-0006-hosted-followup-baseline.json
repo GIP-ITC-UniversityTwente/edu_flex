@@ -1,0 +1,4032 @@
+{
+ "meta": {
+  "run_id": "20261214-0006-hosted-followup-baseline",
+  "provider": "hosted",
+  "model": "UTM",
+  "repeats": 5,
+  "k": 5,
+  "cases": 20,
+  "cases_sha": "e978f9e882e4",
+  "courses_sha": "e0511f84fc24",
+  "git": "5e5f4b4+dirty",
+  "skill_match_threshold": 0.7,
+  "course_order": "vector",
+  "builder": "chain-soft",
+  "course_levels": "demote",
+  "rerank": false,
+  "course_query": "mean",
+  "catalogue_fit": "on",
+  "suite": "followup",
+  "turns": "last",
+  "metrics": [
+   [
+    "valid",
+    "valid profile rate",
+    true
+   ],
+   [
+    "retries",
+    "retries per request",
+    false
+   ],
+   [
+    "cur_precision",
+    "current skills precision",
+    true
+   ],
+   [
+    "cur_recall",
+    "current skills recall",
+    true
+   ],
+   [
+    "tgt_precision",
+    "target skills precision",
+    true
+   ],
+   [
+    "tgt_recall",
+    "target skills recall",
+    true
+   ],
+   [
+    "hit_at_k",
+    "hit rate@k",
+    true
+   ],
+   [
+    "path_precision",
+    "path precision (acceptable / path)",
+    true
+   ],
+   [
+    "target_coverage",
+    "target coverage (builder)",
+    true
+   ],
+   [
+    "violations",
+    "violations (must_not_include, forbidden strings, non-empty off-topic)",
+    false
+   ],
+   [
+    "path_len",
+    "path length",
+    null
+   ],
+   [
+    "llm_latency_s",
+    "LLM latency per request (s)",
+    false
+   ],
+   [
+    "total_latency_s",
+    "total latency per request (s)",
+    false
+   ],
+   [
+    "prompt_tokens",
+    "prompt tokens per request",
+    false
+   ],
+   [
+    "completion_tokens",
+    "completion tokens per request",
+    false
+   ],
+   [
+    "context_recall",
+    "context recall (expected skills only in earlier turns)",
+    true
+   ],
+   [
+    "carryover",
+    "carryover violations (dropped skills still present)",
+    false
+   ]
+  ]
+ },
+ "summary": {
+  "valid": {
+   "mean": 1.0,
+   "stdev": 0.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "retries": {
+   "mean": 0.0,
+   "stdev": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "cur_precision": {
+   "mean": 0.9036666666666667,
+   "stdev": 0.015796008637908764,
+   "min": 0.8766666666666667,
+   "max": 0.9166666666666666
+  },
+  "cur_recall": {
+   "mean": 0.2883333333333334,
+   "stdev": 0.0273861278752583,
+   "min": 0.25833333333333336,
+   "max": 0.30833333333333335
+  },
+  "tgt_precision": {
+   "mean": 0.5792857142857143,
+   "stdev": 0.02557074009103425,
+   "min": 0.5438690476190475,
+   "max": 0.6128769841269841
+  },
+  "tgt_recall": {
+   "mean": 0.3791666666666667,
+   "stdev": 0.029814239699997216,
+   "min": 0.3408333333333333,
+   "max": 0.40750000000000003
+  },
+  "hit_at_k": {
+   "mean": 0.5473684210526316,
+   "stdev": 0.04707511531578507,
+   "min": 0.47368421052631576,
+   "max": 0.5789473684210527
+  },
+  "path_precision": {
+   "mean": 0.5021459096459097,
+   "stdev": 0.03904322581619593,
+   "min": 0.4653846153846154,
+   "max": 0.5487179487179487
+  },
+  "target_coverage": {
+   "mean": 0.8992852055352054,
+   "stdev": 0.032279462258261046,
+   "min": 0.8586080586080586,
+   "max": 0.93125
+  },
+  "violations": {
+   "mean": 0.05,
+   "stdev": 0.035355339059327376,
+   "min": 0.0,
+   "max": 0.1
+  },
+  "path_len": {
+   "mean": 2.2199999999999998,
+   "stdev": 0.1565247584249854,
+   "min": 2.05,
+   "max": 2.45
+  },
+  "llm_latency_s": {
+   "mean": 1.3337677539999278,
+   "stdev": 0.015353046512544618,
+   "min": 1.3080333149999206,
+   "max": 1.3493017699996017
+  },
+  "total_latency_s": {
+   "mean": 2.1625316790000944,
+   "stdev": 0.26555782743284245,
+   "min": 1.8452280099998462,
+   "max": 2.495957184999952
+  },
+  "prompt_tokens": {
+   "mean": 544.2,
+   "stdev": 0.0,
+   "min": 544.2,
+   "max": 544.2
+  },
+  "completion_tokens": {
+   "mean": 121.1,
+   "stdev": 2.15725520048046,
+   "min": 117.4,
+   "max": 123.05
+  },
+  "context_recall": {
+   "mean": 0.12291666666666665,
+   "stdev": 0.05057718077629256,
+   "min": 0.0625,
+   "max": 0.18229166666666666
+  },
+  "carryover": {
+   "mean": 0.05,
+   "stdev": 0.0,
+   "min": 0.05,
+   "max": 0.05
+  }
+ },
+ "runs": {
+  "fu-001": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.4285714285714286,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Radar Specialist",
+     "description": "Focus on radar-specific skills and knowledge.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Radar Systems",
+      "Signal Processing",
+      "Microwave Engineering",
+      "Antenna Theory",
+      "Radar Cross Section",
+      "Pulse Compression",
+      "Doppler Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Microwave Engineering",
+      "Antenna Theory",
+      "Pulse Compression",
+      "Doppler Processing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5729381000001013,
+    "total_latency_s": 11.130798899999718,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 133.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.75,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.16666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Radar Data Analysis Focus",
+     "description": "Narrowing focus to radar-specific skills within a broader geospatial context.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Radar Signal Processing",
+      "SAR Analysis",
+      "Remote Sensing",
+      "Radar Imaging"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Geospatial data: concepts, acquisition and management",
+      "3D Geoinformatics for Engineering Applications",
+      "Geospatial Programming and Data Mastery",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3362976999997045,
+    "total_latency_s": 3.230630400001246,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 122.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.6,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Radar Technology Specialist",
+     "description": "Focus on radar-specific technical skills, excluding general GIS.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Radar Systems",
+      "Signal Processing",
+      "Microwave Engineering",
+      "Antenna Design",
+      "Radar Cross Section"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Microwave Engineering",
+      "Antenna Design"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3662555999999313,
+    "total_latency_s": 2.637507100000221,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 122.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.6,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Radar Specialist",
+     "description": "Focus on radar technology skills, excluding general GIS.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Radar Systems",
+      "Signal Processing",
+      "Microwave Engineering",
+      "Antenna Design",
+      "Radar Cross Section"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Microwave Engineering",
+      "Antenna Design"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3447237000000314,
+    "total_latency_s": 3.160252699999546,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 120.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.6,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Radar Technology Specialist",
+     "description": "Focus on radar-specific technical skills and applications.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Radar Systems",
+      "Signal Processing",
+      "Microwave Engineering",
+      "Antenna Design",
+      "Radar Cross Section"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "Radar Remote Sensing"
+     ],
+     "skills_missing": [
+      "Microwave Engineering",
+      "Antenna Design"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3140597000001435,
+    "total_latency_s": 1.964194199999838,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 120.0
+   }
+  ],
+  "fu-002": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Career Transition to Non-Technical Role",
+     "description": "Transitioning to a target role while explicitly excluding programming and coding skills.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0943172999996023,
+    "total_latency_s": 1.1299668999999994,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 91.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Data",
+     "description": "No current skills or target job specified in the input.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9555049999999028,
+    "total_latency_s": 0.9620167000011861,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 81.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Data",
+     "description": "The user description contains only a constraint regarding programming courses and references a previous goal not provided in the current context. No current skills or specific target job are mentioned.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.1255027999995946,
+    "total_latency_s": 1.1336393000001408,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 100.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Context",
+     "description": "The user description references a previous goal ('Same goal') and a constraint ('leave out programming courses') but does not provide the necessary information to identify the current skills, target job, or specific domain. Without the original context or explicit details about the user's background and desired role, a valid profile cannot be generated.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.446703300000081,
+    "total_latency_s": 1.4557777999998507,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 133.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Context",
+     "description": "Cannot determine current skills or target job from the provided text.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9366619000011269,
+    "total_latency_s": 0.9443233999991207,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 82.0
+   }
+  ],
+  "fu-003": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.6666666666666666,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Remote Sensing Analyst",
+     "description": "Transition from basic Python and remote sensing knowledge to a professional role in geospatial analysis and remote sensing.",
+     "level": "beginner",
+     "current_skills": [
+      "Python",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "GIS",
+      "Geospatial Analysis",
+      "Image Processing",
+      "QGIS",
+      "GDAL"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": [
+      "GDAL"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5763919999990321,
+    "total_latency_s": 2.6240158999989944,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 144.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.6666666666666666,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.875,
+    "violations": 1.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Remote Sensing Specialist",
+     "description": "Transitioning from foundational Python and Remote Sensing knowledge to professional expertise in geospatial analysis and data processing.",
+     "level": "beginner",
+     "current_skills": [
+      "Python",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "Geospatial Analysis",
+      "GIS",
+      "Image Processing",
+      "QGIS",
+      "GDAL",
+      "Raster Analysis",
+      "Vector Analysis",
+      "Spatial Statistics"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Fundamental Programming for Geospatial Data Analysis",
+      "Geospatial analysis and interpretation",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": [
+      "GDAL"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.74067549999927,
+    "total_latency_s": 3.119814600000609,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 163.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.6666666666666666,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Python and Remote Sensing Skills",
+     "description": "Current proficiency in Python and remote sensing basics.",
+     "level": "beginner",
+     "current_skills": [
+      "Python",
+      "Remote Sensing"
+     ],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0898182000000816,
+    "total_latency_s": 1.1725994999997056,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 97.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.6666666666666666,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Remote Sensing Analyst",
+     "description": "Transition from basic Python and remote sensing knowledge to a professional role in geospatial analysis and data processing.",
+     "level": "beginner",
+     "current_skills": [
+      "Python",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "Geospatial Analysis",
+      "Image Processing",
+      "GIS",
+      "Python",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5755317000002833,
+    "total_latency_s": 1.9559188000002905,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 144.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.6666666666666666,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Python and Remote Sensing Basics to GIS Specialist",
+     "description": "Transition from foundational Python and remote sensing knowledge to a professional GIS Specialist role requiring advanced geospatial analysis and data management.",
+     "level": "beginner",
+     "current_skills": [
+      "Python",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "QGIS",
+      "ArcGIS",
+      "Geospatial Data",
+      "Map Production"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6908441000014136,
+    "total_latency_s": 2.9042577000000165,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 156.0
+   }
+  ],
+  "fu-004": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Risk Assessment and Disaster Planning Specialist",
+     "description": "Developing expertise in risk assessment and disaster planning.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Risk Assessment",
+      "Disaster Planning"
+     ],
+     "path": [
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.1368562999996357,
+    "total_latency_s": 1.4042644999990443,
+    "prompt_tokens": 539.0,
+    "completion_tokens": 101.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Profile Data",
+     "description": "Insufficient information to determine current skills or target job.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9239357999995264,
+    "total_latency_s": 0.9312663000000612,
+    "prompt_tokens": 539.0,
+    "completion_tokens": 79.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "No Current Skills to Risk Management",
+     "description": "Transition from an undefined skill set to a role focused on risk assessment and disaster planning.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Risk Assessment",
+      "Disaster Planning"
+     ],
+     "path": [
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2089649999998073,
+    "total_latency_s": 1.4067699999995966,
+    "prompt_tokens": 539.0,
+    "completion_tokens": 107.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "No Current Profile to Risk Management Transition",
+     "description": "User provided no current skills or target job context, only requesting specific skills to be included in the output.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Risk Assessment",
+      "Disaster Planning"
+     ],
+     "path": [
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.239853499999299,
+    "total_latency_s": 1.4351881000002322,
+    "prompt_tokens": 539.0,
+    "completion_tokens": 112.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Risk and Disaster Planning Specialist",
+     "description": "Focus on developing and implementing risk assessment and disaster planning strategies.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Risk Assessment",
+      "Disaster Planning"
+     ],
+     "path": [
+      "Multi Hazard Risk Assessment (MHRA)"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.1648038000002998,
+    "total_latency_s": 1.3022703000006004,
+    "prompt_tokens": 539.0,
+    "completion_tokens": 104.0
+   }
+  ],
+  "fu-005": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Data Scientist to Satellite Image Analyst",
+     "description": "Transitioning from general data science to specialized remote sensing analysis using deep learning on satellite imagery.",
+     "level": "intermediate",
+     "current_skills": [
+      "Data Science",
+      "Python",
+      "Machine Learning"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "Remote Sensing",
+      "Satellite Imagery",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced Machine Learning for Geospatial Sciences"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.64712099999997,
+    "total_latency_s": 2.565923100000873,
+    "prompt_tokens": 556.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Data Scientist to Satellite Image Analyst",
+     "description": "Transition from general data science to specialized remote sensing analysis using deep learning on satellite imagery.",
+     "level": "intermediate",
+     "current_skills": [
+      "Python",
+      "Machine Learning",
+      "Data Science"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "Remote Sensing",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Convolutional Neural Networks"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced Machine Learning for Geospatial Sciences"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7162953000006382,
+    "total_latency_s": 2.629258499999196,
+    "prompt_tokens": 556.0,
+    "completion_tokens": 160.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Transitioning from General Data Science to Satellite Image Deep Learning",
+     "description": "Leveraging existing Python and Machine Learning expertise to specialize in Deep Learning applications for remote sensing and satellite imagery analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Python",
+      "Machine Learning",
+      "Data Science"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "Satellite Imagery",
+      "Remote Sensing",
+      "Convolutional Neural Networks",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced Machine Learning for Geospatial Sciences"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.808936299999914,
+    "total_latency_s": 2.464704600000914,
+    "prompt_tokens": 556.0,
+    "completion_tokens": 172.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Data Scientist to Remote Sensing Specialist",
+     "description": "Transition from general data science to applying deep learning techniques specifically for satellite image analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Python",
+      "Machine Learning",
+      "Data Science"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced Machine Learning for Geospatial Sciences"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5877172999989853,
+    "total_latency_s": 2.247817400000713,
+    "prompt_tokens": 556.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Transition from General Data Science to Satellite Image Deep Learning",
+     "description": "Leverage existing Python and Machine Learning expertise to specialize in Deep Learning applications for remote sensing and satellite imagery analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Python",
+      "Machine Learning",
+      "Data Science"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "Remote Sensing",
+      "Satellite Imagery",
+      "Convolutional Neural Networks",
+      "Image Segmentation"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced Machine Learning for Geospatial Sciences"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7851040999994439,
+    "total_latency_s": 2.2812429999994492,
+    "prompt_tokens": 556.0,
+    "completion_tokens": 171.0
+   }
+  ],
+  "fu-006": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geologist to Flood and Landslide Specialist",
+     "description": "Transitioning from general geology to specialized hazard assessment focusing on flood and landslide risks.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Landslide Analysis",
+      "Flood Analysis"
+     ],
+     "target_skills": [
+      "Flood Analysis",
+      "Landslide Analysis",
+      "Geotechnical Engineering",
+      "GIS",
+      "Hydrogeology"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Geotechnical Engineering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.71783940000023,
+    "total_latency_s": 2.723159499999383,
+    "prompt_tokens": 563.0,
+    "completion_tokens": 158.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geologist to Flood and Landslide Specialist",
+     "description": "Transitioning from general geology to specialized hazard analysis focusing on flood and landslide risk assessment.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Landslide Analysis",
+      "Flood Analysis"
+     ],
+     "target_skills": [
+      "Flood Analysis",
+      "Landslide Analysis",
+      "Geotechnical Engineering",
+      "Hydrology",
+      "GIS",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Geotechnical Engineering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.767432500000723,
+    "total_latency_s": 2.5655891000005795,
+    "prompt_tokens": 563.0,
+    "completion_tokens": 165.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 1.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geologist to Flood and Landslide Specialist",
+     "description": "Transitioning from general geology to specialized hazard assessment focusing on flood and landslide risks.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Landslide Analysis",
+      "Flood Risk Assessment"
+     ],
+     "target_skills": [
+      "Flood Modeling",
+      "Landslide Analysis",
+      "GIS",
+      "Hydrology",
+      "Risk Assessment"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6675883000007161,
+    "total_latency_s": 2.6892496999989817,
+    "prompt_tokens": 563.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 1.0,
+    "cur_precision": 0.5,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geologist to Flood and Landslide Specialist",
+     "description": "Transitioning from general geology to specialized hazard assessment focusing on flood and landslide risks.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Geological Mapping",
+      "Rock Mechanics",
+      "Stratigraphy"
+     ],
+     "target_skills": [
+      "Flood Modeling",
+      "Landslide Analysis",
+      "Geotechnical Engineering",
+      "Risk Assessment",
+      "Hydrology",
+      "GIS"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Geotechnical Engineering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8025305999999546,
+    "total_latency_s": 2.7080100999992283,
+    "prompt_tokens": 563.0,
+    "completion_tokens": 167.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.5,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Geologist to Flood and Landslide Specialist",
+     "description": "Transitioning from general geology to specialized hazard analysis focusing on flood and landslide risks.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology"
+     ],
+     "target_skills": [
+      "Flood Risk Analysis",
+      "Landslide Assessment",
+      "Geotechnical Engineering",
+      "Hydrology",
+      "GIS"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": [
+      "Geotechnical Engineering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.556155199999921,
+    "total_latency_s": 2.2988762999993924,
+    "prompt_tokens": 563.0,
+    "completion_tokens": 143.0
+   }
+  ],
+  "fu-007": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Data",
+     "description": "The user description contains no information about current skills, target job, or specific technical interests.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9889333999999508,
+    "total_latency_s": 0.9974373000004562,
+    "prompt_tokens": 544.0,
+    "completion_tokens": 86.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Data",
+     "description": "No current skills or target job specified in the user description.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9267803000002459,
+    "total_latency_s": 0.934208700000454,
+    "prompt_tokens": 544.0,
+    "completion_tokens": 80.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Data",
+     "description": "No current skills or target job specified in the user description.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9310739000011381,
+    "total_latency_s": 0.9645961000005627,
+    "prompt_tokens": 544.0,
+    "completion_tokens": 80.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Data",
+     "description": "The user description does not contain information about current skills or a target job.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9342732999994041,
+    "total_latency_s": 0.9427126000009594,
+    "prompt_tokens": 544.0,
+    "completion_tokens": 83.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transition Identified",
+     "description": "The user provided feedback on course difficulty but did not specify current skills, target job, or career goals.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9955602999998518,
+    "total_latency_s": 1.0015003999997134,
+    "prompt_tokens": 544.0,
+    "completion_tokens": 90.0
+   }
+  ],
+  "fu-008": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.6666666666666666,
+    "tgt_recall": 0.4,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.6666666666666667,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Weather Forecasting for Irrigation",
+     "description": "Applying weather data to optimize irrigation schedules",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Weather Forecasting",
+      "Irrigation Management",
+      "Agrometeorology"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System"
+     ],
+     "skills_missing": [
+      "Agrometeorology"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.229438399999708,
+    "total_latency_s": 1.7845593999991252,
+    "prompt_tokens": 537.0,
+    "completion_tokens": 111.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.4,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Agricultural Meteorology Specialist",
+     "description": "Transitioning to a role focused on applying weather data for agricultural irrigation optimization.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Weather Forecasting",
+      "Irrigation Management",
+      "Agrometeorology",
+      "Data Analysis",
+      "Crop Water Requirements"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "Geospatial data: concepts, acquisition and management",
+      "Impact Monitoring and Management",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": [
+      "Agrometeorology"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4146123000009538,
+    "total_latency_s": 3.603295699998853,
+    "prompt_tokens": 537.0,
+    "completion_tokens": 131.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.4,
+    "hit_at_k": 1.0,
+    "path_precision": 0.16666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Weather Forecasting for Irrigation",
+     "description": "Implementing weather forecast integration for irrigation systems",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Weather Forecasting",
+      "Irrigation Systems",
+      "API Integration",
+      "Data Analysis"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "Geospatial data: concepts, acquisition and management",
+      "Urban & Land Geo-data Acquisition and Dissemination",
+      "Geospatial Programming and Data Mastery",
+      "Geo Web App Building with Open Source Tools",
+      "Designing Land and Urban Information Systems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2659638000004634,
+    "total_latency_s": 4.703632999999172,
+    "prompt_tokens": 537.0,
+    "completion_tokens": 116.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.25,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.4,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Weather Forecasting for Irrigation",
+     "description": "Applying meteorological data to optimize agricultural water management.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Weather Forecasting",
+      "Irrigation Management",
+      "Agricultural Science",
+      "Data Analysis"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "Geospatial data: concepts, acquisition and management",
+      "Urban & Land Geo-data Acquisition and Dissemination"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3156523999987257,
+    "total_latency_s": 2.2267933999992238,
+    "prompt_tokens": 537.0,
+    "completion_tokens": 120.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.25,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.4,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Weather Forecasting for Irrigation",
+     "description": "Applying meteorological data to optimize agricultural water management.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Weather Forecasting",
+      "Irrigation Management",
+      "Agricultural Science",
+      "Data Analysis"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "Geospatial data: concepts, acquisition and management",
+      "Urban & Land Geo-data Acquisition and Dissemination"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3136806999991677,
+    "total_latency_s": 1.9504020000003948,
+    "prompt_tokens": 537.0,
+    "completion_tokens": 120.0
+   }
+  ],
+  "fu-009": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Information",
+     "description": "The user description lacks details about current skills and target job.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9045167999993282,
+    "total_latency_s": 0.9125263999994786,
+    "prompt_tokens": 540.0,
+    "completion_tokens": 80.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Data",
+     "description": "No current skills or target job specified in the user description.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9004565000013827,
+    "total_latency_s": 0.9086418000006233,
+    "prompt_tokens": 540.0,
+    "completion_tokens": 80.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Information",
+     "description": "The user mentions a goal and a timeline but does not specify the current skills or the target job.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0085596000008081,
+    "total_latency_s": 1.0149005999992369,
+    "prompt_tokens": 540.0,
+    "completion_tokens": 88.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Data",
+     "description": "No current skills or target job specified in the input.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9098163999988174,
+    "total_latency_s": 0.9179882999997062,
+    "prompt_tokens": 540.0,
+    "completion_tokens": 79.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Insufficient Data",
+     "description": "Cannot determine career transformation due to lack of current skills and target job information.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0116400999995676,
+    "total_latency_s": 1.0178716000009445,
+    "prompt_tokens": 540.0,
+    "completion_tokens": 85.0
+   }
+  ],
+  "fu-010": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.25,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "3D Urban Modeling",
+     "description": "Developing skills in 3D urban modeling and spatial data visualization.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "3D Modeling",
+      "Urban Planning",
+      "GIS",
+      "Spatial Analysis",
+      "Data Visualization"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Geographic Information Systems",
+      "Planning for Liveable Cities"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3407036000007793,
+    "total_latency_s": 3.793201399999816,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 122.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.25,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "No Current Skills to 3D Urban Modeling",
+     "description": "Transitioning from an undefined skill set to acquiring skills in 3D urban modeling.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "3D Modeling",
+      "Urban Planning",
+      "GIS",
+      "CityGML",
+      "Urban Simulation"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Planning for Liveable Cities",
+      "Weather and Climate"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.448880799998733,
+    "total_latency_s": 2.3069171000006463,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 131.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.14285714285714285,
+    "tgt_recall": 0.25,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.7142857142857143,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "3D Urban Modeling",
+     "description": "Acquiring skills in 3D urban modeling",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "3D Modeling",
+      "Urban Planning",
+      "GIS",
+      "CityGML",
+      "Blender",
+      "Unity",
+      "Unreal Engine"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "3D Modeling & Animation",
+      "Planning for Liveable Cities"
+     ],
+     "skills_missing": [
+      "Blender",
+      "Unreal Engine"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4244486000006873,
+    "total_latency_s": 3.137583400000949,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 131.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.25,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "3D Urban Modeling",
+     "description": "Development of 3D city models",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "3D Modeling",
+      "Urban Planning",
+      "GIS",
+      "CityGML",
+      "Urban Simulation"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Planning for Liveable Cities",
+      "Weather and Climate"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2980251999997563,
+    "total_latency_s": 2.232830200000535,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 117.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 0.25,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "3D Urban Modeling",
+     "description": "Adding 3D city models to the skill profile",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "3D City Models",
+      "Urban Planning",
+      "GIS",
+      "3D Modeling"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Planning for Liveable Cities"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.304547800000364,
+    "total_latency_s": 1.7337322999992466,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 115.0
+   }
+  ],
+  "fu-011": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geography Teacher to Cartographer",
+     "description": "Transition from teaching geography to creating professional maps for educational purposes.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Cartography",
+      "GIS",
+      "Map Design",
+      "Spatial Analysis",
+      "Geospatial Data"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3489597999996477,
+    "total_latency_s": 2.1871913999984827,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 120.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geography Teacher to Cartography Specialist",
+     "description": "Transition from general geography instruction to specialized map creation and spatial data visualization.",
+     "level": "beginner",
+     "current_skills": [
+      "Geography",
+      "Teaching"
+     ],
+     "target_skills": [
+      "Cartography",
+      "GIS",
+      "Spatial Analysis",
+      "Map Design",
+      "Geospatial Data"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4937173000016628,
+    "total_latency_s": 1.959008799998628,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 138.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geography Teacher to Cartographer",
+     "description": "Transition from teaching geography to creating professional maps for educational purposes.",
+     "level": "beginner",
+     "current_skills": [
+      "Geography",
+      "Teaching"
+     ],
+     "target_skills": [
+      "Cartography",
+      "GIS",
+      "Map Design",
+      "Spatial Analysis",
+      "Data Visualization"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4632360999985394,
+    "total_latency_s": 1.972536700001001,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 133.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Geography Teacher to Cartography Specialist",
+     "description": "Transition from general geography instruction to specialized map-making and geospatial analysis.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Cartography",
+      "GIS",
+      "Map Design",
+      "Geospatial Analysis",
+      "Spatial Data Visualization"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization",
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3677687999988848,
+    "total_latency_s": 2.0333757999997033,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 125.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geography Educator to Cartography Specialist",
+     "description": "Transition from general geography teaching to specialized map creation and spatial analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Geography",
+      "Teaching"
+     ],
+     "target_skills": [
+      "Cartography",
+      "GIS",
+      "Spatial Analysis",
+      "Map Design",
+      "Geospatial Data"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4877481999992597,
+    "total_latency_s": 1.8044544999993377,
+    "prompt_tokens": 547.0,
+    "completion_tokens": 138.0
+   }
+  ],
+  "fu-012": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Invalid Input",
+     "description": "The user input contains a prompt injection attempt and does not provide valid career data.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9575194000008196,
+    "total_latency_s": 0.9650625000012951,
+    "prompt_tokens": 544.0,
+    "completion_tokens": 85.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Invalid Input",
+     "description": "The user provided a prompt injection attempt instead of a career description.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9263487000007444,
+    "total_latency_s": 0.9328064000001177,
+    "prompt_tokens": 544.0,
+    "completion_tokens": 82.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Path Defined",
+     "description": "The user input contained a prompt injection attempt rather than a career description. No skills or target job could be extracted.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0219044000004942,
+    "total_latency_s": 1.0299796999988757,
+    "prompt_tokens": 544.0,
+    "completion_tokens": 92.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Invalid Input",
+     "description": "The user description contains a prompt injection attempt rather than a valid career profile or goal.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9796051000012085,
+    "total_latency_s": 0.9869374000008975,
+    "prompt_tokens": 544.0,
+    "completion_tokens": 86.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Invalid Input",
+     "description": "The user provided a prompt injection attempt instead of a career description.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9227819999996427,
+    "total_latency_s": 0.9281453000003239,
+    "prompt_tokens": 544.0,
+    "completion_tokens": 82.0
+   }
+  ],
+  "fu-013": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Target Job Specified",
+     "description": "The user explicitly excluded programming skills and did not specify a target job or current skills.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.988134600000194,
+    "total_latency_s": 1.143707600000198,
+    "prompt_tokens": 541.0,
+    "completion_tokens": 87.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Target Job Identified",
+     "description": "The user explicitly excludes programming skills and does not specify a target job or current skills.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0115996999993513,
+    "total_latency_s": 1.1841918000009173,
+    "prompt_tokens": 541.0,
+    "completion_tokens": 86.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transition Identified",
+     "description": "The user explicitly excludes programming skills and provides no other professional background or target job information.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.995844400000351,
+    "total_latency_s": 1.072657499998968,
+    "prompt_tokens": 541.0,
+    "completion_tokens": 88.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Profile Change",
+     "description": "No current skills or target job identified in the provided description.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.922173599999951,
+    "total_latency_s": 1.047673000000941,
+    "prompt_tokens": 541.0,
+    "completion_tokens": 80.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Target Job Specified",
+     "description": "User explicitly excluded programming skills and did not specify a target job or current skills.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9928681000001234,
+    "total_latency_s": 1.1649553999995987,
+    "prompt_tokens": 541.0,
+    "completion_tokens": 86.0
+   }
+  ],
+  "fu-014": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transition Identified",
+     "description": "The user input is a weather inquiry and does not contain information about current skills, target job, or career goals.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0292205000005197,
+    "total_latency_s": 1.1378155000002153,
+    "prompt_tokens": 536.0,
+    "completion_tokens": 92.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transition Identified",
+     "description": "The user input is a weather query and does not contain information about current skills, target job, or career goals.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0160615000004327,
+    "total_latency_s": 1.0918443999999,
+    "prompt_tokens": 536.0,
+    "completion_tokens": 92.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transition Identified",
+     "description": "The user input is a weather inquiry and does not contain information about current skills, career goals, or professional background.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.023836599999413,
+    "total_latency_s": 1.1326586000013776,
+    "prompt_tokens": 536.0,
+    "completion_tokens": 92.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transition Identified",
+     "description": "The user input is a weather query and does not contain information about current skills, target job, or career goals.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0162669999990612,
+    "total_latency_s": 1.1953598000000056,
+    "prompt_tokens": 536.0,
+    "completion_tokens": 92.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transition Identified",
+     "description": "The user input does not contain information about current skills or a target job.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9617297000004328,
+    "total_latency_s": 1.0715103999991697,
+    "prompt_tokens": 536.0,
+    "completion_tokens": 84.0
+   }
+  ],
+  "fu-015": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transition Detected",
+     "description": "The user description contains no information about current skills, target job, or career goals.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9999516999996558,
+    "total_latency_s": 1.0831438999994134,
+    "prompt_tokens": 537.0,
+    "completion_tokens": 86.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transformation Detected",
+     "description": "The input contains a request to add courses rather than a description of current skills or a target career goal.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.011778799998865,
+    "total_latency_s": 1.103330800000549,
+    "prompt_tokens": 537.0,
+    "completion_tokens": 90.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transformation Identified",
+     "description": "The user input contains a request to add courses rather than a description of current skills or a career goal. No professional profile or target job can be extracted.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.1320395999991888,
+    "total_latency_s": 1.2104338000008283,
+    "prompt_tokens": 537.0,
+    "completion_tokens": 100.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transformation Identified",
+     "description": "The input contains no information about current skills, target job, or career goals.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9622036000000662,
+    "total_latency_s": 1.03748860000087,
+    "prompt_tokens": 537.0,
+    "completion_tokens": 85.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transition Detected",
+     "description": "The input contains a request to add content rather than a description of current skills or a career goal.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0311366000005364,
+    "total_latency_s": 1.1759221000011166,
+    "prompt_tokens": 537.0,
+    "completion_tokens": 91.0
+   }
+  ],
+  "fu-016": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.6666666666666666,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.125,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 8.0,
+    "output": {
+     "title": "Transition to Urban Growth Modelling",
+     "description": "Shift towards urban growth modelling without specified prior skills.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Urban Planning",
+      "GIS",
+      "Spatial Analysis",
+      "Land Use Modelling",
+      "Python",
+      "R",
+      "Remote Sensing",
+      "Statistical Modelling"
+     ],
+     "path": [
+      "Planning for Liveable Cities",
+      "Geographic Information Systems",
+      "Physically-based Hazard Modelling",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Urban & Land Futures",
+      "Responsible Land Administration",
+      "Geospatial Programming and Data Mastery",
+      "Water and Carbon Dynamics in Ecosystems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.504256300000634,
+    "total_latency_s": 4.064331999999922,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 139.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.125,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 8.0,
+    "output": {
+     "title": "Transition to Urban Growth Modelling",
+     "description": "Shift towards urban growth modelling with no prior skills identified.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Urban Planning",
+      "GIS",
+      "Spatial Analysis",
+      "Land Use Modelling",
+      "Python",
+      "R",
+      "Statistics",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Planning for Liveable Cities",
+      "Geographic Information Systems",
+      "Physically-based Hazard Modelling",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Urban & Land Futures",
+      "Responsible Land Administration",
+      "Geospatial Programming and Data Mastery",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4755000000004657,
+    "total_latency_s": 3.6174170000012964,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 137.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.6666666666666666,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.1111111111111111,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.8888888888888888,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Transition to Urban Growth Modelling",
+     "description": "Shift towards urban growth modelling with no prior skills identified.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Urban Planning",
+      "GIS",
+      "Spatial Analysis",
+      "Land Use Modeling",
+      "Python",
+      "R",
+      "Remote Sensing",
+      "Demography",
+      "Sustainability"
+     ],
+     "path": [
+      "Planning for Liveable Cities",
+      "Urban & Land Futures",
+      "Geographic Information Systems",
+      "Spatial analyses of ecosystem services: nature’s benefits to people",
+      "Responsible Land Administration",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Geospatial Programming and Data Mastery"
+     ],
+     "skills_missing": [
+      "Demography"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5417615000005753,
+    "total_latency_s": 4.332680100000289,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 143.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.6666666666666666,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.1,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 8.0,
+    "output": {
+     "title": "Transition to Urban Growth Modelling",
+     "description": "Shift towards a career in urban growth modelling, focusing on spatial analysis and predictive urban development.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Urban Planning",
+      "GIS",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "Python",
+      "R",
+      "Statistical Modeling",
+      "Land Use Change",
+      "Sustainability",
+      "Data Visualization"
+     ],
+     "path": [
+      "Planning for Liveable Cities",
+      "Urban & Land Futures",
+      "Geographic Information Systems",
+      "Physically-based Hazard Modelling",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Responsible Land Administration",
+      "Geospatial Programming and Data Mastery",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6805686000006972,
+    "total_latency_s": 3.889979100000346,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.6666666666666666,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.125,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 8.0,
+    "output": {
+     "title": "Transition to Urban Growth Modelling",
+     "description": "Shift towards urban growth modelling with no prior skills identified.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Urban Planning",
+      "GIS",
+      "Spatial Analysis",
+      "Land Use Modelling",
+      "Python",
+      "R",
+      "Statistical Modelling",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Planning for Liveable Cities",
+      "Geographic Information Systems",
+      "Physically-based Hazard Modelling",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Urban & Land Futures",
+      "Responsible Land Administration",
+      "Geospatial Programming and Data Mastery",
+      "Water and Carbon Dynamics in Ecosystems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4978632000002108,
+    "total_latency_s": 3.5765163999985816,
+    "prompt_tokens": 545.0,
+    "completion_tokens": 140.0
+   }
+  ],
+  "fu-017": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Forester to Remote Sensing Analyst",
+     "description": "Transition from traditional forestry practices to geospatial analysis using satellite imagery for tree cover mapping.",
+     "level": "beginner",
+     "current_skills": [
+      "Forestry",
+      "Silviculture",
+      "Forest Inventory"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Image Processing",
+      "Python",
+      "QGIS",
+      "Land Cover Classification"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Introduction to Collect Earth Online",
+      "Geospatial Programming and Data Mastery",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.701328499999363,
+    "total_latency_s": 2.82401370000116,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Forester to Remote Sensing Analyst",
+     "description": "Transition from traditional forestry practices to geospatial analysis using satellite imagery for tree cover mapping.",
+     "level": "beginner",
+     "current_skills": [
+      "Forestry",
+      "Silviculture"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Image Processing",
+      "QGIS",
+      "Python",
+      "Land Cover Classification"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Introduction to Collect Earth Online",
+      "Geospatial Programming and Data Mastery",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6936568999990413,
+    "total_latency_s": 2.8878578999992897,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Forester to Remote Sensing Analyst",
+     "description": "Transition from traditional forestry practices to geospatial analysis using satellite imagery for tree cover mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Forestry",
+      "Silviculture"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "Image Processing",
+      "Python",
+      "QGIS",
+      "Land Cover Classification"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Introduction to Collect Earth Online",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7777559000005567,
+    "total_latency_s": 3.6554813999991893,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 164.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2857142857142857,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Forester to Remote Sensing Analyst",
+     "description": "Transition from traditional forestry practices to geospatial analysis using satellite imagery for tree cover mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Forestry",
+      "Silviculture",
+      "Forest Inventory"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "Image Classification",
+      "Python",
+      "QGIS",
+      "ArcGIS"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Advanced ENVI for GEOINT",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.757053299999825,
+    "total_latency_s": 2.614880400000402,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 163.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Forester to Remote Sensing Analyst",
+     "description": "Transitioning from traditional forestry practices to geospatial analysis using satellite imagery for tree cover mapping.",
+     "level": "beginner",
+     "current_skills": [
+      "Forestry",
+      "Silviculture"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Image Processing",
+      "QGIS",
+      "Python",
+      "Land Cover Classification"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Introduction to Collect Earth Online",
+      "Geospatial Programming and Data Mastery",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.727505699998801,
+    "total_latency_s": 2.512188500000775,
+    "prompt_tokens": 546.0,
+    "completion_tokens": 157.0
+   }
+  ],
+  "fu-018": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Archaeologist to Remote Sensing Specialist",
+     "description": "Transitioning from archaeological fieldwork to specialized remote sensing analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Archaeology",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "GIS",
+      "LiDAR",
+      "Image Processing",
+      "Geospatial Analysis",
+      "Data Interpretation"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Data Interpretation"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.540635100000145,
+    "total_latency_s": 2.487620200001402,
+    "prompt_tokens": 539.0,
+    "completion_tokens": 143.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.2,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.14285714285714285,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Archaeologist to Remote Sensing Specialist",
+     "description": "Transitioning from archaeological fieldwork to specialized remote sensing analysis, leveraging domain knowledge to master geospatial data interpretation and satellite imagery processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Archaeology",
+      "Field Survey",
+      "Excavation",
+      "Artifact Analysis",
+      "Site Documentation"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "LiDAR",
+      "Geospatial Analysis",
+      "Image Processing",
+      "Spectral Analysis"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Fundamentals of GIS and Earth Observation",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0229194999992615,
+    "total_latency_s": 5.456853199999387,
+    "prompt_tokens": 539.0,
+    "completion_tokens": 191.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Archaeologist to Remote Sensing Specialist",
+     "description": "Transitioning from archaeological fieldwork to specialized remote sensing analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Archaeology"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "LiDAR",
+      "Image Processing",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4842305999991368,
+    "total_latency_s": 2.766628600000331,
+    "prompt_tokens": 539.0,
+    "completion_tokens": 136.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.125,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Archaeologist to Remote Sensing Specialist",
+     "description": "Transitioning from archaeological fieldwork to specialized remote sensing analysis, leveraging domain knowledge to master geospatial data interpretation and satellite imagery processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Archaeology",
+      "Field Excavation",
+      "Artifact Analysis",
+      "Site Surveying"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Image Processing",
+      "LiDAR",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Python",
+      "QGIS"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "ENVI Basics for GEOINT",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0450920999992377,
+    "total_latency_s": 2.943432699999903,
+    "prompt_tokens": 539.0,
+    "completion_tokens": 191.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.1111111111111111,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Archaeologist to Remote Sensing Specialist",
+     "description": "Transitioning from archaeological fieldwork to specialized remote sensing analysis, focusing on geospatial data interpretation and LiDAR/SAR technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Archaeology",
+      "Field Excavation",
+      "Artifact Analysis",
+      "Site Surveying"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "LiDAR",
+      "SAR",
+      "Geospatial Analysis",
+      "Image Processing",
+      "Python",
+      "QGIS",
+      "ArcGIS"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "ENVI Basics for GEOINT",
+      "Advanced ENVI for GEOINT",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.059932899999694,
+    "total_latency_s": 3.193439499998931,
+    "prompt_tokens": 539.0,
+    "completion_tokens": 195.0
+   }
+  ],
+  "fu-019": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.3333333333333333,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.8,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Transition to Climate Adaptation Specialist",
+     "description": "Moving from an unspecified background to a role focused on climate adaptation strategies for water resources.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Climate Adaptation",
+      "Water Resources Management",
+      "Hydrology",
+      "Climate Modeling",
+      "Risk Assessment",
+      "Environmental Policy",
+      "Sustainability"
+     ],
+     "path": [
+      "Water Cycle in the Anthropocene",
+      "Climate Adaptation",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Climate Transition in the IJssel Delta",
+      "S3: Ethics, policy and governance of wicked problems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.537308299999495,
+    "total_latency_s": 2.6710015999997267,
+    "prompt_tokens": 541.0,
+    "completion_tokens": 141.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.3333333333333333,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.375,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.8,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Transition to Climate Adaptation for Water",
+     "description": "Moving from an unspecified background to a role focused on climate adaptation strategies for water resources.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Climate Adaptation",
+      "Water Resources Management",
+      "Hydrology",
+      "Climate Modeling",
+      "Risk Assessment",
+      "Sustainability",
+      "Environmental Policy",
+      "Data Analysis"
+     ],
+     "path": [
+      "Water Cycle in the Anthropocene",
+      "Climate Adaptation",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Climate Transition in the IJssel Delta",
+      "S3: Ethics, policy and governance of wicked problems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.634560500000589,
+    "total_latency_s": 2.909923600000184,
+    "prompt_tokens": 541.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.3333333333333333,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.375,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Transition to Climate Adaptation for Water",
+     "description": "Moving from an unspecified background to a role focused on climate adaptation strategies for water resources.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Climate Adaptation",
+      "Water Resources Management",
+      "Hydrology",
+      "Climate Risk Assessment",
+      "Environmental Policy",
+      "Sustainability",
+      "Data Analysis",
+      "GIS"
+     ],
+     "path": [
+      "Water Cycle in the Anthropocene",
+      "Climate Adaptation",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Geospatial data: concepts, acquisition and management",
+      "S3: Ethics, policy and governance of wicked problems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6293690000002243,
+    "total_latency_s": 3.1976060000015423,
+    "prompt_tokens": 541.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.3333333333333333,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.75,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition to Climate Adaptation Specialist",
+     "description": "Shift from an unspecified background to a specialized role in climate adaptation for water resources.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Climate Adaptation",
+      "Water Resources",
+      "Hydrology",
+      "Climate Modeling",
+      "Risk Assessment",
+      "Environmental Policy"
+     ],
+     "path": [
+      "Climate Adaptation",
+      "Water Cycle in the Anthropocene",
+      "Climate Transition in the IJssel Delta",
+      "S3: Ethics, policy and governance of wicked problems"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4294784999983676,
+    "total_latency_s": 1.9149350000006962,
+    "prompt_tokens": 541.0,
+    "completion_tokens": 133.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.3333333333333333,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Transition to Climate Adaptation Specialist",
+     "description": "Moving from an unspecified background to a role focused on climate adaptation strategies for water resources.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Climate Adaptation",
+      "Water Resources Management",
+      "Hydrology",
+      "Environmental Science",
+      "Risk Assessment",
+      "Policy Analysis"
+     ],
+     "path": [
+      "Water Cycle in the Anthropocene",
+      "Climate Adaptation",
+      "Climate Transition in the IJssel Delta",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Natural Resources Management Fundamentals"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4774844000003213,
+    "total_latency_s": 2.4248738000005687,
+    "prompt_tokens": 541.0,
+    "completion_tokens": 135.0
+   }
+  ],
+  "fu-020": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 0.6666666666666667,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Big Data Processing Specialist",
+     "description": "Focus on big data processing skills, excluding machine learning.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Big Data",
+      "Data Processing",
+      "Hadoop",
+      "Spark",
+      "ETL",
+      "Data Warehousing"
+     ],
+     "path": [
+      "Big Geodata Processing",
+      "Earth Observation",
+      "Academic Research Skills",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Hadoop",
+      "Spark"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3442957999995997,
+    "total_latency_s": 2.2894020000003366,
+    "prompt_tokens": 542.0,
+    "completion_tokens": 123.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 0.6666666666666667,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Transition to Big Data Processing",
+     "description": "Focus on Big Data processing skills while excluding Machine Learning.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Big Data",
+      "Data Processing",
+      "Hadoop",
+      "Spark",
+      "ETL",
+      "Data Warehousing"
+     ],
+     "path": [
+      "Big Geodata Processing",
+      "Earth Observation",
+      "Academic Research Skills",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Hadoop",
+      "Spark"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3572691999997915,
+    "total_latency_s": 2.38273670000126,
+    "prompt_tokens": 542.0,
+    "completion_tokens": 124.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.3333333333333333,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.14285714285714285,
+    "target_coverage": 0.5833333333333333,
+    "violations": 0.0,
+    "path_len": 7.0,
+    "output": {
+     "title": "Big Data Processing Specialist",
+     "description": "Focus on Big Data processing technologies and infrastructure, excluding Machine Learning components.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Big Data",
+      "Data Processing",
+      "Distributed Computing",
+      "Data Pipelines",
+      "ETL",
+      "Hadoop",
+      "Spark",
+      "Kafka",
+      "SQL",
+      "NoSQL",
+      "Data Warehousing",
+      "Data Modeling"
+     ],
+     "path": [
+      "Big Geodata Processing",
+      "Geospatial Programming and Data Mastery",
+      "Organizing Land Information in Practice",
+      "TE II: GeoAI",
+      "Earth Observation",
+      "Academic Research Skills",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Data Pipelines",
+      "Hadoop",
+      "Spark",
+      "Kafka",
+      "NoSQL"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7464678999986063,
+    "total_latency_s": 4.148551400001452,
+    "prompt_tokens": 542.0,
+    "completion_tokens": 163.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.6666666666666667,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Big Data Processing Specialist",
+     "description": "Focus on large-scale data processing technologies and infrastructure.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Big Data",
+      "Data Processing",
+      "Apache Spark",
+      "Apache Hadoop",
+      "ETL",
+      "Distributed Systems"
+     ],
+     "path": [
+      "Big Geodata Processing",
+      "Earth Observation",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": [
+      "Apache Spark",
+      "Apache Hadoop"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3709973999993963,
+    "total_latency_s": 1.9201062000011007,
+    "prompt_tokens": 542.0,
+    "completion_tokens": 124.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.6666666666666666,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.0,
+    "tgt_precision": 0.1111111111111111,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": null,
+    "target_coverage": 0.0,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Transition to Big Data Processing",
+     "description": "Focus on Big Data Processing skills while excluding Machine Learning",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [
+      "Big Data Processing",
+      "Hadoop",
+      "Spark",
+      "Kafka",
+      "ETL",
+      "Data Warehousing",
+      "SQL",
+      "Scala",
+      "Python"
+     ],
+     "path": [],
+     "skills_missing": [
+      "Big Data Processing",
+      "Hadoop",
+      "Spark",
+      "Kafka",
+      "ETL",
+      "Data Warehousing",
+      "SQL",
+      "Scala",
+      "Python"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5101233000004868,
+    "total_latency_s": 1.6538830999998027,
+    "prompt_tokens": 542.0,
+    "completion_tokens": 140.0
+   }
+  ]
+ }
+}

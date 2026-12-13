@@ -83,6 +83,23 @@ class StoreTests(unittest.TestCase):
             self.assertIsNone(store.find_session("u1", value), value)
             self.assertFalse(store.is_session_id(value))
 
+    def test_earlier_learner_messages_skip_rebuild_turns_and_keep_order(self):
+        sid = store.save_turn("u1", None, "I am a surveyor", RESPONSE, "T")
+        session = store.find_session("u1", sid)
+        store.save_turn("u1", session, "Correct the path. Leave out: GIS.", dict(RESPONSE, learner_text="I am a surveyor"), "")
+        store.save_turn("u1", session, "Add Python too", RESPONSE, "")
+        self.assertEqual(store.earlier_learner_messages(session), ["I am a surveyor", "Add Python too"])
+        self.assertEqual(store.earlier_learner_messages(None), [])
+
+    def test_earlier_learner_messages_keep_the_newest_within_limits(self):
+        sid = store.save_turn("u1", None, "one", RESPONSE, "T")
+        session = store.find_session("u1", sid)
+        for text in ("two", "three", "four"):
+            store.save_turn("u1", session, text, RESPONSE, "")
+        self.assertEqual(store.earlier_learner_messages(session, max_messages=2), ["three", "four"])
+        self.assertEqual(store.earlier_learner_messages(session, max_chars=9), ["three", "four"])
+        self.assertEqual(store.earlier_learner_messages(session, max_chars=3), [])
+
     def test_title_from_profile_else_learner_text(self):
         self.assertEqual(store.session_title(" Surveyor  to GIS ", "text"), "Surveyor to GIS")
         self.assertEqual(store.session_title("", "I like\n maps."), "I like maps.")
@@ -102,8 +119,10 @@ SID = "0123456789abcdef0123456789abcdef"
 class ScriptedLLM:
     def __init__(self, *replies):
         self.replies = list(replies)
+        self.prompts = []
 
     def generate(self, prompt, temperature=0.2):
+        self.prompts.append(prompt)
         return self.replies.pop(0)
 
 
@@ -131,7 +150,7 @@ class RouteTests(unittest.TestCase):
         self.saved.append(json.dumps(response))
         return SID
 
-    def generate(self, body, headers=None, found=None, save=None):
+    def generate(self, body, headers=None, found=None, save=None, earlier=()):
         self.saved = []
         normalizer = MagicMock()
         normalizer.normalize_list.side_effect = lambda skills: list(skills)
@@ -146,6 +165,7 @@ class RouteTests(unittest.TestCase):
                 patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
                 patch("src.agent.tools.path_tools.build_trajectory", return_value=path), \
                 patch.object(store, "find_session", return_value=found) as find, \
+                patch.object(store, "earlier_learner_messages", return_value=list(earlier)) as self.earlier, \
                 patch.object(store, "save_turn", **(save or {"side_effect": self.record})) as saver:
             response = self.app.test_client().post("/api/generate", json=body, headers=headers or {})
         return response, find, saver, llm, db_
@@ -181,6 +201,20 @@ class RouteTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         find.assert_called_once_with("u1", SID)
         self.assertIs(saver.call_args.args[1], session)
+
+    def test_continued_session_sends_earlier_messages_to_the_model(self):
+        session = MagicMock()
+        response, _, _, llm, _ = self.generate({"description": "Only the radar part.", "session_id": SID},
+                                               self.auth, found=session, earlier=["I'm a hydrologist."])
+        self.assertEqual(response.status_code, 200)
+        self.earlier.assert_called_once_with(session)
+        self.assertIn("Message 1: I'm a hydrologist.", llm.prompts[0])
+        self.assertIn("<user_description>\nOnly the radar part.\n</user_description>", llm.prompts[0])
+
+    def test_new_session_sends_no_earlier_messages(self):
+        _, _, _, llm, _ = self.generate({"description": "I am a surveyor"}, self.auth)
+        self.earlier.assert_not_called()
+        self.assertNotIn("<earlier_messages>", llm.prompts[0])
 
     def test_unknown_session_is_404_before_the_model(self):
         for value in (SID, "not-an-id", 7):
