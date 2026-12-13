@@ -1,7 +1,7 @@
 from sqlalchemy.exc import IntegrityError
 
 from src import db
-from src.models import User, LinkedIdentity, VerifiedEmailLink
+from src.models import AdminUser, User, LinkedIdentity, VerifiedEmailLink
 
 
 def _apply_profile(user: User, profile: dict) -> None:
@@ -26,6 +26,11 @@ def _upsert_verified_email_link(email: str, user_id: str) -> None:
 def get_user_by_id(user_id: str) -> dict | None:
     user = db.session.get(User, user_id)
     return user.to_dict() if user else None
+
+
+def is_admin(user_id: str | None) -> bool:
+    """True if the user may change the course catalogue (F25)."""
+    return bool(user_id) and db.session.get(AdminUser, user_id) is not None
 
 
 def get_user_by_email(email: str) -> dict | None:

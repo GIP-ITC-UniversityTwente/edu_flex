@@ -14,7 +14,7 @@ from src.agent.tools.skill_pipeline import SkillPipeline, ProfileSkillPipeline
 from src.agent.tools.path_tools import (
     DatabaseCatalog, build_path, catalogue_fit, clarification, extract_profile, path_status, search_courses)
 from src.agent.tools.profile_pipeline import ProfilePipeline
-from src.store.user import get_user_by_id
+from src.store.user import get_user_by_id, is_admin
 from src.store import chat as chat_store
 from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
@@ -385,6 +385,8 @@ def edit_profile(profile_id: int):
         return jsonify({"error": "User not authenticated"}), 400
 
     profile = Profile.query.get_or_404(profile_id)
+    if not _may_change(profile, user["id"]):
+        return _forbidden("profile")
     data = request.get_json() or {}
 
     if 'title' in data:
@@ -421,6 +423,8 @@ def delete_profile(profile_id):
         return jsonify({"error": "Unauthorized to delete this profile"}), 400
 
     profile = Profile.query.get_or_404(profile_id)
+    if not _may_change(profile, user["id"]):
+        return _forbidden("profile")
 
     db.session.delete(profile)
 
@@ -480,6 +484,8 @@ def create_course():
 
     if user is None:
         return jsonify({"error": "User not authenticated"}), 400
+    if not is_admin(user["id"]):
+        return _forbidden("catalogue")
 
     data = request.get_json() or {}
     title = data.get('title')
@@ -508,6 +514,15 @@ def create_course():
     _set_level(course, data.get('difficulty'))
 
     return jsonify(_with_difficulty([course])[0]), 201
+
+
+def _forbidden(what):
+    return jsonify({"error": f"You do not have permission to change this {what}."}), 403
+
+
+def _may_change(item, user_id):
+    """Owners change their own profiles and paths; admins change anything (F25)."""
+    return getattr(item, "user_id", None) == user_id or is_admin(user_id)
 
 
 def _refresh_embedding(course):
@@ -564,6 +579,8 @@ def edit_course(course_id: int):
 
     if user is None:
         return jsonify({"error": "User not authenticated"}), 400
+    if not is_admin(user["id"]):
+        return _forbidden("course")
 
     course = Course.query.get_or_404(course_id)
     data = request.get_json() or {}
@@ -611,6 +628,8 @@ def delete_course(course_id):
 
     if user is None:
         return jsonify({"error": "Unauthorized to delete this course"}), 400
+    if not is_admin(user["id"]):
+        return _forbidden("course")
 
     course = Course.query.get_or_404(course_id)
 
@@ -735,6 +754,8 @@ def publish_path(path_id: int):
         return jsonify({"error": "User not authenticated"}), 400
 
     path = Path.query.get_or_404(path_id)
+    if not _may_change(path, user["id"]):
+        return _forbidden("path")
     data = request.get_json() or {}
     if 'is_public' in data:
         path.is_public = bool(data['is_public'])
@@ -763,6 +784,8 @@ def delete_path(path_id):
         return jsonify({"error": "Unauthorized to delete this path"}), 400
 
     path = Path.query.get_or_404(path_id)
+    if not _may_change(path, user["id"]):
+        return _forbidden("path")
 
     db.session.delete(path)
 

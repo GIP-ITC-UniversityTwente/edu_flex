@@ -101,6 +101,7 @@ class CourseRouteLevelTests(unittest.TestCase):
         with patch("src.api.v1.routes.db") as db, \
                 patch("src.api.v1.routes.Course") as course_model, \
                 patch("src.api.v1.routes.get_user_by_id", return_value={"id": "u1"}), \
+                patch("src.api.v1.routes.is_admin", return_value=True), \
                 patch("src.api.v1.routes.refresh_course_embedding", return_value=False), \
                 patch("src.api.v1.routes.set_author_level",
                       side_effect=set_level or (lambda c, d: cl.as_level(d) is not None)) as setter, \

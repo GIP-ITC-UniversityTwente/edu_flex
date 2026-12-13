@@ -6,6 +6,7 @@ from src.models.chat import ChatSession, ChatSessionMessage
 from src.models.user import User, LinkedIdentity, VerifiedEmailLink
 from src.models.profile import Profile
 from src.models.path import Path
+from src.models.admin import AdminUser
 
 __all__ = [
     "Course",
@@ -18,5 +19,6 @@ __all__ = [
     "LinkedIdentity",
     "VerifiedEmailLink",
     "Profile",
-    "Path"
+    "Path",
+    "AdminUser",
 ]
