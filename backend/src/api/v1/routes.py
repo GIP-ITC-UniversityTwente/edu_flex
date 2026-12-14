@@ -207,6 +207,11 @@ def _generate_steps(span, user_id, user_description, session):
     try:
         # Fixed workflow over the path tools (D25, src/agent/tools/path_tools.py)
         pipeline = ProfilePipeline(get_llm_client())
+        # /generate/stream runs these steps after its view has returned, when the session
+        # object checked in _generate_prepare is detached from the database session;
+        # load it again so its messages can be read and the turn added to it
+        if session is not None:
+            session = chat_store.find_session(user_id, session.id)
         # A continued session: the learner's earlier messages go to the profile prompt (D42)
         earlier = chat_store.earlier_learner_messages(session) if session is not None else []
         set_attrs(span, **{"eduflex.earlier_messages": len(earlier)})
