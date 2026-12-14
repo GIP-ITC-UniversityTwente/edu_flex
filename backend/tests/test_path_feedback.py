@@ -53,7 +53,7 @@ class RouteTests(unittest.TestCase):
         return response.status_code, response.get_json(), db_, store, span
 
     def test_anyone_gives_feedback(self):
-        status, body, db_, store, span = self.call("POST", "/api/feedback", BODY)
+        status, body, db_, store, span = self.call("POST", "/v1/feedback", BODY)
         self.assertEqual((status, body), (201, {"id": FEEDBACK_ID}))
         store.create_feedback.assert_called_once_with(
             user_id=None, rating=-1, reason="Too advanced for me.", trace_id=TRACE,
@@ -63,13 +63,13 @@ class RouteTests(unittest.TestCase):
         span.assert_called_once_with(TRACE, -1, "Too advanced for me.")
 
     def test_logged_in_feedback_keeps_user_and_text_when_content_tracing_is_on(self):
-        status, _, _, store, _ = self.call("POST", "/api/feedback", BODY, user="learner", content=True)
+        status, _, _, store, _ = self.call("POST", "/v1/feedback", BODY, user="learner", content=True)
         self.assertEqual(status, 201)
         kwargs = store.create_feedback.call_args.kwargs
         self.assertEqual((kwargs["user_id"], kwargs["learner_text"]), ("learner", "I am a hydrologist."))
 
     def test_minimal_feedback(self):
-        status, _, _, store, _ = self.call("POST", "/api/feedback", {"rating": 1})
+        status, _, _, store, _ = self.call("POST", "/v1/feedback", {"rating": 1})
         self.assertEqual(status, 201)
         kwargs = store.create_feedback.call_args.kwargs
         self.assertEqual((kwargs["rating"], kwargs["reason"], kwargs["trace_id"], kwargs["course_titles"]),
@@ -84,7 +84,7 @@ class RouteTests(unittest.TestCase):
                {"rating": 1, "learner_text": "x" * (routes.GENERATE_MAX_CHARS + 1)}]
         for body in bad:
             with self.subTest(body=str(body)[:50]):
-                status, json_, db_, store, _ = self.call("POST", "/api/feedback", body)
+                status, json_, db_, store, _ = self.call("POST", "/v1/feedback", body)
                 self.assertEqual(status, 400)
                 self.assertIn("error", json_)
                 store.create_feedback.assert_not_called()
@@ -94,14 +94,14 @@ class RouteTests(unittest.TestCase):
         with patch("src.api.v1.routes.db") as db_, patch("src.api.v1.routes.feedback_store"), \
                 self.assertLogs(level="ERROR"):
             db_.session.commit.side_effect = RuntimeError("relation path_feedback does not exist")
-            response = self.app.test_client().post("/api/feedback", json={"rating": 1})
+            response = self.app.test_client().post("/v1/feedback", json={"rating": 1})
         self.assertEqual(response.status_code, 500)
         self.assertNotIn("path_feedback", response.get_data(as_text=True))
         db_.session.rollback.assert_called_once()
 
     def test_holder_of_the_id_changes_feedback(self):
         row = SimpleNamespace(trace_id=TRACE)
-        status, body, db_, store, span = self.call("PUT", f"/api/feedback/{FEEDBACK_ID}",
+        status, body, db_, store, span = self.call("PUT", f"/v1/feedback/{FEEDBACK_ID}",
                                                    {"rating": 1, "reason": ""}, row=row)
         self.assertEqual((status, body), (200, {"id": FEEDBACK_ID}))
         store.update_feedback.assert_called_once_with(FEEDBACK_ID, 1, None)
@@ -109,17 +109,17 @@ class RouteTests(unittest.TestCase):
         span.assert_called_once_with(TRACE, 1, None)
 
     def test_unknown_or_malformed_ids_are_not_found(self):
-        status, _, db_, _, _ = self.call("PUT", f"/api/feedback/{FEEDBACK_ID}", {"rating": 1}, row=None)
+        status, _, db_, _, _ = self.call("PUT", f"/v1/feedback/{FEEDBACK_ID}", {"rating": 1}, row=None)
         self.assertEqual(status, 404)
         db_.session.commit.assert_not_called()
-        status, _, _, store, _ = self.call("PUT", "/api/feedback/not-an-id", {"rating": 1})
+        status, _, _, store, _ = self.call("PUT", "/v1/feedback/not-an-id", {"rating": 1})
         self.assertEqual(status, 404)
         store.update_feedback.assert_not_called()
 
     def test_update_needs_a_valid_rating(self):
         for body in (None, {}, {"rating": 2}, {"rating": 1, "reason": "x" * 1001}):
             with self.subTest(body=str(body)[:30]):
-                status, _, _, store, _ = self.call("PUT", f"/api/feedback/{FEEDBACK_ID}", body,
+                status, _, _, store, _ = self.call("PUT", f"/v1/feedback/{FEEDBACK_ID}", body,
                                                    row=SimpleNamespace(trace_id=None))
                 self.assertEqual(status, 400)
                 store.update_feedback.assert_not_called()

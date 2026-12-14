@@ -44,10 +44,10 @@ describe('LearningPathComparePage (D41)', () => {
 
   it('shows both paths with totals and marks shared courses', async () => {
     const fixture = open({ a: '1', b: 'local-2' });
-    http.expectOne('/api/api/paths/1').flush(route('1', ['Intro to GIS', 'SQL basics']));
+    http.expectOne('/api/v1/paths/1').flush(route('1', ['Intro to GIS', 'SQL basics']));
     // A path made while logged out comes from local storage, like on the detail page
     TestBed.inject(StorageService).setRoutesData([route('local-2', ['Intro to GIS', 'Radar', 'Field work'])]);
-    http.expectOne('/api/api/paths/local-2').flush({}, { status: 404, statusText: 'Not Found' });
+    http.expectOne('/api/v1/paths/local-2').flush({}, { status: 404, statusText: 'Not Found' });
     await fixture.whenStable();
     fixture.detectChanges();
 
@@ -67,8 +67,8 @@ describe('LearningPathComparePage (D41)', () => {
 
   it('says when a path cannot be found', async () => {
     const fixture = open({ a: '1', b: '9' });
-    http.expectOne('/api/api/paths/1').flush(route('1', ['A']));
-    http.expectOne('/api/api/paths/9').flush({}, { status: 403, statusText: 'Forbidden' });
+    http.expectOne('/api/v1/paths/1').flush(route('1', ['A']));
+    http.expectOne('/api/v1/paths/9').flush({}, { status: 403, statusText: 'Forbidden' });
     await fixture.whenStable();
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('could not be found');

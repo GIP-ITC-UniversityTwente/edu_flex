@@ -66,10 +66,10 @@ class StreamTests(unittest.TestCase):
             yield db
 
     def stream(self, llm, body=None, build_error=None, headers=None):
-        """POST /api/generate/stream; returns (response, list of decoded lines)."""
+        """POST /v1/generate/stream; returns (response, list of decoded lines)."""
         with self.fakes(llm, build_error):
             response = self.app.test_client().post(
-                "/api/generate/stream", json=body or {"description": "I am a surveyor"}, headers=headers or {})
+                "/v1/generate/stream", json=body or {"description": "I am a surveyor"}, headers=headers or {})
             text = response.get_data(as_text=True)
         lines = [json.loads(line) for line in text.splitlines() if line.strip()]
         return response, lines
@@ -90,14 +90,14 @@ class StreamTests(unittest.TestCase):
     def test_result_matches_plain_generate(self):
         _, lines = self.stream(FakeLLM(PROFILE))
         with self.fakes(FakeLLM(PROFILE)):
-            plain = self.app.test_client().post("/api/generate", json={"description": "I am a surveyor"})
+            plain = self.app.test_client().post("/v1/generate", json={"description": "I am a surveyor"})
         self.assertEqual(lines[-1]["body"], plain.get_json())
 
     def test_each_stage_is_sent_before_its_work(self):
         llm = FakeLLM(PROFILE)
         with self.fakes(llm):
             response = self.app.test_client().post(
-                "/api/generate/stream", json={"description": "I am a surveyor"}, buffered=False)
+                "/v1/generate/stream", json={"description": "I am a surveyor"}, buffered=False)
             chunks = iter(response.response)
             first = json.loads(next(chunks))
             self.assertEqual(first, {"type": "stage", "stage": "reading"})
@@ -124,7 +124,7 @@ class StreamTests(unittest.TestCase):
     def test_bad_requests_are_answered_at_once(self):
         llm = FakeLLM(PROFILE)
         with self.fakes(llm):
-            response = self.app.test_client().post("/api/generate/stream", json={"description": " "})
+            response = self.app.test_client().post("/v1/generate/stream", json={"description": " "})
         self.assertEqual(response.status_code, 400)
         self.assertEqual(response.mimetype, "application/json")
         self.assertIn("error", response.get_json())
@@ -134,7 +134,7 @@ class StreamTests(unittest.TestCase):
         llm = FakeLLM(PROFILE)
         with self.fakes(llm), patch("src.api.v1.routes.chat_store.find_session", return_value=None):
             response = self.app.test_client().post(
-                "/api/generate/stream", json={"description": "I am a surveyor", "session_id": "a" * 32},
+                "/v1/generate/stream", json={"description": "I am a surveyor", "session_id": "a" * 32},
                 headers=self.auth)
         self.assertEqual(response.status_code, 404)
         self.assertEqual(response.get_json()["reason"], "session_not_found")

@@ -67,7 +67,7 @@ class GenerateRouteInputTests(unittest.TestCase):
                 patch("src.api.v1.routes.get_llm_client", return_value=llm), \
                 patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
                 patch("src.agent.tools.path_tools.build_trajectory", return_value=path):
-            response = self.app.test_client().post("/api/generate", **kwargs)
+            response = self.app.test_client().post("/v1/generate", **kwargs)
         return response, db, llm
 
     def test_refused_before_storing_or_calling_the_model(self):

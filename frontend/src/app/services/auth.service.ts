@@ -15,6 +15,7 @@ import {
 import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { LoginRequest, User } from '../models';
+import { environment } from '../../environments/environment';
 
 export type AuthProvider = 'google' | 'linkedin' | 'github';
 
@@ -33,9 +34,7 @@ export class AuthService {
   private readonly http = inject(HttpClient);
   private isBrowser: boolean;
 
-  // private readonly apiBaseUrl = 'https://gip.itc.utwente.nl/ollama/auth';
-
-  private readonly apiBaseUrl = '/api/auth';
+  private readonly apiBaseUrl = environment.apiUrl;
 
   isAuthenticating = signal(false);
   readonly activeProvider = signal<AuthProvider | null>(null);
@@ -65,7 +64,7 @@ export class AuthService {
     this.activeProvider.set(provider);
 
     const returnTo = returnUrl ?? encodeURIComponent(window.location.origin + '/auth/callback');
-    window.location.href = `${this.apiBaseUrl}/${provider}/login?return_to=${returnTo}`;
+    window.location.href = `${this.apiBaseUrl}/auth/${provider}/login?return_to=${returnTo}`;
   }
 
   async getProfile(): Promise<User | false> {
@@ -97,13 +96,15 @@ export class AuthService {
     this.isAuthenticating.set(true);
     if (redirectUrl) this.setRedirectUrl(redirectUrl);
     const returnTo = redirectUrl ?? encodeURIComponent(window.location.origin + '/auth/callback');
-    return this.http.post<User>(`${this.apiBaseUrl}/login?return_to=${returnTo}`, credentials).pipe(
-      tap((user) => {
-        this.isLoggedIn.set(true);
-        this._session$.next(user);
-        this.isAuthenticating.set(false);
-      }),
-    );
+    return this.http
+      .post<User>(`${this.apiBaseUrl}/auth/login?return_to=${returnTo}`, credentials)
+      .pipe(
+        tap((user) => {
+          this.isLoggedIn.set(true);
+          this._session$.next(user);
+          this.isAuthenticating.set(false);
+        }),
+      );
   }
 
   isLoggedInSnapshot(): boolean {
@@ -114,7 +115,7 @@ export class AuthService {
   }
 
   private readonly _init$: Observable<User | false> = this.http
-    .get<User>(`${this.apiBaseUrl}/profile`, { withCredentials: true })
+    .get<User>(`${this.apiBaseUrl}/auth/profile`, { withCredentials: true })
     .pipe(
       tap((profile) => {
         this.isLoggedIn.set(true);
@@ -132,7 +133,11 @@ export class AuthService {
   async refreshSession(): Promise<User | null> {
     try {
       const response = await firstValueFrom(
-        this.http.post<{ user: User }>(`${this.apiBaseUrl}/refresh`, {}, { withCredentials: true }),
+        this.http.post<{ user: User }>(
+          `${this.apiBaseUrl}/auth/refresh`,
+          {},
+          { withCredentials: true },
+        ),
       );
       this._session$.next(response.user);
       this.isLoggedIn.set(true);
@@ -147,7 +152,7 @@ export class AuthService {
   logout(): void {
     if (!this.isBrowser) return;
 
-    this.http.post<void>(`${this.apiBaseUrl}/logout`, {}).subscribe({
+    this.http.post<void>(`${this.apiBaseUrl}/auth/logout`, {}).subscribe({
       complete: () => {
         this._session$.next(false);
         this.isLoggedIn.set(false);

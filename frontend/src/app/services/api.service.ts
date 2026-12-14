@@ -1,6 +1,12 @@
 import { Inject, inject, Injectable, PLATFORM_ID } from '@angular/core';
 import { EMPTY, Observable, catchError, filter, finalize, map, tap, throwError } from 'rxjs';
-import { HttpClient, HttpErrorResponse, HttpEventType, HttpHeaders, HttpResponse } from '@angular/common/http';
+import {
+  HttpClient,
+  HttpErrorResponse,
+  HttpEventType,
+  HttpHeaders,
+  HttpResponse,
+} from '@angular/common/http';
 import { OccupationalProfile } from '../utils/interfaces';
 import { Concept, Course, LearningPath } from 'spacesuite-learning-path-vis-lib';
 import {
@@ -16,7 +22,8 @@ import {
   ChatSessionSummary,
   EduflexLearningPath,
   MonitoringSummary,
-  PathCorrections, PathFeedbackRequest,
+  PathCorrections,
+  PathFeedbackRequest,
   ProfileSkillSuggestionRequest,
   ProfileSkillSuggestionResponse,
 } from '../models';
@@ -24,6 +31,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { ChatSessionService } from './chat-session.service';
 import { GenerationProgressService, GenerationStage } from './generation-progress.service';
 import { parseGenerateStream } from '../utils/utils';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -34,9 +42,7 @@ export class ApiService {
   private readonly chatSession = inject(ChatSessionService);
   private readonly progress = inject(GenerationProgressService);
 
-  // readonly baseUrl = 'https://gip.itc.utwente.nl/ollama/api';
-
-  readonly baseUrl = '/api/api';
+  private readonly baseUrl = environment.apiUrl + '/v1';
 
   constructor(@Inject(PLATFORM_ID) private platformId: object) {
     this.isBrowser = isPlatformBrowser(this.platformId);
@@ -175,8 +181,13 @@ export class ApiService {
   }
 
   /** Replace the courses the owner finished on a saved path (D38). */
-  setPathProgress(pathId: string, completed: string[]): Observable<{ completed_courses: string[] }> {
-    return this.put<{ completed_courses: string[] }>(`/paths/${pathId}/progress`, { completed_courses: completed });
+  setPathProgress(
+    pathId: string,
+    completed: string[],
+  ): Observable<{ completed_courses: string[] }> {
+    return this.put<{ completed_courses: string[] }>(`/paths/${pathId}/progress`, {
+      completed_courses: completed,
+    });
   }
 
   /** Thumbs up or down on a generated path (D39); answers the feedback id. */
@@ -267,7 +278,9 @@ export class ApiService {
    */
   private generate(description: string): Observable<PlotResponse> {
     // The reply does not repeat the learner's text; keep it for corrections (D37)
-    return this.inSession('/generate/stream', { description }, null, (url, body) => this.postStream(url, body)).pipe(
+    return this.inSession('/generate/stream', { description }, null, (url, body) =>
+      this.postStream(url, body),
+    ).pipe(
       map((response) => ({ ...response, learner_text: response.learner_text ?? description })),
     );
   }
@@ -303,7 +316,9 @@ export class ApiService {
             const { result } = parseGenerateStream(`${response.body ?? ''}\n`);
             if (!result) {
               throw new HttpErrorResponse({
-                status: 502, statusText: 'Bad Gateway', url,
+                status: 502,
+                statusText: 'Bad Gateway',
+                url,
                 error: { error: 'The answer was cut off. Please try again.' },
               });
             }
@@ -354,7 +369,8 @@ export class ApiService {
     url: string,
     body: object,
     sessionId: string | null,
-    post: (url: string, body: object) => Observable<PlotResponse> = (u, b) => this.post<PlotResponse>(u, b),
+    post: (url: string, body: object) => Observable<PlotResponse> = (u, b) =>
+      this.post<PlotResponse>(u, b),
   ): Observable<PlotResponse> {
     const send = (id: string | null) => post(url, id ? { ...body, session_id: id } : body);
     return send(sessionId).pipe(
@@ -418,8 +434,11 @@ function withJsonBody(err: unknown): unknown {
   if (!(err instanceof HttpErrorResponse) || typeof err.error !== 'string') return err;
   try {
     return new HttpErrorResponse({
-      error: JSON.parse(err.error), headers: err.headers, status: err.status,
-      statusText: err.statusText, url: err.url ?? undefined,
+      error: JSON.parse(err.error),
+      headers: err.headers,
+      status: err.status,
+      statusText: err.statusText,
+      url: err.url ?? undefined,
     });
   } catch {
     return err;

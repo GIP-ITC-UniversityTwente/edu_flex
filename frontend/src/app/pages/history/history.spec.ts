@@ -61,11 +61,11 @@ describe('HistoryPage follow-up and save (D43)', () => {
     http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(HistoryPage);
     fixture.detectChanges();
-    http.expectOne('/api/api/chat/sessions').flush({ sessions });
-    http.expectOne('/api/api/paths').flush(
+    http.expectOne('/api/v1/chat/sessions').flush({ sessions });
+    http.expectOne('/api/v1/paths').flush(
       savedTraces.map((trace, i) => ({ id: 100 + i, learningPath: { trace_id: trace } })),
     );
-    http.expectOne(`/api/api/chat/sessions/${SID}`).flush(
+    http.expectOne(`/api/v1/chat/sessions/${SID}`).flush(
       detail([['I am a hydrologist and want to map floods with radar.', reply('Flood mapping', 't1')]]),
     );
     await fixture.whenStable();
@@ -92,17 +92,17 @@ describe('HistoryPage follow-up and save (D43)', () => {
     page.onFollowUpInput('  Only the radar part.  ');
     page.sendFollowUp();
 
-    const req = http.expectOne('/api/api/generate/stream');
+    const req = http.expectOne('/api/v1/generate/stream');
     expect(req.request.body).toEqual({ description: 'Only the radar part.', session_id: SID });
     req.flush(streamed({ ...reply('Radar only', 't2'), session_id: SID }));
 
-    http.expectOne(`/api/api/chat/sessions/${SID}`).flush(
+    http.expectOne(`/api/v1/chat/sessions/${SID}`).flush(
       detail([
         ['I am a hydrologist and want to map floods with radar.', reply('Flood mapping', 't1')],
         ['Only the radar part.', reply('Radar only', 't2')],
       ]),
     );
-    http.expectOne('/api/api/chat/sessions').flush({ sessions: [] });
+    http.expectOne('/api/v1/chat/sessions').flush({ sessions: [] });
     await fixture.whenStable();
     fixture.detectChanges();
 
@@ -117,7 +117,7 @@ describe('HistoryPage follow-up and save (D43)', () => {
     const page = fixture.componentInstance;
     page.onFollowUpInput('More advanced.');
     page.sendFollowUp();
-    http.expectOne('/api/api/generate/stream').flush(streamed({ error: 'The model is busy.', reason: 'model_unavailable' }, 503));
+    http.expectOne('/api/v1/generate/stream').flush(streamed({ error: 'The model is busy.', reason: 'model_unavailable' }, 503));
     fixture.detectChanges();
     expect(page.followUpError()).toContain('busy');
     expect(page.followUpText()).toBe('More advanced.');
@@ -128,7 +128,7 @@ describe('HistoryPage follow-up and save (D43)', () => {
     const fixture = await open();
     fixture.componentInstance.onFollowUpInput('   ');
     fixture.componentInstance.sendFollowUp();
-    http.expectNone('/api/api/generate/stream');
+    http.expectNone('/api/v1/generate/stream');
     expect(fixture.componentInstance.sendingFollowUp()).toBeFalse();
   });
 
@@ -146,7 +146,7 @@ describe('HistoryPage follow-up and save (D43)', () => {
     expect(fixture.nativeElement.textContent).toContain('Save path');
     page.savePath(page.turns()[0], 0);
 
-    const req = http.expectOne('/api/api/paths');
+    const req = http.expectOne('/api/v1/paths');
     expect(req.request.method).toBe('POST');
     expect(req.request.body.sourceTitle).toBe('Hydrology, Python');
     expect(req.request.body.targetTitle).toBe('Flood mapping');
@@ -186,9 +186,9 @@ describe('HistoryPage layout with a path open', () => {
     fixture.detectChanges();
     const long = reply('Long path', 't9');
     long.trajectory = Array.from({ length: 5 }, (_, i) => ({ ...long.trajectory[0], title: `Course ${i + 1}` }));
-    http.expectOne('/api/api/chat/sessions').flush({ sessions: [] });
-    http.expectOne('/api/api/paths').flush([]);
-    http.expectOne(`/api/api/chat/sessions/${SID}`).flush(detail([['A long request', long]]));
+    http.expectOne('/api/v1/chat/sessions').flush({ sessions: [] });
+    http.expectOne('/api/v1/paths').flush([]);
+    http.expectOne(`/api/v1/chat/sessions/${SID}`).flush(detail([['A long request', long]]));
     await fixture.whenStable();
     fixture.componentInstance.togglePath(0);
     fixture.detectChanges();

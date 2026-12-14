@@ -45,12 +45,12 @@ class RouteTests(unittest.TestCase):
         self.limiter.enabled = self._enabled
 
     def call(self, method, user, path, body=None, stored=(), read_error=None):
-        """Request /api/paths/7[/progress] as `user`. Returns (status, json, db mock, store mock)."""
+        """Request /v1/paths/7[/progress] as `user`. Returns (status, json, db mock, store mock)."""
         model = MagicMock()
         model.query.get_or_404.return_value = path
         store = MagicMock()
         store.completed_courses.side_effect = read_error or (lambda _id: list(stored))
-        url = "/api/paths/7/progress" if method == "PUT" else "/api/paths/7"
+        url = "/v1/paths/7/progress" if method == "PUT" else "/v1/paths/7"
         with patch("src.api.v1.routes.db") as db_, \
                 patch("src.api.v1.routes.Path", model), \
                 patch("src.api.v1.routes.is_admin", side_effect=lambda uid: uid == "admin"), \
@@ -99,7 +99,7 @@ class RouteTests(unittest.TestCase):
         with patch("src.api.v1.routes.db") as db_, patch("src.api.v1.routes.Path", model), \
                 patch("src.api.v1.routes.progress_store") as store, self.assertLogs(level="ERROR"):
             db_.session.commit.side_effect = RuntimeError("relation path_progress does not exist")
-            response = self.app.test_client().put("/api/paths/7/progress", json={"completed_courses": []},
+            response = self.app.test_client().put("/v1/paths/7/progress", json={"completed_courses": []},
                                                   headers=self.headers["owner"])
         self.assertEqual(response.status_code, 500)
         self.assertNotIn("path_progress", response.get_data(as_text=True))

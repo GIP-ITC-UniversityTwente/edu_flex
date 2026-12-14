@@ -43,7 +43,7 @@ describe('MonitoringPage (D47)', () => {
 
   it('loads the last 7 days and shows the numbers', async () => {
     const fixture = open();
-    http.expectOne((r) => r.url === '/api/api/admin/metrics' && r.params.get('days') === '7').flush(SUMMARY);
+    http.expectOne((r) => r.url === '/api/v1/admin/metrics' && r.params.get('days') === '7').flush(SUMMARY);
     await fixture.whenStable();
     fixture.detectChanges();
     const text = (fixture.nativeElement as HTMLElement).textContent!.replace(/\s+/g, ' ');
@@ -61,13 +61,13 @@ describe('MonitoringPage (D47)', () => {
     const fixture = open();
     http.expectOne((r) => r.params.get('days') === '7').flush(SUMMARY);
     fixture.componentInstance.pick(30);
-    http.expectOne((r) => r.url === '/api/api/admin/metrics' && r.params.get('days') === '30').flush(SUMMARY);
+    http.expectOne((r) => r.url === '/api/v1/admin/metrics' && r.params.get('days') === '30').flush(SUMMARY);
     expect(fixture.componentInstance.days()).toBe(30);
   });
 
   it("shows the backend's refusal for non-admins", async () => {
     const fixture = open();
-    http.expectOne('/api/api/admin/metrics?days=7').flush(
+    http.expectOne('/api/v1/admin/metrics?days=7').flush(
       { error: 'Only admins can see the monitoring summary.' }, { status: 403, statusText: 'Forbidden' });
     await fixture.whenStable();
     fixture.detectChanges();

@@ -87,7 +87,7 @@ describe('LearningPathDetailPage progress (D38)', () => {
   it('tracks a path made while logged out in local storage', () => {
     storage.setRoutesData([route('local-1')]);
     component.loadPath('local-1');
-    http.expectOne('/api/api/paths/local-1').flush({ msg: 'Not found' }, { status: 404, statusText: 'Not Found' });
+    http.expectOne('/api/v1/paths/local-1').flush({ msg: 'Not found' }, { status: 404, statusText: 'Not Found' });
     expect(component.canTrack()).toBeTrue();
 
     component.onProgress(['B']);
@@ -97,12 +97,12 @@ describe('LearningPathDetailPage progress (D38)', () => {
 
   it('saves the owner\'s ticks through the API', () => {
     component.loadPath('7');
-    http.expectOne('/api/api/paths/7').flush(route('7', { completed_courses: ['A'] }));
+    http.expectOne('/api/v1/paths/7').flush(route('7', { completed_courses: ['A'] }));
     expect(component.canTrack()).toBeTrue();
     expect(component.completed()).toEqual(['A']);
 
     component.onProgress(['A', 'B']);
-    const req = http.expectOne('/api/api/paths/7/progress');
+    const req = http.expectOne('/api/v1/paths/7/progress');
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual({ completed_courses: ['A', 'B'] });
     req.flush({ completed_courses: ['A', 'B'] });
@@ -112,9 +112,9 @@ describe('LearningPathDetailPage progress (D38)', () => {
 
   it('puts the ticks back when saving fails', () => {
     component.loadPath('7');
-    http.expectOne('/api/api/paths/7').flush(route('7', { completed_courses: [] }));
+    http.expectOne('/api/v1/paths/7').flush(route('7', { completed_courses: [] }));
     component.onProgress(['A']);
-    http.expectOne('/api/api/paths/7/progress')
+    http.expectOne('/api/v1/paths/7/progress')
       .flush({ error: 'Saving progress failed. Please try again.' }, { status: 500, statusText: 'Error' });
     expect(component.completed()).toEqual([]);
     expect(component.progressMessage()).toContain('Saving progress failed');
@@ -122,7 +122,7 @@ describe('LearningPathDetailPage progress (D38)', () => {
 
   it('shows no progress on someone else\'s public path', () => {
     component.loadPath('8');
-    http.expectOne('/api/api/paths/8').flush(route('8'));
+    http.expectOne('/api/v1/paths/8').flush(route('8'));
     expect(component.canTrack()).toBeFalse();
     component.onProgress(['A']);
     expect(component.completed()).toEqual([]);

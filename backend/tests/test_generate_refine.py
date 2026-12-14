@@ -90,7 +90,7 @@ class RefineRouteTests(unittest.TestCase):
                 patch("src.agent.tools.path_tools.build_trajectory", return_value=path) as builder, \
                 patch.object(store, "find_session", return_value=found) as find, \
                 patch.object(store, "save_turn", side_effect=record) as saver:
-            response = self.app.test_client().post("/api/generate/refine", json=body, headers=headers or {})
+            response = self.app.test_client().post("/v1/generate/refine", json=body, headers=headers or {})
         return response, builder, llm, find, saver
 
     def test_corrections_reach_the_builder_without_the_model(self):

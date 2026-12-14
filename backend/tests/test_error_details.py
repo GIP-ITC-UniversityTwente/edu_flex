@@ -40,12 +40,12 @@ class ErrorDetailTests(unittest.TestCase):
         self.assertTrue(any("course_pkey" in line for line in logs.output))  # operators still see it
 
     def test_failed_writes_hide_the_database_error(self):
-        routes = [("PATCH", "/api/courses/7", "Course update failed"),
-                  ("DELETE", "/api/courses/7", "Course deletion failed"),
-                  ("PATCH", "/api/profiles/7", "Profile update failed"),
-                  ("DELETE", "/api/profiles/7", "Profile deletion failed"),
-                  ("PATCH", "/api/paths/7", "Publishing path failed"),
-                  ("DELETE", "/api/paths/7", "Path deletion failed")]
+        routes = [("PATCH", "/v1/courses/7", "Course update failed"),
+                  ("DELETE", "/v1/courses/7", "Course deletion failed"),
+                  ("PATCH", "/v1/profiles/7", "Profile update failed"),
+                  ("DELETE", "/v1/profiles/7", "Profile deletion failed"),
+                  ("PATCH", "/v1/paths/7", "Publishing path failed"),
+                  ("DELETE", "/v1/paths/7", "Path deletion failed")]
         item = SimpleNamespace(user_id="admin", title="T", is_public=False)
         model = MagicMock()
         model.query.get_or_404.return_value = item
@@ -65,8 +65,8 @@ class ErrorDetailTests(unittest.TestCase):
                 db_.session.rollback.assert_called_once()
 
     def test_failed_skill_generation_hides_the_error(self):
-        for url, body in [("/api/generate/skills", {"description": "D", "label": "T"}),
-                          ("/api/profile/generate/skills", {"description": "D", "label": "T"})]:
+        for url, body in [("/v1/generate/skills", {"description": "D", "label": "T"}),
+                          ("/v1/profile/generate/skills", {"description": "D", "label": "T"})]:
             with self.subTest(url=url), \
                     patch("src.api.v1.routes.get_llm_client", side_effect=Exception(SECRET)), \
                     self.assertLogs(level="ERROR") as logs:
@@ -77,7 +77,7 @@ class ErrorDetailTests(unittest.TestCase):
         # About the learner's own file, so the position is shown (and nothing internal)
         with patch("src.api.v1.routes.get_user_by_id", return_value={"id": "admin"}):
             response = self.app.test_client().post(
-                "/api/profiles/import", headers=self.auth, content_type="multipart/form-data",
+                "/v1/profiles/import", headers=self.auth, content_type="multipart/form-data",
                 data={"file": (io.BytesIO(b"{bad"), "profiles.json")})
         self.assertEqual(response.status_code, 400)
         self.assertIn("line 1 column 2", response.get_json()["msg"])
@@ -95,7 +95,7 @@ class ErrorDetailTests(unittest.TestCase):
                 patch("src.api.v1.routes.Profile", side_effect=profile), \
                 self.assertLogs(level="WARNING") as logs:
             response = self.app.test_client().post(
-                "/api/profiles/import", headers=self.auth, content_type="multipart/form-data",
+                "/v1/profiles/import", headers=self.auth, content_type="multipart/form-data",
                 data={"file": (io.BytesIO(upload), "profiles.json")})
         body = response.get_json()
         self.assertEqual((response.status_code, body["processed_count"]), (200, 1))

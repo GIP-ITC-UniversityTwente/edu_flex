@@ -24,7 +24,8 @@ def check_signing_keys(config, random_if_missing=False):
     """Refuse to start without both signing keys, or with a known public one.
     random_if_missing (tests only): use a fresh random key instead, so tokens
     from one process are never valid in another."""
-    bad = [k for k in SIGNING_KEYS if not config.get(k) or config[k] in PUBLIC_DEFAULT_KEYS]
+    bad = [k for k in SIGNING_KEYS if not config.get(
+        k) or config[k] in PUBLIC_DEFAULT_KEYS]
     if bad and not random_if_missing:
         raise RuntimeError(f"Set {' and '.join(bad)} in the environment to long random values "
                            "(for example: python -c \"import secrets; print(secrets.token_hex(32))\")")
@@ -32,7 +33,8 @@ def check_signing_keys(config, random_if_missing=False):
         config[key] = secrets.token_hex(32)
     for key in SIGNING_KEYS:
         if len(config[key].encode()) < MIN_KEY_BYTES:
-            logging.warning("%s is shorter than %d bytes; use a longer random value", key, MIN_KEY_BYTES)
+            logging.warning(
+                "%s is shorter than %d bytes; use a longer random value", key, MIN_KEY_BYTES)
 
 
 SAMESITE_VALUES = {"lax": "Lax", "strict": "Strict", "none": "None"}
@@ -44,9 +46,11 @@ def check_cookie_settings(config):
     raw = config.get("COOKIE_SAMESITE") or "Lax"
     samesite = SAMESITE_VALUES.get(str(raw).strip().lower())
     if samesite is None:
-        raise ValueError(f"COOKIE_SAMESITE must be Lax, Strict or None, not {raw!r}")
+        raise ValueError(
+            f"COOKIE_SAMESITE must be Lax, Strict or None, not {raw!r}")
     if samesite == "None" and not config.get("JWT_COOKIE_SECURE"):
-        raise RuntimeError("COOKIE_SAMESITE=None needs COOKIE_SECURE=true (HTTPS)")
+        raise RuntimeError(
+            "COOKIE_SAMESITE=None needs COOKIE_SECURE=true (HTTPS)")
     config["COOKIE_SAMESITE"] = config["JWT_COOKIE_SAMESITE"] = samesite
     # The session cookie holds the OAuth state; the provider's redirect back is a
     # cross-site navigation, which carries Lax cookies but not Strict ones
@@ -86,7 +90,7 @@ def create_app(config_class=Config, random_keys_if_missing=False):
 
     # Register blueprints
     from src.api.v1.routes import routes_bp
-    app.register_blueprint(routes_bp, url_prefix='/api')
+    app.register_blueprint(routes_bp, url_prefix='/v1')
 
     # Load the embedding model now, once per process, not on the first request (F4, F12)
     from src.agent.embeddings import warm_up
@@ -112,5 +116,9 @@ def create_app(config_class=Config, random_keys_if_missing=False):
             "status": "error",
             "message": "Resource not found"
         }), 404
+
+    @app.route("/health", methods=['GET'])
+    def health() -> dict[str, str]:
+        return {"status": "ok"}
 
     return app

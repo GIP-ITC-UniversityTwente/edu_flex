@@ -32,7 +32,7 @@ describe('LearningPathListPage', () => {
   afterEach(() => http.verify());
 
   it('should create and load the paths', async () => {
-    http.expectOne('/api/api/paths').flush([]);
+    http.expectOne('/api/v1/paths').flush([]);
     await fixture.whenStable();
     expect(component).toBeTruthy();
   });
@@ -40,7 +40,7 @@ describe('LearningPathListPage', () => {
   it('picks at most two paths to compare and links to the comparison (D41)', async () => {
     const route = (id: string) =>
       ({ id, sourceTitle: 'S' + id, targetTitle: 'T' + id, milestoneCount: 1 }) as unknown as CareerRoute;
-    http.expectOne('/api/api/paths').flush([route('1'), route('2'), route('3')]);
+    http.expectOne('/api/v1/paths').flush([route('1'), route('2'), route('3')]);
     await fixture.whenStable();
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;

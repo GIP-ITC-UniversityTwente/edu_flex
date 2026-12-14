@@ -151,7 +151,7 @@ class GenerateRouteSpanTests(unittest.TestCase):
                 patch("src.agent.tools.path_tools.build_trajectory", return_value=path):
             course_model.query.order_by.return_value.all.return_value = [course, course]
             response = self.app.test_client().post(
-                "/api/generate", json=body if body is not None else {"description": LEARNER_TEXT})
+                "/v1/generate", json=body if body is not None else {"description": LEARNER_TEXT})
         return response, db
 
     def test_success_span_tree_and_unchanged_response(self):
@@ -200,7 +200,7 @@ class GenerateRouteSpanTests(unittest.TestCase):
                 patch("src.api.v1.routes.get_llm_client", return_value=ScriptedLLM(reply)), \
                 patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
                 patch("src.agent.tools.path_tools.build_trajectory", return_value=path) as build:
-            response = self.app.test_client().post("/api/generate", json={"description": LEARNER_TEXT})
+            response = self.app.test_client().post("/v1/generate", json={"description": LEARNER_TEXT})
         self.assertEqual(response.status_code, 200)
         self.assertEqual([c["id"] for c in build.call_args.args[2]], [2, 1])
         # The learner's own text joins the course query (F23, COURSE_QUERY)

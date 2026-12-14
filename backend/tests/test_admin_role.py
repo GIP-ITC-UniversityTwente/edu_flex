@@ -86,7 +86,7 @@ class RouteTests(unittest.TestCase):
         return item
 
     def test_course_changes_are_admin_only(self):
-        for method, url in [("POST", "/api/courses"), ("PATCH", "/api/courses/1"), ("DELETE", "/api/courses/1")]:
+        for method, url in [("POST", "/v1/courses"), ("PATCH", "/v1/courses/1"), ("DELETE", "/v1/courses/1")]:
             # the course's own author is not enough: courses feed every learner's path
             for user in ("other", "owner"):
                 with self.subTest(method=method, user=user):
@@ -100,8 +100,8 @@ class RouteTests(unittest.TestCase):
                 db_.session.commit.assert_called()
 
     def test_profiles_and_paths_owner_or_admin(self):
-        routes = [("PATCH", "/api/profiles/1", {"title": "New"}), ("DELETE", "/api/profiles/1", None),
-                  ("PATCH", "/api/paths/1", {"is_public": True}), ("DELETE", "/api/paths/1", None)]
+        routes = [("PATCH", "/v1/profiles/1", {"title": "New"}), ("DELETE", "/v1/profiles/1", None),
+                  ("PATCH", "/v1/paths/1", {"is_public": True}), ("DELETE", "/v1/paths/1", None)]
         for method, url, body in routes:
             with self.subTest(method=method, url=url, user="other"):
                 item = self.owned()
@@ -118,9 +118,9 @@ class RouteTests(unittest.TestCase):
 
     def test_items_without_owner_are_admin_only(self):
         # legacy rows with no user_id must not count as owned by everyone
-        status, _ = self.call("DELETE", "/api/profiles/1", "other", self.owned(owner=None))
+        status, _ = self.call("DELETE", "/v1/profiles/1", "other", self.owned(owner=None))
         self.assertEqual(status, 403)
-        status, _ = self.call("DELETE", "/api/profiles/1", "admin", self.owned(owner=None))
+        status, _ = self.call("DELETE", "/v1/profiles/1", "admin", self.owned(owner=None))
         self.assertEqual(status, 200)
 
 

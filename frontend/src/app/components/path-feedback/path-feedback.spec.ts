@@ -49,7 +49,7 @@ describe('PathFeedbackComponent (D39)', () => {
     render();
     expect(el.querySelector('textarea')).toBeNull();
     button('Not useful').click();
-    const req = http.expectOne('/api/api/feedback');
+    const req = http.expectOne('/api/v1/feedback');
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual({
       rating: -1, reason: null, trace_id: TRACE, course_titles: ['Earth Observation', 'SAR Basics'],
@@ -68,7 +68,7 @@ describe('PathFeedbackComponent (D39)', () => {
     expect(button('Not useful').getAttribute('aria-pressed')).toBe('true');
 
     button('Useful').click();
-    let req = http.expectOne(`/api/api/feedback/${ID}`);
+    let req = http.expectOne(`/api/v1/feedback/${ID}`);
     expect(req.request.method).toBe('PUT');
     expect(req.request.body).toEqual({ rating: 1, reason: null });
     req.flush({ id: ID });
@@ -79,7 +79,7 @@ describe('PathFeedbackComponent (D39)', () => {
     box.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     button('Send').click();
-    req = http.expectOne(`/api/api/feedback/${ID}`);
+    req = http.expectOne(`/api/v1/feedback/${ID}`);
     expect(req.request.body).toEqual({ rating: 1, reason: 'Clear order of courses.' });
     req.flush({ id: ID });
     fixture.detectChanges();
@@ -97,7 +97,7 @@ describe('PathFeedbackComponent (D39)', () => {
   it('keys paths without a trace id by the saved route id', () => {
     render(path(null), 'route-9');
     button('Useful').click();
-    const req = http.expectOne('/api/api/feedback');
+    const req = http.expectOne('/api/v1/feedback');
     expect(req.request.body.trace_id).toBeNull();
     req.flush({ id: ID });
     expect(localStorage.getItem('path_feedback:route-9')).not.toBeNull();
@@ -106,7 +106,7 @@ describe('PathFeedbackComponent (D39)', () => {
   it('shows the error and keeps no choice when sending fails', () => {
     render();
     button('Useful').click();
-    http.expectOne('/api/api/feedback').flush({ error: 'Too many attempts.' }, { status: 400, statusText: 'Bad' });
+    http.expectOne('/api/v1/feedback').flush({ error: 'Too many attempts.' }, { status: 400, statusText: 'Bad' });
     fixture.detectChanges();
     expect(button('Useful').getAttribute('aria-pressed')).toBe('false');
     expect(el.querySelector('[role=status]')?.textContent).toContain('Too many attempts.');

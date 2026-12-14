@@ -76,7 +76,7 @@ class GenerateFailureTests(unittest.TestCase):
                 patch("src.api.v1.routes.get_llm_client", return_value=llm), \
                 patch("src.agent.tools.path_tools.SkillNormalizer", return_value=normalizer), \
                 patch("src.agent.tools.path_tools.build_trajectory", **build):
-            response = self.app.test_client().post("/api/generate", json={"description": "I am a surveyor"})
+            response = self.app.test_client().post("/v1/generate", json={"description": "I am a surveyor"})
         return response, db
 
     def test_model_failures_map_to_status_and_reason(self):
