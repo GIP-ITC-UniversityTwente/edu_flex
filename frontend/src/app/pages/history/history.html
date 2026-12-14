@@ -34,7 +34,7 @@
               <span class="block truncate font-medium text-[#12181B]">{{ session.title }}</span>
               <span class="mt-1 flex justify-between font-mono text-[11px] text-[#8A8371]">
                 <span>{{ session.updated_at | date: 'd MMM y, HH:mm' }}</span>
-                <span>{{ session.turns }} {{ session.turns === 1 ? 'path' : 'paths' }}</span>
+                <span>{{ session.paths }} {{ session.paths === 1 ? 'path' : 'paths' }}</span>
               </span>
               @if (chatSession.currentId() === session.id) {
               <span class="mt-2 inline-block rounded bg-[#EAF1EC] px-2 py-0.5 text-[10.5px] font-mono uppercase tracking-wide text-[#2F6E66]">Current</span>

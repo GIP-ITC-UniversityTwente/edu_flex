@@ -63,6 +63,15 @@ class StoreTests(unittest.TestCase):
                          [(first, "First", 2), (second, "Second", 1)])
         self.assertEqual(store.list_sessions("nobody"), [])
 
+    def test_list_counts_only_replies_with_a_path(self):  # D45: no_change turns are not paths
+        sid = store.save_turn("u1", None, "I am a surveyor", RESPONSE, "T")
+        session = store.find_session("u1", sid)
+        store.save_turn("u1", session, "hello", dict(RESPONSE, status="no_change", trajectory=[]), "")
+        store.save_turn("u1", session, "cooking", dict(RESPONSE, status="no_learning_goal", trajectory=[]), "")
+        store.save_turn("u1", session, "Add Python too", RESPONSE, "")
+        [summary] = store.list_sessions("u1")
+        self.assertEqual((summary["turns"], summary["paths"]), (4, 2))
+
     def test_other_users_sessions_are_not_found(self):
         sid = store.save_turn("u1", None, "mine", RESPONSE, "Mine")
         self.assertIsNone(store.find_session("u2", sid))

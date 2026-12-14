@@ -143,6 +143,8 @@ export interface ChatSessionSummary {
   created_at: string;
   updated_at: string;
   turns: number;
+  /** Replies in the session that hold a path; a turn answered without courses is not one. */
+  paths: number;
 }
 
 /** A stored message: the learner's text, or the `/generate` reply it got. */
@@ -150,7 +152,7 @@ export type ChatMessage =
   | { role: 'user'; content: string; created_at: string }
   | { role: 'assistant'; content: PlotResponse; created_at: string };
 
-export interface ChatSessionDetail extends Omit<ChatSessionSummary, 'turns'> {
+export interface ChatSessionDetail extends Omit<ChatSessionSummary, 'turns' | 'paths'> {
   messages: ChatMessage[];
 }
 
