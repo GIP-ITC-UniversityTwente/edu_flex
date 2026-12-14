@@ -38,11 +38,13 @@ services:
   frontend:
     build:
       context: ./frontend
-      # Static files: the API address is baked in at build time, so it is a
-      # build argument, not a runtime variable (no env_file: that would put the
-      # backend secrets in this container). Rebuild after changing it.
+      # Static files: the base href and the API address are baked in at build
+      # time, so they are build arguments, not runtime variables (no env_file:
+      # that would put the backend secrets in this container). Rebuild after
+      # changing them. Empty API_BASE means <BASE_HREF>api (/api by default).
       args:
-        API_BASE: ${API_BASE:-/api}
+        BASE_HREF: ${BASE_HREF:-/}
+        API_BASE: ${API_BASE:-}
     image: eduflex/frontend:latest
     restart: unless-stopped
     expose:

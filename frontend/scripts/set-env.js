@@ -1,16 +1,26 @@
 // Writes src/environments/environment.ts from environment variables (and .env,
 // when present). Runs before npm start, build, watch and test; the Docker build
-// passes API_BASE and PRODUCTION as build arguments.
+// passes API_BASE, BASE_HREF and PRODUCTION as build arguments.
 const fs = require('fs');
 const path = require('path');
 
 const OUTPUT = path.join(__dirname, '..', 'src', 'environments', 'environment.ts');
 
-/** The environment object for the given variables. */
+/** BASE_HREF as Angular needs it: '/' when unset, else with a leading and a trailing slash. */
+function normalizeBaseHref(value) {
+  const trimmed = (value || '').trim().replace(/^\/+|\/+$/g, '');
+  return trimmed ? `/${trimmed}/` : '/';
+}
+
+/**
+ * The environment object for the given variables. API_BASE wins when set;
+ * otherwise the API sits under the app's base href (BASE_HREF + 'api'), so
+ * one setting moves both.
+ */
 function buildEnvironment(env) {
   return {
     production: env.DEBUG === 'False' || env.PRODUCTION === 'true',
-    apiUrl: env.API_BASE || '',
+    apiUrl: env.API_BASE || `${normalizeBaseHref(env.BASE_HREF)}api`,
   };
 }
 
@@ -26,7 +36,7 @@ function writeEnvironment(env, output = OUTPUT) {
   return output;
 }
 
-module.exports = { buildEnvironment, renderEnvironment, writeEnvironment, OUTPUT };
+module.exports = { normalizeBaseHref, buildEnvironment, renderEnvironment, writeEnvironment, OUTPUT };
 
 if (require.main === module) {
   // Variables already set (e.g. Docker build arguments) win over .env
