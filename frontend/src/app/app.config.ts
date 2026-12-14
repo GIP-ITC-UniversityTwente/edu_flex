@@ -51,6 +51,9 @@ export const appConfig: ApplicationConfig = {
       autoScrollToInProgress: true,
       trackLabel: 'Course Track',
       eyebrowLabel: 'Learning Path',
+      objectivesTitle: 'Learning Objectives',
+      conceptsTitle: 'Knowledge suggested',
+      skillsTitle: 'Knowledge offered',
     }),
     provideAppInitializer(async () => {
       const storage = inject(StorageService);
