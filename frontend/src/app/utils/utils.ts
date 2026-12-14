@@ -36,6 +36,8 @@ export const emptyPathMessage = (response: PlotResponse): string | null => {
       return 'We could not find a learning goal in your description.';
     case 'no_matching_courses':
       return 'None of our courses teach the skills you are aiming for yet.';
+    case 'no_change':
+      return 'Nothing to change in your path.';
     default:
       return response.trajectory.length ? null : 'No courses matched your description.';
   }

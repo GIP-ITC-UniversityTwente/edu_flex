@@ -84,9 +84,10 @@ export interface CourseTrajectory {
 /**
  * ok: a path was built. no_learning_goal: no target skills were found
  * (off-topic or too vague text). no_matching_courses: a learning goal, but no
- * course teaches it.
+ * course teaches it. no_change: a follow-up in a conversation that asks for no
+ * change (greeting, thanks, a question about the tool; D45), so no new path.
  */
-export type GenerateStatus = 'ok' | 'no_learning_goal' | 'no_matching_courses';
+export type GenerateStatus = 'ok' | 'no_learning_goal' | 'no_matching_courses' | 'no_change';
 
 export interface PlotResponse {
   title: string;
@@ -97,7 +98,7 @@ export interface PlotResponse {
   target_skills: string[];
   trajectory: CourseTrajectory[];
   status?: GenerateStatus;
-  /** A question for the learner when the status is no_learning_goal, else null. */
+  /** A question or hint for the learner when the status is no_learning_goal or no_change, else null. */
   clarification?: string | null;
   session_id?: string | null;
   /** The learner's level the model read (beginner / intermediate / advanced), or null. */

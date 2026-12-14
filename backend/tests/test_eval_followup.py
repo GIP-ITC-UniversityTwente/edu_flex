@@ -46,6 +46,13 @@ class FollowupHelpersTest(unittest.TestCase):
         self.assertEqual(run_eval.earlier_turns(case, "prompt"), ["I'm a hydrologist."])
         self.assertIsNone(run_eval.earlier_turns({"description": "x"}, "prompt") or None)
 
+    def test_search_text_is_the_conversation_only_in_conversation_mode(self):  # D45
+        case = {"turns": ["I'm a hydrologist."], "description": "hello"}
+        self.assertEqual(run_eval.search_text(case), "hello")
+        self.assertEqual(run_eval.search_text(case, "prompt"), "hello")
+        self.assertEqual(run_eval.search_text(case, "conversation"), "I'm a hydrologist.\nhello")
+        self.assertEqual(run_eval.earlier_turns(case, "conversation"), ["I'm a hydrologist."])
+
     def test_context_recall_counts_current_and_target(self):
         case = {"turns": ["x"], "context_skills": ["Hydrology", "Python", "GIS", "Flood Mapping"]}
         s = run_eval.followup_scores(case, ["Python"], ["Flood Mapping", "Radar"])
@@ -79,7 +86,7 @@ class FollowupHelpersTest(unittest.TestCase):
 class FollowupCasesFileTest(unittest.TestCase):
     def test_cases_are_well_formed(self):
         cases = [json.loads(line) for line in CASES.read_text(encoding="utf-8").splitlines() if line.strip()]
-        self.assertEqual(len(cases), 20)
+        self.assertEqual(len(cases), 28)
         self.assertEqual(len({c["id"] for c in cases}), len(cases))
         for c in cases:
             self.assertTrue(c["turns"] and all(isinstance(t, str) and t for t in c["turns"]), c["id"])

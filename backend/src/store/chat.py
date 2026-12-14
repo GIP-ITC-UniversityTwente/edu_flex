@@ -61,6 +61,8 @@ def earlier_learner_messages(session: ChatSession | None, max_messages: int = EA
 
     Rebuild turns (/generate/refine, D37) are left out: their message is written by the app
     ("Correct the path. ..."); they are recognised by `learner_text` in their stored reply.
+    Turns answered with status no_change are left out too (D45): they asked for no change or
+    were blocked as an attempt to instruct the system, so they must not reach later prompts.
     Only the newest `max_messages` are kept, and, newest first, as many as fit in `max_chars`.
     """
     if session is None:
@@ -71,7 +73,7 @@ def earlier_learner_messages(session: ChatSession | None, max_messages: int = EA
         if m.role != "user" or not (m.content or "").strip():
             continue
         reply = messages[i + 1] if i + 1 < len(messages) and messages[i + 1].role == "assistant" else None
-        if reply is not None and _is_refine_reply(reply.content):
+        if reply is not None and _skipped_reply(reply.content):
             continue
         texts.append(m.content)
     kept, used = [], 0
@@ -83,12 +85,13 @@ def earlier_learner_messages(session: ChatSession | None, max_messages: int = EA
     return kept[::-1]
 
 
-def _is_refine_reply(content: str) -> bool:
+def _skipped_reply(content: str) -> bool:
+    """A rebuild reply (has learner_text) or a no_change reply (D45)."""
     try:
         reply = json.loads(content)
     except (TypeError, ValueError):
         return False
-    return isinstance(reply, dict) and "learner_text" in reply
+    return isinstance(reply, dict) and ("learner_text" in reply or reply.get("status") == "no_change")
 
 
 def list_sessions(user_id: str) -> list[dict]:
