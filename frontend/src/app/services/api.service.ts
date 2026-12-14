@@ -15,6 +15,7 @@ import {
   ChatSessionDetail,
   ChatSessionSummary,
   EduflexLearningPath,
+  MonitoringSummary,
   PathCorrections, PathFeedbackRequest,
   ProfileSkillSuggestionRequest,
   ProfileSkillSuggestionResponse,
@@ -371,6 +372,11 @@ export class ApiService {
       }),
       tap((response) => this.chatSession.remember(response)),
     );
+  }
+
+  /** Monitoring summary over the last `days` days (admins only, D47). */
+  getMonitoringSummary(days: number): Observable<MonitoringSummary> {
+    return this.get<MonitoringSummary>('/admin/metrics', { days });
   }
 
   /** The logged-in learner's chat sessions, most recently used first. */

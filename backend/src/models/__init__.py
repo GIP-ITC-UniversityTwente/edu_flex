@@ -9,6 +9,7 @@ from src.models.path import Path
 from src.models.admin import AdminUser
 from src.models.path_progress import PathProgress
 from src.models.feedback import PathFeedback
+from src.models.request_metric import RequestMetric
 
 __all__ = [
     "Course",
@@ -25,4 +26,5 @@ __all__ = [
     "AdminUser",
     "PathProgress",
     "PathFeedback",
+    "RequestMetric",
 ]

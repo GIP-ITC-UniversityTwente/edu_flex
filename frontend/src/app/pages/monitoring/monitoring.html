@@ -1,0 +1,153 @@
+<section class="min-h-screen bg-[#F7F8FA] px-4 py-8 sm:px-8 lg:px-12">
+  <div class="mx-auto max-w-6xl">
+    <header class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight text-[#12181B] sm:text-3xl">Monitoring</h1>
+        <p class="mt-1 text-sm text-slate-500">Path and skill requests, failures, response times, model tokens and
+          learner feedback. No learner text is kept for this.</p>
+      </div>
+      <div role="group" aria-label="Time window" class="flex gap-1 rounded-md border border-[#E4DCC5] bg-white p-1">
+        @for (d of windows; track d) {
+        <button type="button" (click)="pick(d)" [attr.aria-pressed]="days() === d"
+          class="rounded px-3 py-1.5 text-sm cursor-pointer"
+          [class]="days() === d ? 'bg-[#161B22] font-semibold text-[#EDEAE0]' : 'text-[#2A2620] hover:bg-[#F3EEDF]'">
+          {{ d === 1 ? 'Last 24 hours' : 'Last ' + d + ' days' }}
+        </button>
+        }
+      </div>
+    </header>
+
+    @if (loading() && !summary()) {
+    <p class="text-sm text-slate-500">Loading…</p>
+    } @else if (error()) {
+    <div role="alert" class="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+      {{ error() }}
+      <button type="button" (click)="load()" class="ml-2 font-semibold underline cursor-pointer">Try again</button>
+    </div>
+    } @else if (summary(); as s) {
+    @if (!s.totals.requests) {
+    <div class="rounded-md border border-[#E4DCC5] bg-[#FFFEFA] p-5 text-sm text-[#6B6455]">
+      No requests in this window yet.
+    </div>
+    } @else {
+    <!-- Headline numbers -->
+    <dl class="grid grid-cols-2 gap-3 md:grid-cols-4">
+      <div class="rounded-md border border-[#E4DCC5] bg-white p-4">
+        <dt class="text-xs text-slate-500">Requests</dt>
+        <dd class="mt-1 text-2xl font-semibold text-[#12181B]">{{ s.totals.requests | number }}</dd>
+        <dd class="mt-1 text-xs text-slate-500">{{ s.logged_in_share === null ? '' : (s.logged_in_share | percent:'1.0-0') + ' of paths logged in' }}</dd>
+      </div>
+      <div class="rounded-md border border-[#E4DCC5] bg-white p-4">
+        <dt class="text-xs text-slate-500">Failed</dt>
+        <dd class="mt-1 text-2xl font-semibold text-[#12181B]">{{ s.totals.failed_share | percent:'1.0-1' }}</dd>
+        <dd class="mt-1 text-xs text-slate-500">{{ s.totals.failed | number }} with no answer (model or server error)</dd>
+      </div>
+      <div class="rounded-md border border-[#E4DCC5] bg-white p-4">
+        <dt class="text-xs text-slate-500">Response time, median · 95%</dt>
+        <dd class="mt-1 text-2xl font-semibold text-[#12181B]">{{ (s.totals.duration_ms_p50 ?? 0) / 1000 | number:'1.1-1' }} s</dd>
+        <dd class="mt-1 text-xs text-slate-500">95% within {{ (s.totals.duration_ms_p95 ?? 0) / 1000 | number:'1.1-1' }} s ·
+          model {{ (s.totals.llm_ms_p50 ?? 0) / 1000 | number:'1.1-1' }} s median</dd>
+      </div>
+      <div class="rounded-md border border-[#E4DCC5] bg-white p-4">
+        <dt class="text-xs text-slate-500">Tokens per request</dt>
+        <dd class="mt-1 text-2xl font-semibold text-[#12181B]">{{ s.totals.tokens_per_request ?? 0 | number }}</dd>
+        <dd class="mt-1 text-xs text-slate-500">{{ s.totals.prompt_tokens + s.totals.completion_tokens | number }} in
+          total ({{ s.totals.llm_calls | number }} model calls)</dd>
+      </div>
+    </dl>
+
+    <!-- Feedback -->
+    <div class="mt-3 rounded-md border border-[#E4DCC5] bg-white p-4 text-sm text-[#2A2620]">
+      <span class="font-semibold">Feedback on paths:</span>
+      @if (s.feedback.up + s.feedback.down) {
+      {{ s.feedback.up | number }} thumbs up, {{ s.feedback.down | number }} thumbs down
+      ({{ s.feedback.down_share | percent:'1.0-0' }} down), {{ s.feedback.with_reason | number }} with a reason.
+      } @else {
+      none in this window.
+      }
+    </div>
+
+    <!-- Per route -->
+    <h2 class="mt-8 text-lg font-semibold text-[#12181B]">By request type</h2>
+    <div class="mt-3 overflow-x-auto rounded-md border border-[#E4DCC5] bg-white">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-[#E4DCC5] text-xs text-slate-500">
+          <tr>
+            <th scope="col" class="px-4 py-2 font-medium">Request</th>
+            <th scope="col" class="px-4 py-2 text-right font-medium">Count</th>
+            <th scope="col" class="px-4 py-2 text-right font-medium">Failed</th>
+            <th scope="col" class="px-4 py-2 text-right font-medium">Median</th>
+            <th scope="col" class="px-4 py-2 text-right font-medium">95%</th>
+            <th scope="col" class="px-4 py-2 text-right font-medium">Tokens / request</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (r of s.routes | keyvalue: keepOrder; track r.key) {
+          <tr class="border-b border-[#F0EBDD] last:border-0">
+            <th scope="row" class="px-4 py-2 font-normal text-[#2A2620]">{{ routeLabel(r.key) }}</th>
+            <td class="px-4 py-2 text-right tabular-nums">{{ r.value.requests | number }}</td>
+            <td class="px-4 py-2 text-right tabular-nums">{{ r.value.failed | number }}</td>
+            <td class="px-4 py-2 text-right tabular-nums">{{ (r.value.duration_ms_p50 ?? 0) / 1000 | number:'1.1-1' }} s</td>
+            <td class="px-4 py-2 text-right tabular-nums">{{ (r.value.duration_ms_p95 ?? 0) / 1000 | number:'1.1-1' }} s</td>
+            <td class="px-4 py-2 text-right tabular-nums">{{ r.value.tokens_per_request === null ? '–' : (r.value.tokens_per_request | number) }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Outcome counts -->
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      @for (group of [
+        { title: 'Outcomes', counts: s.outcomes },
+        { title: 'Path results', counts: s.path_status },
+        { title: 'Follow-up check', counts: s.follow_up }
+      ]; track group.title) {
+      <div>
+        <h2 class="text-lg font-semibold text-[#12181B]">{{ group.title }}</h2>
+        @if ((group.counts | keyvalue).length) {
+        <ul class="mt-3 divide-y divide-[#F0EBDD] rounded-md border border-[#E4DCC5] bg-white text-sm">
+          @for (c of group.counts | keyvalue: keepOrder; track c.key) {
+          <li class="flex justify-between px-4 py-2"><span class="font-mono text-[12.5px] text-[#2A2620]">{{ c.key }}</span>
+            <span class="tabular-nums">{{ c.value | number }}</span></li>
+          }
+        </ul>
+        } @else {
+        <p class="mt-3 text-sm text-slate-500">None in this window.</p>
+        }
+      </div>
+      }
+    </div>
+
+    <!-- Per day -->
+    <h2 class="mt-8 text-lg font-semibold text-[#12181B]">By day (UTC)</h2>
+    <div class="mt-3 overflow-x-auto rounded-md border border-[#E4DCC5] bg-white">
+      <table class="w-full text-left text-sm">
+        <thead class="border-b border-[#E4DCC5] text-xs text-slate-500">
+          <tr>
+            <th scope="col" class="px-4 py-2 font-medium">Day</th>
+            <th scope="col" class="px-4 py-2 text-right font-medium">Requests</th>
+            <th scope="col" class="px-4 py-2 text-right font-medium">Failed</th>
+            <th scope="col" class="px-4 py-2 text-right font-medium">Median</th>
+            <th scope="col" class="px-4 py-2 text-right font-medium">95%</th>
+            <th scope="col" class="px-4 py-2 text-right font-medium">Tokens</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (d of s.daily; track d.date) {
+          <tr class="border-b border-[#F0EBDD] last:border-0">
+            <th scope="row" class="px-4 py-2 font-normal text-[#2A2620]">{{ d.date | date: 'EEE d MMM' }}</th>
+            <td class="px-4 py-2 text-right tabular-nums">{{ d.requests | number }}</td>
+            <td class="px-4 py-2 text-right tabular-nums">{{ d.failed | number }}</td>
+            <td class="px-4 py-2 text-right tabular-nums">{{ (d.duration_ms_p50 ?? 0) / 1000 | number:'1.1-1' }} s</td>
+            <td class="px-4 py-2 text-right tabular-nums">{{ (d.duration_ms_p95 ?? 0) / 1000 | number:'1.1-1' }} s</td>
+            <td class="px-4 py-2 text-right tabular-nums">{{ d.prompt_tokens + d.completion_tokens | number }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+    }
+  </div>
+</section>

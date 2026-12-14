@@ -39,6 +39,12 @@ export const routes: Routes = [
         loadComponent: () => import('./pages/history/history').then((m) => m.HistoryPage),
       },
       {
+        path: 'monitoring',
+        canActivate: [authGuard],
+        title: 'Monitoring',
+        loadComponent: () => import('./pages/monitoring/monitoring').then((m) => m.MonitoringPage),
+      },
+      {
         path: 'courses',
         loadChildren: () => import('./pages/courses/course.routes').then((m) => m.COURSES_ROUTES),
       },
