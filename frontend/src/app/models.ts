@@ -77,7 +77,11 @@ export interface CourseTrajectory {
   credits: string | null;
   /** Study hours from the credits (28 per EC); null when no credits are listed (F33). */
   duration: number | null;
-  url: string;
+  /** The course link (the course's `url` column). */
+  uri: string | null;
+  /** Older responses sent the link as `url`; read only as a fallback. */
+  url?: string;
+  organization?: string | null;
   assumed_background?: string[];
 }
 

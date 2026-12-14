@@ -170,7 +170,7 @@ def build_path(current_skills: Skills, target_skills: Annotated[Skills, Field(mi
         fit = pt.catalogue_fit(target_skills, courses, cat, description)
         path = pt.build_path(current_skills, target_skills, courses, fit=fit)
     steps = [PathStep(title=t["title"], aim=t.get("aim"), skills_gained=t.get("skills_gained") or [],
-                      covered_skills=t.get("covered_skills") or [], credits=t.get("credits"), url=t.get("url"),
+                      covered_skills=t.get("covered_skills") or [], credits=t.get("credits"), url=t.get("uri"),
                       assumed_background=t.get("assumed_background") or [])
              for t in path.trajectory]
     return LearningPath(steps=steps, skills_covered=path.skills_covered, skills_missing=path.skills_missing)

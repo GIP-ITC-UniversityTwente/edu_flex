@@ -108,7 +108,7 @@ class McpServerTests(unittest.IsolatedAsyncioTestCase):
         built = pt.PathResult(
             trajectory=[{"title": "Intro to GIS", "description": "long text", "aim": "Maps.",
                          "skills_gained": ["GIS"], "covered_skills": ["GIS"], "credits": "5",
-                         "duration": 140, "url": "u2"}],
+                         "duration": 140, "uri": "u2"}],
             skills_covered=["GIS"], skills_missing=["Python"])
         with patch.object(pt, "build_path", return_value=built) as build:
             result = await self.call("build_path", {"current_skills": ["Surveying"],
