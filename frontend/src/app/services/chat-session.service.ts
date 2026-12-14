@@ -3,7 +3,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { AuthService } from './auth.service';
 import { PlotResponse } from '../models';
 
-/** The conversation new `/generate` turns are added to (D30). */
+/** The conversation of the latest reply (D30); path corrections join it (D37, D46). */
 export interface CurrentChatSession {
   id: string;
   title: string;
@@ -42,7 +42,7 @@ export class ChatSessionService {
     return this.current()?.id ?? null;
   }
 
-  /** Continue an existing session with the next `/generate`. */
+  /** Make this session the current one. */
   use(session: CurrentChatSession): void {
     this.current.set({ id: session.id, title: session.title });
     this.persist();
