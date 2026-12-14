@@ -6,7 +6,7 @@
     "prestart": "node scripts/set-env.js",
     "start": "ng serve",
     "prebuild": "node scripts/set-env.js",
-    "build": "ng build",
+    "build": "node scripts/build.js",
     "prewatch": "node scripts/set-env.js",
     "watch": "ng build --watch --configuration development  --base-href=/",
     "pretest": "node scripts/set-env.js",

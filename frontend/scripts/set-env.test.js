@@ -5,14 +5,35 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 
-const { buildEnvironment, renderEnvironment, writeEnvironment } = require('./set-env');
+const {
+  normalizeBaseHref,
+  buildEnvironment,
+  renderEnvironment,
+  writeEnvironment,
+} = require('./set-env');
 
-test('defaults: not production, empty API address', () => {
-  assert.deepEqual(buildEnvironment({}), { production: false, apiUrl: '' });
+test('defaults: not production, API under the root', () => {
+  assert.deepEqual(buildEnvironment({}), { production: false, apiUrl: '/api' });
 });
 
-test('API_BASE becomes apiUrl', () => {
+test('API_BASE becomes apiUrl and wins over BASE_HREF', () => {
   assert.equal(buildEnvironment({ API_BASE: '/api' }).apiUrl, '/api');
+  assert.equal(buildEnvironment({ API_BASE: '/x/api', BASE_HREF: '/y/' }).apiUrl, '/x/api');
+});
+
+test('without API_BASE the API sits under BASE_HREF', () => {
+  assert.equal(buildEnvironment({ BASE_HREF: '/projects/eduflex/' }).apiUrl, '/projects/eduflex/api');
+  assert.equal(buildEnvironment({ BASE_HREF: 'projects/eduflex' }).apiUrl, '/projects/eduflex/api');
+  assert.equal(buildEnvironment({ API_BASE: '', BASE_HREF: '/' }).apiUrl, '/api');
+});
+
+test('normalizeBaseHref adds the slashes Angular needs', () => {
+  assert.equal(normalizeBaseHref(undefined), '/');
+  assert.equal(normalizeBaseHref(''), '/');
+  assert.equal(normalizeBaseHref(' / '), '/');
+  assert.equal(normalizeBaseHref('projects/eduflex'), '/projects/eduflex/');
+  assert.equal(normalizeBaseHref('/projects/eduflex'), '/projects/eduflex/');
+  assert.equal(normalizeBaseHref('//projects/eduflex//'), '/projects/eduflex/');
 });
 
 test('production is a boolean, true for DEBUG=False or PRODUCTION=true', () => {

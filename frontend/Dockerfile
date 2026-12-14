@@ -8,9 +8,12 @@ COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
 # npm run build runs the prebuild step (scripts/set-env.js), which writes
-# src/environments/environment.ts from these values (.env is not in the context).
-ARG API_BASE=/api
-ENV API_BASE=$API_BASE PRODUCTION=true
+# src/environments/environment.ts from these values, then scripts/build.js,
+# which builds with --base-href from BASE_HREF (.env is not in the context).
+# An empty API_BASE means <BASE_HREF>api.
+ARG BASE_HREF=/
+ARG API_BASE=
+ENV BASE_HREF=$BASE_HREF API_BASE=$API_BASE PRODUCTION=true
 RUN npm run build
 
 FROM nginx:1.27-alpine
