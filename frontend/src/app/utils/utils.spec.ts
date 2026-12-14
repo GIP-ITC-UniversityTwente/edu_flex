@@ -85,6 +85,7 @@ describe('emptyPathMessage', () => {
     expect(emptyPathMessage(reply({ status: 'no_matching_courses', trajectory: [] }))).toContain(
       'None of our courses',
     );
+    expect(emptyPathMessage(reply({ status: 'no_change', trajectory: [] }))).toContain('Nothing to change');
   });
 
   it('treats an empty trajectory without status as no path', () => {

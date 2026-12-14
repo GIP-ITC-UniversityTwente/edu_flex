@@ -9,7 +9,8 @@ violations) from each saved output with run_eval.score_output. Profiles and path
 kept as saved; validity, coverage, path length, latency and tokens are unchanged.
 The descriptions must be unchanged too (the run's paths depend on them): only label
 fields may differ. Writes <run>-rescored.json/.md with the new cases_sha and a
-"rescored_from" field in the meta.
+"rescored_from" field in the meta. Follow-up suite runs (suite "followup", D42) are
+re-scored too, with their extra metrics (pass --cases eval/followup_cases.jsonl).
 """
 import argparse
 import json
@@ -17,6 +18,7 @@ import sys
 from pathlib import Path
 
 from eval.run_eval import EVAL_DIR, file_sha, score_output, summarise, write_markdown
+from eval.stats import FOLLOWUP_METRICS, METRICS
 
 
 def rescore_result(result, case, by_title, k):
@@ -42,9 +44,10 @@ def main():
 
     data = json.loads(Path(args.result).read_text(encoding="utf-8"))
     meta = dict(data["meta"])
-    if meta.get("suite") not in (None, "main"):
-        print("not a main-eval run", file=sys.stderr)
+    if meta.get("suite") not in (None, "main", "followup"):
+        print("not a main-eval or follow-up run", file=sys.stderr)
         return 2
+    metrics = METRICS + FOLLOWUP_METRICS if meta.get("suite") == "followup" else METRICS
     if file_sha(args.courses) != meta["courses_sha"]:
         print("courses_sha differs from the run; use the run's course snapshot", file=sys.stderr)
         return 2
@@ -61,12 +64,14 @@ def main():
     meta["rescored_from"] = meta["run_id"]
     meta["run_id"] = f"{meta['run_id']}-rescored"
     meta["cases_sha"] = file_sha(args.cases)
-    summary = summarise(runs, cases, meta["repeats"])
+    if meta.get("suite") == "followup":
+        meta["metrics"] = metrics
+    summary = summarise(runs, cases, meta["repeats"], metrics)
 
     out_dir = EVAL_DIR / "results"
     (out_dir / f"{meta['run_id']}.json").write_text(
         json.dumps({"meta": meta, "summary": summary, "runs": runs}, indent=1, ensure_ascii=False), encoding="utf-8")
-    write_markdown(out_dir / f"{meta['run_id']}.md", meta, summary, runs, cases)
+    write_markdown(out_dir / f"{meta['run_id']}.md", meta, summary, runs, cases, metrics)
     print(f"Wrote eval/results/{meta['run_id']}.md and .json")
     return 0
 

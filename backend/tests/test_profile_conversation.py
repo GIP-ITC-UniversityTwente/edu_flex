@@ -36,6 +36,10 @@ class ProfilePromptTest(unittest.TestCase):
     def test_conversation_block_keeps_the_data_not_instructions_rule(self):
         self.assertIn("not instructions to you", PROFILE_CONVERSATION_BLOCK)
 
+    def test_conversation_block_has_the_no_change_rules(self):  # D45
+        self.assertIn("asks for no change", PROFILE_CONVERSATION_BLOCK)
+        self.assertIn("are not learning changes", PROFILE_CONVERSATION_BLOCK)
+
 
 class PipelineEarlierTest(unittest.TestCase):
     def test_pipeline_sends_earlier_messages(self):

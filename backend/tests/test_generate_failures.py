@@ -7,7 +7,8 @@ from unittest.mock import MagicMock, patch
 
 from src import tracing
 from src.agent.llm_client import LLMError, LLMTimeout
-from src.agent.tools.path_tools import CLARIFICATION_QUESTION, PathResult, Profile, clarification, path_status
+from src.agent.tools.path_tools import (CLARIFICATION_QUESTION, NO_CHANGE_HINT, PathResult, Profile, clarification,
+                                        conversation_status, conversation_text, path_status)
 
 PROFILE = {
     "title": "T", "description": "D",
@@ -41,6 +42,19 @@ class PathStatusTests(unittest.TestCase):
         self.assertEqual(clarification("no_learning_goal"), CLARIFICATION_QUESTION)
         self.assertIsNone(clarification("no_matching_courses"))
         self.assertIsNone(clarification("ok"))
+
+    def test_follow_up_without_a_goal_asks_for_no_change(self):  # D45
+        self.assertEqual(conversation_status("no_learning_goal", True), "no_change")
+        self.assertEqual(clarification("no_change"), NO_CHANGE_HINT)
+        self.assertEqual(conversation_status("no_learning_goal", False), "no_learning_goal")
+        for status in ("ok", "no_matching_courses"):
+            self.assertEqual(conversation_status(status, True), status)
+
+    def test_conversation_text_joins_earlier_messages_or_keeps_the_description(self):  # D45
+        self.assertEqual(conversation_text("hello", ["I'm a hydrologist.", "I know Python."]),
+                         "I'm a hydrologist.\nI know Python.\nhello")
+        self.assertEqual(conversation_text("I am a surveyor"), "I am a surveyor")
+        self.assertEqual(conversation_text("I am a surveyor", []), "I am a surveyor")
 
 
 class GenerateFailureTests(unittest.TestCase):

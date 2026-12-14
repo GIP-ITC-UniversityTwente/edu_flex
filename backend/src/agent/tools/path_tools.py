@@ -36,12 +36,17 @@ BUILDERS = {  # builder name -> build_trajectory options (`--builder` in the eva
 }
 LEVEL_MODES = ("off", "demote", "drop")
 # Path status for the learner (Phase 3 step 3c): why a path is empty
-PATH_STATUSES = ("ok", "no_learning_goal", "no_matching_courses")
+PATH_STATUSES = ("ok", "no_learning_goal", "no_matching_courses", "no_change")
 # Question back to the learner when no learning goal was found (Phase 3 step
 # 3d, D28): the only low-confidence case with a measured, reliable signal.
 CLARIFICATION_QUESTION = (
     "Which job or skills would you like to reach? For example: "
     "'I am a land surveyor and want to become a GIS analyst.'")
+# A follow-up in a conversation that asks for no change (greeting, thanks, a question
+# about the tool, an instruction to the system; D45): no new path, and this hint instead.
+NO_CHANGE_HINT = (
+    "Tell me what to change, for example 'only the radar part', "
+    "'leave out programming' or 'I already know Python'.")
 PREREQ_THRESHOLD = 0.75  # build_trajectory's default `threshold`
 # Catalogue fit (F24): a request is outside the catalogue when fewer than
 # FIT_MIN_SKILL_SHARE of its target skills are taught by some course (a course
@@ -290,8 +295,23 @@ def path_status(profile: Profile, path: PathResult) -> str:
 
 
 def clarification(status: str) -> str | None:
-    """The question to ask the learner for a path status, or None."""
-    return CLARIFICATION_QUESTION if status == "no_learning_goal" else None
+    """The question or hint for the learner for a path status, or None."""
+    if status == "no_learning_goal":
+        return CLARIFICATION_QUESTION
+    return NO_CHANGE_HINT if status == "no_change" else None
+
+
+def conversation_status(status: str, follow_up: bool) -> str:
+    """In a conversation (D45), a follow-up without a learning goal asks for no change:
+    no_change instead of no_learning_goal. Other statuses, and first messages, stay."""
+    return "no_change" if follow_up and status == "no_learning_goal" else status
+
+
+def conversation_text(description: str, earlier: list[str] | None = None) -> str:
+    """The learner's text for course search and the catalogue fit (F23, F24): in a
+    conversation the earlier messages and the latest one (D45), so a message such as
+    "hello" or "in three months" does not pull the course order; else the description."""
+    return "\n".join([*(earlier or []), description])
 
 
 def check_prerequisites(course: dict, known_skills: list[str], course_titles=(),

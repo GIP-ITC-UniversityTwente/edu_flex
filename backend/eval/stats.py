@@ -25,6 +25,7 @@ METRICS = [
 FOLLOWUP_METRICS = [
     ("context_recall", "context recall (expected skills only in earlier turns)", True),
     ("carryover", "carryover violations (dropped skills still present)", False),
+    ("check_correct", "follow-up check accuracy (category in expected_check, D45)", True),
 ]
 
 

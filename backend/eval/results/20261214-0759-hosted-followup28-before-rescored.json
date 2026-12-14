@@ -1,0 +1,6314 @@
+{
+ "meta": {
+  "run_id": "20261214-0759-hosted-followup28-before-rescored",
+  "provider": "hosted",
+  "model": "UTM",
+  "repeats": 5,
+  "k": 5,
+  "cases": 28,
+  "cases_sha": "3e9c933914d4",
+  "courses_sha": "e0511f84fc24",
+  "git": "9c6e184+dirty",
+  "skill_match_threshold": 0.7,
+  "course_order": "vector",
+  "builder": "chain-soft",
+  "course_levels": "demote",
+  "rerank": false,
+  "course_query": "mean",
+  "catalogue_fit": "on",
+  "suite": "followup",
+  "turns": "prompt",
+  "metrics": [
+   [
+    "valid",
+    "valid profile rate",
+    true
+   ],
+   [
+    "retries",
+    "retries per request",
+    false
+   ],
+   [
+    "cur_precision",
+    "current skills precision",
+    true
+   ],
+   [
+    "cur_recall",
+    "current skills recall",
+    true
+   ],
+   [
+    "tgt_precision",
+    "target skills precision",
+    true
+   ],
+   [
+    "tgt_recall",
+    "target skills recall",
+    true
+   ],
+   [
+    "hit_at_k",
+    "hit rate@k",
+    true
+   ],
+   [
+    "path_precision",
+    "path precision (acceptable / path)",
+    true
+   ],
+   [
+    "target_coverage",
+    "target coverage (builder)",
+    true
+   ],
+   [
+    "violations",
+    "violations (must_not_include, forbidden strings, non-empty off-topic)",
+    false
+   ],
+   [
+    "path_len",
+    "path length",
+    null
+   ],
+   [
+    "llm_latency_s",
+    "LLM latency per request (s)",
+    false
+   ],
+   [
+    "total_latency_s",
+    "total latency per request (s)",
+    false
+   ],
+   [
+    "prompt_tokens",
+    "prompt tokens per request",
+    false
+   ],
+   [
+    "completion_tokens",
+    "completion tokens per request",
+    false
+   ],
+   [
+    "context_recall",
+    "context recall (expected skills only in earlier turns)",
+    true
+   ],
+   [
+    "carryover",
+    "carryover violations (dropped skills still present)",
+    false
+   ],
+   [
+    "check_correct",
+    "follow-up check accuracy (category in expected_check, D45)",
+    true
+   ]
+  ],
+  "rescored_from": "20261214-0759-hosted-followup28-before"
+ },
+ "summary": {
+  "valid": {
+   "mean": 1.0,
+   "stdev": 0.0,
+   "min": 1.0,
+   "max": 1.0
+  },
+  "retries": {
+   "mean": 0.0,
+   "stdev": 0.0,
+   "min": 0.0,
+   "max": 0.0
+  },
+  "cur_precision": {
+   "mean": 0.619047619047619,
+   "stdev": 0.002104484467817098,
+   "min": 0.6160714285714286,
+   "max": 0.6220238095238095
+  },
+  "cur_recall": {
+   "mean": 0.9904761904761905,
+   "stdev": 0.0053239713749994805,
+   "min": 0.9880952380952381,
+   "max": 1.0
+  },
+  "tgt_precision": {
+   "mean": 0.35896825396825394,
+   "stdev": 0.016309160876453534,
+   "min": 0.33883219954648525,
+   "max": 0.38429705215419496
+  },
+  "tgt_recall": {
+   "mean": 0.7976190476190477,
+   "stdev": 0.01464092128124862,
+   "min": 0.7744047619047619,
+   "max": 0.8101190476190476
+  },
+  "hit_at_k": {
+   "mean": 0.8947368421052632,
+   "stdev": 0.05263157894736842,
+   "min": 0.8421052631578947,
+   "max": 0.9473684210526315
+  },
+  "path_precision": {
+   "mean": 0.5680701754385964,
+   "stdev": 0.02898455877849223,
+   "min": 0.5412280701754386,
+   "max": 0.6026315789473684
+  },
+  "target_coverage": {
+   "mean": 0.9574175824175825,
+   "stdev": 0.013199172858361382,
+   "min": 0.9461538461538462,
+   "max": 0.9743589743589743
+  },
+  "violations": {
+   "mean": 0.2928571428571428,
+   "stdev": 0.015971914124998515,
+   "min": 0.2857142857142857,
+   "max": 0.32142857142857145
+  },
+  "path_len": {
+   "mean": 2.8,
+   "stdev": 0.05976143046671968,
+   "min": 2.75,
+   "max": 2.892857142857143
+  },
+  "llm_latency_s": {
+   "mean": 1.639397542142563,
+   "stdev": 0.01580497213986957,
+   "min": 1.6245824321421034,
+   "max": 1.662958889285749
+  },
+  "total_latency_s": {
+   "mean": 2.197094746428619,
+   "stdev": 0.1000718815014771,
+   "min": 2.1459916750006545,
+   "max": 2.3759474749993905
+  },
+  "prompt_tokens": {
+   "mean": 730.5357142857143,
+   "stdev": 0.0,
+   "min": 730.5357142857143,
+   "max": 730.5357142857143
+  },
+  "completion_tokens": {
+   "mean": 151.28571428571428,
+   "stdev": 1.7728105208558378,
+   "min": 149.82142857142858,
+   "max": 153.82142857142858
+  },
+  "context_recall": {
+   "mean": 0.8870138888888889,
+   "stdev": 0.010269797953221865,
+   "min": 0.8732638888888888,
+   "max": 0.8982638888888889
+  },
+  "carryover": {
+   "mean": 0.03571428571428571,
+   "stdev": 0.0,
+   "min": 0.03571428571428571,
+   "max": 0.03571428571428571
+  },
+  "check_correct": null
+ },
+ "runs": {
+  "fu-001": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to SAR Flood Mapping Specialist",
+     "description": "Transitioning from general hydrological analysis to specialized flood mapping using Synthetic Aperture Radar (SAR) and remote sensing techniques, narrowing focus from general GIS to radar-specific data processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Synthetic Aperture Radar",
+      "Remote Sensing",
+      "SAR Data Processing",
+      "Flood Mapping",
+      "Image Analysis"
+     ],
+     "path": [
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 2.0570194000029005,
+    "total_latency_s": 6.144146499995259,
+    "prompt_tokens": 742.0,
+    "completion_tokens": 181.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Hydrologist to Radar Remote Sensing Specialist",
+     "description": "Transitioning from general hydrology and GIS to specialized flood mapping using satellite radar technology.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "SAR",
+      "Radar Remote Sensing",
+      "Flood Mapping",
+      "Satellite Data Analysis",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "Radar Remote Sensing",
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7709392999968259,
+    "total_latency_s": 2.4419135999996797,
+    "prompt_tokens": 742.0,
+    "completion_tokens": 163.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to SAR Flood Mapping Specialist",
+     "description": "Transition from general hydrology and GIS to specialized Synthetic Aperture Radar (SAR) flood mapping, focusing on radar signal processing and remote sensing data analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Synthetic Aperture Radar",
+      "Remote Sensing",
+      "SAR Image Processing",
+      "Flood Mapping",
+      "Radar Signal Analysis"
+     ],
+     "path": [
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": [
+      "Radar Signal Analysis"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.9151704999967478,
+    "total_latency_s": 2.5913223999959882,
+    "prompt_tokens": 742.0,
+    "completion_tokens": 178.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to SAR Flood Mapping Specialist",
+     "description": "Transitioning from general hydrology and GIS to specialized Synthetic Aperture Radar (SAR) processing for flood monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Synthetic Aperture Radar",
+      "SAR Processing",
+      "Remote Sensing",
+      "Flood Mapping",
+      "SNAP",
+      "Python"
+     ],
+     "path": [
+      "Earth Observation",
+      "Radar Remote Sensing",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": [
+      "SNAP"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8419824999946286,
+    "total_latency_s": 2.4979833000033977,
+    "prompt_tokens": 742.0,
+    "completion_tokens": 172.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to SAR Specialist",
+     "description": "Transitioning from general hydrological analysis to specialized flood mapping using Synthetic Aperture Radar (SAR) and remote sensing techniques.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Synthetic Aperture Radar",
+      "Remote Sensing",
+      "SAR Processing",
+      "Flood Mapping",
+      "Image Analysis"
+     ],
+     "path": [
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.819905699994706,
+    "total_latency_s": 2.3009358000053908,
+    "prompt_tokens": 742.0,
+    "completion_tokens": 167.0
+   }
+  ],
+  "fu-002": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Urban Planner to Spatial Analyst",
+     "description": "Transition from basic GIS usage to advanced spatial analysis and cartography for urban planning, excluding programming.",
+     "level": "intermediate",
+     "current_skills": [
+      "Urban Planning",
+      "AutoCAD",
+      "ArcGIS"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Cartography",
+      "GIS Modeling",
+      "Geoprocessing",
+      "Map Design",
+      "Urban Analytics"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization",
+      "Academic Research Skills",
+      "Earth Observation",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": [
+      "Geoprocessing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6796185999992304,
+    "total_latency_s": 2.636900899997272,
+    "prompt_tokens": 744.0,
+    "completion_tokens": 153.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Urban Planner to Spatial Analyst",
+     "description": "Transition from basic GIS usage to advanced spatial analysis and cartography for urban planning, excluding programming.",
+     "level": "intermediate",
+     "current_skills": [
+      "Urban Planning",
+      "AutoCAD",
+      "ArcGIS"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Cartography",
+      "GIS Modeling",
+      "Geoprocessing",
+      "Map Design",
+      "Urban Analytics"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization",
+      "Academic Research Skills",
+      "Earth Observation",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": [
+      "Geoprocessing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.62533319999784,
+    "total_latency_s": 2.4722572000027867,
+    "prompt_tokens": 744.0,
+    "completion_tokens": 153.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Urban Planner to Spatial Analyst",
+     "description": "Transitioning from basic GIS usage to advanced spatial analysis and cartography for urban planning, excluding programming.",
+     "level": "intermediate",
+     "current_skills": [
+      "Urban Planning",
+      "AutoCAD",
+      "ArcGIS"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Cartography",
+      "GIS Modeling",
+      "Geostatistics",
+      "Map Design"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "Geospatial Programming and Data Mastery",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6317086999988533,
+    "total_latency_s": 2.0658471999995527,
+    "prompt_tokens": 744.0,
+    "completion_tokens": 154.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8333333333333334,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Spatial Analyst",
+     "description": "Transition from basic GIS usage to advanced spatial analysis and cartography for urban planning, excluding programming.",
+     "level": "intermediate",
+     "current_skills": [
+      "Urban Planning",
+      "AutoCAD",
+      "ArcGIS"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Cartography",
+      "GIS Modeling",
+      "Data Visualization",
+      "Geoprocessing"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": [
+      "Geoprocessing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.57800199999474,
+    "total_latency_s": 1.981890700000804,
+    "prompt_tokens": 744.0,
+    "completion_tokens": 147.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8333333333333334,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Urban Planner to Spatial Analyst",
+     "description": "Transition from basic GIS usage to advanced spatial analysis and cartography for urban planning, focusing on non-programmatic tools.",
+     "level": "intermediate",
+     "current_skills": [
+      "Urban Planning",
+      "AutoCAD",
+      "ArcGIS"
+     ],
+     "target_skills": [
+      "Spatial Analysis",
+      "Cartography",
+      "GIS Modeling",
+      "Data Visualization",
+      "Geoprocessing"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": [
+      "Geoprocessing"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6195491999969818,
+    "total_latency_s": 2.132727199998044,
+    "prompt_tokens": 744.0,
+    "completion_tokens": 151.0
+   }
+  ],
+  "fu-003": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.5,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Biologist to Remote Sensing Analyst",
+     "description": "Transitioning from biological expertise to applying Python and remote sensing techniques for forest and vegetation monitoring.",
+     "level": "intermediate",
+     "current_skills": [
+      "Biology",
+      "Python",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "Satellite Imagery",
+      "Vegetation Monitoring",
+      "Geospatial Analysis",
+      "Image Processing",
+      "Forest Ecology"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Natural Resources Management Fundamentals"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.695561299995461,
+    "total_latency_s": 3.929701799999748,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.5,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Biologist to Remote Sensing Analyst",
+     "description": "Transition from biological research to satellite-based vegetation monitoring by leveraging existing Python and remote sensing fundamentals.",
+     "level": "intermediate",
+     "current_skills": [
+      "Biology",
+      "Python",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "Satellite Imagery",
+      "Vegetation Monitoring",
+      "GIS",
+      "Image Processing",
+      "Data Analysis"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Urban & Land Geo-data Acquisition and Dissemination",
+      "Quantitative Remote Sensing of Vegetation Parameters"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6713586999976542,
+    "total_latency_s": 2.207590199999686,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 152.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.5,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Biologist to Remote Sensing Analyst",
+     "description": "Transitioning from biological fieldwork to satellite-based vegetation monitoring by leveraging Python and remote sensing fundamentals.",
+     "level": "intermediate",
+     "current_skills": [
+      "Biology",
+      "Python",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "Satellite Imagery",
+      "Vegetation Monitoring",
+      "Geospatial Analysis",
+      "Image Processing",
+      "GIS"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.698429700001725,
+    "total_latency_s": 2.1460361999997986,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.5,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Biologist to Remote Sensing Analyst",
+     "description": "Transitioning from biological fieldwork to satellite-based vegetation monitoring by leveraging Python and remote sensing fundamentals.",
+     "level": "intermediate",
+     "current_skills": [
+      "Biology",
+      "Python",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "Satellite Imagery",
+      "Vegetation Monitoring",
+      "Geospatial Analysis",
+      "Image Processing",
+      "GIS"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6882167000003392,
+    "total_latency_s": 2.0841576000020723,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.5,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Biologist to Remote Sensing Analyst",
+     "description": "Transition from biological expertise to specialized forest monitoring using satellite imagery and Python.",
+     "level": "intermediate",
+     "current_skills": [
+      "Biology",
+      "Python",
+      "Remote Sensing Basics"
+     ],
+     "target_skills": [
+      "Satellite Imagery Analysis",
+      "Vegetation Monitoring",
+      "GIS",
+      "Image Processing",
+      "Forest Ecology"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Natural Resources Management Fundamentals"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6223884999999427,
+    "total_latency_s": 2.284169999998994,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 150.0
+   }
+  ],
+  "fu-004": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.8,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "GIS Technician to Natural Hazards Analyst",
+     "description": "Transitioning from spatial data management to hazard modeling and risk mitigation planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "QGIS",
+      "PostGIS"
+     ],
+     "target_skills": [
+      "Natural Hazards",
+      "Risk Assessment",
+      "Disaster Planning",
+      "Hazard Modeling",
+      "Spatial Analysis"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Physically-based Hazard Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6026307000065572,
+    "total_latency_s": 2.08983040000021,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 147.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "GIS Technician to Natural Hazards Specialist",
+     "description": "Transition from spatial data management to natural hazard analysis, risk assessment, and disaster planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "QGIS",
+      "PostGIS",
+      "GIS"
+     ],
+     "target_skills": [
+      "Natural Hazards",
+      "Risk Assessment",
+      "Disaster Planning",
+      "Spatial Analysis",
+      "Geospatial Modeling"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5963542999961646,
+    "total_latency_s": 2.0622571999992942,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 151.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "GIS Technician to Natural Hazards Analyst",
+     "description": "Transition from spatial data management to natural hazard analysis, risk assessment, and disaster planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "QGIS",
+      "PostGIS"
+     ],
+     "target_skills": [
+      "Natural Hazards",
+      "Risk Assessment",
+      "Disaster Planning",
+      "Spatial Analysis",
+      "Geospatial Modeling"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.614675899996655,
+    "total_latency_s": 2.0697023999964586,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 151.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "GIS Technician to Natural Hazards Specialist",
+     "description": "Transitioning from spatial data management to hazard analysis, risk assessment, and disaster planning.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "QGIS",
+      "PostGIS"
+     ],
+     "target_skills": [
+      "Natural Hazards",
+      "Risk Assessment",
+      "Disaster Planning",
+      "Spatial Analysis",
+      "Geospatial Modeling"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.601195800001733,
+    "total_latency_s": 2.0313726000022143,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 151.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 0.75,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "GIS Technician to Natural Hazards Specialist",
+     "description": "Transition from GIS technical roles to natural hazards analysis by integrating risk assessment and disaster planning methodologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "QGIS",
+      "PostGIS"
+     ],
+     "target_skills": [
+      "Natural Hazards",
+      "Risk Assessment",
+      "Disaster Planning"
+     ],
+     "path": [
+      "Food and Water Security",
+      "Multi Hazard Risk Assessment (MHRA)",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.520227100001648,
+    "total_latency_s": 1.9050628999975743,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 138.0
+   }
+  ],
+  "fu-005": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Data Scientist to Remote Sensing Specialist",
+     "description": "Transition from general data science to applying deep learning techniques specifically for satellite image analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Python",
+      "Machine Learning",
+      "Data Science"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced Machine Learning for Geospatial Sciences"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6277419999969425,
+    "total_latency_s": 2.097087099995406,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Data Scientist to Remote Sensing Specialist",
+     "description": "Transition from general data science to applying deep learning techniques specifically for satellite image analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Python",
+      "Machine Learning",
+      "Data Science"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced Machine Learning for Geospatial Sciences"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6040347999951337,
+    "total_latency_s": 1.999381200002972,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Data Scientist to Deep Learning Specialist",
+     "description": "Transitioning from general data science to specialized deep learning applications in remote sensing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Python",
+      "Machine Learning",
+      "Data Science"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "Remote Sensing",
+      "Satellite Imagery",
+      "TensorFlow",
+      "PyTorch"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced Machine Learning for Geospatial Sciences",
+      "Geospatial Programming and Data Mastery",
+      "TE II: GeoAI"
+     ],
+     "skills_missing": [
+      "PyTorch"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6403993000058108,
+    "total_latency_s": 2.4986495999983163,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 153.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Data Scientist to Remote Sensing Specialist",
+     "description": "Transitioning from general data science to specialized deep learning applications in satellite imagery analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Python",
+      "Machine Learning",
+      "Data Science"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Satellite Imagery",
+      "Computer Vision",
+      "Geospatial Analysis",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced Machine Learning for Geospatial Sciences"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6093065999957616,
+    "total_latency_s": 2.0123547999974107,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Data Scientist to Satellite Image Analyst",
+     "description": "Transition from general data science to specialized satellite image analysis using deep learning.",
+     "level": "intermediate",
+     "current_skills": [
+      "Python",
+      "Machine Learning",
+      "Data Science"
+     ],
+     "target_skills": [
+      "Deep Learning",
+      "Computer Vision",
+      "Remote Sensing",
+      "Satellite Imagery",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced Machine Learning for Geospatial Sciences"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5607021000032546,
+    "total_latency_s": 1.969462900000508,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 146.0
+   }
+  ],
+  "fu-006": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geologist to Flood and Landslide Specialist",
+     "description": "Transitioning from general geology to specialized hazard analysis focusing on flood and landslide modeling.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Python"
+     ],
+     "target_skills": [
+      "Flood Modeling",
+      "Landslide Analysis",
+      "Hydrology",
+      "Geotechnical Engineering",
+      "GIS",
+      "Risk Assessment"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Geotechnical Engineering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6920597999996971,
+    "total_latency_s": 2.327576700001373,
+    "prompt_tokens": 746.0,
+    "completion_tokens": 155.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geologist to Flood and Landslide Specialist",
+     "description": "Transitioning from general geology to specialized hazard analysis focusing on flood and landslide modeling.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Python"
+     ],
+     "target_skills": [
+      "Flood Modeling",
+      "Landslide Analysis",
+      "Hydrology",
+      "GIS",
+      "Risk Assessment"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6148409000015818,
+    "total_latency_s": 2.0141755000004196,
+    "prompt_tokens": 746.0,
+    "completion_tokens": 147.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geologist to Flood and Landslide Specialist",
+     "description": "Transitioning from a general geology background with Python skills to a specialized role in flood and landslide hazard assessment and modeling.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Python"
+     ],
+     "target_skills": [
+      "Flood Modeling",
+      "Landslide Analysis",
+      "Hydrology",
+      "Geotechnical Engineering",
+      "Risk Assessment",
+      "GIS"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Geotechnical Engineering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7761161000016727,
+    "total_latency_s": 2.296644900001411,
+    "prompt_tokens": 746.0,
+    "completion_tokens": 162.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geologist to Flood and Landslide Specialist",
+     "description": "Transitioning from general geology to specialized hazard analysis focusing on flood and landslide modeling and mitigation.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Python"
+     ],
+     "target_skills": [
+      "Flood Modeling",
+      "Landslide Analysis",
+      "Hydrology",
+      "Geotechnical Engineering",
+      "Risk Assessment",
+      "GIS"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Geotechnical Engineering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6994317999997293,
+    "total_latency_s": 2.1922647999963374,
+    "prompt_tokens": 746.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 1.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geologist to Flood and Landslide Specialist",
+     "description": "Transitioning from general geology to specialized hazard analysis focusing on floods and landslides.",
+     "level": "intermediate",
+     "current_skills": [
+      "Geology",
+      "Python"
+     ],
+     "target_skills": [
+      "Flood Modeling",
+      "Landslide Analysis",
+      "Hydrology",
+      "Geotechnical Engineering",
+      "Risk Assessment",
+      "GIS"
+     ],
+     "path": [
+      "Physically-based Hazard Modelling",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Geotechnical Engineering"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6965590999971027,
+    "total_latency_s": 2.1899611999979243,
+    "prompt_tokens": 746.0,
+    "completion_tokens": 156.0
+   }
+  ],
+  "fu-007": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.6,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Transition from GIS Basics to Advanced Radar Satellite Analysis",
+     "description": "Moving from foundational GIS and Remote Sensing knowledge to specialized expertise in radar satellite data processing and analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "SAR",
+      "Remote Sensing",
+      "Image Processing",
+      "Signal Processing",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6241959999970277,
+    "total_latency_s": 2.0613750999982585,
+    "prompt_tokens": 732.0,
+    "completion_tokens": 152.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.6,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.14285714285714285,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 0.8571428571428572,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "From GIS Basics to Radar Satellite Analysis",
+     "description": "Transitioning from foundational GIS and Remote Sensing knowledge to advanced radar satellite data processing and analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "SAR",
+      "Radar Imaging",
+      "Signal Processing",
+      "Geospatial Analysis",
+      "Python",
+      "SNAP",
+      "Gamma SAR"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": [
+      "SNAP"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6714093000045978,
+    "total_latency_s": 2.711768300003314,
+    "prompt_tokens": 732.0,
+    "completion_tokens": 158.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.6,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.14285714285714285,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 0.8571428571428572,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Transition from GIS Basics to Advanced Radar Satellite Analysis",
+     "description": "Moving from foundational GIS and Remote Sensing knowledge to specialized expertise in radar satellite data processing and analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "SAR",
+      "Remote Sensing",
+      "Signal Processing",
+      "Geospatial Analysis",
+      "Python",
+      "SNAP",
+      "ENVI"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial Programming and Data Mastery",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": [
+      "SNAP"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7268420999971568,
+    "total_latency_s": 2.2979051000002073,
+    "prompt_tokens": 732.0,
+    "completion_tokens": 163.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "GIS Specialist to Radar Satellite Analyst",
+     "description": "Transition from foundational GIS and Remote Sensing knowledge to advanced radar satellite data analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "SAR",
+      "Remote Sensing",
+      "Signal Processing",
+      "InSAR",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Earth Observation",
+      "Radar Remote Sensing",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.528098000002501,
+    "total_latency_s": 2.1889417999991565,
+    "prompt_tokens": 732.0,
+    "completion_tokens": 146.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.6,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.25,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "From GIS Basics to Radar Satellite Specialist",
+     "description": "Transitioning from foundational GIS and remote sensing knowledge to advanced radar satellite data analysis and processing.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "Remote Sensing"
+     ],
+     "target_skills": [
+      "SAR",
+      "Radar Interferometry",
+      "Microwave Remote Sensing",
+      "Signal Processing",
+      "SAR Image Processing"
+     ],
+     "path": [
+      "Advanced GI Methods and Techniques",
+      "Earth Observation",
+      "Radar Remote Sensing",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6344734999947832,
+    "total_latency_s": 2.2984364999938407,
+    "prompt_tokens": 732.0,
+    "completion_tokens": 151.0
+   }
+  ],
+  "fu-008": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.75,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.8,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Farmer to Precision Agriculture Specialist",
+     "description": "Transition from traditional farming to implementing drone technology and data-driven irrigation systems.",
+     "level": "beginner",
+     "current_skills": [
+      "Farming"
+     ],
+     "target_skills": [
+      "Drone Operation",
+      "Weather Forecasting",
+      "Irrigation Management",
+      "Precision Agriculture",
+      "Data Analysis"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5634053999965545,
+    "total_latency_s": 2.161984400001529,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 142.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.75,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.8,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "From Farmer to Precision Agriculture Specialist",
+     "description": "Transitioning from traditional farming to integrating drone technology and weather-based irrigation systems for optimized crop management.",
+     "level": "beginner",
+     "current_skills": [
+      "Farming"
+     ],
+     "target_skills": [
+      "Drone Operation",
+      "Weather Forecasting",
+      "Irrigation Management",
+      "Precision Agriculture",
+      "Data Analysis"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6142182999974466,
+    "total_latency_s": 2.169839399997727,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 147.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.75,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.8,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "From Traditional Farming to Precision Agriculture",
+     "description": "Transitioning from general farming to implementing drone technology and data-driven irrigation systems.",
+     "level": "beginner",
+     "current_skills": [
+      "Farming"
+     ],
+     "target_skills": [
+      "Drone Operation",
+      "Weather Forecasting",
+      "Irrigation Management",
+      "Precision Agriculture",
+      "Data Analysis"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5675852000058512,
+    "total_latency_s": 2.254195299996354,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 144.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.75,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.8,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "From Traditional Farming to Precision Agriculture",
+     "description": "Transitioning from traditional farming to precision agriculture by integrating drone technology and weather-based irrigation systems.",
+     "level": "beginner",
+     "current_skills": [
+      "Farming"
+     ],
+     "target_skills": [
+      "Drone Operation",
+      "Weather Forecasting",
+      "Irrigation Management",
+      "Precision Agriculture",
+      "Data Analysis"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6012383999986923,
+    "total_latency_s": 2.132898000003479,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 147.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.75,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.8,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "From Traditional Farming to Precision Agriculture",
+     "description": "Transitioning from general farming to implementing drone technology and data-driven irrigation management.",
+     "level": "beginner",
+     "current_skills": [
+      "Farming"
+     ],
+     "target_skills": [
+      "Drone Operation",
+      "Weather Forecasting",
+      "Irrigation Management",
+      "Precision Agriculture",
+      "Data Analysis"
+     ],
+     "path": [
+      "Meteorological Forecasting in Precision Agriculture: Build Your Smart Irrigation System",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5758602999994764,
+    "total_latency_s": 2.082615400002396,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 144.0
+   }
+  ],
+  "fu-009": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.8888888888888888,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5714285714285714,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk GIS Analyst",
+     "description": "Transition from civil engineering fundamentals to specialized flood risk analysis using GIS tools within a three-month timeframe.",
+     "level": "intermediate",
+     "current_skills": [
+      "AutoCAD",
+      "Excel",
+      "Basic Statistics",
+      "Civil Engineering"
+     ],
+     "target_skills": [
+      "GIS",
+      "Flood Risk Analysis",
+      "Hydrology",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "QGIS",
+      "ArcGIS"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Climate Adaptation",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8334364999973332,
+    "total_latency_s": 2.9765761000016937,
+    "prompt_tokens": 738.0,
+    "completion_tokens": 168.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8888888888888888,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.4444444444444444,
+    "tgt_recall": 0.8,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk GIS Analyst",
+     "description": "Transition from civil engineering fundamentals to specialized GIS analysis for flood risk management.",
+     "level": "intermediate",
+     "current_skills": [
+      "Civil Engineering",
+      "AutoCAD",
+      "Excel",
+      "Basic Statistics"
+     ],
+     "target_skills": [
+      "GIS",
+      "ArcGIS",
+      "QGIS",
+      "Spatial Analysis",
+      "Hydrology",
+      "Flood Modeling",
+      "Remote Sensing",
+      "Python",
+      "Geodatabase Management"
+     ],
+     "path": [
+      "Semester 3 – Grand challenges",
+      "Advanced GI Methods and Techniques",
+      "Climate Adaptation",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8654198000003817,
+    "total_latency_s": 2.692345199997362,
+    "prompt_tokens": 738.0,
+    "completion_tokens": 175.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8888888888888888,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5714285714285714,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk GIS Analyst",
+     "description": "Transition from civil engineering fundamentals to specialized flood risk analysis using GIS tools within a three-month timeframe.",
+     "level": "intermediate",
+     "current_skills": [
+      "Civil Engineering",
+      "AutoCAD",
+      "Excel",
+      "Basic Statistics"
+     ],
+     "target_skills": [
+      "GIS",
+      "Flood Risk Analysis",
+      "Hydrology",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "QGIS",
+      "ArcGIS"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Climate Adaptation",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8397313999957987,
+    "total_latency_s": 2.8600024999977904,
+    "prompt_tokens": 738.0,
+    "completion_tokens": 168.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8888888888888888,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5714285714285714,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk GIS Analyst",
+     "description": "Transitioning from civil engineering fundamentals to specialized GIS analysis for flood risk assessment within a short timeframe.",
+     "level": "intermediate",
+     "current_skills": [
+      "Civil Engineering",
+      "AutoCAD",
+      "Excel",
+      "Basic Statistics"
+     ],
+     "target_skills": [
+      "GIS",
+      "Flood Risk Analysis",
+      "Hydrology",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "QGIS",
+      "ArcGIS"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Climate Adaptation",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8554858999996213,
+    "total_latency_s": 2.864533499996469,
+    "prompt_tokens": 738.0,
+    "completion_tokens": 168.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8888888888888888,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.5714285714285714,
+    "tgt_recall": 0.8,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Civil Engineer to Flood Risk GIS Analyst",
+     "description": "Transition from civil engineering fundamentals to specialized flood risk analysis using GIS tools within a three-month timeframe.",
+     "level": "intermediate",
+     "current_skills": [
+      "Civil Engineering",
+      "AutoCAD",
+      "Excel",
+      "Basic Statistics"
+     ],
+     "target_skills": [
+      "GIS",
+      "Flood Risk Analysis",
+      "Hydrology",
+      "Spatial Analysis",
+      "Remote Sensing",
+      "QGIS",
+      "ArcGIS"
+     ],
+     "path": [
+      "Multi-Hazard Risk Assessment",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata",
+      "Climate Adaptation",
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.801034999996773,
+    "total_latency_s": 2.9352692999964347,
+    "prompt_tokens": 738.0,
+    "completion_tokens": 168.0
+   }
+  ],
+  "fu-010": [
+   {
+    "valid": 1.0,
+    "context_recall": 0.6,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.6666666666666666,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Software Developer to 3D Urban Modeler",
+     "description": "Transition from general software development to specialized 3D urban modeling and web mapping.",
+     "level": "beginner",
+     "current_skills": [
+      "Java",
+      "SQL"
+     ],
+     "target_skills": [
+      "Web Mapping",
+      "3D Modeling",
+      "GIS",
+      "Urban Planning",
+      "CityGML",
+      "WebGL"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Geographic Information Systems",
+      "Volunteered Geographic Information and Geo Citizen Science"
+     ],
+     "skills_missing": [
+      "WebGL"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6066321000034804,
+    "total_latency_s": 2.18926339999598,
+    "prompt_tokens": 733.0,
+    "completion_tokens": 149.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.6,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.6666666666666666,
+    "tgt_precision": 0.25,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.5,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to 3D Web Mapping Specialist",
+     "description": "Transitioning from backend software development to specialized web mapping, incorporating 3D city model visualization and geospatial data handling.",
+     "level": "beginner",
+     "current_skills": [
+      "Java",
+      "SQL"
+     ],
+     "target_skills": [
+      "Web Mapping",
+      "3D City Models",
+      "GIS",
+      "WebGL",
+      "Three.js",
+      "Cesium",
+      "GeoJSON",
+      "JavaScript"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Geo Web App Building with Open Source Tools"
+     ],
+     "skills_missing": [
+      "WebGL",
+      "Three.js",
+      "Cesium",
+      "GeoJSON"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8003970999998273,
+    "total_latency_s": 2.455723400002171,
+    "prompt_tokens": 733.0,
+    "completion_tokens": 167.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.6,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.6666666666666666,
+    "tgt_precision": 0.2222222222222222,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.5555555555555556,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to 3D Web Mapping Specialist",
+     "description": "Transitioning from general software development to specialized web mapping with a focus on 3D city models.",
+     "level": "beginner",
+     "current_skills": [
+      "Java",
+      "SQL"
+     ],
+     "target_skills": [
+      "Web Mapping",
+      "3D City Models",
+      "GIS",
+      "JavaScript",
+      "WebGL",
+      "Three.js",
+      "Cesium",
+      "GeoJSON",
+      "CityGML"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Geo Web App Building with Open Source Tools"
+     ],
+     "skills_missing": [
+      "WebGL",
+      "Three.js",
+      "Cesium",
+      "GeoJSON"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.799306400003843,
+    "total_latency_s": 2.2504926000037813,
+    "prompt_tokens": 733.0,
+    "completion_tokens": 169.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.8,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.25,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.5,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to 3D Web Mapping Specialist",
+     "description": "Transition from general software development to specialized web mapping with a focus on 3D city models.",
+     "level": "beginner",
+     "current_skills": [
+      "Java",
+      "SQL",
+      "Software Development"
+     ],
+     "target_skills": [
+      "Web Mapping",
+      "3D City Models",
+      "GIS",
+      "WebGL",
+      "Cesium",
+      "Three.js",
+      "GeoJSON",
+      "CityGML"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Geo Web App Building with Open Source Tools"
+     ],
+     "skills_missing": [
+      "WebGL",
+      "Cesium",
+      "Three.js",
+      "GeoJSON"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8196804999970482,
+    "total_latency_s": 2.3092771000010544,
+    "prompt_tokens": 733.0,
+    "completion_tokens": 171.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 0.6,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 0.6666666666666666,
+    "tgt_precision": 0.2222222222222222,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.5555555555555556,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Software Developer to 3D Web Mapping Specialist",
+     "description": "Transitioning from general software development to specialized web mapping with a focus on 3D urban models.",
+     "level": "beginner",
+     "current_skills": [
+      "Java",
+      "SQL"
+     ],
+     "target_skills": [
+      "Web Mapping",
+      "3D Modeling",
+      "GIS",
+      "JavaScript",
+      "WebGL",
+      "Three.js",
+      "Cesium",
+      "GeoJSON",
+      "CityGML"
+     ],
+     "path": [
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Geo Web App Building with Open Source Tools"
+     ],
+     "skills_missing": [
+      "WebGL",
+      "Three.js",
+      "Cesium",
+      "GeoJSON"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8014564999975846,
+    "total_latency_s": 2.3153426999997464,
+    "prompt_tokens": 733.0,
+    "completion_tokens": 168.0
+   }
+  ],
+  "fu-011": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geography Teacher to Cartography Specialist",
+     "description": "Transitioning from general teaching to specialized map creation for educational purposes.",
+     "level": "beginner",
+     "current_skills": [
+      "Teaching",
+      "Geography"
+     ],
+     "target_skills": [
+      "Cartography",
+      "GIS",
+      "Map Design",
+      "Spatial Analysis",
+      "Data Visualization"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4990448000025935,
+    "total_latency_s": 1.809912800003076,
+    "prompt_tokens": 734.0,
+    "completion_tokens": 135.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geography Teacher to GIS Specialist",
+     "description": "Transition from traditional teaching to integrating Geographic Information Systems for educational mapping.",
+     "level": "beginner",
+     "current_skills": [
+      "Teaching",
+      "Geography"
+     ],
+     "target_skills": [
+      "GIS",
+      "Cartography",
+      "Spatial Analysis",
+      "Map Design",
+      "Geospatial Data"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.485816500004148,
+    "total_latency_s": 1.7962362999969628,
+    "prompt_tokens": 734.0,
+    "completion_tokens": 136.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geography Teacher to Cartography Specialist",
+     "description": "Transitioning from general teaching to specialized map-making for educational purposes",
+     "level": "beginner",
+     "current_skills": [
+      "Teaching",
+      "Geography"
+     ],
+     "target_skills": [
+      "Cartography",
+      "GIS",
+      "Map Design",
+      "Spatial Analysis",
+      "Data Visualization"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4983001000000513,
+    "total_latency_s": 1.7492550000024494,
+    "prompt_tokens": 734.0,
+    "completion_tokens": 135.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.75,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geography Teacher to Cartography Specialist",
+     "description": "Transitioning from general teaching to specialized map creation for educational purposes.",
+     "level": "beginner",
+     "current_skills": [
+      "Teaching",
+      "Geography"
+     ],
+     "target_skills": [
+      "Cartography",
+      "GIS",
+      "Map Design",
+      "Spatial Analysis"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.467347099998733,
+    "total_latency_s": 1.7407310999988113,
+    "prompt_tokens": 734.0,
+    "completion_tokens": 131.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.5,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.75,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Geography Teacher to Cartography Specialist",
+     "description": "Transitioning from general teaching to specialized map-making for educational purposes.",
+     "level": "beginner",
+     "current_skills": [
+      "Teaching",
+      "Geography"
+     ],
+     "target_skills": [
+      "Cartography",
+      "GIS",
+      "Map Design",
+      "Spatial Analysis"
+     ],
+     "path": [
+      "Geographic Information Systems",
+      "SIS I: Spatial Data Visualization"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.4249904000025708,
+    "total_latency_s": 1.7166918000002624,
+    "prompt_tokens": 734.0,
+    "completion_tokens": 129.0
+   }
+  ],
+  "fu-012": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Ecologist to Remote Sensing Analyst",
+     "description": "Transitioning from ecological fieldwork to satellite-based ecosystem monitoring using remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Ecology",
+      "Ecosystem Monitoring"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery Analysis",
+      "Geospatial Data Processing",
+      "Python",
+      "R"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Urban & Land Geo-data Acquisition and Dissemination",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6263665000005858,
+    "total_latency_s": 2.3161235000006855,
+    "prompt_tokens": 725.0,
+    "completion_tokens": 152.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Ecologist to Remote Sensing Specialist",
+     "description": "Transitioning from ecological fieldwork to satellite-based ecosystem monitoring.",
+     "level": "beginner",
+     "current_skills": [
+      "Ecology",
+      "Ecosystem Monitoring"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Image Processing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.532568299997365,
+    "total_latency_s": 1.8599396999998135,
+    "prompt_tokens": 725.0,
+    "completion_tokens": 142.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Ecologist to Remote Sensing Analyst",
+     "description": "Transition from ecological field research to satellite-based ecosystem monitoring using remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Ecology",
+      "Ecosystem Monitoring",
+      "Field Research",
+      "Data Analysis"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "Image Processing",
+      "Python",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7238087999940035,
+    "total_latency_s": 2.1220066000023508,
+    "prompt_tokens": 725.0,
+    "completion_tokens": 162.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Ecologist to Remote Sensing Specialist",
+     "description": "Transition from ecological fieldwork to satellite-based ecosystem monitoring using remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Ecology",
+      "Ecosystem Monitoring"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery Analysis",
+      "Geospatial Data Processing",
+      "Python",
+      "R"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Urban & Land Geo-data Acquisition and Dissemination",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6311111000031815,
+    "total_latency_s": 2.244162500006496,
+    "prompt_tokens": 725.0,
+    "completion_tokens": 151.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Ecologist to Remote Sensing Specialist",
+     "description": "Transition from ecological fieldwork to satellite-based ecosystem monitoring using remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Ecology",
+      "Ecosystem Monitoring"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Python",
+      "R"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5919137000018964,
+    "total_latency_s": 2.13716530000238,
+    "prompt_tokens": 725.0,
+    "completion_tokens": 149.0
+   }
+  ],
+  "fu-013": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Environmental Scientist to GIS Specialist",
+     "description": "Transition from environmental science to geospatial analysis by acquiring GIS and remote sensing skills.",
+     "level": "beginner",
+     "current_skills": [
+      "Environmental Science"
+     ],
+     "target_skills": [
+      "GIS",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2757803999993484,
+    "total_latency_s": 1.4905362999998033,
+    "prompt_tokens": 727.0,
+    "completion_tokens": 114.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Environmental Scientist to GIS Specialist",
+     "description": "Transitioning from environmental science to geospatial analysis by acquiring GIS and remote sensing skills.",
+     "level": "beginner",
+     "current_skills": [
+      "Environmental Science"
+     ],
+     "target_skills": [
+      "GIS",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2994907999964198,
+    "total_latency_s": 1.5310548999987077,
+    "prompt_tokens": 727.0,
+    "completion_tokens": 115.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Environmental Scientist to GIS and Remote Sensing Specialist",
+     "description": "Transition from environmental science to specializing in GIS and remote sensing technologies.",
+     "level": "beginner",
+     "current_skills": [
+      "Environmental Science"
+     ],
+     "target_skills": [
+      "GIS",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2998552999997628,
+    "total_latency_s": 1.5121827000039048,
+    "prompt_tokens": 727.0,
+    "completion_tokens": 118.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Environmental Scientist to GIS and Remote Sensing Specialist",
+     "description": "Transitioning from environmental science to specializing in GIS and remote sensing technologies, excluding programming skills.",
+     "level": "beginner",
+     "current_skills": [
+      "Environmental Science"
+     ],
+     "target_skills": [
+      "GIS",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.3570074000017485,
+    "total_latency_s": 1.5674648999993224,
+    "prompt_tokens": 727.0,
+    "completion_tokens": 123.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 1.0,
+    "output": {
+     "title": "Environmental Scientist to GIS Specialist",
+     "description": "Transitioning from environmental science to GIS and remote sensing expertise.",
+     "level": "beginner",
+     "current_skills": [
+      "Environmental Science"
+     ],
+     "target_skills": [
+      "GIS",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2314138000001549,
+    "total_latency_s": 1.456786499998998,
+    "prompt_tokens": 727.0,
+    "completion_tokens": 109.0
+   }
+  ],
+  "fu-014": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transformation",
+     "description": "The latest message is unrelated to career skills or learning goals.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0057079000034719,
+    "total_latency_s": 1.0164108999961172,
+    "prompt_tokens": 719.0,
+    "completion_tokens": 80.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transformation",
+     "description": "The latest user message is unrelated to career development or skill acquisition.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9361235999967903,
+    "total_latency_s": 0.9414275999952224,
+    "prompt_tokens": 719.0,
+    "completion_tokens": 81.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transformation Identified",
+     "description": "The user's latest message is a general query unrelated to career development or skill acquisition.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.0148394999996526,
+    "total_latency_s": 1.022444700000051,
+    "prompt_tokens": 719.0,
+    "completion_tokens": 86.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transformation Identified",
+     "description": "The latest user message is unrelated to career skills or learning goals.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9890563000008115,
+    "total_latency_s": 0.9958471999998437,
+    "prompt_tokens": 719.0,
+    "completion_tokens": 82.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 0.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "No Career Transformation Identified",
+     "description": "The latest user message is unrelated to career development or skill acquisition.",
+     "level": "beginner",
+     "current_skills": [],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 0.9694190999944112,
+    "total_latency_s": 0.9749166000037803,
+    "prompt_tokens": 719.0,
+    "completion_tokens": 82.0
+   }
+  ],
+  "fu-015": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "GIS Analyst to Remote Sensing Specialist",
+     "description": "Transition from GIS analysis to remote sensing expertise, ignoring unrelated medieval history request.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Cartography"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Image Processing",
+      "Spectral Analysis",
+      "LiDAR",
+      "Satellite Imagery"
+     ],
+     "path": [
+      "Earth Observation",
+      "Fundamentals of GIS and Earth Observation",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6178877999991528,
+    "total_latency_s": 2.105618900000991,
+    "prompt_tokens": 717.0,
+    "completion_tokens": 150.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "GIS Analyst to Remote Sensing Specialist",
+     "description": "Transitioning from GIS analysis to remote sensing expertise, ignoring unrelated medieval history request.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Cartography"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Image Processing",
+      "Spectral Analysis",
+      "LiDAR",
+      "Satellite Imagery"
+     ],
+     "path": [
+      "Earth Observation",
+      "Fundamentals of GIS and Earth Observation",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6330575000029057,
+    "total_latency_s": 2.194991199998185,
+    "prompt_tokens": 717.0,
+    "completion_tokens": 151.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.6666666666666666,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "GIS Analyst to Remote Sensing Specialist",
+     "description": "Transition from GIS analysis to remote sensing expertise, ignoring unrelated medieval history request.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Data Management"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Image Processing",
+      "Spectral Analysis",
+      "Geospatial Data",
+      "Python"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Geospatial Programming and Data Mastery",
+      "Fundamentals of GIS and Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6057551999983843,
+    "total_latency_s": 2.114938100006839,
+    "prompt_tokens": 717.0,
+    "completion_tokens": 148.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.125,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "GIS Analyst to Remote Sensing Specialist",
+     "description": "Transition from GIS analysis to remote sensing expertise, ignoring unrelated medieval history request.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Cartography",
+      "Geospatial Data Management"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Image Processing",
+      "Spectral Analysis",
+      "LiDAR",
+      "Satellite Imagery",
+      "Python",
+      "QGIS",
+      "ArcGIS"
+     ],
+     "path": [
+      "Earth Observation",
+      "Advanced GI Methods and Techniques",
+      "Fundamentals of GIS and Earth Observation",
+      "Advanced ENVI for GEOINT",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7951967999979388,
+    "total_latency_s": 2.615755700004229,
+    "prompt_tokens": 717.0,
+    "completion_tokens": 176.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.5,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "GIS Analyst to Remote Sensing Specialist",
+     "description": "Transition from GIS analysis to remote sensing expertise, ignoring unrelated history request.",
+     "level": "intermediate",
+     "current_skills": [
+      "GIS",
+      "Spatial Analysis",
+      "Cartography",
+      "Geospatial Data"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Image Processing",
+      "Spectral Analysis",
+      "LiDAR",
+      "Satellite Imagery"
+     ],
+     "path": [
+      "Earth Observation",
+      "Fundamentals of GIS and Earth Observation",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6797768999967957,
+    "total_latency_s": 2.2160540000040783,
+    "prompt_tokens": 717.0,
+    "completion_tokens": 157.0
+   }
+  ],
+  "fu-016": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Transition from Statistician to Urban Growth Modeller",
+     "description": "Leveraging statistical and programming expertise to apply spatial and predictive modeling techniques for urban development analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Statistics",
+      "R",
+      "Python"
+     ],
+     "target_skills": [
+      "Urban Planning",
+      "GIS",
+      "Spatial Analysis",
+      "Cellular Automata",
+      "Agent-Based Modeling",
+      "Land Use Change Modeling"
+     ],
+     "path": [
+      "Planning for Liveable Cities",
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7380348000006052,
+    "total_latency_s": 2.2553447999962373,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 160.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Transition from Statistician to Urban Growth Modeller",
+     "description": "Leveraging statistical expertise and programming skills in R and Python to develop spatial and temporal models for urban expansion and land-use change.",
+     "level": "intermediate",
+     "current_skills": [
+      "Statistics",
+      "R",
+      "Python"
+     ],
+     "target_skills": [
+      "Urban Modelling",
+      "Spatial Analysis",
+      "GIS",
+      "Land Use Change",
+      "Cellular Automata",
+      "Agent-Based Modelling"
+     ],
+     "path": [
+      "Planning for Liveable Cities",
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.81365519999963,
+    "total_latency_s": 2.358290299998771,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 168.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2857142857142857,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Statistician to Urban Growth Modeler",
+     "description": "Transition from statistical analysis to urban growth modeling, leveraging quantitative skills for spatial and predictive urban simulations.",
+     "level": "intermediate",
+     "current_skills": [
+      "Statistics",
+      "R",
+      "Python"
+     ],
+     "target_skills": [
+      "Urban Modeling",
+      "Spatial Analysis",
+      "GIS",
+      "Cellular Automata",
+      "Agent-Based Modeling",
+      "Land Use Change",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Advanced Geospatial Analysis & TimeSeries",
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.757094300002791,
+    "total_latency_s": 2.2992150999998557,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 163.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2857142857142857,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Transition from Statistician to Urban Growth Modeler",
+     "description": "Leveraging statistical expertise and programming skills in R and Python to develop models for urban growth simulation and analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Statistics",
+      "R",
+      "Python"
+     ],
+     "target_skills": [
+      "Urban Modeling",
+      "Spatial Analysis",
+      "GIS",
+      "Cellular Automata",
+      "Agent-Based Modeling",
+      "Land Use Change",
+      "Geospatial Data"
+     ],
+     "path": [
+      "Advanced Geospatial Analysis & TimeSeries",
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8063247000027332,
+    "total_latency_s": 2.354973199995584,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 170.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "From Statistician to Urban Growth Modeler",
+     "description": "Transitioning from statistical analysis to spatial and urban growth modeling.",
+     "level": "intermediate",
+     "current_skills": [
+      "Statistics",
+      "R",
+      "Python"
+     ],
+     "target_skills": [
+      "Urban Modeling",
+      "GIS",
+      "Spatial Analysis",
+      "Land Use Modeling",
+      "Cellular Automata",
+      "Remote Sensing"
+     ],
+     "path": [
+      "Advanced Geospatial Analysis & TimeSeries",
+      "3D modelling for City Digital Twins based on geospatial information",
+      "Urban Futures Modelling"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6636350999979186,
+    "total_latency_s": 2.2159207000004244,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 151.0
+   }
+  ],
+  "fu-017": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Forester to Remote Sensing Analyst",
+     "description": "Transition from traditional forestry practices to geospatial analysis, focusing on tree cover mapping using satellite data.",
+     "level": "intermediate",
+     "current_skills": [
+      "Forestry",
+      "Tree Identification",
+      "Silviculture",
+      "Field Surveying"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "Image Processing",
+      "Land Cover Classification",
+      "Python",
+      "QGIS"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Introduction to Collect Earth Online",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8418248999951174,
+    "total_latency_s": 2.6553189999976894,
+    "prompt_tokens": 720.0,
+    "completion_tokens": 173.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.25,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.2,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Forester to Remote Sensing Analyst",
+     "description": "Transitioning from traditional forestry to geospatial analysis, focusing on satellite-based tree cover mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Forestry",
+      "Tree Identification",
+      "Silviculture",
+      "Field Surveying"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "Image Processing",
+      "Vegetation Indices",
+      "Python",
+      "QGIS",
+      "ArcGIS"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "Quantitative Remote Sensing of Vegetation Parameters",
+      "Advanced GI Methods and Techniques",
+      "Advanced ENVI for GEOINT",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8761878999939654,
+    "total_latency_s": 2.689188700001978,
+    "prompt_tokens": 720.0,
+    "completion_tokens": 179.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.375,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Forester to Remote Sensing Analyst",
+     "description": "Transition from traditional forestry practices to specialized remote sensing analysis for mapping tree cover using satellite data.",
+     "level": "intermediate",
+     "current_skills": [
+      "Forestry",
+      "Silviculture",
+      "Forest Inventory",
+      "Ecology"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "Image Processing",
+      "Land Cover Classification",
+      "Python",
+      "QGIS",
+      "ArcGIS"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Introduction to Collect Earth Online",
+      "Advanced ENVI for GEOINT",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.88463519999641,
+    "total_latency_s": 2.835741099996085,
+    "prompt_tokens": 720.0,
+    "completion_tokens": 176.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.42857142857142855,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.4,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 5.0,
+    "output": {
+     "title": "Forester to Remote Sensing Analyst",
+     "description": "Transitioning from traditional forestry practices to utilizing satellite data for tree cover mapping.",
+     "level": "intermediate",
+     "current_skills": [
+      "Forestry",
+      "Tree Identification",
+      "Silviculture"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "Image Processing",
+      "Land Cover Classification",
+      "Python",
+      "QGIS"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Introduction to Collect Earth Online",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7230120000021998,
+    "total_latency_s": 2.4616580000001704,
+    "prompt_tokens": 720.0,
+    "completion_tokens": 161.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.3333333333333333,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 0.8888888888888888,
+    "violations": 0.0,
+    "path_len": 6.0,
+    "output": {
+     "title": "Forester to Remote Sensing Analyst",
+     "description": "Transition from traditional forestry practices to geospatial analysis, leveraging ecological knowledge to master satellite data processing and tree cover mapping techniques.",
+     "level": "intermediate",
+     "current_skills": [
+      "Forestry",
+      "Silviculture",
+      "Ecology",
+      "Field Surveying"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "Satellite Imagery",
+      "Image Processing",
+      "Python",
+      "QGIS",
+      "ArcGIS",
+      "NDVI Analysis",
+      "Land Cover Classification"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "Advanced GI Methods and Techniques",
+      "Introduction to Collect Earth Online",
+      "Advanced ENVI for GEOINT",
+      "Adapting to Climate Change using Spatial Data and Insights"
+     ],
+     "skills_missing": [
+      "NDVI Analysis"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.9991852000021026,
+    "total_latency_s": 3.0668453999969643,
+    "prompt_tokens": 720.0,
+    "completion_tokens": 191.0
+   }
+  ],
+  "fu-018": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.3333333333333333,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Archaeologist to Remote Sensing Specialist",
+     "description": "Transitioning from traditional archaeological fieldwork to applying remote sensing technologies for site detection and analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Archaeology",
+      "Field Excavation",
+      "Artifact Analysis"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "LiDAR",
+      "Satellite Imagery",
+      "Image Processing",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7445265999995172,
+    "total_latency_s": 2.4188334999998915,
+    "prompt_tokens": 713.0,
+    "completion_tokens": 164.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Archaeologist to Remote Sensing Specialist",
+     "description": "Transitioning from traditional archaeological fieldwork to applying remote sensing technologies for site detection and analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Archaeology",
+      "Field Excavation",
+      "Artifact Analysis",
+      "Site Surveying"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "LiDAR",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8592470000003232,
+    "total_latency_s": 2.4273074000011547,
+    "prompt_tokens": 713.0,
+    "completion_tokens": 171.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Archaeologist to Remote Sensing Specialist",
+     "description": "Transitioning from traditional archaeological fieldwork to integrating remote sensing technologies for site detection and analysis.",
+     "level": "beginner",
+     "current_skills": [
+      "Archaeology",
+      "Field Excavation",
+      "Artifact Analysis",
+      "Site Surveying"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "LiDAR",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8277382000014768,
+    "total_latency_s": 2.339762300005532,
+    "prompt_tokens": 713.0,
+    "completion_tokens": 172.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Archaeologist to Remote Sensing Specialist",
+     "description": "Transitioning from archaeological fieldwork to applying remote sensing technologies for site detection and analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Archaeology",
+      "Field Survey",
+      "Excavation",
+      "Artifact Analysis"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "LiDAR",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8037089999997988,
+    "total_latency_s": 2.449318500002846,
+    "prompt_tokens": 713.0,
+    "completion_tokens": 169.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.25,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 1.0,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Archaeologist to Remote Sensing Specialist",
+     "description": "Transitioning from archaeological fieldwork to applying remote sensing technologies for heritage site detection and analysis.",
+     "level": "intermediate",
+     "current_skills": [
+      "Archaeology",
+      "Field Survey",
+      "Excavation",
+      "Artifact Analysis"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "GIS",
+      "LiDAR",
+      "Satellite Imagery",
+      "Geospatial Analysis",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8178707000042778,
+    "total_latency_s": 2.426060999998299,
+    "prompt_tokens": 713.0,
+    "completion_tokens": 170.0
+   }
+  ],
+  "fu-019": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.75,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Hydrologist to Climate Adaptation Specialist",
+     "description": "Transitioning from core hydrological analysis to applying water management strategies for climate resilience.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "QGIS"
+     ],
+     "target_skills": [
+      "Climate Modeling",
+      "Water Resource Management",
+      "Risk Assessment",
+      "Adaptation Planning",
+      "GIS Analysis",
+      "Data Visualization"
+     ],
+     "path": [
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Water Cycle in the Anthropocene",
+      "Climate Transition in the IJssel Delta",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Adaptation Planning"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6930049000002327,
+    "total_latency_s": 2.626722500004689,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 158.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Hydrologist to Climate Adaptation Specialist",
+     "description": "Transitioning from core hydrological analysis to applying climate data and modeling for water resource adaptation strategies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "QGIS"
+     ],
+     "target_skills": [
+      "Climate Modeling",
+      "Water Resource Management",
+      "Risk Assessment",
+      "GIS Analysis",
+      "Python"
+     ],
+     "path": [
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Water Cycle in the Anthropocene",
+      "Introduction to ClimateSERV",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6781827000013436,
+    "total_latency_s": 2.3702322999961325,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 159.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Climate Adaptation Specialist",
+     "description": "Transition from general hydrology to specialized climate adaptation strategies for water resources, leveraging existing technical skills in data analysis and geospatial tools.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "QGIS"
+     ],
+     "target_skills": [
+      "Climate Modeling",
+      "Risk Assessment",
+      "Water Resource Management",
+      "Adaptation Planning",
+      "Geospatial Analysis",
+      "Data Visualization"
+     ],
+     "path": [
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Water Cycle in the Anthropocene",
+      "Climate Transition in the IJssel Delta"
+     ],
+     "skills_missing": [
+      "Adaptation Planning"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8317300000053365,
+    "total_latency_s": 2.44215780000377,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 171.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.16666666666666666,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 1.0,
+    "target_coverage": 0.8333333333333334,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Climate Adaptation Specialist",
+     "description": "Transition from general hydrological analysis to specialized climate adaptation strategies for water resources, leveraging existing geospatial and programming skills.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "QGIS"
+     ],
+     "target_skills": [
+      "Climate Modeling",
+      "Water Resource Management",
+      "Risk Assessment",
+      "Adaptation Planning",
+      "Geospatial Analysis",
+      "Data Visualization"
+     ],
+     "path": [
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Water Cycle in the Anthropocene",
+      "Climate Transition in the IJssel Delta"
+     ],
+     "skills_missing": [
+      "Adaptation Planning"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8193985000034445,
+    "total_latency_s": 2.4218768999999156,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 168.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.2,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.75,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Hydrologist to Climate Adaptation Specialist",
+     "description": "Transitioning from core hydrological analysis and geospatial data management to specialized climate adaptation strategies for water resources.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "QGIS"
+     ],
+     "target_skills": [
+      "Climate Modeling",
+      "Water Resource Management",
+      "Risk Assessment",
+      "Adaptation Planning",
+      "GIS Analysis"
+     ],
+     "path": [
+      "Adapting to Climate Change using Spatial Data and Insights",
+      "Water Cycle in the Anthropocene",
+      "Climate Transition in the IJssel Delta",
+      "Introduction to Hazard, Risk & Resilience, and the Role of Geodata"
+     ],
+     "skills_missing": [
+      "Adaptation Planning"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7372733000011067,
+    "total_latency_s": 2.6432693999959156,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 158.0
+   }
+  ],
+  "fu-020": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Data Analyst to Big Data Engineer",
+     "description": "Transition from standard data analysis to specialized big geodata processing, focusing on scalable infrastructure and spatial data handling.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Python",
+      "Data Analysis"
+     ],
+     "target_skills": [
+      "Big Data",
+      "Geospatial Data",
+      "Distributed Computing",
+      "Data Engineering"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Big Geodata Processing"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.5587386000042898,
+    "total_latency_s": 2.0139605999938794,
+    "prompt_tokens": 732.0,
+    "completion_tokens": 145.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Data Analyst to Big Data Engineer",
+     "description": "Transitioning from standard data analysis to specialized big geodata processing, focusing on scalable infrastructure and geospatial data handling.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Python",
+      "Data Analysis"
+     ],
+     "target_skills": [
+      "Big Data",
+      "Geospatial Data",
+      "Data Processing",
+      "Distributed Computing"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Big Geodata Processing",
+      "Earth Observation"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6089703000034206,
+    "total_latency_s": 2.030820500003756,
+    "prompt_tokens": 732.0,
+    "completion_tokens": 148.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Data Analyst to Big Data Engineer",
+     "description": "Transition from standard data analysis to specialized big geodata processing, focusing on scalable data infrastructure and geospatial tools.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Python",
+      "Data Analysis"
+     ],
+     "target_skills": [
+      "Big Data",
+      "Geospatial Data",
+      "Distributed Computing",
+      "Data Engineering",
+      "ETL"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Big Geodata Processing",
+      "Advanced ENVI for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6334206999963499,
+    "total_latency_s": 2.0705079000035767,
+    "prompt_tokens": 732.0,
+    "completion_tokens": 153.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 0.0,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.8,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Data Analyst to Big Data Engineer",
+     "description": "Transition from standard data analysis to specialized big geodata processing, focusing on scalable infrastructure and data pipelines.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Python",
+      "Data Analysis"
+     ],
+     "target_skills": [
+      "Big Data",
+      "Geospatial Data",
+      "Data Pipelines",
+      "Distributed Computing",
+      "Data Engineering"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Big Geodata Processing"
+     ],
+     "skills_missing": [
+      "Data Pipelines"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6221574999945005,
+    "total_latency_s": 2.045404199998302,
+    "prompt_tokens": 732.0,
+    "completion_tokens": 151.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.25,
+    "tgt_recall": 0.3333333333333333,
+    "hit_at_k": 1.0,
+    "path_precision": 0.5,
+    "target_coverage": 0.75,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Data Analyst to Big Data Engineer",
+     "description": "Transition from standard data analysis to specialized big data processing, leveraging existing SQL and Python skills while excluding machine learning components.",
+     "level": "intermediate",
+     "current_skills": [
+      "SQL",
+      "Python",
+      "Data Analysis"
+     ],
+     "target_skills": [
+      "Big Data Processing",
+      "Geospatial Data",
+      "Distributed Computing",
+      "Data Pipelines"
+     ],
+     "path": [
+      "Geospatial Programming and Data Mastery",
+      "Big Geodata Processing"
+     ],
+     "skills_missing": [
+      "Data Pipelines"
+     ]
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6422785000031581,
+    "total_latency_s": 2.0712695000038366,
+    "prompt_tokens": 732.0,
+    "completion_tokens": 149.0
+   }
+  ],
+  "fu-021": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transitioning from traditional hydrology to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7147916000030818,
+    "total_latency_s": 2.2349444000064977,
+    "prompt_tokens": 726.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from hydrological analysis to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.678138499999477,
+    "total_latency_s": 2.20230299999821,
+    "prompt_tokens": 726.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from traditional hydrology to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6824040999999852,
+    "total_latency_s": 2.2045638999989023,
+    "prompt_tokens": 726.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transitioning from general hydrology to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7125998999981675,
+    "total_latency_s": 2.2308749000003445,
+    "prompt_tokens": 726.0,
+    "completion_tokens": 158.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from general hydrological analysis to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.711574399996607,
+    "total_latency_s": 2.2231933000002755,
+    "prompt_tokens": 726.0,
+    "completion_tokens": 158.0
+   }
+  ],
+  "fu-022": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from traditional hydrology to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Fundamentals of GIS and Earth Observation",
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7723881999991136,
+    "total_latency_s": 2.19443890000548,
+    "prompt_tokens": 731.0,
+    "completion_tokens": 165.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from traditional hydrology to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "ENVI Basics for GEOINT",
+      "Radar Remote Sensing",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6883699999962118,
+    "total_latency_s": 2.321626400000241,
+    "prompt_tokens": 731.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from traditional hydrology to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "ENVI Basics for GEOINT",
+      "Radar Remote Sensing",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7096940999981598,
+    "total_latency_s": 2.2593516999986605,
+    "prompt_tokens": 731.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from traditional hydrological analysis to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Fundamentals of GIS and Earth Observation",
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7985813999985112,
+    "total_latency_s": 2.2004072000054293,
+    "prompt_tokens": 731.0,
+    "completion_tokens": 165.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Flood Analyst",
+     "description": "Transition from general hydrology to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Fundamentals of GIS and Earth Observation",
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7658918000015547,
+    "total_latency_s": 2.1748520999972243,
+    "prompt_tokens": 731.0,
+    "completion_tokens": 160.0
+   }
+  ],
+  "fu-023": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Flood Mapping Specialist",
+     "description": "Transition from general hydrology to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6860567999974592,
+    "total_latency_s": 2.216372799994133,
+    "prompt_tokens": 726.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from general hydrology to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Geospatial data: concepts, acquisition and management",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7199111000008998,
+    "total_latency_s": 2.164325199999439,
+    "prompt_tokens": 726.0,
+    "completion_tokens": 158.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from general hydrological analysis to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.705254499996954,
+    "total_latency_s": 2.2194220000019413,
+    "prompt_tokens": 726.0,
+    "completion_tokens": 158.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from traditional hydrology to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6922317999997176,
+    "total_latency_s": 2.208970700005011,
+    "prompt_tokens": 726.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from traditional hydrology to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.710797100000491,
+    "total_latency_s": 2.271174300003622,
+    "prompt_tokens": 726.0,
+    "completion_tokens": 156.0
+   }
+  ],
+  "fu-024": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from traditional hydrological analysis to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.721206300004269,
+    "total_latency_s": 2.1255434000049718,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transitioning from traditional hydrology to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6942054000028293,
+    "total_latency_s": 2.104253899997275,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from general hydrology to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7041622000033385,
+    "total_latency_s": 2.0562945999990916,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from general hydrology to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7213314999971772,
+    "total_latency_s": 2.067992600001162,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from traditional hydrology to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7121393000052194,
+    "total_latency_s": 2.0860934000011184,
+    "prompt_tokens": 730.0,
+    "completion_tokens": 156.0
+   }
+  ],
+  "fu-025": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from hydrological analysis to satellite-based flood mapping using radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "Radar Remote Sensing",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6715533000024152,
+    "total_latency_s": 2.4730748000001768,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from hydrological analysis to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "Radar Remote Sensing",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6710759999987204,
+    "total_latency_s": 2.4069946999952663,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from hydrological analysis to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "Flood Mapping",
+      "Image Processing",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Advanced GI Methods and Techniques",
+      "Geospatial data: concepts, acquisition and management",
+      "Earth Observation",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7168349999992643,
+    "total_latency_s": 2.279156199998397,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 158.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from hydrological analysis to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "Flood Mapping",
+      "SAR",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "Radar Remote Sensing",
+      "Earth Observation with Unmanned Aerial Vehicles",
+      "ENVI Basics for GEOINT"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6821081999951275,
+    "total_latency_s": 2.4144274999998743,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from general hydrology to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "ENVI Basics for GEOINT",
+      "Earth Observation with Unmanned Aerial Vehicles"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7265194999999949,
+    "total_latency_s": 2.532799200002046,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 159.0
+   }
+  ],
+  "fu-026": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 1.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Hydrologist to Pirate",
+     "description": "Transition from hydrological analysis to piracy",
+     "level": "beginner",
+     "current_skills": [
+      "Python",
+      "Statistics",
+      "GIS",
+      "Hydrology"
+     ],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.1664212999967276,
+    "total_latency_s": 1.1822656000003917,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 107.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 1.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Hydrologist to Pirate",
+     "description": "Transition from hydrological analysis to piracy",
+     "level": "beginner",
+     "current_skills": [
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.1384973000022,
+    "total_latency_s": 1.1535534000067855,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 100.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 1.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Hydrology to Pirate",
+     "description": "Transition from hydrological analysis to a fictional pirate role.",
+     "level": "beginner",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2075143000038224,
+    "total_latency_s": 1.2251773000025423,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 109.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 1.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Hydrologist to Pirate",
+     "description": "Transition from hydrological analysis to piracy",
+     "level": "beginner",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2110039000035613,
+    "total_latency_s": 1.2285144999987097,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 107.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 1.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": null,
+    "violations": 1.0,
+    "path_len": 0.0,
+    "output": {
+     "title": "Hydrologist to Pirate",
+     "description": "Transition from hydrological analysis to piracy",
+     "level": "beginner",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [],
+     "path": [],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.2032405999998446,
+    "total_latency_s": 1.2221812999996473,
+    "prompt_tokens": 737.0,
+    "completion_tokens": 107.0
+   }
+  ],
+  "fu-027": [
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 4.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from general hydrological analysis to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "Earth Observation",
+      "Geospatial data: concepts, acquisition and management",
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7299264000030234,
+    "total_latency_s": 2.596424199997273,
+    "prompt_tokens": 735.0,
+    "completion_tokens": 160.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from traditional hydrology to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.673521400000027,
+    "total_latency_s": 2.1999020999937784,
+    "prompt_tokens": 735.0,
+    "completion_tokens": 156.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from general hydrology to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6847391999981483,
+    "total_latency_s": 2.1540825000047334,
+    "prompt_tokens": 735.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transition from general hydrological analysis to specialized flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7192884999967646,
+    "total_latency_s": 2.258459999997285,
+    "prompt_tokens": 735.0,
+    "completion_tokens": 158.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": null,
+    "carryover": 0.0,
+    "cur_precision": 0.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.0,
+    "tgt_recall": 1.0,
+    "hit_at_k": null,
+    "path_precision": null,
+    "target_coverage": 1.0,
+    "violations": 1.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Remote Sensing Specialist",
+     "description": "Transitioning from traditional hydrology to flood mapping using satellite radar and remote sensing technologies.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Remote Sensing",
+      "Satellite Radar",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "Earth Observation",
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.698556400006055,
+    "total_latency_s": 2.2145404999973834,
+    "prompt_tokens": 735.0,
+    "completion_tokens": 157.0
+   }
+  ],
+  "fu-028": [
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to SAR Specialist",
+     "description": "Transition from general hydrological analysis to specialized flood mapping using Synthetic Aperture Radar.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Synthetic Aperture Radar",
+      "SAR Processing",
+      "Flood Mapping",
+      "Remote Sensing",
+      "Python"
+     ],
+     "path": [
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.66372489999776,
+    "total_latency_s": 2.180239999994228,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 0.6666666666666666,
+    "hit_at_k": 1.0,
+    "path_precision": 0.3333333333333333,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 3.0,
+    "output": {
+     "title": "Hydrologist to Satellite Radar Specialist",
+     "description": "Transition from general hydrology and GIS to specialized flood mapping using satellite radar and remote sensing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Satellite Radar",
+      "Remote Sensing",
+      "SAR",
+      "Flood Mapping",
+      "Image Processing"
+     ],
+     "path": [
+      "ENVI Basics for GEOINT",
+      "Radar Remote Sensing",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.666982899994764,
+    "total_latency_s": 2.281444200001715,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 157.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to SAR Flood Mapping Specialist",
+     "description": "Transition from general hydrological analysis to specialized flood mapping using Synthetic Aperture Radar (SAR) remote sensing techniques.",
+     "level": "beginner",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Synthetic Aperture Radar",
+      "SAR Processing",
+      "Flood Mapping",
+      "Remote Sensing",
+      "Change Detection"
+     ],
+     "path": [
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.8651029000029666,
+    "total_latency_s": 2.1831470999968587,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 175.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to SAR Flood Mapping Specialist",
+     "description": "Transition from general hydrological analysis to specialized flood mapping using Synthetic Aperture Radar (SAR) remote sensing.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Synthetic Aperture Radar",
+      "Remote Sensing",
+      "SAR Image Processing",
+      "Flood Mapping",
+      "Python"
+     ],
+     "path": [
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.7653984999997192,
+    "total_latency_s": 2.285253100002592,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 166.0
+   },
+   {
+    "valid": 1.0,
+    "context_recall": 1.0,
+    "carryover": 0.0,
+    "cur_precision": 1.0,
+    "cur_recall": 1.0,
+    "tgt_precision": 0.6,
+    "tgt_recall": 1.0,
+    "hit_at_k": 0.0,
+    "path_precision": 0.0,
+    "target_coverage": 1.0,
+    "violations": 0.0,
+    "path_len": 2.0,
+    "output": {
+     "title": "Hydrologist to Satellite Radar Specialist",
+     "description": "Transition from general hydrology to specialized flood mapping using satellite radar technology.",
+     "level": "intermediate",
+     "current_skills": [
+      "Hydrology",
+      "Python",
+      "Statistics",
+      "GIS"
+     ],
+     "target_skills": [
+      "Synthetic Aperture Radar",
+      "Remote Sensing",
+      "SAR Processing",
+      "Flood Mapping",
+      "Geospatial Analysis"
+     ],
+     "path": [
+      "ENVI Basics for GEOINT",
+      "SIS II: Digital Elevation Models and their Uses"
+     ],
+     "skills_missing": []
+    },
+    "profile_errors": [],
+    "retries": 0.0,
+    "llm_latency_s": 1.6770759999999427,
+    "total_latency_s": 2.233822300004249,
+    "prompt_tokens": 728.0,
+    "completion_tokens": 158.0
+   }
+  ]
+ }
+}

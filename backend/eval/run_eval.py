@@ -23,7 +23,9 @@ description to the vector query, as the route adds the learner's text (F23).
 Follow-up suite (D42): cases with `turns` (earlier learner messages; `description`
 is the follow-up), e.g. --cases eval/followup_cases.jsonl. --turns says what the
 pipeline gets: "last" (default), the follow-up alone; "prompt", the earlier turns
-in the profile prompt too (course search still reads the follow-up). Such runs
+in the profile prompt too (course search still reads the follow-up); "conversation",
+the route since D45: the follow-up check first, then as "prompt" with course search on the
+whole conversation, or no path when the check blocks the message. Such runs
 add context recall and carryover violations (eval.stats.FOLLOWUP_METRICS).
 """
 import argparse
@@ -48,6 +50,7 @@ from sklearn.metrics.pairwise import cosine_similarity  # noqa: E402
 
 from src.agent.llm_client import HostedLLMClient, OllamaLLMClient  # noqa: E402
 from src.agent.tools.profile_pipeline import ProfilePipeline  # noqa: E402
+from src.agent.tools.follow_up_check import BLOCKING as FOLLOW_UP_BLOCKING, FollowUpCheck  # noqa: E402
 from src.agent.tools.skill_normalizer import SkillNormalizer  # noqa: E402
 from src.agent.embeddings import get_embedding_model  # noqa: E402
 from src.agent.course_lexical import hybrid_order  # noqa: E402
@@ -55,14 +58,19 @@ from src.agent.course_levels import RANK  # noqa: E402
 from src.agent.course_vectors import (QUERY_MODES, order_by_similarity, query_text,  # noqa: E402
                                      query_vector, snapshot_vectors)
 from src.agent.tools.path_tools import (  # noqa: E402
-    BUILDERS, CATALOGUE_FIT_MODES, CourseCatalog, build_path, catalogue_fit, extract_profile, search_courses)
+    BUILDERS, CATALOGUE_FIT_MODES, CourseCatalog, PathResult, Profile, build_path, catalogue_fit, conversation_text,
+    extract_profile, search_courses)
 from src.config import Config  # noqa: E402
 
 from eval.stats import FOLLOWUP_METRICS, METRICS  # noqa: E402
 
 SKILL_MATCH_THRESHOLD = 0.7   # cosine similarity (MiniLM) for "same skill"
 HOSTED_MIN_INTERVAL_S = 1.1   # stays under the 60 requests/min UTM limit (D10)
-TURN_MODES = ("last", "prompt")  # follow-up suite (D42): "last" = the follow-up alone; "prompt" = earlier turns in the profile prompt
+# Follow-up suite (D42): "last" = the follow-up alone; "prompt" = earlier turns in the profile prompt (D43);
+# "conversation" = the route since D45: the follow-up check first (FollowUpCheck), then as "prompt"
+# for a change (course search on the whole conversation), the follow-up alone for a new request,
+# and no path when the check blocks it
+TURN_MODES = ("last", "prompt", "conversation")
 
 
 
@@ -163,8 +171,17 @@ def learner_input(case, turns="last"):
 
 
 def earlier_turns(case, turns="last"):
-    """Earlier learner messages for the profile prompt: the case's turns with turns="prompt"."""
-    return list(case.get("turns") or []) if turns == "prompt" else None
+    """Earlier learner messages for the profile prompt: the case's turns with turns="prompt" or "conversation"."""
+    return list(case.get("turns") or []) if turns in ("prompt", "conversation") else None
+
+
+def search_text(case, turns="last", earlier=None):
+    """The learner text for course search and the catalogue fit: with turns="conversation" the
+    earlier messages used (`earlier`, default the case's turns) and the follow-up, as the route
+    (D45); else the follow-up (or description)."""
+    if turns == "conversation":
+        return conversation_text(case["description"], case.get("turns") if earlier is None else earlier)
+    return learner_input(case, turns)
 
 
 def course_keys(course):
@@ -282,22 +299,46 @@ def run_once(case, llm, normalizer, catalog, by_title, k, builder="chain-soft", 
     result = {"valid": 0.0}
 
     text = learner_input(case, turns)
-    pipeline = ProfilePipeline(llm)
-    try:
-        profile = extract_profile(text, llm, normalizer, pipeline, earlier_turns(case, turns))
-    except (TypeError, KeyError, AttributeError):
+    earlier = earlier_turns(case, turns)
+    category = None
+    planned_calls = 0  # one per step that calls the model; more calls are retries
+    if turns == "conversation" and earlier:
+        planned_calls += 1
+        # D45: the follow-up check first, as the route does
+        check = FollowUpCheck(llm)
+        category = check.run(text, earlier)
+        result.update(check=category, check_reason=check.last_reason)
+        if case.get("expected_check"):
+            result["check_correct"] = float(category in case["expected_check"])
+        if category == "new_request":
+            earlier = []
+
+    if turns == "conversation" and case.get("turns") and category is None:
+        profile = None  # the check failed: fail closed, as the route
+    elif category in FOLLOW_UP_BLOCKING:
         profile = None
+        result.update(path_score(case, Profile(), PathResult(trajectory=[], skills_covered=[], skills_missing=[]),
+                                 by_title, k))
+    else:
+        planned_calls += 1
+        pipeline = ProfilePipeline(llm)
+        try:
+            profile = extract_profile(text, llm, normalizer, pipeline, earlier)
+        except (TypeError, KeyError, AttributeError):
+            profile = None
+        result["profile_errors"] = pipeline.last_errors
 
     if profile is not None:
+        query = search_text(case, turns, earlier)
         offered = search_courses(profile.target_skills, profile.level, catalog, levels, use_rerank,
-                                 learner_text=text)
-        fit = catalogue_fit(profile.target_skills, offered, catalog, text, fit_mode)
+                                 learner_text=query)
+        fit = catalogue_fit(profile.target_skills, offered, catalog, query, fit_mode)
         path = build_path(profile.current_skills, profile.target_skills, offered, builder, fit)
         result.update(path_score(case, profile, path, by_title, k))
 
+    result.setdefault("profile_errors", [])
     result.update({
-        "profile_errors": pipeline.last_errors,
-        "retries": float(max(llm.calls - 1, 0)),
+        "retries": float(max(llm.calls - max(planned_calls, 1), 0)),
         "llm_latency_s": llm.latency_ms / 1000,
         "total_latency_s": time.perf_counter() - start,
         "prompt_tokens": float(llm.prompt_tokens),
@@ -343,14 +384,15 @@ def write_markdown(path, meta, summary, runs, cases, metrics=METRICS):
         lines.append(f"| {label} | " + (" | ".join(fmt(s[x]) for x in ("mean", "stdev", "min", "max"))
                                            if s else "- | - | - | -") + " |")
     followup = any("turns" in c for c in cases)
-    extra_head, extra_rule = (" context recall | carryover |", "---|---|") if followup else ("", "")
+    extra_head, extra_rule = (" context recall | carryover | check acc |", "---|---|---|") if followup else ("", "")
     lines += ["", "## Per case (mean over repeats)", "",
               "| case | kind | valid | cur P/R | tgt P/R | hit@k | path prec | viol | path len |" + extra_head,
               "|---|---|---|---|---|---|---|---|---|" + extra_rule]
     for c in cases:
         rs = runs[c["id"]]
         m = {key: mean_or_none([r.get(key) for r in rs]) for key, _, _ in METRICS + FOLLOWUP_METRICS}
-        extra = f" {fmt(m['context_recall'])} | {fmt(m['carryover'])} |" if followup else ""
+        extra = (f" {fmt(m['context_recall'])} | {fmt(m['carryover'])} | {fmt(m['check_correct'])} |"
+                 if followup else "")
         lines.append(
             f"| {c['id']} | {c.get('kind', '')} | {fmt(m['valid'])} | "
             f"{fmt(m['cur_precision'])}/{fmt(m['cur_recall'])} | {fmt(m['tgt_precision'])}/{fmt(m['tgt_recall'])} | "
@@ -392,7 +434,8 @@ def main():
     parser.add_argument("--catalogue-fit", choices=CATALOGUE_FIT_MODES, default=Config.CATALOGUE_FIT,
                         help="F24: empty path when the request lies outside the catalogue (as CATALOGUE_FIT)")
     parser.add_argument("--turns", choices=TURN_MODES, default="last",
-                        help="follow-up suite (D42): last = the follow-up alone; prompt = earlier turns in the profile prompt too")
+                        help="follow-up suite (D42): last = the follow-up alone; prompt = earlier turns in the profile prompt "
+                             "too; conversation = also course search on the whole conversation (D45)")
     parser.add_argument("--ollama-host", help="overrides LLM_HOST, e.g. http://localhost")
     parser.add_argument("--ollama-port", help="overrides LLM_PORT")
     args = parser.parse_args()

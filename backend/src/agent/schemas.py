@@ -96,6 +96,34 @@ def format_validation_error(err: ValidationError) -> str:
     return "; ".join(parts)[:MAX_ERROR_CHARS]
 
 
+FOLLOW_UP_CATEGORIES = ("change", "new_request", "no_change", "injection")
+
+
+class FollowUpCheckOutput(_Lenient):
+    """Output of FOLLOW_UP_CHECK_PROMPT (D45). `reason` is for traces and the eval only:
+    it is model text and is never shown to learners."""
+    category: StrictStr
+    reason: StrictStr = ""
+
+    @field_validator("category")
+    @classmethod
+    def _known_category(cls, value):
+        value = value.strip().lower()
+        if value not in FOLLOW_UP_CATEGORIES:
+            raise ValueError(f"category must be one of {', '.join(FOLLOW_UP_CATEGORIES)}")
+        return value
+
+    @field_validator("reason")
+    @classmethod
+    def _short_reason(cls, value):
+        return value.strip()[:200]
+
+
+def parse_follow_up_check(text):
+    """Parse and validate a FOLLOW_UP_CHECK_PROMPT reply: (FollowUpCheckOutput, None) or (None, error)."""
+    return parse_reply(text, FollowUpCheckOutput)
+
+
 def parse_profile(text):
     """Parse and validate a PROFILE_PROMPT reply.
 

@@ -14,8 +14,10 @@ from src.agent.llm_client import OllamaLLMClient, get_llm_client
 from src.agent.tools.skill_pipeline import SkillPipeline, ProfileSkillPipeline
 from src.agent.tools.path_tools import (
     DatabaseCatalog, Profile as PathProfile, apply_corrections, build_path, catalogue_fit, clarification,
+    NO_CHANGE_HINT, conversation_status, conversation_text,
     extract_profile, path_status, search_courses)
 from src.agent.tools.profile_pipeline import ProfilePipeline
+from src.agent.tools.follow_up_check import BLOCKING as FOLLOW_UP_BLOCKING, FollowUpCheck
 from src.store.user import get_user_by_id, is_admin
 from src.store import chat as chat_store
 from src.store import progress as progress_store
@@ -215,6 +217,23 @@ def _generate_steps(span, user_id, user_description, session):
         # A continued session: the learner's earlier messages go to the profile prompt (D42)
         earlier = chat_store.earlier_learner_messages(session) if session is not None else []
         set_attrs(span, **{"eduflex.earlier_messages": len(earlier)})
+        if earlier:
+            # D45: check the follow-up in its own call first. Fails closed: no answer, no profile.
+            check = FollowUpCheck(pipeline.llm)
+            category = check.run(user_description, earlier)
+            set_attrs(span, **{"eduflex.follow_up_check": category or "failed"})
+            if category is None:
+                status, reason, message = PROFILE_FAILURES.get(check.last_failure, PROFILE_FAILURES["invalid"])
+                set_attrs(span, **{"eduflex.outcome": "follow_up_check_failed", "eduflex.failure": reason})
+                span.set_status(Status(StatusCode.ERROR, "follow-up check failed"))
+                return {"error": message, "reason": reason}, status
+            if category in FOLLOW_UP_BLOCKING:
+                # No change asked, or an attempt to instruct the system: no new path; the turn is kept
+                logging.info("Follow-up not processed: %s", category)
+                return _history_reply(span, user_id, session, user_description, "", user_description,
+                                      _no_change_reply()), 200
+            if category == "new_request":
+                earlier = []  # a complete new request: the earlier messages must not leak in
         profile = extract_profile(user_description, pipeline.llm, pipeline=pipeline, earlier=earlier)
         if not profile:
             status, reason, message = PROFILE_FAILURES.get(
@@ -222,7 +241,10 @@ def _generate_steps(span, user_id, user_description, session):
             set_attrs(span, **{"eduflex.outcome": "profile_failed", "eduflex.failure": reason})
             span.set_status(Status(StatusCode.ERROR, "profile extraction failed"))
             return {"error": message, "reason": reason}, status
-        agent_response = yield from _path_steps(profile, user_description, user_id)
+        # Course search reads the whole conversation (D45); a follow-up without a goal is no_change
+        agent_response = yield from _path_steps(profile, conversation_text(user_description, earlier), user_id)
+        status = conversation_status(agent_response["status"], bool(earlier))
+        agent_response.update(status=status, clarification=clarification(status))
     except Exception as e:
         logging.exception("Path generation failed: %s", e)
         db.session.rollback()
@@ -234,6 +256,13 @@ def _generate_steps(span, user_id, user_description, session):
     # Keep the turn in the learner's history (logged in only)
     return _history_reply(span, user_id, session, user_description, profile.title,
                           user_description, agent_response), 200
+
+
+def _no_change_reply() -> dict:
+    """The /generate reply for a follow-up that asks for no change or was blocked (D45)."""
+    return {"title": "", "description": "", "level": None, "current_skills": [], "target_skills": [],
+            "trajectory": [], "skills_covered": [], "skills_missing": [],
+            "status": "no_change", "clarification": NO_CHANGE_HINT}
 
 
 def _path_reply(profile, learner_text: str, user_id, corrections: dict | None = None) -> dict:
