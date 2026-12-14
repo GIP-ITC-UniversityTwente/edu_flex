@@ -226,3 +226,46 @@ describe('POST /generate/stream progress (D40)', () => {
     expect(error?.error).toEqual({ error: 'Too long' });
   });
 });
+
+describe('follow-up in a conversation (D43)', () => {
+  let api: ApiService;
+  let chat: ChatSessionService;
+  let http: HttpTestingController;
+
+  beforeEach(() => {
+    sessionStorage.clear();
+    TestBed.configureTestingModule({
+      providers: [provideZonelessChangeDetection(), provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+    });
+    api = TestBed.inject(ApiService);
+    chat = TestBed.inject(ChatSessionService);
+    http = TestBed.inject(HttpTestingController);
+  });
+
+  afterEach(() => {
+    http.verify();
+    sessionStorage.clear();
+  });
+
+  it('sends only the follow-up text with the given session and makes it current', () => {
+    chat.use({ id: SESSION_B, title: 'Other' });
+    let result: PlotResponse | undefined;
+    api.followUp('Only the radar part.', SESSION_A).subscribe((r) => (result = r));
+    const req = http.expectOne('/api/api/generate/stream');
+    expect(req.request.body).toEqual({ description: 'Only the radar part.', session_id: SESSION_A });
+    req.flush(streamed(reply(SESSION_A, 'Radar path')));
+    expect(result?.learner_text).toBe('Only the radar part.');
+    expect(chat.currentId()).toBe(SESSION_A);
+  });
+
+  it('does not retry without the session when it was deleted', () => {
+    let error: HttpErrorResponse | undefined;
+    api.followUp('More advanced, please.', SESSION_A).subscribe({ error: (e) => (error = e) });
+    http
+      .expectOne('/api/api/generate/stream')
+      .flush(JSON.stringify({ error: 'Chat session not found', reason: 'session_not_found' }),
+        { status: 404, statusText: 'Not Found' });
+    expect(error?.status).toBe(404);
+    expect(error?.error.reason).toBe('session_not_found');
+  });
+});

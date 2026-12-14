@@ -243,6 +243,20 @@ export class ApiService {
   }
 
   /**
+   * A follow-up message in an existing chat session (D43): the backend reads
+   * the session's earlier learner messages with it. Sent to /generate/stream
+   * (stages go to GenerationProgressService). Unlike generate(), a deleted
+   * session (404 session_not_found) is not retried without it, because the
+   * follow-up means nothing without its conversation; the error is passed on.
+   */
+  followUp(text: string, sessionId: string): Observable<PlotResponse> {
+    return this.postStream('/generate/stream', { description: text, session_id: sessionId }).pipe(
+      tap((response) => this.chatSession.remember(response)),
+      map((response) => ({ ...response, learner_text: response.learner_text ?? text })),
+    );
+  }
+
+  /**
    * POST /generate, adding the turn to the current chat session (D30). The
    * backend stores turns only for logged-in learners and ignores the id for
    * anonymous ones. A deleted session (404 session_not_found) is dropped and
