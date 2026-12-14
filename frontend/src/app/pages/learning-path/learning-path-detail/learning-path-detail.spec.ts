@@ -2,6 +2,7 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
+import { provideLearningPath } from 'spacesuite-learning-path-vis-lib';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { CareerRoute } from '../../../models';
@@ -20,6 +21,7 @@ describe('LearningPathDetailPage', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter([]),
+        provideLearningPath(),
       ],
     }).compileComponents();
 
@@ -71,7 +73,13 @@ describe('LearningPathDetailPage progress (D38)', () => {
     localStorage.clear();
     TestBed.configureTestingModule({
       imports: [LearningPathDetailPage],
-      providers: [provideZonelessChangeDetection(), provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [
+        provideZonelessChangeDetection(),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        provideLearningPath(),
+      ],
     });
     const fixture = TestBed.createComponent(LearningPathDetailPage);
     component = fixture.componentInstance;
