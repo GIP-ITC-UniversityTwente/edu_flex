@@ -32,7 +32,6 @@ import {
 import { StorageService } from '../../services/storage.service';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
-import { ChatSessionService } from '../../services/chat-session.service';
 import { Subscription } from 'rxjs';
 import { GenerationProgressComponent } from '../../components/generation-progress/generation-progress';
 
@@ -67,7 +66,6 @@ export class HomePage implements OnInit {
   protected readonly title = signal('EduFlex Application');
 
   readonly authService = inject(AuthService);
-  readonly chatSession = inject(ChatSessionService);
 
   currentUser$ = this.authService.currentUser$;
 

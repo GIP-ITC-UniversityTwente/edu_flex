@@ -56,7 +56,7 @@ export class HistoryPage implements OnInit {
   private readonly router = inject(Router);
   private readonly confirmDialog = inject(ConfirmDialogService);
   private readonly toast = inject(ToastService);
-  readonly chatSession = inject(ChatSessionService);
+  private readonly chatSession = inject(ChatSessionService);
 
   readonly sessions = signal<ChatSessionSummary[]>([]);
   readonly loadingList = signal(true);
@@ -102,9 +102,6 @@ export class HistoryPage implements OnInit {
     this.api.getChatSessions().subscribe({
       next: (sessions) => {
         this.sessions.set(sessions);
-        // The home page names the current session after the first reply's path; use the stored title.
-        const current = sessions.find((s) => s.id === this.chatSession.currentId());
-        if (current) this.chatSession.use(current);
         this.loadingList.set(false);
       },
       error: (err) => {
@@ -264,12 +261,6 @@ export class HistoryPage implements OnInit {
         this.rebuildMessage.set(apiErrorMessage(err, 'Rebuilding the path failed. Please try again.'));
       },
     });
-  }
-
-  /** Add the next generated path to this session, from the home page. */
-  continueSession(session: ChatSessionDetail): void {
-    this.chatSession.use(session);
-    this.router.navigate(['/'], { fragment: 'plot' });
   }
 
   delete(session: ChatSessionSummary | ChatSessionDetail): void {

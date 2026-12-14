@@ -62,29 +62,13 @@ describe('chat session on /generate', () => {
     expect(JSON.parse(sessionStorage.getItem('eduflex_chat_session')!).id).toBe(SESSION_A);
   });
 
-  it('sends the current session_id and keeps its title', () => {
+  it('starts a new session even when one is current (D46)', () => {
     chat.use({ id: SESSION_A, title: 'My conversation' });
     api.generateFromDescriptions('surveyor', 'GIS analyst').subscribe();
     const req = http.expectOne('/api/api/generate/stream');
-    expect(req.request.body.session_id).toBe(SESSION_A);
-    req.flush(streamed(reply(SESSION_A, 'Another path title')));
-    expect(chat.current()).toEqual({ id: SESSION_A, title: 'My conversation' });
-  });
-
-  it('drops a deleted session and retries once without it', () => {
-    chat.use({ id: SESSION_A, title: 'Deleted elsewhere' });
-    let result: PlotResponse | undefined;
-    api.generateFromDescriptions('surveyor', 'GIS analyst').subscribe((r) => (result = r));
-
-    http
-      .expectOne((r) => r.url === '/api/api/generate/stream' && r.body.session_id === SESSION_A)
-      .flush(JSON.stringify({ error: 'Chat session not found', reason: 'session_not_found' }),
-        { status: 404, statusText: 'Not Found' });
-    const retry = http.expectOne((r) => r.url === '/api/api/generate/stream' && r.body.session_id === undefined);
-    retry.flush(streamed(reply(SESSION_B)));
-
-    expect(result?.session_id).toBe(SESSION_B);
-    expect(chat.currentId()).toBe(SESSION_B);
+    expect(req.request.body.session_id).toBeUndefined();
+    req.flush(streamed(reply(SESSION_B, 'Another path title')));
+    expect(chat.current()).toEqual({ id: SESSION_B, title: 'Another path title' });
   });
 
   it('does not retry other errors', () => {
@@ -162,6 +146,20 @@ describe('POST /generate/refine (D37)', () => {
       session_id: SESSION_A,
     });
     req.flush(reply(SESSION_A));
+  });
+
+  it('drops a deleted session and retries once without it', () => {
+    chat.use({ id: SESSION_A, title: 'Deleted elsewhere' });
+    let result: PlotResponse | undefined;
+    api.refinePath(path, corrections).subscribe((r) => (result = r));
+
+    http
+      .expectOne((r) => r.url === '/api/api/generate/refine' && r.body.session_id === SESSION_A)
+      .flush({ error: 'Chat session not found', reason: 'session_not_found' }, { status: 404, statusText: 'Not Found' });
+    http.expectOne((r) => r.url === '/api/api/generate/refine' && r.body.session_id === undefined).flush(reply(SESSION_B));
+
+    expect(result?.session_id).toBe(SESSION_B);
+    expect(chat.currentId()).toBe(SESSION_B);
   });
 
   it('uses the session it is given (history)', () => {

@@ -36,9 +36,6 @@
                 <span>{{ session.updated_at | date: 'd MMM y, HH:mm' }}</span>
                 <span>{{ session.paths }} {{ session.paths === 1 ? 'path' : 'paths' }}</span>
               </span>
-              @if (chatSession.currentId() === session.id) {
-              <span class="mt-2 inline-block rounded bg-[#EAF1EC] px-2 py-0.5 text-[10.5px] font-mono uppercase tracking-wide text-[#2F6E66]">Current</span>
-              }
             </button>
           </li>
           }
@@ -61,10 +58,6 @@
               {{ session.updated_at | date: 'd MMM y, HH:mm' }}</p>
           </div>
           <div class="flex gap-3">
-            <button type="button" (click)="continueSession(session)"
-              class="rounded bg-[#161B22] px-4 py-2 text-sm font-semibold text-[#EDEAE0] cursor-pointer">
-              Continue this conversation
-            </button>
             <button type="button" (click)="delete(session)"
               class="rounded border border-red-200 px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 cursor-pointer">
               Delete

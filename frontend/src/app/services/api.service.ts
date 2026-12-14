@@ -257,17 +257,18 @@ export class ApiService {
   }
 
   /**
-   * POST /generate, adding the turn to the current chat session (D30). The
-   * backend stores turns only for logged-in learners and ignores the id for
-   * anonymous ones. A deleted session (404 session_not_found) is dropped and
-   * the request sent once more without it, which starts a new session.
-   * Sent to /generate/stream, which reports each stage (D40).
+   * POST /generate for a complete request (home card, drawer). Each one starts
+   * a new chat session (D46): follow-ups are typed in History (D44), since the
+   * model reads a session's earlier messages (D43). For logged-in learners the
+   * reply's session becomes the current one, so corrections of this path
+   * (refinePath) join its conversation. Sent to /generate/stream, which
+   * reports each stage (D40).
    */
   private generate(description: string): Observable<PlotResponse> {
     // The reply does not repeat the learner's text; keep it for corrections (D37)
-    return this.inSession('/generate/stream', { description }, this.chatSession.currentId(), (url, body) =>
-      this.postStream(url, body),
-    ).pipe(map((response) => ({ ...response, learner_text: response.learner_text ?? description })));
+    return this.inSession('/generate/stream', { description }, null, (url, body) => this.postStream(url, body)).pipe(
+      map((response) => ({ ...response, learner_text: response.learner_text ?? description })),
+    );
   }
 
   /**
@@ -343,7 +344,11 @@ export class ApiService {
     );
   }
 
-  /** A /generate-style request in a chat session; see generate() for the 404 retry. */
+  /**
+   * A /generate-style request in a chat session. A deleted session (404
+   * session_not_found) is dropped and the request sent once more without it,
+   * which starts a new session.
+   */
   private inSession(
     url: string,
     body: object,
