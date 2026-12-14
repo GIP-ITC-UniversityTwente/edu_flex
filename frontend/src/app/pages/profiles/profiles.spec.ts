@@ -31,7 +31,7 @@ describe('ProfilesPage', () => {
   afterEach(() => http.verify());
 
   it('should create and load the profiles', async () => {
-    http.expectOne('/api/api/profiles').flush([]);
+    http.expectOne('/api/v1/profiles').flush([]);
     await fixture.whenStable();
     expect(component).toBeTruthy();
   });

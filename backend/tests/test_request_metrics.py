@@ -68,7 +68,7 @@ class ProcessorTests(unittest.TestCase):
         rows = []
         tracer = tracer_with(rows)
         app = Flask(__name__)
-        for path, route in (("/api/profile/generate/skills", "skills.profile"), ("/api/generate/skills", "skills.course")):
+        for path, route in (("/v1/profile/generate/skills", "skills.profile"), ("/v1/generate/skills", "skills.course")):
             with app.test_request_context(path, method="POST"):
                 llm_call(tracer, 300, 40)
         llm_call(tracer, 1, 1)  # outside a request (a script): not a request, no row
@@ -200,22 +200,22 @@ class RouteTests(unittest.TestCase):
         return response.status_code, response.get_json(), summary
 
     def test_admin_gets_the_summary(self):
-        status, body, summary = self.get("/api/admin/metrics?days=30", self.auth)
+        status, body, summary = self.get("/v1/admin/metrics?days=30", self.auth)
         self.assertEqual((status, body), (200, {"totals": {}}))
         summary.assert_called_once_with(30)
 
     def test_default_window_is_seven_days(self):
-        _, _, summary = self.get("/api/admin/metrics", self.auth)
+        _, _, summary = self.get("/v1/admin/metrics", self.auth)
         summary.assert_called_once_with(7)
 
     def test_others_are_refused(self):
-        self.assertEqual(self.get("/api/admin/metrics", self.auth, admin=False)[0], 403)
-        self.assertEqual(self.get("/api/admin/metrics")[0], 401)
+        self.assertEqual(self.get("/v1/admin/metrics", self.auth, admin=False)[0], 403)
+        self.assertEqual(self.get("/v1/admin/metrics")[0], 401)
 
     def test_bad_window(self):
         for days in ("0", "91", "x", "-1", "7.5"):
             with self.subTest(days):
-                self.assertEqual(self.get(f"/api/admin/metrics?days={days}", self.auth)[0], 400)
+                self.assertEqual(self.get(f"/v1/admin/metrics?days={days}", self.auth)[0], 400)
 
 
 if __name__ == "__main__":

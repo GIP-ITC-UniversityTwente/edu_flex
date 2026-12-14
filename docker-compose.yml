@@ -1,0 +1,75 @@
+services:
+  api:
+      build:
+        context: ./backend
+      container_name: eduflex_api
+      image: eduflex/backend:latest
+      env_file:
+        - .env
+      environment:
+        # Shared rate-limit counts for all Gunicorn workers (F12); overrides .env
+        - RATELIMIT_STORAGE_URI=redis://redis:6379/0
+      restart: unless-stopped
+      expose:
+        - "5001"
+      # No bind mount of ./ (F30): it exposed .env and notes.md inside the
+      # container and bypassed .dockerignore. The code comes from the image,
+      # so rebuild after a code change: docker compose up -d --build api
+      # nginx waits for this; the long start period covers loading the
+      # embedding model at startup. The slim image has no wget or curl.
+      healthcheck:
+        test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health', timeout=4)"]
+        interval: 15s
+        timeout: 5s
+        retries: 5
+        start_period: 90s
+      depends_on:
+        - redis
+      networks:
+        - eduflex_net
+  redis:
+    # Rate-limit counters only; not published on the host, no persistence needed
+    image: redis:7-alpine
+    container_name: eduflex_redis
+    restart: unless-stopped
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    networks:
+      - eduflex_net
+  frontend:
+    build:
+      context: ./frontend
+      # Static files: the API address is baked in at build time, so it is a
+      # build argument, not a runtime variable (no env_file: that would put the
+      # backend secrets in this container). Rebuild after changing it.
+      args:
+        API_BASE: ${API_BASE:-/api}
+    image: eduflex/frontend:latest
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - eduflex_net
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8000}:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      api:
+        condition: service_healthy
+      frontend:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/api/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks:
+      - eduflex_net
+  
+networks:
+  eduflex_net:
+    driver: bridge

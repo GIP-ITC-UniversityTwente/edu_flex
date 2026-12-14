@@ -87,6 +87,7 @@
         </div>
 
         @if (course.skills?.length) {
+        <h3 class="font-semibold text-sm text-slate-500 mt-2">Knowledge offered</h3>
         <div class="mt-4 flex flex-wrap gap-1.5">
           @for (skill of course.skills!.slice(0, 4); track skill) {
           <span class="rounded bg-[#1E3A5F]/5 px-2 py-0.5 text-[11px] text-[#1E3A5F]">{{ skill }}</span>

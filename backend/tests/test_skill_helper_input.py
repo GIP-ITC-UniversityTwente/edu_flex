@@ -1,4 +1,4 @@
-"""Input checks on the skill form helpers (F31): POST /api/generate/skills and
+"""Input checks on the skill form helpers (F31): POST /v1/generate/skills and
 /api/profile/generate/skills refuse bad bodies before calling the model, with the
 same description limit as /generate. The LLM is replaced; no network."""
 import unittest
@@ -7,7 +7,7 @@ from unittest.mock import patch
 from src import tracing
 from src.api.v1.routes import FORM_TITLE_MAX_CHARS, GENERATE_MAX_CHARS
 
-ROUTES = ("/api/generate/skills", "/api/profile/generate/skills")
+ROUTES = ("/v1/generate/skills", "/v1/profile/generate/skills")
 
 
 class ScriptedLLM:

@@ -166,7 +166,7 @@ class RouteTests(unittest.TestCase):
         self.saved.append(json.dumps(response))
         return SID
 
-    def generate(self, body, headers=None, found=None, save=None, earlier=(), url="/api/generate", profile=None,
+    def generate(self, body, headers=None, found=None, save=None, earlier=(), url="/v1/generate", profile=None,
                  check_replies=None):
         self.saved = []
         normalizer = MagicMock()
@@ -230,7 +230,7 @@ class RouteTests(unittest.TestCase):
         session = MagicMock()
         session.id = SID
         response, find, saver, _, _ = self.generate({"description": "More", "session_id": SID}, self.auth,
-                                                    found=session, url="/api/generate/stream")
+                                                    found=session, url="/v1/generate/stream")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(find.call_count, 2)
         self.assertEqual(find.call_args_list[1].args, ("u1", SID))
@@ -347,23 +347,23 @@ class RouteTests(unittest.TestCase):
                 p.stop()
 
     def test_session_endpoints_need_login(self):
-        for method, url in (("get", "/api/chat/sessions"), ("get", f"/api/chat/sessions/{SID}"),
-                            ("delete", f"/api/chat/sessions/{SID}")):
+        for method, url in (("get", "/v1/chat/sessions"), ("get", f"/v1/chat/sessions/{SID}"),
+                            ("delete", f"/v1/chat/sessions/{SID}")):
             with self.subTest(f"{method} {url}"):
                 self.assertEqual(self.call(method, url).status_code, 401)
 
     def test_list_get_delete(self):
         sessions = [{"id": SID, "title": "T", "turns": 1}]
-        response = self.call("get", "/api/chat/sessions", self.auth, list_sessions=sessions)
+        response = self.call("get", "/v1/chat/sessions", self.auth, list_sessions=sessions)
         self.assertEqual(response.get_json(), {"sessions": sessions})
-        response = self.call("get", f"/api/chat/sessions/{SID}", self.auth, get_session={"id": SID, "messages": []})
+        response = self.call("get", f"/v1/chat/sessions/{SID}", self.auth, get_session={"id": SID, "messages": []})
         self.assertEqual(response.status_code, 200)
-        response = self.call("delete", f"/api/chat/sessions/{SID}", self.auth, delete_session=True)
+        response = self.call("delete", f"/v1/chat/sessions/{SID}", self.auth, delete_session=True)
         self.assertEqual(response.get_json(), {"status": "deleted", "id": SID})
 
     def test_missing_session_is_404(self):
-        self.assertEqual(self.call("get", f"/api/chat/sessions/{SID}", self.auth, get_session=None).status_code, 404)
-        self.assertEqual(self.call("delete", f"/api/chat/sessions/{SID}", self.auth,
+        self.assertEqual(self.call("get", f"/v1/chat/sessions/{SID}", self.auth, get_session=None).status_code, 404)
+        self.assertEqual(self.call("delete", f"/v1/chat/sessions/{SID}", self.auth,
                                    delete_session=False).status_code, 404)
 
     def test_skill_routes_no_longer_write_chat_messages(self):

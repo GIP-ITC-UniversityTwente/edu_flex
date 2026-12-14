@@ -141,3 +141,6 @@ vite.config.ts.timestamp-*
 .vscode
 
 notes.md
+
+# Generated from .env by scripts/set-env.js
+/frontend/src/environments/environment.ts

@@ -115,7 +115,7 @@ class CourseRouteLevelTests(unittest.TestCase):
 
     def test_create_stores_author_level_and_returns_it(self):
         response, db, setter, course = self.call(
-            "post", "/api/courses", {"title": "T", "content": "C", "difficulty": "advanced"},
+            "post", "/v1/courses", {"title": "T", "content": "C", "difficulty": "advanced"},
             levels="advanced")
         self.assertEqual(response.status_code, 201)
         setter.assert_called_once_with(course, "advanced")
@@ -124,7 +124,7 @@ class CourseRouteLevelTests(unittest.TestCase):
 
     def test_create_without_level_returns_unknown(self):
         response, db, setter, _ = self.call(
-            "post", "/api/courses", {"title": "T", "content": "C", "difficulty": "unknown"})
+            "post", "/v1/courses", {"title": "T", "content": "C", "difficulty": "unknown"})
         self.assertEqual(response.status_code, 201)
         self.assertEqual(db.session.commit.call_count, 1)
         self.assertEqual(response.get_json()["difficulty"], "unknown")
@@ -134,20 +134,20 @@ class CourseRouteLevelTests(unittest.TestCase):
             raise RuntimeError("db down")
         with self.assertLogs(level="ERROR"):
             response, db, _, _ = self.call(
-                "post", "/api/courses", {"title": "T", "content": "C", "difficulty": "beginner"},
+                "post", "/v1/courses", {"title": "T", "content": "C", "difficulty": "beginner"},
                 set_level=fail)
         self.assertEqual(response.status_code, 201)
         db.session.rollback.assert_called_once()
 
     def test_edit_passes_level_and_returns_stored_one(self):
         response, _, setter, course = self.call(
-            "put", "/api/courses/7", {"title": "New", "difficulty": "beginner"}, levels="beginner")
+            "put", "/v1/courses/7", {"title": "New", "difficulty": "beginner"}, levels="beginner")
         self.assertEqual(response.status_code, 200)
         setter.assert_called_once_with(course, "beginner")
         self.assertEqual(response.get_json()["data"]["difficulty"], "beginner")
 
     def test_edit_without_difficulty_writes_no_level(self):
-        response, db, setter, course = self.call("put", "/api/courses/7", {"title": "New"},
+        response, db, setter, course = self.call("put", "/v1/courses/7", {"title": "New"},
                                                  levels="intermediate")
         self.assertEqual(response.status_code, 200)
         setter.assert_called_once_with(course, None)
@@ -155,14 +155,14 @@ class CourseRouteLevelTests(unittest.TestCase):
         self.assertEqual(response.get_json()["data"]["difficulty"], "intermediate")
 
     def test_get_returns_stored_level(self):
-        response, _, _, _ = self.call("get", "/api/courses/7", levels="intermediate")
+        response, _, _, _ = self.call("get", "/v1/courses/7", levels="intermediate")
         self.assertEqual(response.get_json()["difficulty"], "intermediate")
 
     def test_lookup_failure_gives_unknown(self):
         def fail(ids):
             raise RuntimeError("db down")
         with self.assertLogs(level="ERROR"):
-            response, _, _, _ = self.call("get", "/api/courses/7", lookup=fail)
+            response, _, _, _ = self.call("get", "/v1/courses/7", lookup=fail)
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.get_json()["difficulty"], "unknown")
 
