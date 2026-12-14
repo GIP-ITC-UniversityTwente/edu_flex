@@ -223,7 +223,9 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
             "covered_skills": covered_missing_skills,
             "credits": course.get("credits"),
             "duration": credit_hours(course.get('credits')),
-            "url": course.get("url", f"https://utwente.osiris-student.nl/onderwijscatalogus/extern/cursus?cursuscode={course.get('course_code')}&collegejaar={academic_year}")
+            "organization": course.get("organization"),
+            # The course link travels as `uri`, the name the frontend's course model uses.
+            "uri": course.get("url", f"https://utwente.osiris-student.nl/onderwijscatalogus/extern/cursus?cursuscode={course.get('course_code')}&collegejaar={academic_year}")
         }
         if soft_untaught:
             step["assumed_background"] = sorted({item for group in course.get("prerequisite_skills", []) or []

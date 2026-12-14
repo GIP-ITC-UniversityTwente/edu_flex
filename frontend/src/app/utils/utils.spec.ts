@@ -26,7 +26,8 @@ const reply = (overrides: Partial<PlotResponse> = {}): PlotResponse => ({
       covered_skills: ['GIS'],
       credits: '5 EC',
       duration: 140,
-      url: 'https://example.org',
+      uri: 'https://example.org',
+      organization: 'ITC',
       assumed_background: ['computer experience'],
     },
   ],
@@ -123,6 +124,15 @@ describe('getPathFromLLMResponse', () => {
     const unknown = reply();
     unknown.trajectory[0].duration = null;
     expect(getPathFromLLMResponse(unknown).courses[0].duration).toBeUndefined();
+  });
+
+  it('carries the course uri and organization, and reads an older url as the uri', () => {
+    const course = getPathFromLLMResponse(reply()).courses[0];
+    expect(course.uri).toBe('https://example.org');
+    expect(course.organization).toBe('ITC');
+    const old = reply();
+    old.trajectory[0] = { ...old.trajectory[0], uri: null, url: 'https://old.example.org' };
+    expect(getPathFromLLMResponse(old).courses[0].uri).toBe('https://old.example.org');
   });
 });
 

@@ -27,7 +27,7 @@
         </span>
         <div>
           <p class="font-semibold text-sm">{{ mode.label }}</p>
-          <p class="text-xs text-slate-500 leading-tight mt-0.5">{{ mode.description }}</p>
+          <p class="text-xs text-slate-400 leading-tight mt-0.5">{{ mode.description }}</p>
         </div>
       </button>
       }
@@ -152,12 +152,12 @@
       @if (activeMode() === 'generate') {
       <div class="p-6 md:p-8">
         <h2 class="text-lg font-semibold text-white mb-1">Describe Your Profile</h2>
-        <p class="text-slate-400 text-sm mb-6">Tell us about your current position and your dream profile — the AI will
+        <p class="text-slate-300 text-sm mb-6">Tell us about your current position and your dream profile — the AI will
           map
           the gap.</p>
 
         <div class="-mt-3 mb-5 flex flex-wrap items-center gap-2">
-          <span class="text-xs text-slate-500">Try an example:</span>
+          <span class="text-xs text-slate-300">Try an example:</span>
           @for (example of examples; track example.label) {
           <button type="button" (click)="useExample(example)"
             class="cursor-pointer rounded-full border border-slate-700 px-3 py-1 text-xs text-slate-300 transition-colors duration-200 hover:border-amber-400 hover:text-amber-300">
@@ -177,8 +177,8 @@
               (ngModelChange)="currentJobDescription.set($event)"
               placeholder="e.g. I'm a junior frontend developer with 2 years of experience in React and CSS. I work on internal dashboards and have basic TypeScript skills..."
               rows="6" [attr.maxlength]="maxFieldLength"
-              class="lpc-textarea w-full rounded-xl p-4 text-sm text-slate-200 placeholder:text-slate-600 resize-none focus:outline-none transition-all duration-200"></textarea>
-            <p class="text-xs text-slate-500 mt-1.5 text-right">{{ currentJobDescription().length }} chars</p>
+              class="lpc-textarea w-full rounded-xl p-4 text-sm text-slate-200 placeholder:text-slate-400 resize-none focus:outline-none transition-all duration-200"></textarea>
+            <p class="text-xs text-slate-400 mt-1.5 text-right">{{ currentJobDescription().length }} chars</p>
           </div>
 
           <!-- Target role -->
@@ -190,8 +190,8 @@
             <textarea [ngModel]="targetJobDescription()" (ngModelChange)="targetJobDescription.set($event)"
               placeholder="e.g. I want to become a senior full-stack engineer, comfortable with Node.js, PostgreSQL, system design, and leading small teams on product features..."
               rows="6" [attr.maxlength]="maxFieldLength"
-              class="lpc-textarea w-full rounded-xl p-4 text-sm text-slate-200 placeholder:text-slate-600 resize-none focus:outline-none transition-all duration-200"></textarea>
-            <p class="text-xs text-slate-500 mt-1.5 text-right">{{ targetJobDescription().length }} chars</p>
+              class="lpc-textarea w-full rounded-xl p-4 text-sm text-slate-200 placeholder:text-slate-400 resize-none focus:outline-none transition-all duration-200"></textarea>
+            <p class="text-xs text-slate-400 mt-1.5 text-right">{{ targetJobDescription().length }} chars</p>
             @if (clarification(); as question) {
             <p class="mt-1 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-300">
               {{ question }} Add it here, then generate again.
@@ -201,7 +201,7 @@
         </div>
 
         <div class="mt-5 flex items-center justify-between">
-          <p class="text-xs" [class.text-red-400]="descriptionTooLong()" [class.text-slate-500]="!descriptionTooLong()">
+          <p class="text-xs" [class.text-red-400]="descriptionTooLong()" [class.text-slate-400]="!descriptionTooLong()">
             @if (descriptionTooLong()) {
             Too long: {{ descriptionLength() }} of {{ maxDescriptionLength }} characters. Shorten one of the fields.
             } @else if (canGenerate()) {

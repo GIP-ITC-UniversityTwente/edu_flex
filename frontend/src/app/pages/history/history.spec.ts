@@ -21,7 +21,7 @@ const reply = (title: string, trace_id: string | null): PlotResponse => ({
   trajectory: [
     {
       title: 'Radar Remote Sensing', description: 'd', aim: 'a', skills_gained: ['Radar Remote Sensing'],
-      covered_skills: ['Radar Remote Sensing'], credits: '5 EC', duration: 140, url: '',
+      covered_skills: ['Radar Remote Sensing'], credits: '5 EC', duration: 140, uri: '',
     },
   ],
   status: 'ok',
