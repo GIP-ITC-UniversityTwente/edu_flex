@@ -32,6 +32,12 @@
       class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
       History</a>
     }
+    @if ((currentUser$ | async)?.is_admin) {
+    <a (click)="closeUserMenu()" routerLink="/monitoring"
+      routerLinkActive="bg-slate-700 md:text-amber-500 md:border-amber-500 py-1.5 px-3 rounded"
+      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
+      Monitoring</a>
+    }
 
     <a href="#how" (click)="closeUserMenu()"
       class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">How it works</a>

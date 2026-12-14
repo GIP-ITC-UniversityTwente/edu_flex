@@ -132,6 +132,9 @@ class Config:
     # Learner text, prompts and replies in spans: personal data, off by default
     TRACE_CONTENT = os.environ.get("TRACE_CONTENT", "false").lower() == "true"
     OTEL_SERVICE_NAME = os.environ.get("OTEL_SERVICE_NAME", "eduflex-backend")
+    # Request metrics (D47, src/monitoring.py): one request_metric row per path or
+    # skill request (no learner text, no user id). "on" (default) or "off".
+    REQUEST_METRICS = os.environ.get("REQUEST_METRICS", "on").strip().lower() != "off"
 
     GOOGLE_CLIENT_ID = os.environ.get("GOOGLE_CLIENT_ID")
     GOOGLE_CLIENT_SECRET = os.environ.get("GOOGLE_CLIENT_SECRET")

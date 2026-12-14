@@ -22,6 +22,7 @@ from src.store.user import get_user_by_id, is_admin
 from src.store import chat as chat_store
 from src.store import progress as progress_store
 from src.store import feedback as feedback_store
+from src.store import metrics as metrics_store
 from src.utils.prerequisites import as_prerequisite_groups
 from src.api.auth.limiter import limiter
 from src.tracing import content_enabled, get_tracer, set_attrs, set_content
@@ -530,6 +531,19 @@ def delete_chat_session(session_id: str):
     if not chat_store.delete_session(get_jwt_identity(), session_id):
         return jsonify({"error": "Chat session not found"}), 404
     return jsonify({"status": "deleted", "id": session_id}), 200
+
+
+@routes_bp.route('/admin/metrics', methods=['GET'])
+@jwt_required()
+def admin_metrics():
+    """Monitoring summary for admins (D47): requests, failures, latency, tokens
+    and feedback over the last `days` days (default 7, at most 90)."""
+    if not is_admin(get_jwt_identity()):
+        return jsonify({"error": "Only admins can see the monitoring summary."}), 403
+    days = request.args.get("days", "7")
+    if not days.isdigit() or not 1 <= int(days) <= metrics_store.MAX_DAYS:
+        return jsonify({"error": f"'days' must be a whole number from 1 to {metrics_store.MAX_DAYS}"}), 400
+    return jsonify(metrics_store.summary(int(days))), 200
 
 
 @routes_bp.route('/profiles', methods=['GET'])

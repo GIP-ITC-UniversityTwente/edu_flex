@@ -156,6 +156,34 @@ export interface ChatSessionDetail extends Omit<ChatSessionSummary, 'turns' | 'p
   messages: ChatMessage[];
 }
 
+/** Request numbers for one group (all, a route or a day) in the monitoring summary (D47). */
+export interface MonitoringStats {
+  requests: number;
+  failed: number;
+  failed_share: number | null;
+  duration_ms_p50: number | null;
+  duration_ms_p95: number | null;
+  llm_ms_p50: number | null;
+  llm_ms_p95: number | null;
+  llm_calls: number;
+  prompt_tokens: number;
+  completion_tokens: number;
+  tokens_per_request: number | null;
+}
+
+/** `GET /api/admin/metrics` (admins only, D47). */
+export interface MonitoringSummary {
+  window: { days: number; from: string; to: string };
+  totals: MonitoringStats;
+  routes: Record<string, MonitoringStats>;
+  daily: (MonitoringStats & { date: string })[];
+  outcomes: Record<string, number>;
+  path_status: Record<string, number>;
+  follow_up: Record<string, number>;
+  logged_in_share: number | null;
+  feedback: { up: number; down: number; down_share: number | null; with_reason: number };
+}
+
 /** Longest description `POST /generate` accepts, in characters (D27). */
 export const MAX_DESCRIPTION_LENGTH = 24000;
 

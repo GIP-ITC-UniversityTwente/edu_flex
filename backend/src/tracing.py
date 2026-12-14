@@ -15,7 +15,10 @@ Span tree of one /generate request:
     log   (default) one log line per span; nothing leaves the process
     otlp  OTLP/HTTP to OTEL_EXPORTER_OTLP_ENDPOINT (Langfuse, Jaeger, ...);
           auth via OTEL_EXPORTER_OTLP_HEADERS
-    none  no tracing; spans are no-ops
+    none  no export; spans are no-ops unless request metrics are on
+
+With REQUEST_METRICS on (default) a RequestMetricsProcessor (src/monitoring.py,
+D47) also keeps one request_metric row per request, whatever the exporter.
 
 Spans hold metadata only. TRACE_CONTENT=true adds the learner text, the
 prompts and the replies, which can contain personal data: use it only with
@@ -101,15 +104,19 @@ def init_tracing(exporter=None):
     if name not in EXPORTERS:
         raise ValueError(f"Unknown TRACING_EXPORTER {name!r}; expected one of {EXPORTERS}")
     _initialised = True
-    if name == "none":
+    metrics = Config.REQUEST_METRICS
+    if name == "none" and not metrics:
         return
 
     provider = TracerProvider(
         resource=Resource.create({"service.name": Config.OTEL_SERVICE_NAME}))
     if name == "log":
         provider.add_span_processor(SimpleSpanProcessor(LogSpanExporter()))
-    else:
+    elif name == "otlp":
         from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
         provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter()))
+    if metrics:
+        from src.monitoring import RequestMetricsProcessor
+        provider.add_span_processor(RequestMetricsProcessor())
     trace.set_tracer_provider(provider)
-    logger.info("Tracing on: exporter=%s content=%s", name, content_enabled())
+    logger.info("Tracing on: exporter=%s content=%s request_metrics=%s", name, content_enabled(), metrics)
