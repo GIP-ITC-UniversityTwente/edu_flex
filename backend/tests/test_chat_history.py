@@ -150,7 +150,7 @@ class RouteTests(unittest.TestCase):
         self.saved.append(json.dumps(response))
         return SID
 
-    def generate(self, body, headers=None, found=None, save=None, earlier=()):
+    def generate(self, body, headers=None, found=None, save=None, earlier=(), url="/api/generate"):
         self.saved = []
         normalizer = MagicMock()
         normalizer.normalize_list.side_effect = lambda skills: list(skills)
@@ -167,7 +167,8 @@ class RouteTests(unittest.TestCase):
                 patch.object(store, "find_session", return_value=found) as find, \
                 patch.object(store, "earlier_learner_messages", return_value=list(earlier)) as self.earlier, \
                 patch.object(store, "save_turn", **(save or {"side_effect": self.record})) as saver:
-            response = self.app.test_client().post("/api/generate", json=body, headers=headers or {})
+            response = self.app.test_client().post(url, json=body, headers=headers or {})
+            response.get_data()  # a streamed answer runs while it is read
         return response, find, saver, llm, db_
 
     def test_anonymous_is_not_stored(self):
@@ -196,11 +197,26 @@ class RouteTests(unittest.TestCase):
 
     def test_logged_in_continues_own_session(self):
         session = MagicMock()
+        session.id = SID
         response, find, saver, _, _ = self.generate({"description": "More", "session_id": SID}, self.auth,
                                                     found=session)
         self.assertEqual(response.status_code, 200)
-        find.assert_called_once_with("u1", SID)
+        find.assert_called_with("u1", SID)
         self.assertIs(saver.call_args.args[1], session)
+
+    def test_stream_loads_the_session_again_while_streaming(self):
+        # The session checked before the stream starts is detached from the database
+        # session by the time the steps run; they look it up again (found live 2026-12-14).
+        session = MagicMock()
+        session.id = SID
+        response, find, saver, _, _ = self.generate({"description": "More", "session_id": SID}, self.auth,
+                                                    found=session, url="/api/generate/stream")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(find.call_count, 2)
+        self.assertEqual(find.call_args_list[1].args, ("u1", SID))
+        self.earlier.assert_called_once_with(session)
+        self.assertIs(saver.call_args.args[1], session)
+        self.assertIn('"session_id": "' + SID + '"', response.get_data(as_text=True))
 
     def test_continued_session_sends_earlier_messages_to_the_model(self):
         session = MagicMock()
