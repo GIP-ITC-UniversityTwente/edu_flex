@@ -94,16 +94,32 @@ def _skipped_reply(content: str) -> bool:
     return isinstance(reply, dict) and ("learner_text" in reply or reply.get("status") == "no_change")
 
 
+def _has_path(content: str) -> bool:
+    """True for a stored reply with at least one course (not no_change, no goal or no courses)."""
+    try:
+        reply = json.loads(content)
+    except (TypeError, ValueError):
+        return False
+    return isinstance(reply, dict) and bool(reply.get("trajectory"))
+
+
 def list_sessions(user_id: str) -> list[dict]:
-    """The user's sessions, most recently used first, with their number of turns."""
+    """The user's sessions, most recently used first, with their number of turns and of
+    replies that hold a path (`paths`; a turn answered without courses is not one)."""
     counts = (db.session.query(ChatSessionMessage.session_id, func.count(ChatSessionMessage.id))
               .join(ChatSession).filter(ChatSession.user_id == user_id)
               .filter(ChatSessionMessage.role == "user")
               .group_by(ChatSessionMessage.session_id).all())
     turns = dict(counts)
+    replies = (db.session.query(ChatSessionMessage.session_id, ChatSessionMessage.content)
+               .join(ChatSession).filter(ChatSession.user_id == user_id)
+               .filter(ChatSessionMessage.role == "assistant").all())
+    paths = {}
+    for session_id, content in replies:
+        paths[session_id] = paths.get(session_id, 0) + _has_path(content)
     rows = (ChatSession.query.filter_by(user_id=user_id)
             .order_by(ChatSession.updated_at.desc(), ChatSession.id).all())
-    return [dict(_summary(s), turns=turns.get(s.id, 0)) for s in rows]
+    return [dict(_summary(s), turns=turns.get(s.id, 0), paths=paths.get(s.id, 0)) for s in rows]
 
 
 def get_session(user_id: str, session_id: str) -> dict | None:

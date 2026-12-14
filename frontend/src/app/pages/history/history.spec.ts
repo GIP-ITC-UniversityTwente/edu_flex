@@ -44,7 +44,7 @@ const streamed = (body: unknown, status = 200) =>
 describe('HistoryPage follow-up and save (D43)', () => {
   let http: HttpTestingController;
 
-  const open = async (savedTraces: string[] = []) => {
+  const open = async (savedTraces: string[] = [], sessions: unknown[] = []) => {
     sessionStorage.clear();
     TestBed.configureTestingModule({
       imports: [HistoryPage],
@@ -61,7 +61,7 @@ describe('HistoryPage follow-up and save (D43)', () => {
     http = TestBed.inject(HttpTestingController);
     const fixture = TestBed.createComponent(HistoryPage);
     fixture.detectChanges();
-    http.expectOne('/api/api/chat/sessions').flush({ sessions: [] });
+    http.expectOne('/api/api/chat/sessions').flush({ sessions });
     http.expectOne('/api/api/paths').flush(
       savedTraces.map((trace, i) => ({ id: 100 + i, learningPath: { trace_id: trace } })),
     );
@@ -76,6 +76,14 @@ describe('HistoryPage follow-up and save (D43)', () => {
   afterEach(() => {
     http.verify();
     sessionStorage.clear();
+  });
+
+  it('counts paths, not turns, in the conversation list (D45)', async () => {
+    const summary = { id: SID, title: 'Flood mapping', created_at: '2026-12-14T10:00:00', updated_at: '2026-12-14T10:05:00' };
+    const fixture = await open([], [{ ...summary, turns: 3, paths: 1 }]);
+    const item = (fixture.nativeElement as HTMLElement).querySelector('aside li') as HTMLElement;
+    expect(item.textContent).toContain('1 path');
+    expect(item.textContent).not.toContain('3 paths');
   });
 
   it('sends a follow-up in the session, then shows the new turn with its path open', async () => {
