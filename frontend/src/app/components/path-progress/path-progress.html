@@ -1,31 +1,32 @@
 @if (courses().length) {
 <section class="rounded-md border p-5"
-  style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);">
-  <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Your progress</h2>
-  <p class="mt-1.5 text-sm text-[#EDEAE0]">
-    <span class="font-display text-xl text-[#E6C878]">{{ doneCount() }} of {{ courses().length }}</span>
+  style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow); color: var(--lp-accent-text);">
+  <h2 class="font-mono text-[11px] uppercase tracking-widest font-semibold">Your progress</h2>
+  <p class="mt-1.5 text-sm text-gray-600">
+    <span class="font-display text-xl text-[#C9992F]">{{ doneCount() }} of {{
+      courses().length }}</span>
     courses done
-    @if (doneCount() === courses().length) { <span class="text-[#8992A3]">· path complete</span> }
+    @if (doneCount() === courses().length) { <span class="">· path complete</span> }
   </p>
-  <div class="mt-3 h-2 overflow-hidden rounded bg-[#2A3240]" role="progressbar" aria-label="Courses done"
+  <div class="mt-3 h-2 overflow-hidden rounded bg-gray-400" role="progressbar" aria-label="Courses done"
     [attr.aria-valuenow]="percent()" aria-valuemin="0" aria-valuemax="100">
-    <div class="h-full bg-emerald-500/70 transition-all" [style.width.%]="percent()"></div>
+    <div class="h-full bg-[#E6C878] transition-all" [style.width.%]="percent()"></div>
   </div>
-  <p class="mt-3 text-xs text-[#8992A3]">Tick a course when you finish it.</p>
+  <p class="mt-3 text-xs text-gray-600">Tick a course when you finish it.</p>
   <ul class="mt-2 space-y-1.5">
     @for (title of courses(); track title; let i = $index) {
     <li>
       <label class="flex cursor-pointer items-center gap-2.5 text-sm"
-        [class]="isDone(title) ? 'text-[#8992A3]' : 'text-[#EDEAE0]'">
+        [class]="isDone(title) ? 'text-slate-600' : 'text-slate-400'">
         <input type="checkbox" class="h-4 w-4 cursor-pointer accent-emerald-500" [checked]="isDone(title)"
           [disabled]="saving()" (change)="toggle(title)" />
-        <span><span class="font-mono text-xs text-[#8992A3]">{{ i + 1 }}.</span> {{ title }}</span>
+        <span><span class="font-mono text-xs text-gray-600">{{ i + 1 }}.</span> {{ title }}</span>
       </label>
     </li>
     }
   </ul>
   @if (message()) {
-  <p class="mt-3 text-xs text-[#E6C878]" role="status">{{ message() }}</p>
+  <p class="mt-3 text-xs text-gray-700" role="status">{{ message() }}</p>
   }
 </section>
 }

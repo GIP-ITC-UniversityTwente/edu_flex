@@ -1,17 +1,17 @@
 @if (targets().length) {
-<div class="grid gap-6 md:grid-cols-2">
+<div class="grid space-y-6 md:grid-cols-1">
   <!-- Coverage of the target skills -->
   <section class="rounded-md border  p-5"
     style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);">
-    <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Your goal</h2>
-    <p class="mt-1.5 text-sm text-[#EDEAE0]">
-      <span class="font-display text-xl text-[#E6C878]">{{ counts().have + counts().covered }} of {{ targets().length
+    <h2 class="font-mono text-[11px] uppercase tracking-widest text-gray-800 font-semibold">Your goal</h2>
+    <p class="mt-1.5 text-sm text-gray-600">
+      <span class="font-display text-xl text-[#C9992F]">{{ counts().have + counts().covered }} of {{ targets().length
         }}</span>
-      target skills met after this path
+      knowledge covered covered after this path
     </p>
     <div class="mt-3 flex h-2 overflow-hidden rounded bg-[#2A3240]" role="img"
       [attr.aria-label]="percentMet() + '% of target skills met'">
-      <div class="bg-[#8992A3]" [style.width.%]="(counts().have / targets().length) * 100"></div>
+      <div class="bg-slate-400" [style.width.%]="(counts().have / targets().length) * 100"></div>
       <div class="bg-[#E6C878]" [style.width.%]="(counts().covered / targets().length) * 100"></div>
     </div>
     <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#8992A3]">
@@ -30,9 +30,9 @@
       @if (canCorrect() && skill.state !== 'have') {
       <li>
         <button type="button" (click)="toggleKnown(skill.label)" [attr.aria-pressed]="known().has(skill.label)"
-          class="cursor-pointer rounded border px-2.5 py-1 text-xs transition-colors hover:border-[#8992A3]" [class]="known().has(skill.label) ? 'border-[#4A5263] text-[#8992A3] line-through'
-            : skill.state === 'covered' ? 'border-[#E6C878] text-[#EDEAE0]'
-            : 'border-dashed border-[#4A4030] text-[#8992A3]'">
+          class="cursor-pointer rounded border-2 px-2.5 py-1 text-xs transition-colors hover:border-[#8992A3]" [class]="known().has(skill.label) ? 'border-[#4A5263] text-gray-600 line-through'
+            : skill.state === 'covered' ? 'border-[#E6C878] text-gray-600'
+            : 'border-dashed border-[#4A4030] text-gray-600'">
           {{ skill.label }}
           @if (known().has(skill.label)) { <span class="no-underline">· I know this</span> }
           <span class="sr-only">({{ skill.state === 'covered' ? 'taught by the path' : 'not covered' }}; mark as
@@ -40,9 +40,9 @@
         </button>
       </li>
       } @else {
-      <li class="rounded border px-2.5 py-1 text-xs" [class]="skill.state === 'covered' ? 'border-[#E6C878] text-[#EDEAE0]'
-          : skill.state === 'have' ? 'border-[#4A5263] text-[#8992A3]'
-          : 'border-dashed border-[#4A4030] text-[#8992A3]'">
+      <li class="rounded border-2 px-2.5 py-1 text-xs" [class]="skill.state === 'covered' ? 'border-[#E6C878] text-gray-600'
+          : skill.state === 'have' ? 'border-[#4A5263] text-gray-700'
+          : 'border-dashed border-[#4A4030] text-gray-600'">
         {{ skill.label }}
         <span class="sr-only">({{ skill.state === 'covered' ? 'taught by the path' : skill.state === 'have' ?
           'you already have it' : 'not covered' }})</span>
@@ -51,18 +51,18 @@
       }
     </ul>
     @if (canCorrect()) {
-    <p class="mt-2 text-xs text-[#8992A3]">Already know one of these? Click it, then rebuild the path.</p>
+    <p class="mt-2 text-xs text-gray-600">Already know one of these? Click it, then rebuild the path.</p>
     }
   </section>
 
   <!-- What the model read from the learner's text -->
   @if (hasExtracted()) {
-  <section class="rounded-md border  p-5"
+  <section class="hidden rounded-md border  p-5"
     style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);">
     <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">What we read from your description</h2>
-    <p class="mt-1.5 text-sm text-[#8992A3]">The path is built from the skills you have (below) and the target
+    <p class="mt-1.5 text-sm text-gray-600">The path is built from the skills you have (below) and the target
       skills under "Your goal". If they are wrong, rephrase your description and generate again.</p>
-    <h3 class="mt-3 text-xs font-semibold text-[#EDEAE0]">Skills you have</h3>
+    <h3 class="mt-3 text-xs font-semibold text-gray-800">Skills you have</h3>
     @if (currentSkills().length) {
     <ul class="mt-1.5 flex flex-wrap gap-2">
       @for (skill of currentSkills(); track skill) {
@@ -70,7 +70,7 @@
       }
     </ul>
     } @else {
-    <p class="mt-1.5 text-xs text-[#8992A3]">None found: the path assumes you start from scratch.</p>
+    <p class="mt-1.5 text-xs text-gray-600">None found: the path assumes you start from scratch.</p>
     }
   </section>
   }
@@ -80,12 +80,12 @@
   <section class="rounded-md border p-5 md:col-span-2"
     style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);">
     <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Why these courses</h2>
+      <h2 class="font-mono text-[11px] uppercase tracking-widest text-gray-800 font-semibold">Why these courses</h2>
       @if (totals(); as total) {
-      <p class="text-sm text-[#EDEAE0]">
-        <span class="font-display text-lg text-[#E6C878]">{{ total.credits }} EC</span> in total
+      <p class="text-sm text-gray-600">
+        <span class="font-display text-lg text-[#dda60d]">{{ total.credits }} EC</span> in total
         @if (total.unlisted) {
-        <span class="text-xs text-[#8992A3]">({{ total.unlisted }} {{ total.unlisted === 1 ? 'course lists' :
+        <span class="text-xs text-gray-600">({{ total.unlisted }} {{ total.unlisted === 1 ? 'course lists' :
           'courses list' }} no credits)</span>
         }
       </p>
@@ -94,29 +94,29 @@
     <ol class="mt-3 space-y-2.5">
       @for (course of courseReasons(); track $index) {
       <li class="text-sm" [class.opacity-60]="courseMarks().has(course.label)">
-        <span class="mr-2 font-mono text-xs text-[#8992A3]">{{ $index + 1 }}.</span>
-        <span class="text-[#EDEAE0]" [class.line-through]="courseMarks().has(course.label)">{{ course.label }}</span>
+        <span class="mr-2 font-mono text-xs text-gray-00">{{ $index + 1 }}.</span>
+        <span class="text-gray-800" [class.line-through]="courseMarks().has(course.label)">{{ course.label }}</span>
         @if (course.credits !== undefined) {
-        <span class="ml-1 rounded border border-[#2A3240] px-1.5 py-0.5 font-mono text-[11px] text-[#8992A3]">{{
+        <span class="ml-1 rounded border border-sky-500 px-1.5 py-0.5 font-mono text-[11px] text-sky-600">{{
           course.credits === null ? 'no EC listed' : formatCredits(course.credits) + ' EC' }}</span>
         }
         @if (course.skills.length) {
-        <span class="text-[#8992A3]"> teaches {{ course.skills.join(', ') }}</span>
+        <span class="text-gray-600"> teaches {{ course.skills.join(', ') }}</span>
         } @else {
-        <span class="text-[#8992A3]"> prepares you for a later course on the path</span>
+        <span class="text-gray-600"> prepares you for a later course on the path</span>
         }
         @if (canCorrect()) {
         <span class="ml-2 inline-flex gap-1.5 align-middle">
           <button type="button" (click)="markCourse(course.label, 'done')"
             [attr.aria-pressed]="courseMarks().get(course.label) === 'done'"
             [attr.aria-label]="'I have done ' + course.label"
-            class="cursor-pointer rounded border px-1.5 py-0.5 text-[11px] transition-colors" [class]="courseMarks().get(course.label) === 'done' ? 'border-[#E6C878] text-[#E6C878]'
-              : 'border-[#2A3240] text-[#8992A3] hover:border-[#8992A3]'">I've done it</button>
+            class="cursor-pointer rounded border px-1.5 py-0.5 text-[11px] transition-colors" [class]="courseMarks().get(course.label) === 'done' ? 'border-[#E6C878] text-gray-600'
+              : 'border-emerald-600 text-emerald-600 hover:border-[#8992A3]'">I've done it</button>
           <button type="button" (click)="markCourse(course.label, 'remove')"
             [attr.aria-pressed]="courseMarks().get(course.label) === 'remove'"
             [attr.aria-label]="'Remove ' + course.label"
             class="cursor-pointer rounded border px-1.5 py-0.5 text-[11px] transition-colors" [class]="courseMarks().get(course.label) === 'remove' ? 'border-red-400/60 text-red-300'
-              : 'border-[#2A3240] text-[#8992A3] hover:border-[#8992A3]'">Remove</button>
+              : 'border-red-400/60 text-red-500 hover:border-[#8992A3]'">Remove</button>
         </span>
         }
       </li>
@@ -130,9 +130,9 @@
   <section class="flex flex-wrap items-center justify-between gap-3 rounded-md border  p-4 md:col-span-2"
     style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);"
     aria-label="Corrections">
-    <p class="text-sm text-[#EDEAE0]" role="status">
+    <p class="text-sm text-gray-600" role="status">
       @if (rebuildMessage(); as message) {
-      <span class="text-amber-300">{{ message }}</span>
+      <span class="text-amber-400">{{ message }}</span>
       } @else {
       {{ correctionCount() }} {{ correctionCount() === 1 ? 'correction' : 'corrections' }}. The goal stays the
       same; only these change.
@@ -140,9 +140,9 @@
     </p>
     <div class="flex gap-2">
       <button type="button" (click)="clearCorrections()" [disabled]="rebuilding() || !correctionCount()"
-        class="cursor-pointer rounded px-3 py-1.5 text-sm text-[#8992A3] hover:text-[#EDEAE0] disabled:cursor-not-allowed disabled:opacity-40">Clear</button>
+        class="cursor-pointer rounded px-3 py-1.5 text-sm text-gray-600 hover:text-[#EDEAE0] disabled:cursor-not-allowed disabled:opacity-40">Clear</button>
       <button type="button" (click)="requestRebuild()" [disabled]="rebuilding() || !correctionCount()"
-        class="cursor-pointer rounded bg-[#E6C878] px-4 py-1.5 text-sm font-semibold text-[#161B22] hover:bg-[#f0d68e] disabled:cursor-not-allowed disabled:opacity-50">
+        class="cursor-pointer rounded bg-[#E6C878] px-4 py-1.5 text-sm font-semibold text-gray-800 hover:bg-[#f0d68e] disabled:cursor-not-allowed disabled:opacity-50">
         {{ rebuilding() ? 'Rebuilding…' : 'Rebuild path' }}
       </button>
     </div>

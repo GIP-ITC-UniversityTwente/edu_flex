@@ -36,7 +36,10 @@ export const appConfig: ApplicationConfig = {
     provideLearningPath({
       theme: {
         accentColor: '#a78bfa', // ← brand color
-        accentColor2: '#f472b6', // ← Optional: gradient end
+        accentColor2: '#f472b6', // ← Optional: gradient end,
+        vars: {
+          '--lp-accent-text': '#3b3b3b',
+        },
       },
       cardWidth: 300,
       arrowWidth: 44,

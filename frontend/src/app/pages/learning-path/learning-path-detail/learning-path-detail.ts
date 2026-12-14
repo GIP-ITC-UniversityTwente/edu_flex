@@ -2,7 +2,7 @@ import { Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
-import { LearningPathComponent } from 'spacesuite-learning-path-vis-lib';
+import { LearningPathComponent, ThemeService } from 'spacesuite-learning-path-vis-lib';
 import { ActivatedRoute, Router } from '@angular/router';
 import { StorageService } from '../../../services/storage.service';
 import { ApiService } from '../../../services/api.service';
@@ -40,6 +40,7 @@ export class LearningPathDetailPage implements OnInit {
 
   readonly apiService = inject(ApiService);
   readonly authService = inject(AuthService);
+  readonly themeService = inject(ThemeService);
 
   currentUser$ = this.authService.currentUser$;
 
@@ -83,6 +84,7 @@ export class LearningPathDetailPage implements OnInit {
       const routeId = params.get('id');
       if (routeId) this.loadPath(routeId);
     });
+    this.themeService.setColorMode('light');
   }
 
   loadPath(routeId: string) {

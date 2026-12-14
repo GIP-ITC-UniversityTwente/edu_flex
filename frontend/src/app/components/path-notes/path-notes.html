@@ -3,8 +3,9 @@
   @if (missingSkills().length) {
   <section class="rounded-md border p-5"
     style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);">
-    <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Not covered by this path</h2>
-    <p class="mt-1.5 text-sm text-[#8992A3]">No course in our catalogue teaches these target skills yet. Look for
+    <h2 class="font-mono text-[11px] uppercase tracking-widest text-gray-800 font-semibold">Not covered by this path
+    </h2>
+    <p class="mt-1.5 text-sm text-gray-600">No course in our catalogue teaches these target skills yet. Look for
       them elsewhere.</p>
     <ul class="mt-3 flex flex-wrap gap-2">
       @for (skill of missingSkills(); track skill) {
@@ -16,14 +17,14 @@
   @if (assumedBackground().length) {
   <section class="rounded-md border p-5"
     style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);">
-    <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Assumed background</h2>
-    <p class="mt-1.5 text-sm text-[#8992A3]">These courses expect knowledge no course on offer teaches. The path
+    <h2 class="font-mono text-[11px] uppercase tracking-widest text-gray-800 font-semibold">Assumed background</h2>
+    <p class="mt-1.5 text-sm text-gray-600">These courses expect knowledge no course on offer teaches. The path
       assumes you already have it.</p>
     <ul class="mt-3 space-y-2.5">
       @for (course of assumedBackground(); track course.label) {
       <li class="text-sm">
-        <span class="text-[#EDEAE0]">{{ course.label }}</span>
-        <span class="text-[#8992A3]"> assumes you know: {{ course.items.join(', ') }}</span>
+        <span class="text-gray-800">{{ course.label }}</span>
+        <span class="text-gray-600"> assumes you know: {{ course.items.join(', ') }}</span>
       </li>
       }
     </ul>

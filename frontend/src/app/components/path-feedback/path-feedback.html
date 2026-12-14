@@ -1,25 +1,25 @@
 @if (path()) {
 <section class="rounded-md border p-5"
   style="background: var(--lp-surface); border-color: var(--lp-border); box-shadow: 0 2px 8px var(--lp-shadow);">
-  <h2 class="font-mono text-[11px] uppercase tracking-widest text-[#E6C878]">Your feedback</h2>
+  <h2 class="font-mono text-[11px] uppercase tracking-widest text-gray-800 font-semibold">Your feedback</h2>
   <div class="mt-2 flex flex-wrap items-center gap-3">
-    <p class="text-sm text-[#EDEAE0]">Is this path useful to you?</p>
+    <p class="text-sm text-gray-600">Is this path useful to you?</p>
     <div class="flex gap-2" role="group" aria-label="Rate this path">
       <button type="button" (click)="rate(1)" [disabled]="saving()" [attr.aria-pressed]="record()?.rating === 1"
-        class="cursor-pointer rounded border px-3 py-1 text-sm transition-colors disabled:cursor-wait" [class]="record()?.rating === 1 ? 'border-[#E6C878] bg-[#E6C878]/10 text-[#E6C878]'
-          : 'border-[#2A3240] text-[#EDEAE0] hover:border-[#8992A3]'">
+        class="cursor-pointer rounded border px-3 py-1 text-sm transition-colors disabled:cursor-wait" [class]="record()?.rating === 1 ? 'border-[#E6C878] bg-[#E6C878]/10 text-emerald-600'
+          : 'border-[#2A3240] text-gray-600 hover:border-[#8992A3]'">
         <span aria-hidden="true">👍</span> Useful
       </button>
       <button type="button" (click)="rate(-1)" [disabled]="saving()" [attr.aria-pressed]="record()?.rating === -1"
         class="cursor-pointer rounded border px-3 py-1 text-sm transition-colors disabled:cursor-wait" [class]="record()?.rating === -1 ? 'border-[#E6C878] bg-[#E6C878]/10 text-[#E6C878]'
-          : 'border-[#2A3240] text-[#EDEAE0] hover:border-[#8992A3]'">
+          : 'border-[#2A3240] text-gray-600 hover:border-[#8992A3]'">
         <span aria-hidden="true">👎</span> Not useful
       </button>
     </div>
   </div>
 
   @if (record(); as record) {
-  <label class="mt-4 block text-xs text-[#8992A3]" for="path-feedback-reason">
+  <label class="mt-4 block text-xs text-gray-600" for="path-feedback-reason">
     {{ record.rating === -1 ? 'What is wrong with it? (optional)' : 'What made it useful? (optional)' }}
   </label>
   <textarea id="path-feedback-reason" rows="2" [maxLength]="maxReason" [value]="reason()"
@@ -28,14 +28,14 @@
   <div class="mt-2 flex items-center justify-end gap-3">
     <span class="text-xs text-[#8992A3]">{{ reason().length }} / {{ maxReason }}</span>
     <button type="button" (click)="sendReason()" [disabled]="saving() || reasonSent() || !reason().trim()"
-      class="cursor-pointer rounded bg-[#E6C878] px-3 py-1 text-sm font-medium text-[#0f172a] disabled:cursor-not-allowed disabled:opacity-50">
+      class="cursor-pointer rounded bg-[#E6C878] px-4 py-1.5 text-sm font-semibold text-gray-800 hover:bg-[#f0d68e] disabled:cursor-not-allowed disabled:opacity-50">
       {{ saving() ? 'Sending…' : 'Send' }}
     </button>
   </div>
   }
 
   @if (message()) {
-  <p class="mt-2 text-xs text-[#E6C878]" role="status">{{ message() }}</p>
+  <p class="mt-2 text-xs text-gray-600" role="status">{{ message() }}</p>
   }
 </section>
 }
