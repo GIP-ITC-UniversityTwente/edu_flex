@@ -17,6 +17,8 @@ ENV BASE_HREF=$BASE_HREF API_BASE=$API_BASE PRODUCTION=true
 RUN npm run build
 
 FROM nginx:1.27-alpine
+# Drop nginx's own index.html and 50x.html: only the app's files are served
+RUN rm -rf /usr/share/nginx/html/*
 COPY nginx/spa.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /src/dist/frontend/browser /usr/share/nginx/html
 EXPOSE 80

@@ -36,6 +36,16 @@ test('normalizeBaseHref adds the slashes Angular needs', () => {
   assert.equal(normalizeBaseHref('//projects/eduflex//'), '/projects/eduflex/');
 });
 
+test('normalizeBaseHref keeps only the path of a full URL', () => {
+  assert.equal(normalizeBaseHref('https://gip.itc.utwente.nl/projects/eduflex/'), '/projects/eduflex/');
+  assert.equal(normalizeBaseHref('https://gip.itc.utwente.nl/projects/eduflex'), '/projects/eduflex/');
+  assert.equal(normalizeBaseHref('http://localhost:8000/'), '/');
+  assert.equal(
+    buildEnvironment({ BASE_HREF: 'https://gip.itc.utwente.nl/projects/eduflex/' }).apiUrl,
+    '/projects/eduflex/api',
+  );
+});
+
 test('production is a boolean, true for DEBUG=False or PRODUCTION=true', () => {
   assert.equal(buildEnvironment({ DEBUG: 'False' }).production, true);
   assert.equal(buildEnvironment({ PRODUCTION: 'true' }).production, true);

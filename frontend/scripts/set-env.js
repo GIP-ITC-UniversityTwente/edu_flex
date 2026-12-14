@@ -6,9 +6,16 @@ const path = require('path');
 
 const OUTPUT = path.join(__dirname, '..', 'src', 'environments', 'environment.ts');
 
-/** BASE_HREF as Angular needs it: '/' when unset, else with a leading and a trailing slash. */
+/**
+ * BASE_HREF as Angular needs it: a path with a leading and a trailing slash,
+ * '/' when unset. A full URL (https://host/projects/eduflex/) is reduced to its
+ * path: the build prerenders pages under the base href, and with a URL it
+ * writes no index.html at the top of the output.
+ */
 function normalizeBaseHref(value) {
-  const trimmed = (value || '').trim().replace(/^\/+|\/+$/g, '');
+  let text = (value || '').trim();
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(text)) text = new URL(text).pathname;
+  const trimmed = text.replace(/^\/+|\/+$/g, '');
   return trimmed ? `/${trimmed}/` : '/';
 }
 
