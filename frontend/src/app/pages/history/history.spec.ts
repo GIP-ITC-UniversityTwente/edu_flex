@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
-import { LearningPathComponent } from 'spacesuite-learning-path-vis-lib';
+import { LearningPathComponent, provideLearningPath } from 'spacesuite-learning-path-vis-lib';
 
 import { ChatSessionDetail, PlotResponse } from '../../models';
 import { HistoryPage } from './history';
@@ -148,5 +148,46 @@ describe('HistoryPage follow-up and save (D43)', () => {
 
     expect(page.savedPathId(page.turns()[0])).toBe('7');
     expect(fixture.nativeElement.textContent).toContain('Open in Learning Paths');
+  });
+});
+
+describe('HistoryPage layout with a path open', () => {
+  let http: HttpTestingController;
+
+  afterEach(() => {
+    http.verify();
+    sessionStorage.clear();
+  });
+
+  it('does not make the page wider than the screen when a long path is shown', async () => {
+    sessionStorage.clear();
+    TestBed.configureTestingModule({
+      imports: [HistoryPage],
+      providers: [
+        provideZonelessChangeDetection(), provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
+        // As in app.config.ts: the real drawing, with its 300 px course cards
+        provideLearningPath({ cardWidth: 300, arrowWidth: 44 }),
+        { provide: ActivatedRoute, useValue: { queryParamMap: of(convertToParamMap({ session: SID })) } },
+      ],
+    });
+    http = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(HistoryPage);
+    const host: HTMLElement = fixture.nativeElement;
+    host.style.display = 'block';
+    host.style.width = '1000px';
+    fixture.detectChanges();
+    const long = reply('Long path', 't9');
+    long.trajectory = Array.from({ length: 5 }, (_, i) => ({ ...long.trajectory[0], title: `Course ${i + 1}` }));
+    http.expectOne('/api/api/chat/sessions').flush({ sessions: [] });
+    http.expectOne('/api/api/paths').flush([]);
+    http.expectOne(`/api/api/chat/sessions/${SID}`).flush(detail([['A long request', long]]));
+    await fixture.whenStable();
+    fixture.componentInstance.togglePath(0);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    await new Promise((r) => setTimeout(r, 50));
+
+    const section = host.querySelector('section') as HTMLElement;
+    expect(section.scrollWidth).toBeLessThanOrEqual(section.clientWidth);
   });
 });

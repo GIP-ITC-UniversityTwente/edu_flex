@@ -6,7 +6,7 @@
         generated in it.</p>
     </header>
 
-    <div class="grid gap-6 md:grid-cols-[300px_1fr]">
+    <div class="grid gap-6 md:grid-cols-[300px_minmax(0,1fr)]">
       <!-- Session list -->
       <aside aria-label="Conversations">
         @if (loadingList()) {
@@ -46,8 +46,8 @@
         }
       </aside>
 
-      <!-- Selected session -->
-      <div>
+      <!-- Selected session; min-w-0 so a wide path cannot stretch the page -->
+      <div class="min-w-0">
         @if (loadingDetail()) {
         <p class="text-sm text-slate-500">Loading conversation…</p>
         } @else if (detailError()) {
@@ -117,7 +117,7 @@
               }
             </div>
             @if (openTurn() === i && turn.path) {
-            <div class="mt-3 rounded-md bg-[#0f172a] p-3 text-[#EDEAE0]">
+            <div class="mt-3 overflow-x-auto rounded-md bg-[#0f172a] p-3 text-[#EDEAE0]">
               <spacesuite-learning-path [learningPath]="turn.path"></spacesuite-learning-path>
               <app-path-summary class="mt-3 block" [path]="turn.path" [editable]="true" [rebuilding]="rebuilding()"
                 [rebuildMessage]="rebuildMessage()" (rebuild)="rebuild(turn, $event)" />
