@@ -1,5 +1,5 @@
 <nav
-  class="sticky top-0 z-50 flex items-center justify-between px-6 py-5 md:px-14 bg-[#161B22] border-b border-white/10">
+  class="sticky top-0 z-50 flex items-center justify-between gap-4 px-6 py-5 xl:px-14 bg-[#161B22] border-b border-white/10">
   <div class="flex items-center gap-3 cursor-pointer" routerLink="/" (click)="closeUserMenu()">
     <svg class="w-6 h-6 shrink-0" viewBox="0 0 26 26" fill="none" aria-hidden="true">
       <circle cx="13" cy="13" r="11.5" stroke="#C9992F" stroke-width="1.4" />
@@ -7,44 +7,44 @@
     </svg>
     <span class="font-display text-lg text-[#EDEAE0]">EDUFLEX</span>
     <div
-      class="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400 text-xs font-semibold">
+      class="hidden xl:inline-flex whitespace-nowrap items-center gap-2 px-3 py-1 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-400 text-xs font-semibold">
       <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
       Lifelong Learning
     </div>
   </div>
 
-  <div class="hidden md:flex items-center gap-5 xl:gap-7">
+  <div class="hidden md:flex items-center gap-3 xl:gap-5">
     <a routerLink="/learning-paths" (click)="closeUserMenu()"
       routerLinkActive="bg-slate-700 md:text-amber-500 md:border-amber-500 py-1.5 px-3 rounded"
-      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
+      class="lg:whitespace-nowrap text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
       Learning Paths</a>
     <a (click)="closeUserMenu()" routerLink="/courses"
       routerLinkActive="bg-slate-700 md:text-amber-500 md:border-amber-500 py-1.5 px-3 rounded"
-      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
+      class="lg:whitespace-nowrap text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
       Courses</a>
     <a (click)="closeUserMenu()" routerLink="/profiles"
       routerLinkActive="bg-slate-700 md:text-amber-500 md:border-amber-500 py-1.5 px-3 rounded"
-      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
+      class="lg:whitespace-nowrap text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
       Occupational Profiles</a>
     @if (currentUser$ | async) {
     <a (click)="closeUserMenu()" routerLink="/history"
       routerLinkActive="bg-slate-700 md:text-amber-500 md:border-amber-500 py-1.5 px-3 rounded"
-      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
+      class="lg:whitespace-nowrap text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
       History</a>
     }
     @if ((currentUser$ | async)?.is_admin) {
     <a (click)="closeUserMenu()" routerLink="/monitoring"
       routerLinkActive="bg-slate-700 md:text-amber-500 md:border-amber-500 py-1.5 px-3 rounded"
-      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
+      class="lg:whitespace-nowrap text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">
       Monitoring</a>
     }
 
     <a href="#how" (click)="closeUserMenu()"
-      class="text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">How it works</a>
+      class="lg:whitespace-nowrap text-sm font-medium text-[#8992A3] hover:text-[#EDEAE0] transition-colors">How it works</a>
   </div>
   <div class="flex justify-end-safe gap-3">
     <a href="#plot" (click)="closeUserMenu()"
-      class="rounded-[3px] bg-[#C9992F] px-2.5 py-1.5 text-sm font-semibold text-[#241C08]">
+      class="lg:whitespace-nowrap rounded-[3px] bg-[#C9992F] px-2.5 py-1.5 text-sm font-semibold text-[#241C08]">
       Navigate Your Career
     </a>
     @if (currentUser$ | async; as user) {
@@ -134,4 +134,4 @@
 
     }
   </div>
-</nav>
+</nav>
