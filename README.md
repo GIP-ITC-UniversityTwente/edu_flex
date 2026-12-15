@@ -1,4 +1,4 @@
-# EduFlex
+# EduFlex (Flexible Education)
 
 EduFlex turns a learner's own description of where they are and where they want to go into a learning path: an ordered list of courses from the catalogue that teaches the skills they are missing.
 
