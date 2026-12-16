@@ -102,6 +102,8 @@
         }
         @if (course.skills.length) {
         <span class="text-gray-600"> teaches {{ course.skills.join(', ') }}</span>
+        } @else if (course.unlocks) {
+        <span class="text-gray-600"> prepares you for {{ course.unlocks }}</span>
         } @else {
         <span class="text-gray-600"> prepares you for a later course on the path</span>
         }

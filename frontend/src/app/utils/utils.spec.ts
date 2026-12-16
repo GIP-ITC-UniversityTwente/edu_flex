@@ -101,6 +101,15 @@ describe('getPathFromLLMResponse', () => {
     expect(path.courses[0].assumed_background).toEqual(['computer experience']);
   });
 
+  it('keeps which course a bridge step unlocks, and null for other or older steps', () => {
+    const base = reply().trajectory[0];
+    const path = getPathFromLLMResponse(reply({
+      trajectory: [{ ...base, title: 'Intro Programming', covered_skills: [], unlocks: 'Radar' },
+                   { ...base, title: 'Radar', unlocks: null }, { ...base, title: 'Old step' }],
+    }));
+    expect(path.courses.map((c) => c.unlocks)).toEqual(['Radar', null, null]);
+  });
+
   it('keeps the trace id, so feedback can refer to the path (D39)', () => {
     expect(getPathFromLLMResponse(reply({ trace_id: 'a'.repeat(32) })).trace_id).toBe('a'.repeat(32));
     expect(getPathFromLLMResponse(reply()).trace_id).toBeNull();

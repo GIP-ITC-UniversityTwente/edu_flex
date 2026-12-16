@@ -69,6 +69,18 @@ describe('PathSummaryComponent', () => {
     expect(steps[1]).toContain('teaches GIS, Python');
   });
 
+  it('names the course a bridge course prepares for, when the path says', () => {
+    render(path({
+      courses: [
+        { label: 'Programming basics', difficulty: 'unknown', conceptIds: [], unlocks: 'Intro to GIS' },
+        { label: 'Intro to GIS', difficulty: 'unknown', conceptIds: ['c1', 'c2'], unlocks: null },
+      ],
+    }));
+    const steps = [...(fixture.nativeElement as HTMLElement).querySelectorAll('ol li')].map((li) => li.textContent ?? '');
+    expect(steps[0]).toContain('prepares you for Intro to GIS');
+    expect(steps[1]).toContain('teaches GIS, Python');
+  });
+
   it('works for older saved paths without extracted skills', () => {
     const text = (render(path({ current_skills: undefined, target_skills: undefined })).textContent ?? '').replace(/\s+/g, ' ');
     expect(component.targets().map((t) => t.state)).toEqual(['covered', 'covered', 'missing']);

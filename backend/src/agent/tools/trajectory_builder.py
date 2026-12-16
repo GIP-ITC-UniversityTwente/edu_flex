@@ -225,7 +225,9 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
             "duration": credit_hours(course.get('credits')),
             "organization": course.get("organization"),
             # The course link travels as `uri`, the name the frontend's course model uses.
-            "uri": course.get("url", f"https://utwente.osiris-student.nl/onderwijscatalogus/extern/cursus?cursuscode={course.get('course_code')}&collegejaar={academic_year}")
+            "uri": course.get("url", f"https://utwente.osiris-student.nl/onderwijscatalogus/extern/cursus?cursuscode={course.get('course_code')}&collegejaar={academic_year}"),
+            # title of the locked course a bridge step was taken for; None for other steps
+            "unlocks": None,
         }
         if soft_untaught:
             step["assumed_background"] = sorted({item for group in course.get("prerequisite_skills", []) or []
@@ -299,6 +301,7 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
         if chosen is None:
             break
         course, bridges, sim_matrix = chosen
+        first_bridge = len(trajectory)
         for bridge in bridges:
             gained = bridge["gained_emb"]
             take(bridge, cosine_similarity(gained, missing_emb) if missing_skills else
@@ -307,6 +310,10 @@ def build_trajectory(current_skills, target_skills, courses, threshold=0.75, cov
             sim_matrix = missing_sim(course)
         if sim_matrix is not None:
             take(course, sim_matrix)
+            # bridges point at the course they unlock, only when that course is in the path
+            # (it is left out when the bridges already cover its missing skills)
+            for step in trajectory[first_bridge:-1]:
+                step["unlocks"] = course["title"]
         progress = True  # one course (with its bridges) per iteration
 
     # Build insight

@@ -44,6 +44,8 @@ export interface CareerRoute {
 export interface EduflexCourse extends LPCourse {
   /** Prerequisite items no offered course teaches; the path assumes the learner has them (D33). */
   assumed_background?: string[];
+  /** On a bridge course: the title of the later course it unlocks (its prerequisites); else null. Older paths have none. */
+  unlocks?: string | null;
   /** The course's credits as the catalogue lists them, e.g. "5 EC", "2,5 EC" or "" (none listed). */
   credits?: string;
 }
@@ -83,6 +85,8 @@ export interface CourseTrajectory {
   url?: string;
   organization?: string | null;
   assumed_background?: string[];
+  /** Title of the locked course a bridge step was taken for; null on other steps. Older replies have none. */
+  unlocks?: string | null;
 }
 
 /**
