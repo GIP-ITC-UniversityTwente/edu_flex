@@ -26,6 +26,16 @@ class TrajectoryBuilderTests(unittest.TestCase):
         self.assertEqual(titles(["Excel"], ["SAR interferometry"], [RADAR, INTRO], chain_prereqs=True),
                          ["Intro Programming", "Radar"])
 
+    def test_bridge_step_names_the_course_it_unlocks(self):
+        path, _ = build_trajectory(["Excel"], ["SAR interferometry"], copy.deepcopy([RADAR, INTRO]))
+        self.assertEqual([(t["title"], t["unlocks"]) for t in path],
+                         [("Intro Programming", "Radar"), ("Radar", None)])
+        self.assertEqual(path[0]["covered_skills"], [])
+
+    def test_open_path_steps_unlock_nothing(self):
+        path, _ = build_trajectory(["Excel"], ["Flood modelling"], copy.deepcopy([HYDRO, INTRO]))
+        self.assertEqual([t["unlocks"] for t in path], [None])
+
     def test_chain_does_not_change_open_paths(self):
         courses = [HYDRO, INTRO]
         self.assertEqual(titles(["Excel"], ["Flood modelling"], courses, chain_prereqs=True),

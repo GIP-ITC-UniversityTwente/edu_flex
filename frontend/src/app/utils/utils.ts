@@ -82,6 +82,7 @@ export const getPathFromLLMResponse = (response: PlotResponse): EduflexLearningP
       conceptIds: conceptIds,
       skills: course.skills_gained,
       assumed_background: course.assumed_background ?? [],
+      unlocks: course.unlocks ?? null,
       credits: course.credits ?? '',
     } as EduflexCourse);
   });

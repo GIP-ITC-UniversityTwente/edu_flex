@@ -109,14 +109,16 @@ export class PathSummaryComponent {
 
   /**
    * Per course, the target skills it adds (empty for a course taken to meet a
-   * later course's prerequisites) and its credits: a number, null when the
-   * catalogue lists none, undefined on paths saved before credits were kept.
+   * later course's prerequisites), the course it unlocks (such a bridge course;
+   * null otherwise and on paths saved before 2026-12-16) and its credits: a number,
+   * null when the catalogue lists none, undefined on paths saved before credits were kept.
    */
   readonly courseReasons = computed(() => {
     const labels = new Map((this.path()?.concepts ?? []).map((c) => [c.id, c.label]));
     return (this.path()?.courses ?? []).map((course) => ({
       label: course.label,
       skills: (course.conceptIds ?? []).map((id) => labels.get(id)).filter((l): l is string => !!l),
+      unlocks: course.unlocks ?? null,
       credits: course.credits === undefined ? undefined : parseCredits(course.credits),
     }));
   });

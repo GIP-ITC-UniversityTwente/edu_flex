@@ -58,6 +58,7 @@ describe('PathSummaryComponent', () => {
   it('shows the coverage line, the extracted skills and why each course is there', () => {
     const text = (render(path()).textContent ?? '').replace(/\s+/g, ' ');
     expect(text).toContain('3 of 4');
+    expect(text).toContain('knowledge covered after this path');
     expect(text).toContain('What we read from your description');
     expect(text).toContain('Statistics');
     const steps = [...(fixture.nativeElement as HTMLElement).querySelectorAll('ol li')].map((li) => li.textContent ?? '');
@@ -67,6 +68,33 @@ describe('PathSummaryComponent', () => {
     expect(steps[1]).toContain('Intro to GIS');
     expect(steps[1]).toContain('2.5 EC');
     expect(steps[1]).toContain('teaches GIS, Python');
+  });
+
+  it('names the course a bridge course prepares for, when the path says', () => {
+    render(path({
+      courses: [
+        { label: 'Programming basics', difficulty: 'unknown', conceptIds: [], unlocks: 'Intro to GIS' },
+        { label: 'Intro to GIS', difficulty: 'unknown', conceptIds: ['c1', 'c2'], unlocks: null },
+      ],
+    }));
+    const steps = [...(fixture.nativeElement as HTMLElement).querySelectorAll('ol li')].map((li) => li.textContent ?? '');
+    expect(steps[0]).toContain('prepares you for Intro to GIS');
+    expect(steps[1]).toContain('teaches GIS, Python');
+    expect(steps[1]).not.toContain('prepares you for');
+  });
+
+  it('shows both when a bridge course also teaches target skills', () => {
+    render(path({
+      courses: [
+        { label: 'Intro to GIS', difficulty: 'unknown', conceptIds: ['c1'], unlocks: 'Advanced GIS' },
+        { label: 'Advanced GIS', difficulty: 'unknown', conceptIds: ['c2'], unlocks: null },
+      ],
+    }));
+    const steps = [...(fixture.nativeElement as HTMLElement).querySelectorAll('ol li')]
+      .map((li) => (li.textContent ?? '').replace(/\s+/g, ' '));
+    expect(steps[0]).toContain('teaches GIS \u00b7 prepares you for Advanced GIS');
+    expect(steps[1]).toContain('teaches Python');
+    expect(steps[1]).not.toContain('prepares you for');
   });
 
   it('works for older saved paths without extracted skills', () => {

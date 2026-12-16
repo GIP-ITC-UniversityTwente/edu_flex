@@ -65,6 +65,8 @@ class PathStep(BaseModel):
     url: str | None = None
     # prerequisite items no catalogue course teaches, assumed as background (D33)
     assumed_background: list[str] = Field(default_factory=list)
+    # title of the later course this bridge step is in the path to unlock; None for other steps
+    unlocks: str | None = None
 
 
 class LearningPath(BaseModel):
@@ -171,7 +173,7 @@ def build_path(current_skills: Skills, target_skills: Annotated[Skills, Field(mi
         path = pt.build_path(current_skills, target_skills, courses, fit=fit)
     steps = [PathStep(title=t["title"], aim=t.get("aim"), skills_gained=t.get("skills_gained") or [],
                       covered_skills=t.get("covered_skills") or [], credits=t.get("credits"), url=t.get("uri"),
-                      assumed_background=t.get("assumed_background") or [])
+                      assumed_background=t.get("assumed_background") or [], unlocks=t.get("unlocks"))
              for t in path.trajectory]
     return LearningPath(steps=steps, skills_covered=path.skills_covered, skills_missing=path.skills_missing)
 
