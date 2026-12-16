@@ -260,7 +260,7 @@ export interface User {
   email: string;
   name: string;
   avatar_url?: string;
-  /** True if the user may create, edit and delete courses (D34). */
+  /** True for admins: they may edit and delete any course, profile or path (D34). */
   is_admin?: boolean;
 }
 
