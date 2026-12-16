@@ -36,9 +36,26 @@ function isExemptFromRefresh(path: string): boolean {
 }
 
 /**
+ * The `msg` of a 401 body. A request sent with `responseType: 'text'` (the
+ * streamed /generate, F36) gets the body as a JSON string rather than an
+ * object, so a string is parsed first; anything else gives undefined.
+ */
+function errorReason(body: unknown): string | undefined {
+  if (typeof body === 'string') {
+    try {
+      body = JSON.parse(body);
+    } catch {
+      return undefined;
+    }
+  }
+  const msg = (body as { msg?: unknown } | null)?.msg;
+  return typeof msg === 'string' ? msg : undefined;
+}
+
+/**
  * Handles an expired access token transparently: on a 401 whose body says
- * {"error": "Session expired"} (see extensions.py::init_jwt's
- * expired_token_loader), silently calls POST /auth/refresh and retries the
+ * {"msg": "Token has expired"} (Flask-JWT-Extended's default expired-token
+ * reply; "Session expired" is also accepted), silently calls POST /auth/refresh and retries the
  * original request once the new access_token cookie is in place. Any other
  * 401 ("Not authenticated", "Invalid session", or a 401 from an auth
  * endpoint itself) is passed straight through -- retrying those would just
@@ -69,7 +86,7 @@ export const authRefreshInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => error);
       }
 
-      const reason = (error.error as { msg?: string } | null)?.msg;
+      const reason = errorReason(error.error);
 
       if (reason !== 'Session expired' && reason !== 'Token has expired') {
         // No session / invalid session -- nothing a refresh can fix.
