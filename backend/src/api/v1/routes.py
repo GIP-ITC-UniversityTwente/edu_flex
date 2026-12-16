@@ -803,6 +803,9 @@ def create_course():
         skills_gained=skills_gained,
         prerequisite_skills=prerequisite_skills,
         url=url,
+        # the edit route already saved it; without it here the course form could not
+        # edit a course it had just added (organization is required there, F35)
+        organization=data.get('organization'),
         user_id=user["id"],
         is_public=is_public
     )

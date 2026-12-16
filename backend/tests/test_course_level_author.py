@@ -109,6 +109,7 @@ class CourseRouteLevelTests(unittest.TestCase):
                       side_effect=lookup or (lambda ids: {7: levels} if levels else {})):
             course_model.return_value = course
             course_model.query.get_or_404.return_value = course
+            self.course_model = course_model
             response = getattr(self.app.test_client(), method)(
                 url, json=body, headers=self.headers)
         return response, db, setter, course
@@ -121,6 +122,13 @@ class CourseRouteLevelTests(unittest.TestCase):
         setter.assert_called_once_with(course, "advanced")
         self.assertEqual(db.session.commit.call_count, 2)  # the course, then its level
         self.assertEqual(response.get_json()["difficulty"], "advanced")
+
+    def test_create_stores_organization(self):
+        # F35: the course form requires organization when editing, so create must keep it
+        response, _, _, _ = self.call(
+            "post", "/v1/courses", {"title": "T", "content": "C", "organization": "ITC"})
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(self.course_model.call_args.kwargs["organization"], "ITC")
 
     def test_create_without_level_returns_unknown(self):
         response, db, setter, _ = self.call(

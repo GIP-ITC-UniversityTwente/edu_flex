@@ -1,4 +1,4 @@
-import { LearningPath, Course as LPCourse } from 'spacesuite-learning-path-vis-lib';
+import { CourseDifficulty, LearningPath, Course as LPCourse } from 'spacesuite-learning-path-vis-lib';
 
 export type GenerationState = 'idle' | 'generating' | 'success' | 'error';
 export type Difficulty = 'steady' | 'moderate' | 'strenuous';
@@ -241,6 +241,8 @@ export interface CourseRequest {
   url: string;
   is_public: boolean;
   organization: string;
+  /** The author's level; "unknown" keeps the stored one (backend `set_author_level`). */
+  difficulty: CourseDifficulty;
 }
 
 export interface CourseResponse {
