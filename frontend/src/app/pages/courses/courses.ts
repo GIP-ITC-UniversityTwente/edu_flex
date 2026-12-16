@@ -159,6 +159,7 @@ export class CoursesPage implements OnInit {
       url: course.uri!,
       is_public: course.is_public ?? false,
       organization: course.organization ?? '',
+      difficulty: course.difficulty ?? 'unknown',
     };
     if (this.editingCourse()) {
       this.apiService.updateCourse(course.id!, newCourse).subscribe({
