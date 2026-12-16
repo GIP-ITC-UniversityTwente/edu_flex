@@ -7,7 +7,7 @@
     <p class="mt-1.5 text-sm text-gray-600">
       <span class="font-display text-xl text-[#C9992F]">{{ counts().have + counts().covered }} of {{ targets().length
         }}</span>
-      knowledge covered covered after this path
+      knowledge covered after this path
     </p>
     <div class="mt-3 flex h-2 overflow-hidden rounded bg-[#2A3240]" role="img"
       [attr.aria-label]="percentMet() + '% of target skills met'">
@@ -102,9 +102,10 @@
         }
         @if (course.skills.length) {
         <span class="text-gray-600"> teaches {{ course.skills.join(', ') }}</span>
-        } @else if (course.unlocks) {
-        <span class="text-gray-600"> prepares you for {{ course.unlocks }}</span>
-        } @else {
+        }
+        @if (course.unlocks) {
+        <span class="text-gray-600">{{ course.skills.length ? ' ·' : '' }} prepares you for {{ course.unlocks }}</span>
+        } @else if (!course.skills.length) {
         <span class="text-gray-600"> prepares you for a later course on the path</span>
         }
         @if (canCorrect()) {
