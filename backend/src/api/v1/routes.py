@@ -784,8 +784,6 @@ def create_course():
 
     if user is None:
         return jsonify({"error": "User not authenticated"}), 400
-    if not is_admin(user["id"]):
-        return _forbidden("catalogue")
 
     data = request.get_json() or {}
     title = data.get('title')
@@ -829,7 +827,7 @@ def _forbidden(what):
 
 
 def _may_change(item, user_id):
-    """Owners change their own profiles and paths; admins change anything (F25)."""
+    """Owners change their own courses, profiles and paths; admins change anything (F25)."""
     return getattr(item, "user_id", None) == user_id or is_admin(user_id)
 
 
@@ -887,10 +885,10 @@ def edit_course(course_id: int):
 
     if user is None:
         return jsonify({"error": "User not authenticated"}), 400
-    if not is_admin(user["id"]):
-        return _forbidden("course")
 
     course = Course.query.get_or_404(course_id)
+    if not _may_change(course, user["id"]):
+        return _forbidden("course")
     data = request.get_json() or {}
 
     if 'title' in data:
@@ -936,10 +934,10 @@ def delete_course(course_id):
 
     if user is None:
         return jsonify({"error": "Unauthorized to delete this course"}), 400
-    if not is_admin(user["id"]):
-        return _forbidden("course")
 
     course = Course.query.get_or_404(course_id)
+    if not _may_change(course, user["id"]):
+        return _forbidden("course")
 
     db.session.delete(course)
 

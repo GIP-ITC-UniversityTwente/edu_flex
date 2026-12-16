@@ -1,4 +1,4 @@
-"""Admin role (F25): only admins change courses; owners or admins change profiles and paths.
+"""Admin role (F25): any user adds courses; owners or admins change courses, profiles and paths.
 
 The lookup runs on an in-memory SQLite database with the user and admin tables.
 Route tests replace the database and the models' queries (course, profile and
@@ -85,19 +85,27 @@ class RouteTests(unittest.TestCase):
         item.to_dict = lambda: {"title": item.title}
         return item
 
-    def test_course_changes_are_admin_only(self):
-        for method, url in [("POST", "/v1/courses"), ("PATCH", "/v1/courses/1"), ("DELETE", "/v1/courses/1")]:
-            # the course's own author is not enough: courses feed every learner's path
-            for user in ("other", "owner"):
+    def test_any_user_adds_a_course(self):
+        for user in ("other", "owner", "admin"):
+            with self.subTest(user=user):
+                status, db_ = self.call("POST", "/v1/courses", user, body={"title": "New"})
+                self.assertEqual(status, 201)
+                db_.session.commit.assert_called()
+
+    def test_course_changes_owner_or_admin(self):
+        for method, url in [("PATCH", "/v1/courses/1"), ("DELETE", "/v1/courses/1")]:
+            with self.subTest(method=method, user="other"):
+                item = self.owned()
+                status, db_ = self.call(method, url, "other", item, {"title": "New"})
+                self.assertEqual(status, 403)
+                db_.session.commit.assert_not_called()
+                db_.session.delete.assert_not_called()
+                self.assertEqual(item.title, "T")  # unchanged
+            for user in ("owner", "admin"):
                 with self.subTest(method=method, user=user):
                     status, db_ = self.call(method, url, user, self.owned(), {"title": "New"})
-                    self.assertEqual(status, 403)
-                    db_.session.commit.assert_not_called()
-                    db_.session.delete.assert_not_called()
-            with self.subTest(method=method, user="admin"):
-                status, db_ = self.call(method, url, "admin", self.owned(), {"title": "New"})
-                self.assertIn(status, (200, 201))
-                db_.session.commit.assert_called()
+                    self.assertEqual(status, 200)
+                    db_.session.commit.assert_called()
 
     def test_profiles_and_paths_owner_or_admin(self):
         routes = [("PATCH", "/v1/profiles/1", {"title": "New"}), ("DELETE", "/v1/profiles/1", None),
@@ -121,6 +129,11 @@ class RouteTests(unittest.TestCase):
         status, _ = self.call("DELETE", "/v1/profiles/1", "other", self.owned(owner=None))
         self.assertEqual(status, 403)
         status, _ = self.call("DELETE", "/v1/profiles/1", "admin", self.owned(owner=None))
+        self.assertEqual(status, 200)
+        # the imported catalogue has no author: only admins change it
+        status, _ = self.call("DELETE", "/v1/courses/1", "other", self.owned(owner=None))
+        self.assertEqual(status, 403)
+        status, _ = self.call("DELETE", "/v1/courses/1", "admin", self.owned(owner=None))
         self.assertEqual(status, 200)
 
 
